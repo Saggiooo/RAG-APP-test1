@@ -1,0 +1,57 @@
+{
+  "id": "ceb2b7cfa11e4b3ea32fd9c80618cf4e",
+  "project_id": 1,
+  "title": "Le righe delle zebre",
+  "model": "qwen2.5 7b",
+  "provider": "chroma_ollama",
+  "created_at": "2025-11-05T19:36:11",
+  "updated_at": "2025-11-05T19:36:11",
+  "messages": [
+    {
+      "role": "user",
+      "content": "quante linee hanno almeno le zebre?",
+      "citations": null
+    },
+    {
+      "role": "assistant",
+      "content": "Non presente nei documenti.",
+      "citations": [
+        {
+          "file": "/Users/simone/Documents/cartellaesempio/esempio copia.txt",
+          "score": 0.939732333488636
+        },
+        {
+          "file": "/Users/simone/Documents/cartellaesempio/esempio.txt",
+          "score": 1.0309744843001556
+        },
+        {
+          "file": "/Users/simone/Documents/cartellaesempio/testo1.txt",
+          "score": 1.0383409772345569
+        }
+      ]
+    },
+    {
+      "role": "user",
+      "content": "quante righe bianche?",
+      "citations": null
+    },
+    {
+      "role": "assistant",
+      "content": "Il testo dice \"ogni zebra ha almeno 47 righe bianche\", quindi si può concludere che una zebra ha almeno 47 righe bianche. Tuttavia, non è specificato quanti esattamente siano le righe bianche, solo un minimo.",
+      "citations": [
+        {
+          "file": "/Users/simone/Documents/cartellaesempio/testo1.txt",
+          "score": 0.8450298663958519
+        },
+        {
+          "file": "/Users/simone/Documents/cartellaesempio/esempio.txt",
+          "score": 1.179492944474708
+        },
+        {
+          "file": "/Users/simone/Documents/cartellaesempio/esempio copia.txt",
+          "score": 1.1815595509079975
+        }
+      ]
+    }
+  ]
+}

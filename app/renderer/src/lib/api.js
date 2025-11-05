@@ -49,4 +49,15 @@ export const api = {
   async ragQuery(provider, project_id, question, top_k=4){
     return (await axios.post(`${await baseURL()}/rag/query`, { provider, project_id, question, top_k })).data
   },
+    // Chats
+  async listChats(project_id){ return (await axios.get(`${await baseURL()}/projects/${project_id}/chats`)).data },
+  async getChat(chat_id){ return (await axios.get(`${await baseURL()}/chats/${chat_id}`)).data },
+  async createChat(project_id, title, model, provider, messages){
+    return (await axios.post(`${await baseURL()}/chats`, { project_id, title, model, provider, messages })).data
+  },
+  async updateChat(chat_id, payload){
+    return (await axios.put(`${await baseURL()}/chats/${chat_id}`, payload)).data
+  },
+  async deleteChat(chat_id){ return (await axios.delete(`${await baseURL()}/chats/${chat_id}`)).data },
+
 }

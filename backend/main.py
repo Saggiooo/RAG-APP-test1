@@ -8,6 +8,7 @@ import os
 import mimetypes
 import base64
 import json, time
+import uuid, datetime
 
 app = FastAPI(title="RAG Desktop Backend", version="0.2.0")
 
@@ -249,6 +250,7 @@ class RAGQuery(BaseModel):
     project_id: int
     question: str
     top_k: int | None = 4
+    max_citations: int | None = 3 
 
 @app.post("/rag/query")
 def rag_query(q: RAGQuery):
@@ -322,4 +324,129 @@ def ensure_index(provider: str = Body(...), project_id: int = Body(...)):
             raise HTTPException(status_code=502, detail=f"Errore indicizzazione: {e}")
     else:
         return {"reindexed": False, "status": "Up to date"}
+    
+
+# ------------------------------------------------------------
+# CHAT PERSISTENTI (per progetto)
+# ------------------------------------------------------------
+
+
+CHATS_DIR = DATA_DIR / "chats"
+CHATS_DIR.mkdir(exist_ok=True)
+
+def _now_iso():
+    return datetime.datetime.now().isoformat(timespec="seconds")
+
+class ChatMessage(BaseModel):
+    role: str            # 'user' | 'assistant' | 'system'
+    content: str
+    citations: list | None = None
+
+class ChatCreateIn(BaseModel):
+    project_id: int
+    title: str
+    model: str | None = None
+    provider: str | None = None
+    messages: list[ChatMessage] = []
+
+class ChatUpdateIn(BaseModel):
+    title: str | None = None
+    model: str | None = None
+    provider: str | None = None
+    messages: list[ChatMessage] | None = None  # se passato, sostituisce l'intero transcript
+
+def _chat_path(cid: str) -> Path:
+    return CHATS_DIR / f"{cid}.json"
+
+def _read_chat(cid: str) -> dict:
+    p = _chat_path(cid)
+    if not p.exists():
+        raise HTTPException(status_code=404, detail="Chat non trovata")
+    return json.loads(p.read_text(encoding="utf-8"))
+
+def _write_chat(obj: dict):
+    p = _chat_path(obj["id"])
+    p.write_text(json.dumps(obj, ensure_ascii=False, indent=2), encoding="utf-8")
+
+@app.get("/projects/{pid}/chats")
+def list_chats(pid: int):
+    """Elenca le chat del progetto (ordinate per updated_at desc)."""
+    out = []
+    for f in CHATS_DIR.glob("*.json"):
+        try:
+            j = json.loads(f.read_text(encoding="utf-8"))
+            if j.get("project_id") == pid:
+                out.append({
+                    "id": j["id"],
+                    "title": j["title"],
+                    "model": j.get("model"),
+                    "provider": j.get("provider"),
+                    "created_at": j.get("created_at"),
+                    "updated_at": j.get("updated_at"),
+                    "messages_count": len(j.get("messages", []))
+                })
+        except Exception:
+            continue
+    out.sort(key=lambda x: x.get("updated_at") or "", reverse=True)
+    return out
+
+@app.get("/chats/{cid}")
+def get_chat(cid: str):
+    return _read_chat(cid)
+
+@app.post("/chats")
+def create_chat(body: ChatCreateIn):
+    # valida progetto
+    projects = load_projects()
+    if not any(p.id == body.project_id for p in projects):
+        raise HTTPException(status_code=404, detail="Progetto non trovato")
+
+    cid = uuid.uuid4().hex
+    obj = {
+        "id": cid,
+        "project_id": body.project_id,
+        "title": body.title.strip() or "Senza titolo",
+        "model": body.model,
+        "provider": body.provider,
+        "created_at": _now_iso(),
+        "updated_at": _now_iso(),
+        "messages": [m.model_dump() for m in body.messages]
+    }
+    _write_chat(obj)
+    return {"id": cid}
+def save_chat(data: Dict[str, Any]):
+    """
+    Salva una chat come JSON nel backend/chats
+    Body: { project_id, title, messages }
+    """
+    try:
+        fname = f"chat_{data.get('project_id', 'x')}_{datetime.now().strftime('%Y%m%d_%H%M%S')}.json"
+        path = CHAT_DIR / fname
+        with open(path, "w", encoding="utf-8") as f:
+            import json
+            json.dump(data, f, ensure_ascii=False, indent=2)
+        return {"ok": True, "file": fname}
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=str(e))
+
+
+@app.put("/chats/{cid}")
+def update_chat(cid: str, body: ChatUpdateIn):
+    obj = _read_chat(cid)
+    if body.title is not None: obj["title"] = body.title.strip() or obj["title"]
+    if body.model is not None: obj["model"] = body.model
+    if body.provider is not None: obj["provider"] = body.provider
+    if body.messages is not None: obj["messages"] = [m.model_dump() for m in body.messages]
+    obj["updated_at"] = _now_iso()
+    _write_chat(obj)
+    return {"ok": True}
+
+@app.delete("/chats/{cid}")
+def delete_chat(cid: str):
+    p = _chat_path(cid)
+    if not p.exists():
+        raise HTTPException(status_code=404, detail="Chat non trovata")
+    p.unlink()
+    return {"ok": True}
+
 

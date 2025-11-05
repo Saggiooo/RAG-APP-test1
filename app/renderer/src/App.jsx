@@ -1,7 +1,7 @@
 import React, { useEffect } from 'react'
 import { useAppStore } from './store/useAppStore.js'
 import { api } from './lib/api.js'
-import ModelSelector from './components/Header/ModelSelector.jsx'
+
 import RagEngineSelector from './components/Header/RagEngineSelector.jsx'
 import ProjectChips from './components/LeftRail/ProjectChips.jsx'
 import FilesTree from './components/LeftRail/FilesTree.jsx'
@@ -9,9 +9,10 @@ import ChatsSection from './components/LeftRail/ChatsSection.jsx'
 import ChatView from './components/RightPane/ChatView.jsx'
 import FileViewer from './components/RightPane/FileViewer.jsx'
 import NewProjectModal from './components/Modals/NewProjectModal.jsx'
+import SaveChatModal from './components/Modals/SaveChatModal.jsx' // ⬅️ nuovo modal
 
 export default function App() {
-  const { setProjects, selectedProject, selectProject, view } = useAppStore()
+  const { setProjects, selectedProject, selectProject, view, openSaveChat } = useAppStore()
 
   useEffect(() => {
     (async () => {
@@ -54,7 +55,13 @@ export default function App() {
             <RagEngineSelector />
             <div className="flex items-center gap-2">
               <button className="iconbtn" title="Metrics">📊</button>
-              <button className="iconbtn" title="Save">💾</button>
+              <button
+                className="iconbtn"
+                title="Salva chat"
+                onClick={openSaveChat} // ⬅️ apre il modal invece di prompt()
+              >
+                💾
+              </button>
             </div>
           </div>
 
@@ -64,8 +71,9 @@ export default function App() {
         </section>
       </div>
 
-      {/* Modal per creare un nuovo progetto */}
+      {/* Modali */}
       <NewProjectModal />
+      <SaveChatModal /> {/* ⬅️ aggiunto qui */}
     </div>
   )
 }
