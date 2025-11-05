@@ -37,5 +37,16 @@ export const api = {
   async sendChat(body){
     const res = await axios.post(`${await baseURL()}/chat`, body)
     return res.data
-  }
+  },
+  // RAG bridge
+  async ragProviders(){ return (await axios.get(`${await baseURL()}/rag/providers`)).data },
+  async ragIndex(provider, project_id, folder_path){
+    return (await axios.post(`${await baseURL()}/rag/index`, { provider, project_id, folder_path })).data
+  },
+  async ragEnsureIndex(provider, project_id){
+    return (await axios.post(`${await baseURL()}/rag/ensure_index`, { provider, project_id })).data
+  },
+  async ragQuery(provider, project_id, question, top_k=4){
+    return (await axios.post(`${await baseURL()}/rag/query`, { provider, project_id, question, top_k })).data
+  },
 }

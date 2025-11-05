@@ -8,14 +8,20 @@ const __dirname = path.dirname(__filename)
 
 let win = null
 
+// Imposta il nome dell'app PRIMA che Electron sia ready (macOS menu/app support dir)
+app.name = 'RAG Studio'
+
 function createWindow () {
-  console.log('[main] creating window...')
+ 
+
+
   win = new BrowserWindow({
+    title: 'RAG Studio',
     width: 1360,
     height: 900,
     backgroundColor: '#111111',
     webPreferences: {
-      preload: path.join(__dirname, 'preload.cjs'), // CJS preload
+      preload: path.join(__dirname, 'preload.cjs'),
       contextIsolation: true,
       nodeIntegration: false,
       sandbox: false
@@ -23,23 +29,20 @@ function createWindow () {
   })
 
   const devUrl = process.env.VITE_DEV_SERVER_URL
-  if (devUrl) {
-    console.log('[main] loading dev URL:', devUrl)
-    win.loadURL(devUrl)
-  } else {
-    const htmlPath = path.join(__dirname, '../renderer/index.html')
-    console.log('[main] loading file:', htmlPath)
-    win.loadFile(htmlPath)
-  }
+  if (devUrl) win.loadURL(devUrl)
+  else win.loadFile(path.join(__dirname, '../renderer/index.html'))
 
-  win.on('closed', () => { win = null })
+  // Forza comunque il titolo dopo il load (in caso l'HTML lo sovrascriva)
+  win.on('page-title-updated', (e) => {
+    e.preventDefault()
+    win.setTitle('RAG Studio')
+  })
 }
 
 // ===== App lifecycle =====
 app.whenReady().then(async () => {
   try {
-    console.log('[main] app ready, spawning python...')
-    await spawnPython()               // commenta questa riga se vuoi testare la UI senza backend
+    await spawnPython()
   } catch (e) {
     console.error('[main] backend failed to start, continuing UI:', e)
   } finally {
@@ -64,7 +67,3 @@ ipcMain.handle('dialog:chooseFolder', async () => {
 
 ipcMain.handle('os:openPath', async (_e, p) => shell.openPath(p))
 ipcMain.handle('backend:getBaseUrl', async () => getBackendUrl())
-
-// Optional: extra error logs
-process.on('uncaughtException', (err) => console.error('[main] uncaughtException:', err))
-process.on('unhandledRejection', (reason) => console.error('[main] unhandledRejection:', reason))

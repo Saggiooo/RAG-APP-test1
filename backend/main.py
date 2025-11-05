@@ -7,6 +7,7 @@ import json
 import os
 import mimetypes
 import base64
+import json, time
 
 app = FastAPI(title="RAG Desktop Backend", version="0.2.0")
 
@@ -203,3 +204,122 @@ def chat(body: ChatIn):
         "answer": "Secondo i preventivi 2025 delle spese plotter la somma totale si aggira intorno ai 14.050 € + IVA.",
         "citations": ["Revisione2025.docx", "BilancioSpesa.pdf"]
     }
+
+# ------------------------------------------------------------
+# RAG PROVIDERS BRIDGE
+# ------------------------------------------------------------
+import requests, os
+from fastapi import Body
+
+RAG_PROVIDERS = {
+    "chroma_ollama": os.getenv("RAG_PROVIDER_CHROMA_OLLAMA", "http://127.0.0.1:8901"),
+    "ranything":     os.getenv("RAG_PROVIDER_RANYTHING",     "http://127.0.0.1:8902"),
+    "lightrag":      os.getenv("RAG_PROVIDER_LIGHTRAG",      "http://127.0.0.1:8903"),
+}
+
+@app.get("/rag/providers")
+def rag_providers():
+    out = {}
+    for name, base in RAG_PROVIDERS.items():
+        try:
+            r = requests.get(f"{base}/status", timeout=1.5)
+            out[name] = {"url": base, "online": r.ok, "info": r.json() if r.ok else None}
+        except Exception:
+            out[name] = {"url": base, "online": False, "info": None}
+    return out
+
+class RAGIndexIn(BaseModel):
+    provider: str
+    project_id: int
+    folder_path: str
+
+@app.post("/rag/index")
+def rag_index(body: RAGIndexIn):
+    base = RAG_PROVIDERS.get(body.provider)
+    if not base:
+        raise HTTPException(status_code=400, detail="Provider sconosciuto")
+    try:
+        r = requests.post(f"{base}/index", json=body.model_dump(), timeout=600)
+        return r.json()
+    except Exception as e:
+        raise HTTPException(status_code=502, detail=f"Provider offline o errore: {e}")
+
+class RAGQuery(BaseModel):
+    provider: str
+    project_id: int
+    question: str
+    top_k: int | None = 4
+
+@app.post("/rag/query")
+def rag_query(q: RAGQuery):
+    base = RAG_PROVIDERS.get(q.provider)
+    if not base:
+        raise HTTPException(status_code=400, detail="Provider sconosciuto")
+    try:
+        r = requests.post(f"{base}/query", json=q.model_dump(), timeout=120)
+        return r.json()
+    except Exception as e:
+        raise HTTPException(status_code=502, detail=f"Provider offline o errore: {e}")
+    
+
+# ------------------------------------------------------------
+# RAG AUTOMATIC INDEXING STATE
+# ------------------------------------------------------------
+
+INDEX_STATE_PATH = DATA_DIR / "index_state.json"
+if not INDEX_STATE_PATH.exists():
+    INDEX_STATE_PATH.write_text("{}", encoding="utf-8")
+
+def load_index_state():
+    try:
+        return json.loads(INDEX_STATE_PATH.read_text(encoding="utf-8"))
+    except Exception:
+        return {}
+
+def save_index_state(state: dict):
+    INDEX_STATE_PATH.write_text(json.dumps(state, indent=2, ensure_ascii=False), encoding="utf-8")
+
+@app.post("/rag/ensure_index")
+def ensure_index(provider: str = Body(...), project_id: int = Body(...)):
+    """
+    Verifica se la cartella del progetto è già indicizzata dal provider.
+    Se non lo è (o se i file sono cambiati), chiama /rag/index sul provider.
+    """
+    # 1️⃣ Trova la cartella del progetto
+    projects = load_projects()
+    proj = next((x for x in projects if x.id == project_id), None)
+    if not proj:
+        raise HTTPException(status_code=404, detail="Progetto non trovato.")
+    folder = normalize_folder(proj.folder_path)
+    if not folder.exists() or not folder.is_dir():
+        raise HTTPException(status_code=400, detail="Cartella non valida.")
+
+    # 2️⃣ Carica stato
+    state = load_index_state()
+    prov_state = state.get(provider, {})
+    last_ts = prov_state.get(str(project_id))
+
+    # 3️⃣ Calcola timestamp più recente della cartella
+    latest_change = max((p.stat().st_mtime for p in folder.rglob('*') if p.is_file()), default=0)
+    changed = not last_ts or latest_change > float(last_ts)
+
+    if changed:
+        try:
+            base = RAG_PROVIDERS.get(provider)
+            if not base:
+                raise HTTPException(status_code=400, detail="Provider sconosciuto.")
+            r = requests.post(f"{base}/index", json={
+                "provider": provider,
+                "project_id": project_id,
+                "folder_path": str(folder)
+            }, timeout=600)
+            if r.ok:
+                prov_state[str(project_id)] = str(time.time())
+                state[provider] = prov_state
+                save_index_state(state)
+            return {"reindexed": True, "status": r.json()}
+        except Exception as e:
+            raise HTTPException(status_code=502, detail=f"Errore indicizzazione: {e}")
+    else:
+        return {"reindexed": False, "status": "Up to date"}
+

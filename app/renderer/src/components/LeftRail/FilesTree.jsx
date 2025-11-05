@@ -12,7 +12,7 @@ const iconFor = (node) => {
 }
 
 export default function FilesTree({ projectId }){
-  const { openFile } = useAppStore()
+  const { openFile, ragProvider, projects, selectedProject } = useAppStore()
   const [tree, setTree] = useState(null)
   const [expanded, setExpanded] = useState({})
   const [refreshKey, setRefreshKey] = useState(0)

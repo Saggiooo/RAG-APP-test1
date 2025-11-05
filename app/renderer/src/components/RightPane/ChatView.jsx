@@ -2,38 +2,75 @@ import React, { useState } from 'react'
 import { useAppStore } from '../../store/useAppStore.js'
 import { api } from '../../lib/api.js'
 
-export default function ChatView(){
-  const { selectedProject, model, messages, pushMessage } = useAppStore()
+export default function ChatView() {
+  const { selectedProject, model, messages, pushMessage, ragProvider } = useAppStore()
   const [input, setInput] = useState('')
+  const [loading, setLoading] = useState(false)
 
-  const send = async ()=>{
-    if(!input.trim()) return
-    pushMessage({ role:'user', content: input })
+  const send = async () => {
+    if (!input.trim()) return
+    const msg = input.trim()
+    pushMessage({ role: 'user', content: msg })
     setInput('')
-    const res = await api.sendChat({ project_id: selectedProject?.id, model, prompt: input })
-    pushMessage({ role:'assistant', content: res.answer, citations: res.citations || [] })
+    setLoading(true)
+
+    try {
+      let res
+      if (ragProvider && selectedProject) {
+        // 🔹 Query verso provider RAG
+        res = await api.ragQuery(ragProvider, selectedProject.id, msg, 4)
+      } else {
+        // 🔹 Fallback mock
+        res = await api.sendChat({ project_id: selectedProject?.id, model, prompt: msg })
+      }
+
+      pushMessage({
+        role: 'assistant',
+        content: res.answer || '[Nessuna risposta dal modello]',
+        citations: res.citations || []
+      })
+    } catch (err) {
+      pushMessage({
+        role: 'assistant',
+        content: `[Errore] ${err.message}`,
+      })
+    } finally {
+      setLoading(false)
+    }
   }
 
   return (
     <div className="h-full flex flex-col">
+      {/* area messaggi */}
       <div className="flex-1 overflow-auto space-y-4 pr-2">
-        {messages.map((m,i)=> (
-          <div key={i} className={`max-w-[70%] ${m.role==='user'?'ml-auto text-right':''}`}>
-            <div className="bg-soft rounded-2xl px-4 py-2 inline-block">{m.content}</div>
+        {messages.map((m, i) => (
+          <div key={i} className={`max-w-[70%] ${m.role === 'user' ? 'ml-auto text-right' : ''}`}>
+            <div className={`rounded-2xl px-4 py-2 inline-block ${m.role === 'user' ? 'bg-chipBlue/60' : 'bg-soft'}`}>
+              {m.content}
+            </div>
             {m.citations?.length ? (
-              <div className="mt-2 flex gap-2 flex-wrap">
-                {m.citations.map((c,j)=>(
-                  <span key={j} className="badge">{c}</span>
+              <div className="mt-2 flex gap-2 flex-wrap justify-end">
+                {m.citations.map((c, j) => (
+                  <span key={j} className="badge">{typeof c === 'string' ? c : c.file || ''}</span>
                 ))}
               </div>
-            ):null}
+            ) : null}
           </div>
         ))}
       </div>
+
+      {/* input */}
       <div className="mt-4 flex items-center gap-2">
-        <input value={input} onChange={(e)=>setInput(e.target.value)}
-               placeholder="Fai una domanda" className="flex-1 px-4 py-3 rounded-full bg-soft outline-none" />
-        <button className="btn" onClick={send}>Invia</button>
+        <input
+          value={input}
+          onChange={(e) => setInput(e.target.value)}
+          placeholder={ragProvider ? "Fai una domanda sul progetto (RAG attivo)" : "Fai una domanda (mock)"}
+          className="flex-1 px-4 py-3 rounded-full bg-soft outline-none"
+          onKeyDown={(e)=> e.key==='Enter' && send()}
+        />
+        <button className="btn" onClick={send} disabled={loading}>
+          {loading ? '...' : 'Invia'}
+        </button>
       </div>
     </div>
   )
