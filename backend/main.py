@@ -214,7 +214,7 @@ from fastapi import Body
 
 RAG_PROVIDERS = {
     "chroma_ollama": os.getenv("RAG_PROVIDER_CHROMA_OLLAMA", "http://127.0.0.1:8901"),
-    "ranything":     os.getenv("RAG_PROVIDER_RANYTHING",     "http://127.0.0.1:8902"),
+    "rag_anything":  os.getenv("RAG_PROVIDER_RANYTHING", "http://127.0.0.1:8902"),
     "lightrag":      os.getenv("RAG_PROVIDER_LIGHTRAG",      "http://127.0.0.1:8903"),
 }
 
@@ -414,20 +414,27 @@ def create_chat(body: ChatCreateIn):
     }
     _write_chat(obj)
     return {"id": cid}
+@app.post("/chats")
 def save_chat(data: Dict[str, Any]):
     """
-    Salva una chat come JSON nel backend/chats
-    Body: { project_id, title, messages }
+    Salva una chat con info su modello e RAG
     """
-    try:
-        fname = f"chat_{data.get('project_id', 'x')}_{datetime.now().strftime('%Y%m%d_%H%M%S')}.json"
-        path = CHAT_DIR / fname
-        with open(path, "w", encoding="utf-8") as f:
-            import json
-            json.dump(data, f, ensure_ascii=False, indent=2)
-        return {"ok": True, "file": fname}
-    except Exception as e:
-        raise HTTPException(status_code=500, detail=str(e))
+    from datetime import datetime
+    CHAT_DIR.mkdir(exist_ok=True)
+    fname = f"chat_{data.get('project_id', 'x')}_{datetime.now().strftime('%Y%m%d_%H%M%S')}.json"
+    payload = {
+        "title": data.get("title", "Senza titolo"),
+        "project_id": data.get("project_id"),
+        "rag_provider": data.get("rag_provider"),
+        "model": data.get("model"),
+        "messages": data.get("messages", []),
+        "created_at": datetime.now().isoformat()
+    }
+    with open(CHAT_DIR / fname, "w", encoding="utf-8") as f:
+        import json
+        json.dump(payload, f, ensure_ascii=False, indent=2)
+    return {"ok": True, "file": fname}
+
 
 
 @app.put("/chats/{cid}")

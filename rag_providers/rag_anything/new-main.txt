@@ -1,0 +1,225 @@
+from fastapi import FastAPI, HTTPException
+from pydantic import BaseModel
+from pathlib import Path
+import os, time, traceback, requests
+from dotenv import load_dotenv
+from raganything import RAGAnything
+from sentence_transformers import SentenceTransformer
+
+# ------------------------------------------------------------
+# CONFIG
+# ------------------------------------------------------------
+load_dotenv()
+OLLAMA = os.getenv("OLLAMA_BASE_URL", "http://127.0.0.1:11434")
+EMBED_MODEL = os.getenv("EMBED_MODEL", "sentence-transformers/all-MiniLM-L6-v2")
+
+app = FastAPI(title="RAG Provider - RAGAnything", version="0.2.0")
+
+# Gestione istanze (una per progetto)
+rag_instances = {}  # project_id → RAGAnything
+
+# Directory base per i progetti
+PROJECTS_BASE_DIR = Path("./projects").resolve()
+PROJECTS_BASE_DIR.mkdir(exist_ok=True)
+
+# Directory per lo storage RAG
+RAG_STORAGE_DIR = Path("./rag_storage").resolve()
+RAG_STORAGE_DIR.mkdir(exist_ok=True)
+
+# ------------------------------------------------------------
+# MODELLI
+# ------------------------------------------------------------
+class IndexIn(BaseModel):
+    project_id: int
+    folder_path: str
+
+class QueryIn(BaseModel):
+    provider: str | None = None  # compatibilità con proxy
+    project_id: int
+    question: str
+    top_k: int | None = 4
+    max_citations: int | None = 3
+
+# ------------------------------------------------------------
+# STATUS
+# ------------------------------------------------------------
+@app.get("/status")
+def status():
+    """Ritorna lo stato del provider e i progetti attivi."""
+    try:
+        r = requests.get(f"{OLLAMA}/api/tags", timeout=1.5)
+        online = r.ok
+    except Exception:
+        online = False
+    
+    return {
+        "engine": "rag_anything",
+        "ollama_online": online,
+        "projects": list(rag_instances.keys())
+    }
+
+# ------------------------------------------------------------
+# LLM WRAPPER SEMPLIFICATO (sincrono)
+# ------------------------------------------------------------
+def llm_ollama(prompt: str, model: str | None = None, **kwargs) -> str:
+    """
+    Wrapper sincrono per Ollama, compatibile con RAGAnything.
+    Ignora kwargs extra per evitare errori di caching.
+    """
+    use_model = model or "qwen2.5:7b"
+    try:
+        r = requests.post(
+            f"{OLLAMA}/api/generate",
+            json={"model": use_model, "prompt": prompt, "stream": False},
+            timeout=120,
+        )
+        r.raise_for_status()
+        return r.json().get("response", "").strip()
+    except Exception as e:
+        return f"[LLM error: {e}]"
+
+# ------------------------------------------------------------
+# AUTO-INDICIZZAZIONE
+# ------------------------------------------------------------
+def auto_index_project(project_id: int):
+    """Indicizza automaticamente un progetto se non è già indicizzato"""
+    # Se già indicizzato, ritorna subito
+    if project_id in rag_instances:
+        return True
+    
+    # Assumi struttura standard: ./projects/project_{id}
+    project_folder = PROJECTS_BASE_DIR / f"project_{project_id}"
+    
+    if not project_folder.exists() or not project_folder.is_dir():
+        # Prova anche senza il prefisso "project_"
+        project_folder = PROJECTS_BASE_DIR / str(project_id)
+        if not project_folder.exists() or not project_folder.is_dir():
+            raise HTTPException(status_code=400, detail=f"Cartella progetto non trovata: {project_folder}")
+
+    try:
+        print(f"[RAGAnything] 🚀 Auto-indicizzazione progetto {project_id} da {project_folder}")
+
+        # ✅ Configura embedder
+        embedder = SentenceTransformer(EMBED_MODEL)
+        
+        # ✅ Costruttore con LLM e embedder sincroni
+        rag = RAGAnything(
+            llm_model_func=llm_ollama,
+            embedding_func=embedder,
+        )
+
+        # ✅ Configura working directory
+        working_dir = RAG_STORAGE_DIR / f"project_{project_id}"
+        working_dir.mkdir(parents=True, exist_ok=True)
+        rag.update_config(working_dir=str(working_dir))
+
+        # ✅ Metodo corretto per la tua versione
+        rag.process_folder_complete(str(project_folder))
+
+        rag_instances[project_id] = rag
+        n_files = len([f for f in project_folder.glob('**/*') if f.is_file()])
+        print(f"[RAGAnything] ✅ Auto-indicizzazione completata: {n_files} file.")
+        return True
+    except Exception as e:
+        traceback.print_exc()
+        raise HTTPException(status_code=500, detail=f"Errore auto-indicizzazione: {e}")
+
+# ------------------------------------------------------------
+# INDEX (esplicito - opzionale)
+# ------------------------------------------------------------
+@app.post("/index")
+def index_folder(payload: IndexIn):
+    """Crea o aggiorna l'indice per il progetto usando RAGAnything."""
+    root = Path(payload.folder_path).expanduser().resolve()
+    if not root.exists() or not root.is_dir():
+        raise HTTPException(status_code=400, detail=f"Cartella non valida: {root}")
+
+    try:
+        print(f"[RAGAnything] Indicizzazione progetto {payload.project_id} da {root}")
+
+        # ✅ Configura embedder
+        embedder = SentenceTransformer(EMBED_MODEL)
+        
+        # ✅ Costruttore con LLM e embedder sincroni
+        rag = RAGAnything(
+            llm_model_func=llm_ollama,
+            embedding_func=embedder,
+        )
+
+        # ✅ Configura working directory
+        working_dir = RAG_STORAGE_DIR / f"project_{payload.project_id}"
+        working_dir.mkdir(parents=True, exist_ok=True)
+        rag.update_config(working_dir=str(working_dir))
+
+        # ✅ Metodo corretto per la tua versione
+        rag.process_folder_complete(str(root))
+
+        rag_instances[payload.project_id] = rag
+        n_files = len([f for f in root.glob('**/*') if f.is_file()])
+        print(f"[RAGAnything] ✅ Indicizzazione completata: {n_files} file.")
+        return {"ok": True, "indexed_files": n_files}
+    except Exception as e:
+        traceback.print_exc()
+        raise HTTPException(status_code=500, detail=f"Errore indicizzazione: {e}")
+
+# ------------------------------------------------------------
+# QUERY (con auto-indicizzazione)
+# ------------------------------------------------------------
+@app.post("/query")
+def query(payload: QueryIn):
+    """Interroga RAGAnything per un progetto specifico."""
+    pid = payload.project_id
+    top_k = payload.top_k or 4
+    max_cit = payload.max_citations or 3
+
+    # Auto-indicizzazione se necessaria
+    try:
+        auto_index_project(pid)
+    except Exception as e:
+        raise HTTPException(status_code=400, detail=f"Impossibile indicizzare il progetto: {e}")
+
+    rag = rag_instances[pid]
+
+    try:
+        res = rag.query(payload.question, k=top_k)
+        # Alcune versioni restituiscono dizionario, altre lista — gestiamo entrambi
+        if isinstance(res, dict):
+            answer = res.get("answer", "")
+            citations_raw = res.get("citations", [])
+        else:
+            # lista di risultati testuali
+            answer = "\n".join(res) if isinstance(res, list) else str(res)
+            citations_raw = []
+
+        # Prepara citazioni uniformi
+        citations = []
+        seen = set()
+        for c in citations_raw:
+            f = c.get("file") if isinstance(c, dict) else str(c)
+            if f not in seen:
+                seen.add(f)
+                citations.append({"file": f})
+                if len(citations) >= max_cit:
+                    break
+
+        return {
+            "answer": answer.strip() or "Nessuna risposta trovata.",
+            "citations": citations,
+            "context_used": len(citations),
+            "timestamp": time.time(),
+        }
+    except Exception as e:
+        traceback.print_exc()
+        raise HTTPException(status_code=500, detail=f"Errore RAGAnything.query: {e}")
+
+# ------------------------------------------------------------
+# CORS
+# ------------------------------------------------------------
+from fastapi.middleware.cors import CORSMiddleware
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)

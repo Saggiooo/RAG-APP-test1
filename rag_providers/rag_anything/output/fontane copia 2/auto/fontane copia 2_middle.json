@@ -1,0 +1,49 @@
+{
+    "pdf_info": [
+        {
+            "preproc_blocks": [],
+            "page_idx": 0,
+            "page_size": [
+                595,
+                841
+            ],
+            "discarded_blocks": [
+                {
+                    "type": "discarded",
+                    "bbox": [
+                        77,
+                        78,
+                        253,
+                        90
+                    ],
+                    "lines": [
+                        {
+                            "bbox": [
+                                77,
+                                78,
+                                254,
+                                91
+                            ],
+                            "spans": [
+                                {
+                                    "bbox": [
+                                        77,
+                                        78,
+                                        254,
+                                        91
+                                    ],
+                                    "score": 0.991,
+                                    "content": "Ci sono 44 gatti in fla per sei con resto di due",
+                                    "type": "text"
+                                }
+                            ]
+                        }
+                    ]
+                }
+            ],
+            "para_blocks": []
+        }
+    ],
+    "_backend": "pipeline",
+    "_version_name": "2.6.4"
+}

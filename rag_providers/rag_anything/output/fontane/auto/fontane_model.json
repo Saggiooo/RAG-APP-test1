@@ -1,0 +1,40 @@
+[
+    {
+        "layout_dets": [
+            {
+                "category_id": 2,
+                "poly": [
+                    215,
+                    219,
+                    731,
+                    219,
+                    731,
+                    249,
+                    215,
+                    249
+                ],
+                "score": 0.361
+            },
+            {
+                "category_id": 15,
+                "poly": [
+                    211.0,
+                    216.0,
+                    732.0,
+                    216.0,
+                    732.0,
+                    253.0,
+                    211.0,
+                    253.0
+                ],
+                "score": 0.99,
+                "text": "In Italia ci sono 4219 fontane bianche di marmo"
+            }
+        ],
+        "page_info": {
+            "page_no": 0,
+            "width": 1654,
+            "height": 2339
+        }
+    }
+]

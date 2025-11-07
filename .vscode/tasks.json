@@ -1,0 +1,29 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Avvia Backend",
+      "type": "shell",
+      "command": "cd backend && source .venv/bin/activate && uvicorn main:app --port 8765",
+      "problemMatcher": []
+    },
+    {
+      "label": "Avvia Frontend",
+      "type": "shell",
+      "command": "npm run dev",
+      "problemMatcher": []
+    },
+    {
+      "label": "Avvia chroma_ollama RAG",
+      "type": "shell",
+      "command": "cd rag_providers/chroma_ollama && source .venv/bin/activate && uvicorn main:app --port 8901",
+      "problemMatcher": []
+    },
+    {
+      "label": "Avvia rag_anything",
+      "type": "shell",
+      "command": "cd rag_providers/rag_anything && source .venv/bin/activate && uvicorn main:app --port 8902",
+      "problemMatcher": []
+    }
+  ]
+}

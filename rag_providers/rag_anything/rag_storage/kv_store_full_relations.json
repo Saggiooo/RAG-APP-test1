@@ -1,0 +1,14 @@
+{
+  "doc-2e9fd99ac32a22d4ec596cf3d0aefa24": {
+    "relation_pairs": [
+      [
+        "Incorrectly Formatted Relationship",
+        "Organization-Founder"
+      ]
+    ],
+    "count": 1,
+    "create_time": 1762515976,
+    "update_time": 1762515976,
+    "_id": "doc-2e9fd99ac32a22d4ec596cf3d0aefa24"
+  }
+}

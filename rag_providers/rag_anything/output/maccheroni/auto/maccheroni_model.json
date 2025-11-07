@@ -1,0 +1,40 @@
+[
+    {
+        "layout_dets": [
+            {
+                "category_id": 2,
+                "poly": [
+                    215,
+                    219,
+                    717,
+                    219,
+                    717,
+                    249,
+                    215,
+                    249
+                ],
+                "score": 0.389
+            },
+            {
+                "category_id": 15,
+                "poly": [
+                    212.0,
+                    217.0,
+                    719.0,
+                    217.0,
+                    719.0,
+                    253.0,
+                    212.0,
+                    253.0
+                ],
+                "score": 0.991,
+                "text": "I mondo contiene 91 maccheroni viola segreti"
+            }
+        ],
+        "page_info": {
+            "page_no": 0,
+            "width": 1654,
+            "height": 2339
+        }
+    }
+]

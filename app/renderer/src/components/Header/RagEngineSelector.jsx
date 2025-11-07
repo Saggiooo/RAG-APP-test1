@@ -13,25 +13,32 @@ export default function RagEngineSelector() {
     (async () => {
       try {
         const res = await api.ragProviders()
-        setProviders(res)
+        // forziamo a usare chiavi pulite (lowercase e underscore)
+        const normalized = {}
+        for (const [key, val] of Object.entries(res)) {
+          const clean = key.toLowerCase().replaceAll('-', '_').trim()
+          normalized[clean] = val
+        }
+        setProviders(normalized)
+      } catch (err) {
+        console.error('[RAGSelector] errore caricando providers', err)
       } finally {
         setLoading(false)
       }
     })()
   }, [])
 
-  // 🔹 aggiorna modelli disponibili in base al provider selezionato
+  // 🔹 aggiorna modelli in base al provider selezionato
   useEffect(() => {
     if (!ragProvider) {
       setModels([])
       return
     }
 
-    // mock: in futuro puoi leggerli via API
     const modelOptions = {
       chroma_ollama: ['qwen2.5 7b', 'llama3', 'mistral 7b'],
-      rag_anything: ['phi3-mini', 'gemma2', 'gpt-4o'],
-      lightrag: ['qwen2.5 1.5b', 'mistral-lite', 'mixtral'],
+      rag_anything: ['qwen2.5 7b', 'gemma2', 'gpt-4o'],
+      lightrag: ['qwen2.5 1.5b', 'mistral-lite', 'mixtral']
     }
 
     setModels(modelOptions[ragProvider] || [])
@@ -41,7 +48,7 @@ export default function RagEngineSelector() {
 
   return (
     <div className="flex items-center gap-4">
-      {/* RAG provider selector */}
+      {/* Provider selector */}
       <div className="flex items-center gap-2">
         <span className="text-sm text-muted">RAG:</span>
         <select
@@ -49,11 +56,11 @@ export default function RagEngineSelector() {
           value={ragProvider || ''}
           onChange={(e) => setRagProvider(e.target.value || null)}
         >
-          <option value="">(mock)</option>
+          <option value="">—</option>
           {entries.map(([name, info]) => (
             <option key={name} value={name}>
               {name}
-              {!info.online ? ' (offline)' : ''}
+              {info?.online === false ? ' (offline)' : ''}
             </option>
           ))}
         </select>
@@ -68,9 +75,7 @@ export default function RagEngineSelector() {
           onChange={(e) => setModel(e.target.value)}
           disabled={!ragProvider}
         >
-          {(!ragProvider || !models.length) && (
-            <option value="">—</option>
-          )}
+          {(!ragProvider || !models.length) && <option value="">—</option>}
           {models.map((m) => (
             <option key={m} value={m}>{m}</option>
           ))}

@@ -1,0 +1,30 @@
+{
+  "id": "92b2ec8fbd314542be437752ff88ac7a",
+  "project_id": 2,
+  "title": "Chat (chroma_ollama)",
+  "model": "qwen2.5 7b",
+  "provider": "chroma_ollama",
+  "created_at": "2025-11-07T11:41:00",
+  "updated_at": "2025-11-07T11:41:00",
+  "messages": [
+    {
+      "role": "user",
+      "content": "quanti maccheroni segreti contiene il mondo?",
+      "citations": null
+    },
+    {
+      "role": "assistant",
+      "content": "Il mondo contiene 91 maccheroni viola segreti.",
+      "citations": [
+        {
+          "file": "/Users/simone/Documents/cartelladiesempio2/maccheroni.txt",
+          "score": 0.5608794553968031
+        },
+        {
+          "file": "/Users/simone/Documents/cartelladiesempio2/costituzione.txt",
+          "score": 1.5372571977620184
+        }
+      ]
+    }
+  ]
+}

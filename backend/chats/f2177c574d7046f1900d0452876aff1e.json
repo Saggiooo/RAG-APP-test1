@@ -1,0 +1,26 @@
+{
+  "id": "f2177c574d7046f1900d0452876aff1e",
+  "project_id": 2,
+  "title": "Chat (chroma_ollama)",
+  "model": "qwen2.5 7b",
+  "provider": "chroma_ollama",
+  "created_at": "2025-11-07T01:21:10",
+  "updated_at": "2025-11-07T01:21:10",
+  "messages": [
+    {
+      "role": "user",
+      "content": "articolo 9",
+      "citations": null
+    },
+    {
+      "role": "assistant",
+      "content": "La Repubblica promuove lo sviluppo della cultura e la ricerca scientifica e tecnica. Tutela il paesaggio e il patrimonio storico e artistico della Nazione.",
+      "citations": [
+        {
+          "file": "/Users/simone/Documents/cartelladiesempio2/costituzione.txt",
+          "score": 1.378495180997025
+        }
+      ]
+    }
+  ]
+}

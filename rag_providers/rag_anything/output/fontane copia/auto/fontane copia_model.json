@@ -1,0 +1,40 @@
+[
+    {
+        "layout_dets": [
+            {
+                "category_id": 2,
+                "poly": [
+                    218,
+                    218,
+                    839,
+                    218,
+                    839,
+                    249,
+                    218,
+                    249
+                ],
+                "score": 0.353
+            },
+            {
+                "category_id": 15,
+                "poly": [
+                    212.0,
+                    216.0,
+                    843.0,
+                    216.0,
+                    843.0,
+                    253.0,
+                    212.0,
+                    253.0
+                ],
+                "score": 0.983,
+                "text": "In Italia ci sono 4219 fontane bianche di marmo di carrara"
+            }
+        ],
+        "page_info": {
+            "page_no": 0,
+            "width": 1654,
+            "height": 2339
+        }
+    }
+]

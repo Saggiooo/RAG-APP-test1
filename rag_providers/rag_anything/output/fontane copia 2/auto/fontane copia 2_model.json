@@ -1,0 +1,69 @@
+[
+    {
+        "layout_dets": [
+            {
+                "category_id": 1,
+                "poly": [
+                    215,
+                    219,
+                    704,
+                    219,
+                    704,
+                    250,
+                    215,
+                    250
+                ],
+                "score": 0.43
+            },
+            {
+                "category_id": 2,
+                "poly": [
+                    215,
+                    219,
+                    704,
+                    219,
+                    704,
+                    250,
+                    215,
+                    250
+                ],
+                "score": 0.389
+            },
+            {
+                "category_id": 15,
+                "poly": [
+                    214.0,
+                    217.0,
+                    707.0,
+                    217.0,
+                    707.0,
+                    253.0,
+                    214.0,
+                    253.0
+                ],
+                "score": 0.991,
+                "text": "Ci sono 44 gatti in fla per sei con resto di due"
+            },
+            {
+                "category_id": 15,
+                "poly": [
+                    214.0,
+                    217.0,
+                    707.0,
+                    217.0,
+                    707.0,
+                    253.0,
+                    214.0,
+                    253.0
+                ],
+                "score": 0.991,
+                "text": "Ci sono 44 gatti in fla per sei con resto di due"
+            }
+        ],
+        "page_info": {
+            "page_no": 0,
+            "width": 1654,
+            "height": 2339
+        }
+    }
+]

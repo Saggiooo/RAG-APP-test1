@@ -1,0 +1,26 @@
+{
+  "id": "c0a3e5f17f22424aa0725445e7eb8216",
+  "project_id": 2,
+  "title": "Chat costituzione",
+  "model": "qwen2.5 7b",
+  "provider": "ranything",
+  "created_at": "2025-11-05T19:45:43",
+  "updated_at": "2025-11-05T19:45:59",
+  "messages": [
+    {
+      "role": "user",
+      "content": "Su cosa è fondata l'italia come repubblica democratica?",
+      "citations": null
+    },
+    {
+      "role": "assistant",
+      "content": "Secondo il primo articolo della Costituzione italiana, la Repubblica Italiana è fondata sul lavoro e il suo principale fondamento democratico risiede nel fatto che la sovranità appartiene al popolo, che esercita in forma e nei limiti stabiliti dalla Costituzione.",
+      "citations": [
+        {
+          "file": "/Users/simone/Documents/cartelladiesempio2/costituzione.txt",
+          "score": 0.9225247688621936
+        }
+      ]
+    }
+  ]
+}

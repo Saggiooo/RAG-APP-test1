@@ -1,0 +1,46 @@
+<?xml version='1.0' encoding='utf-8'?>
+<graphml xmlns="http://graphml.graphdrawing.org/xmlns" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://graphml.graphdrawing.org/xmlns http://graphml.graphdrawing.org/xmlns/1.0/graphml.xsd">
+  <key id="d13" for="edge" attr.name="truncate" attr.type="string" />
+  <key id="d12" for="edge" attr.name="created_at" attr.type="long" />
+  <key id="d11" for="edge" attr.name="file_path" attr.type="string" />
+  <key id="d10" for="edge" attr.name="source_id" attr.type="string" />
+  <key id="d9" for="edge" attr.name="keywords" attr.type="string" />
+  <key id="d8" for="edge" attr.name="description" attr.type="string" />
+  <key id="d7" for="edge" attr.name="weight" attr.type="double" />
+  <key id="d6" for="node" attr.name="truncate" attr.type="string" />
+  <key id="d5" for="node" attr.name="created_at" attr.type="long" />
+  <key id="d4" for="node" attr.name="file_path" attr.type="string" />
+  <key id="d3" for="node" attr.name="entity_type" attr.type="string" />
+  <key id="d2" for="node" attr.name="description" attr.type="string" />
+  <key id="d1" for="node" attr.name="source_id" attr.type="string" />
+  <key id="d0" for="node" attr.name="entity_id" attr.type="string" />
+  <graph edgedefault="undirected">
+    <node id="Incorrectly Formatted Relationship">
+      <data key="d0">Incorrectly Formatted Relationship</data>
+      <data key="d1">chunk-a46dd6a5637ffefc904159ac3bb69a7b</data>
+      <data key="d2">Person: Qwen</data>
+      <data key="d3">UNKNOWN</data>
+      <data key="d4">costituzione itaaaaa.txt</data>
+      <data key="d5">1762515975</data>
+      <data key="d6" />
+    </node>
+    <node id="Organization-Founder">
+      <data key="d0">Organization-Founder</data>
+      <data key="d1">chunk-a46dd6a5637ffefc904159ac3bb69a7b</data>
+      <data key="d2">Person: Qwen</data>
+      <data key="d3">UNKNOWN</data>
+      <data key="d4">costituzione itaaaaa.txt</data>
+      <data key="d5">1762515976</data>
+      <data key="d6" />
+    </node>
+    <edge source="Incorrectly Formatted Relationship" target="Organization-Founder">
+      <data key="d7">1.0</data>
+      <data key="d8">Person: Qwen</data>
+      <data key="d9">Corrected Organization: Alibaba Cloud</data>
+      <data key="d10">chunk-a46dd6a5637ffefc904159ac3bb69a7b</data>
+      <data key="d11">costituzione itaaaaa.txt</data>
+      <data key="d12">1762515976</data>
+      <data key="d13" />
+    </edge>
+  </graph>
+</graphml>
