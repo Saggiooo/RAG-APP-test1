@@ -17,12 +17,13 @@ export default function ChatView() {
     try {
       let res
       if (ragProvider && selectedProject) {
-        // 🔹 Query verso provider RAG
-        res = await api.ragQuery(ragProvider, selectedProject.id, msg, 4)
+        // 🔹 Query verso provider RAG con modello scelto
+        res = await api.ragQuery(ragProvider, selectedProject.id, msg, 4, model)
       } else {
         // 🔹 Fallback mock
         res = await api.sendChat({ project_id: selectedProject?.id, model, prompt: msg })
       }
+
 
       pushMessage({
         role: 'assistant',
@@ -60,18 +61,29 @@ export default function ChatView() {
       </div>
 
       {/* input */}
-      <div className="mt-4 flex items-center gap-2">
-        <input
-          value={input}
-          onChange={(e) => setInput(e.target.value)}
-          placeholder={ragProvider ? "Fai una domanda sul progetto (RAG attivo)" : "Fai una domanda (mock)"}
-          className="flex-1 px-4 py-3 rounded-full bg-soft outline-none"
-          onKeyDown={(e)=> e.key==='Enter' && send()}
-        />
-        <button className="btn" onClick={send} disabled={loading}>
-          {loading ? '...' : 'Invia'}
-        </button>
-      </div>
+<div className="mt-4 flex flex-col items-center gap-2">
+  <div className="flex items-center gap-2 w-full">
+    <input
+      value={input}
+      onChange={(e) => setInput(e.target.value)}
+      placeholder={ragProvider ? "Fai una domanda sul progetto (RAG attivo)" : "Fai una domanda (mock)"}
+      className="flex-1 px-4 py-3 rounded-full bg-soft outline-none"
+      onKeyDown={(e) => e.key === 'Enter' && send()}
+    />
+    <button className="btn" onClick={send} disabled={loading}>
+      {loading ? '...' : 'Invia'}
+    </button>
+  </div>
+
+  {/* 👇 Messaggio “sta pensando…” */}
+  {loading && (
+    <div className="text-sm text-muted italic mt-1 text-center animate-pulse">
+      {model?.includes('cloud')
+        ? '💭 Il modello cloud sta pensando...'
+        : '🤔 Sto elaborando...'}
+    </div>
+  )}
+</div>
     </div>
   )
 }

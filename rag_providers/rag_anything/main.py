@@ -162,7 +162,7 @@ async def index_folder(payload: IndexIn):
             working_dir=str(working_dir),
             parser="generic",
             parse_method="text",
-            multimodal_config={"image": False, "table": False, "equation": False},
+            multimodal_config={"image": True, "table": False, "equation": False}, # attivo o disattivo immagini
         )
 
         # Filtra file indicizzabili ed evita nascosti

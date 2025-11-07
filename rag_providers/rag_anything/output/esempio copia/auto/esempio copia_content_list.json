@@ -1,0 +1,13 @@
+[
+    {
+        "type": "text",
+        "text": "Al mondo esiste un solo cammello con due zampe verdi ",
+        "bbox": [
+            129,
+            92,
+            495,
+            107
+        ],
+        "page_idx": 0
+    }
+]

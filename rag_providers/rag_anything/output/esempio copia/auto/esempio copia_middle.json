@@ -1,0 +1,92 @@
+{
+    "pdf_info": [
+        {
+            "preproc_blocks": [
+                {
+                    "type": "text",
+                    "bbox": [
+                        77,
+                        78,
+                        295,
+                        90
+                    ],
+                    "lines": [
+                        {
+                            "bbox": [
+                                75,
+                                77,
+                                296,
+                                91
+                            ],
+                            "spans": [
+                                {
+                                    "bbox": [
+                                        75,
+                                        77,
+                                        296,
+                                        91
+                                    ],
+                                    "score": 0.986,
+                                    "content": "Al mondo esiste un solo cammello con due zampe verdi",
+                                    "type": "text"
+                                }
+                            ],
+                            "index": 0
+                        }
+                    ],
+                    "index": 0
+                }
+            ],
+            "page_idx": 0,
+            "page_size": [
+                595,
+                841
+            ],
+            "discarded_blocks": [],
+            "para_blocks": [
+                {
+                    "type": "text",
+                    "bbox": [
+                        77,
+                        78,
+                        295,
+                        90
+                    ],
+                    "lines": [
+                        {
+                            "bbox": [
+                                75,
+                                77,
+                                296,
+                                91
+                            ],
+                            "spans": [
+                                {
+                                    "bbox": [
+                                        75,
+                                        77,
+                                        296,
+                                        91
+                                    ],
+                                    "score": 0.986,
+                                    "content": "Al mondo esiste un solo cammello con due zampe verdi",
+                                    "type": "text"
+                                }
+                            ],
+                            "index": 0
+                        }
+                    ],
+                    "index": 0,
+                    "bbox_fs": [
+                        75,
+                        77,
+                        296,
+                        91
+                    ]
+                }
+            ]
+        }
+    ],
+    "_backend": "pipeline",
+    "_version_name": "2.6.4"
+}

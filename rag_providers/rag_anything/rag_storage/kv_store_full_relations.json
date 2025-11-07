@@ -10,5 +10,17 @@
     "create_time": 1762515976,
     "update_time": 1762515976,
     "_id": "doc-2e9fd99ac32a22d4ec596cf3d0aefa24"
+  },
+  "doc-52d984211e17d650d467b2c0ba0b95f6": {
+    "relation_pairs": [
+      [
+        "Magical Beings Fragment (discarded)",
+        "Microsoft"
+      ]
+    ],
+    "count": 1,
+    "create_time": 1762516649,
+    "update_time": 1762516649,
+    "_id": "doc-52d984211e17d650d467b2c0ba0b95f6"
   }
 }

@@ -34,5 +34,23 @@
       "processing_end_time": 1762515976
     },
     "multimodal_processed": true
+  },
+  "doc-7d6e6749bcc47fc5e42da2a87e13e15b": {
+    "status": "processed",
+    "chunks_count": 1,
+    "chunks_list": [
+      "chunk-7d6e6749bcc47fc5e42da2a87e13e15b"
+    ],
+    "content_summary": "Al mondo esiste un solo cammello con due zampe verdi",
+    "content_length": 52,
+    "created_at": "2025-11-07T11:57:55.831961+00:00",
+    "updated_at": "2025-11-07T12:58:11+00:00",
+    "file_path": "esempio copia.txt",
+    "track_id": "insert_20251107_125755_403f0427",
+    "metadata": {
+      "processing_start_time": 1762516675,
+      "processing_end_time": 1762516691
+    },
+    "multimodal_processed": true
   }
 }

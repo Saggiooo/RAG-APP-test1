@@ -12,5 +12,12 @@
     "create_time": 1762515967,
     "update_time": 1762515967,
     "_id": "doc-2e9fd99ac32a22d4ec596cf3d0aefa24"
+  },
+  "doc-7d6e6749bcc47fc5e42da2a87e13e15b": {
+    "content": "Al mondo esiste un solo cammello con due zampe verdi",
+    "file_path": "esempio copia.txt",
+    "create_time": 1762516675,
+    "update_time": 1762516675,
+    "_id": "doc-7d6e6749bcc47fc5e42da2a87e13e15b"
   }
 }

@@ -698,5 +698,111 @@
     "create_time": 1762515967,
     "update_time": 1762515967,
     "_id": "3b15a091450d1bd5c03810798792dbc2"
+  },
+  "7632753e1b3f344adf0c1d3338a1da09": {
+    "content_list": [
+      {
+        "type": "image",
+        "img_path": "/Users/simone/Documents/Coding/testRAG2/my-rag-app/rag_providers/rag_anything/output/immagini-sfondo-1/ocr/images/b3355b9ca6b1e785958528da4fa00d9432ecf8565de501c204e1ccfeff5b07f4.jpg",
+        "image_caption": [],
+        "image_footnote": [],
+        "bbox": [
+          1,
+          0,
+          997,
+          1000
+        ],
+        "page_idx": 0
+      }
+    ],
+    "doc_id": "doc-032ccff0ed2c2ae34495ad9f6e367967",
+    "mtime": 1762344242.3252158,
+    "parse_config": {
+      "parser": "generic",
+      "parse_method": "text"
+    },
+    "cached_at": 1762516552.7459981,
+    "cache_version": "1.0",
+    "create_time": 1762516552,
+    "update_time": 1762516552,
+    "_id": "7632753e1b3f344adf0c1d3338a1da09"
+  },
+  "2e08f534b2489e6fe98009d0b4dcad14": {
+    "content_list": [
+      {
+        "type": "discarded",
+        "text": "nel mondo ci sono 7 persone che hanno poteri magici belli ",
+        "bbox": [
+          131,
+          92,
+          510,
+          107
+        ],
+        "page_idx": 0
+      }
+    ],
+    "doc_id": "doc-52d984211e17d650d467b2c0ba0b95f6",
+    "mtime": 1762516513.884231,
+    "parse_config": {
+      "parser": "generic",
+      "parse_method": "text"
+    },
+    "cached_at": 1762516626.922532,
+    "cache_version": "1.0",
+    "create_time": 1762516626,
+    "update_time": 1762516626,
+    "_id": "2e08f534b2489e6fe98009d0b4dcad14"
+  },
+  "7462e1be2a4b32daca6ee1f4c0166965": {
+    "content_list": [
+      {
+        "type": "text",
+        "text": "Al mondo esiste un solo cammello con due zampe verdi ",
+        "bbox": [
+          129,
+          92,
+          495,
+          107
+        ],
+        "page_idx": 0
+      }
+    ],
+    "doc_id": "doc-7d6e6749bcc47fc5e42da2a87e13e15b",
+    "mtime": 1762357307.069308,
+    "parse_config": {
+      "parser": "generic",
+      "parse_method": "text"
+    },
+    "cached_at": 1762516675.829484,
+    "cache_version": "1.0",
+    "create_time": 1762516675,
+    "update_time": 1762516675,
+    "_id": "7462e1be2a4b32daca6ee1f4c0166965"
+  },
+  "3854d4377902f3f7c38020acbc95778c": {
+    "content_list": [
+      {
+        "type": "discarded",
+        "text": "ogni zebra ha almeno 47 righe bianche ",
+        "bbox": [
+          129,
+          92,
+          381,
+          105
+        ],
+        "page_idx": 0
+      }
+    ],
+    "doc_id": "doc-b506b067f571e3b84b146cb00bd68f6b",
+    "mtime": 1761257992.65554,
+    "parse_config": {
+      "parser": "generic",
+      "parse_method": "text"
+    },
+    "cached_at": 1762516717.42639,
+    "cache_version": "1.0",
+    "create_time": 1762516717,
+    "update_time": 1762516717,
+    "_id": "3854d4377902f3f7c38020acbc95778c"
   }
 }

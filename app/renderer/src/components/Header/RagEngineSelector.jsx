@@ -32,16 +32,18 @@ export default function RagEngineSelector() {
   useEffect(() => {
     if (!ragProvider) {
       setModels([])
+      setModel('') // 👈 resetta il vecchio valore
       return
     }
 
     const modelOptions = {
-      chroma_ollama: ['qwen2.5 7b', 'llama3', 'mistral 7b'],
-      rag_anything: ['qwen2.5 7b', 'gemma2', 'gpt-4o'],
+      chroma_ollama: ['qwen2.5:7b', 'gpt-oss:120b-cloud', 'deepseek-v3.1:671b-cloud'],
+      rag_anything: ['qwen2.5:7b', 'gemma2', 'gpt-4o'],
       lightrag: ['qwen2.5 1.5b', 'mistral-lite', 'mixtral']
     }
 
     setModels(modelOptions[ragProvider] || [])
+    setModel(modelOptions[ragProvider]?.[0] || '') // 👈 forza aggiornamento
   }, [ragProvider])
 
   const entries = Object.entries(providers)

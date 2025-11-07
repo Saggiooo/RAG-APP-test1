@@ -1,0 +1,21 @@
+{
+  "id": "c3c1c3d610484a66a5f765ca527c051f",
+  "project_id": 2,
+  "title": "test",
+  "model": "qwen2.5:7b",
+  "provider": "rag_anything",
+  "created_at": "2025-11-07T15:49:56",
+  "updated_at": "2025-11-07T15:49:56",
+  "messages": [
+    {
+      "role": "user",
+      "content": "prova",
+      "citations": null
+    },
+    {
+      "role": "assistant",
+      "content": "[Nessuna risposta dal modello]",
+      "citations": []
+    }
+  ]
+}

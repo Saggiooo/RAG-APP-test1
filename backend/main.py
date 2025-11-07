@@ -249,6 +249,7 @@ class RAGQuery(BaseModel):
     provider: str
     project_id: int
     question: str
+    model: str | None = None
     top_k: int | None = 4
     max_citations: int | None = 3 
 
@@ -257,11 +258,18 @@ def rag_query(q: RAGQuery):
     base = RAG_PROVIDERS.get(q.provider)
     if not base:
         raise HTTPException(status_code=400, detail="Provider sconosciuto")
+
+    payload = q.model_dump()
+    # 👇 logica di fallback modello
+    if not payload.get("model"):
+        payload["model"] = "qwen2.5:7b"
+
     try:
-        r = requests.post(f"{base}/query", json=q.model_dump(), timeout=120)
+        r = requests.post(f"{base}/query", json=payload, timeout=120)
         return r.json()
     except Exception as e:
         raise HTTPException(status_code=502, detail=f"Provider offline o errore: {e}")
+
     
 
 # ------------------------------------------------------------

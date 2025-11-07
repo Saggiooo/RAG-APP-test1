@@ -46,9 +46,18 @@ export const api = {
   async ragEnsureIndex(provider, project_id){
     return (await axios.post(`${await baseURL()}/rag/ensure_index`, { provider, project_id })).data
   },
-  async ragQuery(provider, project_id, question, top_k=4){
-    return (await axios.post(`${await baseURL()}/rag/query`, { provider, project_id, question, top_k })).data
+  async ragQuery(provider, project_id, question, top_k = 4, model) {
+    return (
+      await axios.post(`${await baseURL()}/rag/query`, {
+        provider,
+        project_id,
+        question,
+        top_k,
+        model // 👈 aggiunto qui, così viene passato al backend
+      })
+    ).data
   },
+
     // Chats
   async listChats(project_id){ return (await axios.get(`${await baseURL()}/projects/${project_id}/chats`)).data },
   async getChat(chat_id){ return (await axios.get(`${await baseURL()}/chats/${chat_id}`)).data },

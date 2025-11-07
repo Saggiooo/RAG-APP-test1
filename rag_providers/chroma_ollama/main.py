@@ -28,6 +28,7 @@ class QueryIn(BaseModel):
     provider: str | None = None  # compatibilità con proxy
     project_id: int
     question: str
+    model: str | None = None     # 👈 AGGIUNTO campo modello
     top_k: int | None = 4
     max_citations: int | None = 3
 
@@ -65,6 +66,7 @@ def index_folder(payload: IndexIn):
 # ------------------------------------------------------------
 def call_ollama(prompt: str, model: str = "qwen2.5:7b") -> str:
     """Chiama Ollama con un prompt e ritorna la risposta del modello."""
+    print(f"[DEBUG] → Sto chiamando il modello: {model}")  # 👈 aggiungi questo log
     try:
         r = requests.post(
             f"{OLLAMA}/api/generate",
@@ -75,7 +77,9 @@ def call_ollama(prompt: str, model: str = "qwen2.5:7b") -> str:
         data = r.json()
         return data.get("response", "").strip()
     except Exception as e:
+        print(f"[ERROR] → {e}")
         return f"[LLM error: {e}]"
+
 
 # ------------------------------------------------------------
 # QUERY
@@ -115,8 +119,9 @@ CONTEXT:
 DOMANDA: {payload.question}
 """
 
-    # 4️⃣ Chiama LLM
-    answer = call_ollama(prompt)
+    # 4️⃣ Chiama LLM con modello scelto
+    model_name = payload.model or "qwen2.5:7b"   # 👈 fallback se non viene passato
+    answer = call_ollama(prompt, model=model_name)
 
     # 5️⃣ Dedup + limit citazioni
     citations = []
@@ -133,6 +138,7 @@ DOMANDA: {payload.question}
     # 6️⃣ Ritorna risultato
     return {
         "answer": answer,
+        "model_used": model_name,   # 👈 utile per debug frontend
         "citations": citations,
         "used_files": used_files[:max_cit],
         "context_chars": len(context),
