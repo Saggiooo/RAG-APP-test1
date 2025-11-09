@@ -40,7 +40,8 @@ export default function FileViewer(){
         <button className="ml-auto iconbtn" onClick={closeFile}>✕</button>
       </div>
 
-      <div className="flex-1 overflow-auto panel p-4">
+      <div className="flex-1 overflow-auto panel p-4 flex items-center justify-center">
+
         {b64 ? (
           b64.mime === 'application/pdf' ? (
             <iframe

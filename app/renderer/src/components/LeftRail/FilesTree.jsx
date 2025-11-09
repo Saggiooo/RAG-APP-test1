@@ -82,7 +82,7 @@ export default function FilesTree({ projectId }){
               </button>
             )}
             <button className="btn" onClick={()=>window.electronAPI.openPath(node.path)}>Apri con…</button>
-            <button className="btn" onClick={()=>handleDelete(node)}>Elimina</button>
+            <button className="btn" onClick={()=>handleDelete(node)}>×</button>
           </div>
         </div>
 
@@ -109,7 +109,7 @@ export default function FilesTree({ projectId }){
     <div className="panel p-3">
       <div className="flex items-center justify-between mb-2">
         <div className="text-sm text-muted">Contenuto cartella</div>
-        <button className="btn" onClick={()=>setRefreshKey(k=>k+1)}>Aggiorna</button>
+        <button className="btn-2" onClick={()=>setRefreshKey(k=>k+1)}>↺</button>
       </div>
       <div className="max-h-64 overflow-auto pr-1">
         <NodeRow node={tree} depth={0} />

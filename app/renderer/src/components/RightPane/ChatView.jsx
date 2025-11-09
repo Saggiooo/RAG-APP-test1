@@ -46,7 +46,7 @@ export default function ChatView() {
       <div className="flex-1 overflow-auto space-y-4 pr-2">
         {messages.map((m, i) => (
           <div key={i} className={`max-w-[70%] ${m.role === 'user' ? 'ml-auto text-right' : ''}`}>
-            <div className={`rounded-2xl px-4 py-2 inline-block ${m.role === 'user' ? 'bg-chipBlue/60' : 'bg-soft'}`}>
+            <div className={`rounded-2xl px-4 py-2 inline-block ${m.role === 'user' ? 'bg-userchat' : 'bg-soft'}`}>
               {m.content}
             </div>
             {m.citations?.length ? (

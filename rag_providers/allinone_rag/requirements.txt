@@ -1,0 +1,19 @@
+# --- Core server ---
+fastapi>=0.115.0
+uvicorn>=0.32.0
+python-dotenv>=1.0.1
+requests>=2.31.0
+
+# --- RAG / LLM / OCR / Parsing ---
+docling>=2.6.1           # parsing PDF, DOCX, PPTX, immagini OCR
+pillow>=10.2.0           # immagini base
+faster-whisper>=1.0.3    # speech-to-text veloce (CPU/MPS compatibile)
+soundfile>=0.12.1        # lettura audio per Whisper
+torch>=2.3.0              # richiesto da whisper (usa MPS su macOS)
+numpy>=1.26.0
+easyocr>=1.6.2            # OCR per immagini (opzionale, ma consigliato)
+
+# --- Optional utilities ---
+tqdm>=4.66.0              # progress bar eventuale
+python-multipart>=0.0.9   # utile per upload file futuri
+pydantic>=2.8.2

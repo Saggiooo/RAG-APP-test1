@@ -30,11 +30,26 @@
       "problemMatcher": []
     },
     {
+      "label": "Avvia docling_rag",
+      "type": "shell",
+      "command": "cd rag_providers/docling_rag && source .venv/bin/activate && uvicorn main:app --port 8904",
+      "isBackground": true,
+      "problemMatcher": []
+    },
+    {
+      "label": "Avvia allinone_rag",
+      "type": "shell",
+      "command": "cd rag_providers/allinone_rag && source .venv/bin/activate && uvicorn main:app --port 8905",
+      "isBackground": true,
+      "problemMatcher": []
+    },
+    {
       "label": "Avvia Tutti i Backend",
       "dependsOn": [
         "Avvia Backend",
         "Avvia chroma_ollama RAG",
-        "Avvia rag_anything"
+        "Avvia rag_anything",
+        "Avvia docling_rag"
       ],
       "dependsOrder": "parallel"
     }

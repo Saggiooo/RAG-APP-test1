@@ -6,13 +6,14 @@ export default function ProjectChips(){
   const colorClasses = ['bg-chipBlue','bg-chipAmber','bg-chipPurple']
 
   return (
-    <div className="flex gap-2 overflow-x-auto pb-2 items-center">
+    <div className="flex flex-wrap gap-2 pb-2 items-center py-3">
       <button
         onClick={openNewProject}
         className="badge bg-soft text-white hover:bg-white/10 whitespace-nowrap"
       >
-        ➕ Nuovo progetto
+        + Nuovo progetto
       </button>
+
 
       {projects.map((p,i)=> {
         const active = selectedProject?.id===p.id

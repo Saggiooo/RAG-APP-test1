@@ -216,6 +216,8 @@ RAG_PROVIDERS = {
     "chroma_ollama": os.getenv("RAG_PROVIDER_CHROMA_OLLAMA", "http://127.0.0.1:8901"),
     "rag_anything":  os.getenv("RAG_PROVIDER_RANYTHING", "http://127.0.0.1:8902"),
     "lightrag":      os.getenv("RAG_PROVIDER_LIGHTRAG",      "http://127.0.0.1:8903"),
+    "docling_rag":      os.getenv("RAG_PROVIDER_DOCLING",      "http://127.0.0.1:8904"),
+    "allinone_rag":      os.getenv("RAG_PROVIDER_ALLINONE",      "http://127.0.0.1:8905"),
 }
 
 @app.get("/rag/providers")

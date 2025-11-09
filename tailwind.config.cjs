@@ -1,3 +1,5 @@
+const { use } = require('react');
+
 /** @type {import('tailwindcss').Config} */
 module.exports = {
   content: [
@@ -8,14 +10,17 @@ module.exports = {
     extend: {
       colors: {
         // Formato compatibile con opacità (bg-opacity-*)
-        bg: 'rgb(15 17 21 / <alpha-value>)',
-        panel: 'rgb(21 24 33 / <alpha-value>)',
-        soft: 'rgb(29 33 46 / <alpha-value>)',
-        text: '#e8e8e8',
-        muted: '#9aa0a6',
-        chipBlue: '#1e88e5',
-        chipAmber: '#f39c12',
-        chipPurple: '#8e44ad'
+        bg: 'var(--color-bg)',
+        panel: 'var(--color-panel)',
+        soft: 'var(--color-soft)',
+        chat: 'var(--color-chat)',
+        text: 'var(--color-text)',
+        muted: 'var(--color-muted)',
+        chipBlue: 'var(--color-chip-blue)',
+        chipAmber: 'var(--color-chip-amber)',
+        chipPurple: 'var(--color-chip-purple)',
+        userchat: 'var(--color-userchat)',
+        chatusedmodel: 'var(--color-chat-used-model)',
       },
       borderRadius: { '2xl': '1.25rem' }
     }
