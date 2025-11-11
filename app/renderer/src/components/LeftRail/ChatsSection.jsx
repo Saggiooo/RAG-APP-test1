@@ -16,7 +16,7 @@ export default function ChatsSection() {
           key={c.id}
           onClick={() => openChat(c.id)}
           className={`text-left rounded-xl px-3 py-2 hover:bg-white/5 transition w-full ${
-            currentChatId === c.id ? 'ring-2 ring-white/20' : ''
+            currentChatId === c.id ? 'bg-soft ring-0 ring-white/20' : ''
           } ${i !== chats.length - 1 ? 'border-b border-white/5' : ''}`}
           title={c.updated_at}
         >

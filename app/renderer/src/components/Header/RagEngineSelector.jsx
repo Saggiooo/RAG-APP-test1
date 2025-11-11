@@ -41,7 +41,8 @@ export default function RagEngineSelector() {
       rag_anything: ['qwen2.5:7b', 'gemma2', 'gpt-4o'],
       lightrag: ['qwen2.5 1.5b', 'mistral-lite', 'mixtral'],
       docling: ['qwen2.5:7b', 'gpt-oss:120b-cloud', 'deepseek-v3.1:671b-cloud'], 
-      allinone_rag: ['qwen2.5:7b', 'gpt-oss:120b-cloud', 'deepseek-v3.1:671b-cloud'] 
+      allinone_rag: ['qwen2.5:7b', 'gpt-oss:120b-cloud', 'deepseek-v3.1:671b-cloud'],
+      agent_rag: ['qwen2.5:7b', 'gpt-oss:120b-cloud', 'qwen3-vl:235b-cloud'] 
     }
 
 
