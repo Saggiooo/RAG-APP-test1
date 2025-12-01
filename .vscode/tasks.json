@@ -44,12 +44,21 @@
       "problemMatcher": []
     },
     {
+      "label": "Avvia agent_rag",
+      "type": "shell",
+      "command": "cd rag_providers/agent_rag && source .venv/bin/activate && uvicorn main:app --port 8906",
+      "isBackground": true,
+      "problemMatcher": []
+    },
+    {
       "label": "Avvia Tutti i Backend",
       "dependsOn": [
         "Avvia Backend",
         "Avvia chroma_ollama RAG",
         "Avvia rag_anything",
-        "Avvia docling_rag"
+        "Avvia docling_rag",
+        "Avvia allinone_rag",
+        "Avvia agent_rag"
       ],
       "dependsOrder": "parallel"
     }

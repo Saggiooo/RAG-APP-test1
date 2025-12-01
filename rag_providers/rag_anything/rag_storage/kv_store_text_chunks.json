@@ -94,5 +94,23 @@
     "create_time": 1762516731,
     "update_time": 1762516739,
     "_id": "chunk-57b9d9bd0b14d7b2ccce62ab724979f7"
+  },
+  "chunk-6bf87a982f787ac9728194a3d61d34ef": {
+    "content": "\nImage Content Analysis:\nImage Path: /Users/simone/Documents/Coding/testRAG2/my-rag-app/rag_providers/rag_anything/output/immagini-sfondo-1/ocr/images/b3355b9ca6b1e785958528da4fa00d9432ecf8565de501c204e1ccfeff5b07f4.jpg\nCaptions: None\nFootnotes: None\n\nVisual Analysis: To provide the requested JSON response, I will need to analyze the image at the given path. Since I cannot directly access files or images from local paths, you can upload the image here or describe it in detail so I can generate the required analysis.\n\nIf you wish to proceed with an uploaded image, please upload the image and provide its URL or describe it verbally. Once I have the necessary information, I will be able to generate a detailed JSON response as per your requirements.",
+    "tokens": 192,
+    "full_doc_id": "doc-032ccff0ed2c2ae34495ad9f6e367967",
+    "chunk_order_index": 0,
+    "file_path": "immagini-sfondo-1.jpg",
+    "llm_cache_list": [
+      "default:extract:ba4c4c4320c818fb7df2ecb3d7aac739",
+      "default:extract:02f418893aee8a68b165de230cbdbb28"
+    ],
+    "is_multimodal": true,
+    "modal_entity_name": "image_6d68b0dd9794ea6a5e92a9741da6f348",
+    "original_type": "image",
+    "page_idx": 0,
+    "create_time": 1762975293,
+    "update_time": 1762975302,
+    "_id": "chunk-6bf87a982f787ac9728194a3d61d34ef"
   }
 }

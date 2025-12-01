@@ -66,6 +66,14 @@
       <data key="d4">testo1.txt</data>
       <data key="d5">1762516731</data>
     </node>
+    <node id="image_6d68b0dd9794ea6a5e92a9741da6f348">
+      <data key="d0">image_6d68b0dd9794ea6a5e92a9741da6f348</data>
+      <data key="d3">image</data>
+      <data key="d2">To provide the requested JSON response, I will need to analyze the image at the given path. Since I ...</data>
+      <data key="d1">chunk-6bf87a982f787ac9728194a3d61d34ef</data>
+      <data key="d4">immagini-sfondo-1.jpg</data>
+      <data key="d5">1762975294</data>
+    </node>
     <edge source="Incorrectly Formatted Relationship" target="Organization-Founder">
       <data key="d7">1.0</data>
       <data key="d8">Person: Qwen</data>

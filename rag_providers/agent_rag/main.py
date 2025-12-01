@@ -223,7 +223,7 @@ Descrizione dell'immagine: "{caption or 'Nessuna descrizione disponibile.'}"
 
 Domanda: "{q.question}"
 
-Rispondi in italiano in base alla descrizione, senza inventare dettagli non coerenti.
+Rispondi in italiano in base alla descrizione, senza inventare dettagli non coerenti e prima traducendo in italiano la descrizione per rispondere correttamente (non scrivere la traduzione nella risposta ma scrivi solo la risposta).
 """
 
             answer = call_llm(prompt, q.model)

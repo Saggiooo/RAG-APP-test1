@@ -11,19 +11,20 @@
   },
   "doc-032ccff0ed2c2ae34495ad9f6e367967": {
     "entity_names": [
-      "image_f0135987d76b0394df15fc9376633593"
+      "image_f0135987d76b0394df15fc9376633593",
+      "image_6d68b0dd9794ea6a5e92a9741da6f348"
     ],
-    "count": 1,
-    "update_time": 1762516595,
-    "create_time": 1762516595,
+    "count": 2,
+    "update_time": 1762975294,
     "_id": "doc-032ccff0ed2c2ae34495ad9f6e367967"
   },
   "doc-52d984211e17d650d467b2c0ba0b95f6": {
     "entity_names": [
-      "Microsoft"
+      "Microsoft",
+      "Global Magical Beings Statement (discarded content)"
     ],
-    "count": 1,
-    "update_time": 1762516649,
+    "count": 2,
+    "update_time": 1762975314,
     "_id": "doc-52d984211e17d650d467b2c0ba0b95f6"
   },
   "doc-b506b067f571e3b84b146cb00bd68f6b": {
