@@ -10,6 +10,7 @@ import ChatView from './components/RightPane/ChatView.jsx'
 import FileViewer from './components/RightPane/FileViewer.jsx'
 import NewProjectModal from './components/Modals/NewProjectModal.jsx'
 import SaveChatModal from './components/Modals/SaveChatModal.jsx' // ⬅️ nuovo modal
+import IndexingProgressBar from './components/IndexingProgressBar'; // Importa il nuovo componente
 
 export default function App() {
   const { setProjects, selectedProject, selectProject, view, openSaveChat, startNewChat } = useAppStore()
@@ -25,6 +26,7 @@ export default function App() {
 
   return (
     <div className="h-screen p-4">
+           <IndexingProgressBar />
       <div className="grid grid-cols-[0.42fr_0.58fr] gap-4 h-full">
         {/* LEFT RAIL */}
         <aside className="panel p-4 flex flex-col overflow-hidden">

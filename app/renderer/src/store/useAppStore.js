@@ -10,6 +10,12 @@ export const useAppStore = create((set, get) => ({
   model: 'qwen2.5 7b',
   ragProvider: null,
 
+  // --- DA AGGIUNGERE: Stato Indicizzazione ---
+  isIndexing: false,
+  indexingProvider: null,
+  setIsIndexing: (status, provider = null) => set({ isIndexing: status, indexingProvider: provider }),
+  // -------------------------------------------
+
   setModel: async (newModel) => {
     const { messages, saveCurrentChat, model } = get()
     if (messages.length > 0 && newModel !== model) {
@@ -20,12 +26,28 @@ export const useAppStore = create((set, get) => ({
   },
 
   setRagProvider: async (newProvider) => {
-    const { messages, saveCurrentChat, ragProvider } = get()
+    const { messages, saveCurrentChat, ragProvider, selectedProject } = get()
+    
+    // 1. Logica salvataggio chat (già presente)
     if (messages.length > 0 && newProvider !== ragProvider) {
       const confirmSave = confirm("Vuoi salvare la chat corrente prima di cambiare RAG?")
       if (confirmSave) await saveCurrentChat(`Chat (${ragProvider})`)
     }
+
+    // 2. Aggiorna lo stato
     set({ ragProvider: newProvider, messages: [], currentChatId: null })
+
+    // 3. --- NUOVA PARTE: Avvia indicizzazione se c'è un progetto attivo ---
+    if (selectedProject && newProvider) {
+      set({ isIndexing: true, indexingProvider: newProvider }) // <--- ATTIVA BARRA
+      try {
+        await api.ragEnsureIndex(newProvider, selectedProject.id)
+      } catch (e) {
+        console.warn("Errore indicizzazione al cambio provider:", e)
+      } finally {
+        set({ isIndexing: false, indexingProvider: null }) // <--- DISATTIVA BARRA
+      }
+    }
   },
 
   // vista/file
@@ -102,14 +124,21 @@ export const useAppStore = create((set, get) => ({
       messages: [],
       currentChatId: null
     })
+    
     if (project) {
       await get().loadChats(project.id)
       const provider = get().ragProvider
+      
       if (provider) {
+        // --- ATTIVA LA BARRA ---
+        set({ isIndexing: true, indexingProvider: provider }) 
         try {
           await api.ragEnsureIndex(provider, project.id)
         } catch (e) {
-          console.warn(e)
+          console.warn("Errore indicizzazione automatica:", e)
+        } finally {
+          // --- DISATTIVA LA BARRA ---
+          set({ isIndexing: false, indexingProvider: null })
         }
       }
     }
