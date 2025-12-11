@@ -50,6 +50,13 @@
       "isBackground": true,
       "problemMatcher": []
     },
+     {
+      "label": "Avvia hybrid_rag",
+      "type": "shell",
+      "command": "cd rag_providers/hybrid_rag && source .venv/bin/activate && uvicorn main:app --port 8910",
+      "isBackground": true,
+      "problemMatcher": []
+    },
     {
       "label": "Avvia Tutti i Backend",
       "dependsOn": [

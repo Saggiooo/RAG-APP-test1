@@ -219,6 +219,7 @@ RAG_PROVIDERS = {
     "docling_rag":      os.getenv("RAG_PROVIDER_DOCLING",      "http://127.0.0.1:8904"),
     "allinone_rag":      os.getenv("RAG_PROVIDER_ALLINONE",      "http://127.0.0.1:8905"),
     "agent_rag":      os.getenv("RAG_PROVIDER_AGENT",      "http://127.0.0.1:8906"),
+    "hybrid_rag":    os.getenv("RAG_PROVIDER_HYBRID", "http://127.0.0.1:8910"),
 }
 
 @app.get("/rag/providers")

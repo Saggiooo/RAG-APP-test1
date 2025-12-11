@@ -3,19 +3,47 @@ from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
 from pathlib import Path
 from dotenv import load_dotenv
-import os, time, traceback, requests, shutil, json
+import os, time, traceback, requests, json
+import numpy as np
+
+# --- LIBRERIE RAG & PARSING ---
+from langchain_text_splitters import RecursiveCharacterTextSplitter
+from sentence_transformers import SentenceTransformer
+from PIL import Image
+import pytesseract
+import docx
+
+# Docling (Parsing avanzato PDF)
+from docling.document_converter import DocumentConverter
+
+# Vision Models
+from transformers import BlipProcessor, BlipForConditionalGeneration
 
 # ------------------------------------------------------------
-# CONFIG
+# CONFIGURAZIONE
 # ------------------------------------------------------------
 load_dotenv()
 OLLAMA = os.getenv("OLLAMA_BASE_URL", "http://127.0.0.1:11434")
-LMSTUDIO = os.getenv("LMSTUDIO_BASE_URL", "http://127.0.0.1:1234")  # esempio
+LMSTUDIO = os.getenv("LMSTUDIO_BASE_URL", "http://127.0.0.1:1234")
 
-app = FastAPI(title="RAG Provider - Agent_RAG", version="1.0.0")
+app = FastAPI(title="RAG Provider - Agent_RAG (Thesis Edition)", version="2.0.0")
 
-# memory cache
+# Cache in-memory per i progetti
+# Struttura: { project_id: { "chunks": [], "embeddings": np.array, "metas": [], "root": str } }
 agent_instances = {}
+
+# Inizializzazione Modelli Globali (Lazy Loading consigliato per tesi, qui eager per semplicità)
+print("[Init] Caricamento modelli di embedding e parsing...")
+embedder = SentenceTransformer("BAAI/bge-small-en-v1.5")
+doc_converter = DocumentConverter() # Docling
+
+try:
+    blip_processor = BlipProcessor.from_pretrained("Salesforce/blip-image-captioning-base")
+    blip_model = BlipForConditionalGeneration.from_pretrained("Salesforce/blip-image-captioning-base")
+    print("[Init] Modello BLIP caricato.")
+except Exception as e:
+    blip_model = None
+    print(f"[Init] ⚠️ BLIP non caricato: {e}")
 
 # ------------------------------------------------------------
 # MODELLI INPUT
@@ -30,7 +58,7 @@ class QueryIn(BaseModel):
     model: str | None = "gpt-oss-20b"
 
 # ------------------------------------------------------------
-# HELPER: chiamate LLM
+# HELPER: Gestione LLM
 # ------------------------------------------------------------
 def call_llm(prompt: str, model: str):
     """Gestisce chiamate a LM Studio o Ollama"""
@@ -49,284 +77,222 @@ def call_llm(prompt: str, model: str):
         return f"[Errore LLM: {e}]"
 
 # ------------------------------------------------------------
-# HELPER: router intelligente
+# HELPER: Parsing e Ingestion
 # ------------------------------------------------------------
-def decide_pipeline(question: str, indexed_data: dict):
-    q = question.lower()
+def process_pdf_docling(file_path: Path):
+    """Usa Docling per convertire PDF mantenendo la struttura in Markdown"""
+    try:
+        print(f"   ...Docling processing: {file_path.name}")
+        result = doc_converter.convert(file_path)
+        # Esporta in markdown che preserva titoli e tabelle
+        return result.document.export_to_markdown()
+    except Exception as e:
+        print(f"⚠️ Errore Docling su {file_path.name}: {e}")
+        return ""
 
-    # se il progetto contiene immagini, decidiamo se serve Vision o semantico
-    has_images = any(f["type"] == "image" for f in indexed_data.get("files", []))
+def process_docx(file_path: Path):
+    try:
+        doc = docx.Document(file_path)
+        return "\n".join([para.text for para in doc.paragraphs])
+    except Exception as e:
+        print(f"⚠️ Errore Docx su {file_path.name}: {e}")
+        return ""
 
-    if has_images:
-        if any(w in q for w in ["conta", "leggi", "testo", "cosa c'è scritto", "quante persone", "chi c'è"]):
-            return "vision_direct"
-        return "image_semantic"
+def process_image_hybrid(file_path: Path):
+    """Estrae testo (OCR) E genera descrizione (BLIP)"""
+    ocr_text = ""
+    caption = ""
+    
+    try:
+        raw_image = Image.open(file_path).convert("RGB")
+        
+        # 1. OCR (Tesseract)
+        ocr_text = pytesseract.image_to_string(raw_image, lang='ita+eng')
+        
+        # 2. Captioning (BLIP)
+        if blip_model:
+            inputs = blip_processor(raw_image, return_tensors="pt")
+            out = blip_model.generate(**inputs, max_new_tokens=80)
+            caption = blip_processor.decode(out[0], skip_special_tokens=True)
+            
+    except Exception as e:
+        print(f"⚠️ Errore elaborazione immagine {file_path.name}: {e}")
 
-    # se query include concetti di tempo o aggiornamento
-    if any(w in q for w in ["oggi", "attuale", "adesso", "prezzo", "ora", "ultimo"]):
-        return "websearch"
-
-    # se query breve o vaga
-    if len(q.split()) < 5 or "?" not in q:
-        return "multiquery"
-
-    return "text_base"
+    # Combina i risultati per l'indicizzazione
+    full_content = f"Image Filename: {file_path.name}\nVisual Description: {caption}\nText in Image (OCR): {ocr_text}"
+    return full_content, caption
 
 # ------------------------------------------------------------
-# INDEX: indicizza testi + immagini
+# INDEXING ENDPOINT
 # ------------------------------------------------------------
 @app.post("/index")
 async def index_folder(payload: IndexIn):
-    from sentence_transformers import SentenceTransformer
-    from chromadb import Client
-    import chromadb.utils.embedding_functions as ef
-    from PIL import Image
-    import numpy as np
-
     root = Path(payload.folder_path).expanduser().resolve()
-    if not root.exists() or not root.is_dir():
-        raise HTTPException(status_code=400, detail=f"Cartella non valida: {root}")
+    if not root.exists():
+        raise HTTPException(status_code=400, detail="Cartella non valida")
 
-    print(f"\n[Agent_RAG] 🚀 Indicizzazione progetto {payload.project_id}")
-    print(f"[Agent_RAG] Cartella: {root}")
+    print(f"\n[Index] 🚀 Avvio indicizzazione progetto {payload.project_id}")
+    
+    # 1. Setup Chunking
+    # Usiamo chunk size più piccoli per RAG preciso, con overlap
+    splitter = RecursiveCharacterTextSplitter(
+        chunk_size=1000,
+        chunk_overlap=200,
+        separators=["\n\n", "\n", ". ", " ", ""]
+    )
 
-    text_model = SentenceTransformer("BAAI/bge-small-en-v1.5")
-    try:
-        from open_clip import create_model_and_transforms, get_tokenizer
-        clip_model, _, preprocess = create_model_and_transforms("ViT-B-32", pretrained="openai")
-    except Exception as e:
-        clip_model, preprocess = None, None
-        print("[Agent_RAG] ⚠️ CLIP non disponibile, indicizzazione solo testuale.")
-
-    docs = []
-    files_meta = []
-
+    all_chunks = []
+    all_metas = []
+    
+    # 2. Iterazione File
     for file in root.glob("*"):
-        if not file.is_file() or file.name.startswith("."):
-            continue
-        ext = file.suffix.lower()
-        if ext in [".txt", ".md", ".pdf", ".docx"]:
-            text = file.read_text(encoding="utf-8", errors="ignore")
-            docs.append(text)
-            files_meta.append({"file": file.name, "type": "text", "content": text[:1000]})
-        elif ext in [".png", ".jpg", ".jpeg"] and clip_model:
+        if file.name.startswith("."): continue
+        
+        content = ""
+        file_type = "unknown"
+        meta_extra = {}
+
+        # A) PDF -> Docling
+        if file.suffix.lower() == ".pdf":
+            content = process_pdf_docling(file)
+            file_type = "pdf"
+
+        # B) Immagini -> OCR + BLIP
+        elif file.suffix.lower() in [".png", ".jpg", ".jpeg", ".bmp"]:
+            content, caption = process_image_hybrid(file)
+            file_type = "image"
+            meta_extra["caption"] = caption
+
+        # C) Word -> python-docx
+        elif file.suffix.lower() == ".docx":
+            content = process_docx(file)
+            file_type = "docx"
+
+        # D) Testo semplice / Markdown
+        elif file.suffix.lower() in [".txt", ".md", ".json", ".js", ".py"]:
             try:
-                from transformers import BlipProcessor, BlipForConditionalGeneration
-                from PIL import Image
+                content = file.read_text(encoding="utf-8", errors="ignore")
+                file_type = "text"
+            except: pass
 
-                processor = BlipProcessor.from_pretrained("Salesforce/blip-image-captioning-base")
-                blip_model = BlipForConditionalGeneration.from_pretrained("Salesforce/blip-image-captioning-base")
+        # 3. Chunking e Creazione Dataset
+        if content.strip():
+            # Se è un'immagine con poco testo, la teniamo intera, altrimenti splittiamo
+            if file_type == "image":
+                chunks = [content] 
+            else:
+                chunks = splitter.split_text(content)
+            
+            for i, chunk in enumerate(chunks):
+                all_chunks.append(chunk)
+                all_metas.append({
+                    "source": file.name,
+                    "type": file_type,
+                    "chunk_id": i,
+                    **meta_extra
+                })
 
-                raw_image = Image.open(file).convert("RGB")
-                inputs = processor(raw_image, return_tensors="pt")
-                out = blip_model.generate(**inputs, max_new_tokens=80, repetition_penalty=1.2, temperature=0.7)
-                caption = processor.decode(out[0], skip_special_tokens=True)
+    if not all_chunks:
+        return {"ok": False, "msg": "Nessun contenuto estraibile trovato."}
 
-                files_meta.append({"file": file.name, "type": "image", "caption": caption})
-                print(f"[Agent_RAG] 🖼️ Caption generata: {caption}")
+    # 4. Calcolo Embeddings (Vector Store in-memory)
+    print(f"[Index] 🧠 Calcolo embeddings per {len(all_chunks)} chunks...")
+    embeddings = embedder.encode(all_chunks, convert_to_numpy=True)
 
-            except Exception as e:
-                print(f"[Agent_RAG] ⚠️ Caption BLIP fallita su {file.name}: {e}")
-
-
-    agent_instances[payload.project_id] = {"root": str(root), "files": files_meta, "docs": docs}
-    print(f"[Agent_RAG] ✅ Indicizzazione completata ({len(files_meta)} file).")
-    return {"ok": True, "indexed_files": len(files_meta)}
+    # Salvataggio in memoria
+    agent_instances[payload.project_id] = {
+        "root": str(root),
+        "chunks": all_chunks,
+        "metas": all_metas,
+        "embeddings": embeddings
+    }
+    
+    print(f"[Index] ✅ Completato. {len(all_chunks)} chunks indicizzati.")
+    return {"ok": True, "chunks_count": len(all_chunks)}
 
 # ------------------------------------------------------------
-# QUERY: routing intelligente
+# ROUTER INTELLIGENTE (Semplificato)
+# ------------------------------------------------------------
+def agentic_router(question: str, project_data: dict):
+    # Analisi semplice: se ci sono immagini nel progetto e la domanda chiede "guarda" o "descrivi"
+    has_images = any(m["type"] == "image" for m in project_data["metas"])
+    q_lower = question.lower()
+    
+    if has_images and any(w in q_lower for w in ["immagine", "foto", "vedo", "colore", "descrivi"]):
+        return "hybrid_search" # Cerca sia nel testo che nelle descrizioni immagini
+    
+    return "text_rag"
+
+# ------------------------------------------------------------
+# QUERY ENDPOINT
 # ------------------------------------------------------------
 @app.post("/query")
 async def query(q: QueryIn):
     project = agent_instances.get(q.project_id)
     if not project:
-        raise HTTPException(status_code=400, detail="Nessun progetto indicizzato. Esegui prima /index.")
+        raise HTTPException(status_code=400, detail="Progetto non indicizzato.")
 
-    pipeline = decide_pipeline(q.question, project)
-    print(f"\n[Agent_RAG] 🧠 Query: {q.question}")
-    print(f"[Agent_RAG] 🔍 Pipeline scelta: {pipeline}")
+    # 1. Routing
+    pipeline = agentic_router(q.question, project)
+    
+    # 2. Retrieval (Vector Search con Cosine Similarity)
+    # Codifica domanda
+    query_emb = embedder.encode([q.question], convert_to_numpy=True)
+    
+    # Calcolo similarità (Dot product su vettori normalizzati = Cosine Similarity)
+    # Nota: sentence-transformers genera vettori normalizzati di default
+    scores = np.dot(project["embeddings"], query_emb.T).flatten()
+    
+    # Top-K retrieval (es. prendiamo i migliori 5 chunks)
+    k = 5
+    top_k_indices = np.argsort(scores)[::-1][:k]
+    
+    retrieved_context = []
+    sources = set()
+    
+    for idx in top_k_indices:
+        chunk_text = project["chunks"][idx]
+        meta = project["metas"][idx]
+        score = scores[idx]
+        
+        # Filtro soglia minima di rilevanza
+        if score < 0.25: continue
+        
+        retrieved_context.append(f"--- Documento: {meta['source']} (Tipo: {meta['type']}) ---\n{chunk_text}")
+        sources.add(meta["source"])
 
-    answer = ""
-    context = ""
+    context_str = "\n\n".join(retrieved_context)
 
-    try:
-        if pipeline == "text_base":
-            # testo classico
-            context = "\n\n".join(project["docs"][:3])
-            prompt = f"""
-Rispondi in italiano alla domanda seguente basandoti SOLO sul contesto fornito.
-Se non trovi la risposta, dì che non è presente nel documento.
+    # 3. Generation
+    system_prompt = f"""
+Sei un assistente esperto. Rispondi alla domanda usando SOLO il contesto fornito.
+Se il contesto include descrizioni di immagini (OCR o Caption), usale per rispondere a domande visive.
+Se la risposta non è nel contesto, dillo chiaramente.
 
-📘 CONTENUTO:
-{context}
+📘 CONTESTO RECUPERATO:
+{context_str}
 
-❓ DOMANDA:
+❓ DOMANDA UTENTE:
 {q.question}
-
-✍️ RISPOSTA:
 """
-            answer = call_llm(prompt, q.model)
-
-        elif pipeline == "image_semantic":
-            from torch.nn.functional import cosine_similarity
-            import torch
-            from PIL import Image
-
-            print("[Agent_RAG] 🖼️ Image semantic pipeline attiva.")
-
-            # 1️⃣ Carica modello CLIP (solo encoding, niente caption)
-            try:
-                from open_clip import create_model_and_transforms, get_tokenizer
-                clip_model, _, preprocess = create_model_and_transforms("ViT-B-32", pretrained="openai")
-                clip_model.eval()
-                tokenizer = get_tokenizer("ViT-B-32")
-            except Exception as e:
-                raise HTTPException(status_code=500, detail=f"CLIP non disponibile per il retrieval semantico: {e}")
-
-            # 2️⃣ Calcola embedding della query testuale
-            with torch.no_grad():
-                text_features = clip_model.encode_text(tokenizer([q.question]))
-                text_features /= text_features.norm(dim=-1, keepdim=True)
-
-            # 3️⃣ Calcola embedding per ogni immagine indicizzata
-            similarities = []
-            for f in project["files"]:
-                if f["type"] != "image":
-                    continue
-                img_path = Path(project["root"]) / f["file"]
-                try:
-                    image = preprocess(Image.open(img_path)).unsqueeze(0)
-                    with torch.no_grad():
-                        img_features = clip_model.encode_image(image)
-                        img_features /= img_features.norm(dim=-1, keepdim=True)
-                        sim = cosine_similarity(text_features, img_features)
-                        similarities.append((float(sim.item()), f["file"]))
-                except Exception as e:
-                    print(f"[Agent_RAG] ⚠️ Errore su {f['file']}: {e}")
-
-            if not similarities:
-                raise HTTPException(status_code=400, detail="Nessuna immagine indicizzata o leggibile.")
-
-            # 4️⃣ Seleziona l'immagine più simile
-            best_sim, best_file = max(similarities, key=lambda x: x[0])
-            print(f"[Agent_RAG] 📷 Miglior match: {best_file} (similarità {best_sim:.3f})")
-
-            # 5️⃣ Recupera eventuale caption salvata durante l'indicizzazione
-            caption = next((f.get("caption") for f in project["files"] if f["file"] == best_file), None)
-
-            # 6️⃣ Prompt intelligente per LLM
-            prompt = f"""
-Hai accesso a un set di immagini. 
-La più pertinente alla domanda è '{best_file}' (similarità {best_sim:.2f}).
-
-Descrizione dell'immagine: "{caption or 'Nessuna descrizione disponibile.'}"
-
-Domanda: "{q.question}"
-
-Rispondi in italiano in base alla descrizione, senza inventare dettagli non coerenti e prima traducendo in italiano la descrizione per rispondere correttamente (non scrivere la traduzione nella risposta ma scrivi solo la risposta).
-"""
-
-            answer = call_llm(prompt, q.model)
-
-
-
-        elif pipeline == "vision_direct":
-            print(f"[Agent_RAG] 🎥 Vision pipeline attiva per modello {q.model or 'qwen2-vl:7b'}")
-
-            # Trova l'immagine più pertinente (prima immagine indicizzata o la più recente)
-            img_file = next((f["file"] for f in project["files"] if f["type"] == "image"), None)
-            if not img_file:
-                raise HTTPException(status_code=400, detail="Nessuna immagine trovata per l'analisi visiva.")
-
-            img_path = Path(project["root"]) / img_file
-
-            # Se il modello non è specificato, fallback su qwen2-vl:7b
-            model_name = q.model or "qwen2-vl:7b"
-
-            # Prompt chiaro e conciso
-            prompt = f"Osserva attentamente l'immagine allegata e rispondi in italiano alla domanda: {q.question}"
-
-            try:
-                # Invia immagine al modello Vision (via Ollama o OpenRouter se configurato)
-                print(f"[Agent_RAG] 🧠 Invio immagine a modello vision: {model_name}")
-                import base64
-
-                # leggi immagine e convertila in base64
-                with open(img_path, "rb") as f:
-                    img_b64 = base64.b64encode(f.read()).decode("utf-8")
-
-                r = requests.post(
-                    f"{OLLAMA}/api/generate",
-                    json={
-                        "model": model_name,
-                        "prompt": prompt,
-                        "stream": False,
-                        "images": [img_b64],
-                    },
-                    timeout=240,
-                )
-
-                r.raise_for_status()
-                answer = r.json().get("response", "").strip() or "[Nessuna risposta generata]"
-            except Exception as e:
-                traceback.print_exc()
-                answer = f"[Errore Vision Model: {e}]"
-
-            print(f"[Agent_RAG] 📷 Vision risposta: {answer[:120]}...")
-
-
-        elif pipeline == "multiquery":
-            sub_prompts = [f"Riformula la domanda '{q.question}' in modo diverso n.{i}" for i in range(1, 4)]
-            expansions = [call_llm(p, "qwen2.5:7b") for p in sub_prompts]
-            all_docs = "\n".join(project["docs"][:2])
-            prompt = f"""
-Ecco alcune riformulazioni della domanda: {expansions}.
-Basandoti sul seguente contesto, rispondi nel modo più preciso possibile.
-
-📘 CONTENUTO:
-{all_docs}
-
-❓ DOMANDA ORIGINALE:
-{q.question}
-
-✍️ RISPOSTA:
-"""
-            answer = call_llm(prompt, q.model)
-
-        elif pipeline == "websearch":
-            answer = "🔎 Questa domanda richiede informazioni aggiornate. Usa una pipeline con WebSearch (non implementata)."
-
-    except Exception as e:
-        traceback.print_exc()
-        raise HTTPException(status_code=500, detail=f"Errore durante query: {e}")
+    
+    print(f"[Query] Pipeline: {pipeline} | Retrieved Chunks: {len(retrieved_context)}")
+    answer = call_llm(system_prompt, q.model or "gpt-oss-20b")
 
     return {
         "answer": answer,
         "pipeline": pipeline,
-        "timestamp": time.time(),
-        "citations": [f["file"] for f in project["files"]],
+        "sources": list(sources),
+        "retrieved_count": len(retrieved_context)
     }
 
 # ------------------------------------------------------------
-# STATUS
+# STATUS & CORS
 # ------------------------------------------------------------
 @app.get("/status")
 def status():
-    try:
-        r_ollama = requests.get(f"{OLLAMA}/api/tags", timeout=1.5)
-        r_lm = requests.get(f"{LMSTUDIO}/v1/models", timeout=1.5)
-        return {
-            "engine": "agent_rag",
-            "ollama_online": r_ollama.ok,
-            "lmstudio_online": r_lm.ok,
-            "indexed_projects": len(agent_instances),
-        }
-    except Exception:
-        return {"engine": "agent_rag", "online": False}
-    
-# ------------------------------------------------------------
-# CORS
-# ------------------------------------------------------------
+    return {"status": "ok", "indexed_projects": list(agent_instances.keys())}
+
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["*"],
