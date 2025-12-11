@@ -296,47 +296,59 @@ def save_index_state(state: dict):
 @app.post("/rag/ensure_index")
 def ensure_index(provider: str = Body(...), project_id: int = Body(...)):
     """
-    Verifica se la cartella del progetto è già indicizzata dal provider.
-    Se non lo è (o se i file sono cambiati), chiama /rag/index sul provider.
+    Verifica se serve indicizzare.
+    FIX: Per 'agent_rag', forza sempre l'esecuzione perché gestisce lui l'incrementale.
     """
-    # 1️⃣ Trova la cartella del progetto
+    # 1. Trova progetto
     projects = load_projects()
     proj = next((x for x in projects if x.id == project_id), None)
-    if not proj:
-        raise HTTPException(status_code=404, detail="Progetto non trovato.")
+    if not proj: raise HTTPException(404, "Progetto non trovato")
     folder = normalize_folder(proj.folder_path)
-    if not folder.exists() or not folder.is_dir():
-        raise HTTPException(status_code=400, detail="Cartella non valida.")
-
-    # 2️⃣ Carica stato
+    
+    # 2. Carica stato backend
     state = load_index_state()
     prov_state = state.get(provider, {})
     last_ts = prov_state.get(str(project_id))
+    
+    # 3. Logica di decisione
+    latest_change = max((p.stat().st_mtime for p in folder.rglob('*') if p.is_file() and not p.name.startswith('.')), default=0)
+    
+    # === MODIFICA CRUCIALE QUI ===
+    # Se il provider è "Smart" (gestisce la propria persistenza e diff), forziamo changed = True
+    SMART_PROVIDERS = ["agent_rag"]
+    
+    force_update = (provider in SMART_PROVIDERS)
+    files_changed = (not last_ts) or (latest_change > float(last_ts))
+    
+    should_call_provider = force_update or files_changed
 
-    # 3️⃣ Calcola timestamp più recente della cartella
-    latest_change = max((p.stat().st_mtime for p in folder.rglob('*') if p.is_file()), default=0)
-    changed = not last_ts or latest_change > float(last_ts)
-
-    if changed:
+    if should_call_provider:
         try:
             base = RAG_PROVIDERS.get(provider)
-            if not base:
-                raise HTTPException(status_code=400, detail="Provider sconosciuto.")
+            if not base: raise HTTPException(400, "Provider sconosciuto")
+            
+            # Chiamata al Provider
             r = requests.post(f"{base}/index", json={
                 "provider": provider,
                 "project_id": project_id,
                 "folder_path": str(folder)
             }, timeout=600)
+            
+            # Aggiorniamo comunque il timestamp nel backend per tenere traccia
             if r.ok:
                 prov_state[str(project_id)] = str(time.time())
                 state[provider] = prov_state
                 save_index_state(state)
-            return {"reindexed": True, "status": r.json()}
+                
+            return {
+                "reindexed": True, 
+                "status": r.json(), 
+                "reason": "Smart Provider Check" if force_update else "Files Changed"
+            }
         except Exception as e:
-            raise HTTPException(status_code=502, detail=f"Errore indicizzazione: {e}")
+            raise HTTPException(502, f"Errore indicizzazione: {e}")
     else:
-        return {"reindexed": False, "status": "Up to date"}
-    
+        return {"reindexed": False, "status": "Up to date (Cached by Backend)"}
 
 # ------------------------------------------------------------
 # CHAT PERSISTENTI (per progetto)

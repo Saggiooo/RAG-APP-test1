@@ -16,3 +16,6 @@ pytesseract
 docling
 langchain-text-splitters
 python-multipart
+
+# --- FIX CRITICO: Transformers aggiornato per RT-DETR v2 ---
+transformers>=4.42.0
