@@ -350,6 +350,7 @@ class ChatMessage(BaseModel):
     role: str
     content: str
     citations: list | None = None
+    metrics: Dict[str, Any] | None = None
 
 class ChatCreateIn(BaseModel):
     project_id: int

@@ -15,14 +15,19 @@ export const useAppStore = create((set, get) => ({
   indexingProvider: null,
   setIsIndexing: (status, provider = null) => set({ isIndexing: status, indexingProvider: provider }),
 
-  // --- NUOVO: Stato Metriche ---
-  showMetrics: false,          // Pannello aperto/chiuso
-  lastBenchmark: null,         // Dati ultima risposta (latenza, ram, cpu)
+  // --- 📊 NUOVO: Gestione Metriche Avanzata ---
+  showMetrics: false,          
+  metricsMode: 'global',       // 'global' (media) o 'single' (dettaglio messaggio)
+  selectedMetrics: null,       // Dati del singolo messaggio cliccato
   
-  openMetrics: () => set({ showMetrics: true }),
+  // Apre la media globale (tasto in alto)
+  openGlobalMetrics: () => set({ showMetrics: true, metricsMode: 'global', selectedMetrics: null }),
+  
+  // Apre il dettaglio di un messaggio specifico
+  openSingleMetrics: (data) => set({ showMetrics: true, metricsMode: 'single', selectedMetrics: data }),
+  
   closeMetrics: () => set({ showMetrics: false }),
-  setLastBenchmark: (data) => set({ lastBenchmark: data }),
-  // ---------------------------
+  // -------------------------------------------
 
   setModel: async (newModel) => {
     const { messages, saveCurrentChat, model } = get()
@@ -30,7 +35,7 @@ export const useAppStore = create((set, get) => ({
       const confirmSave = confirm("Vuoi salvare la chat corrente prima di cambiare modello?")
       if (confirmSave) await saveCurrentChat(`Chat (${model})`)
     }
-    set({ model: newModel, messages: [], currentChatId: null, lastBenchmark: null })
+    set({ model: newModel, messages: [], currentChatId: null, selectedMetrics: null })
   },
 
   setRagProvider: async (newProvider) => {
@@ -39,7 +44,7 @@ export const useAppStore = create((set, get) => ({
       const confirmSave = confirm("Vuoi salvare la chat corrente prima di cambiare RAG?")
       if (confirmSave) await saveCurrentChat(`Chat (${ragProvider})`)
     }
-    set({ ragProvider: newProvider, messages: [], currentChatId: null, lastBenchmark: null })
+    set({ ragProvider: newProvider, messages: [], currentChatId: null, selectedMetrics: null })
 
     if (selectedProject && newProvider) {
       set({ isIndexing: true, indexingProvider: newProvider }) 
@@ -81,7 +86,7 @@ export const useAppStore = create((set, get) => ({
       messages: data.messages || [],
       model: data.model || get().model,
       ragProvider: data.rag_provider || get().ragProvider,
-      lastBenchmark: null // Reset metriche nuova chat
+      showMetrics: false // Reset vista metriche
     })
   },
 
@@ -104,7 +109,7 @@ export const useAppStore = create((set, get) => ({
   },
 
   startNewChat() {
-    set({ messages: [], currentChatId: null, view: 'chat', openedFile: null, lastBenchmark: null })
+    set({ messages: [], currentChatId: null, view: 'chat', openedFile: null, showMetrics: false })
   },
 
   // Modali
@@ -125,7 +130,7 @@ export const useAppStore = create((set, get) => ({
       openedFile: null,
       messages: [],
       currentChatId: null,
-      lastBenchmark: null
+      showMetrics: false
     })
     
     if (project) {

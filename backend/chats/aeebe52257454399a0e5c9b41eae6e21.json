@@ -1,0 +1,47 @@
+{
+  "id": "aeebe52257454399a0e5c9b41eae6e21",
+  "project_id": 2,
+  "title": "Metriche 1",
+  "model": "qwen2.5:7b",
+  "provider": "agent_rag",
+  "created_at": "2025-12-12T15:52:36",
+  "updated_at": "2025-12-12T15:52:36",
+  "messages": [
+    {
+      "role": "user",
+      "content": "chi è sergio mattarella?",
+      "citations": null,
+      "metrics": null
+    },
+    {
+      "role": "assistant",
+      "content": "Sergio Mattarella è il Presidente della Repubblica Italiana. Ha occupato questo incarico dal 2015 al presente, in quanto la durata della sua carica presidenziale è di 7 anni. Resiede al Palazzo del Quirinale a Roma, dove eserce l'ufficio di Capo dello Stato e garante della Costituzione.",
+      "citations": [],
+      "metrics": {
+        "total_latency_sec": 22.0243,
+        "retrieval_latency_sec": 0.9733,
+        "generation_latency_sec": 15.5456,
+        "ram_usage_mb": 133.25,
+        "cpu_percent": 12.6
+      }
+    },
+    {
+      "role": "user",
+      "content": "quindi se siamo nel 2025 da quanti anni è in carica?",
+      "citations": null,
+      "metrics": null
+    },
+    {
+      "role": "assistant",
+      "content": "Se siamo nel 2025, Sergio Mattarella sarebbe in carica da circa dieci anni, considerando che ha preso possesso del ruolo nel 2015.",
+      "citations": [],
+      "metrics": {
+        "total_latency_sec": 16.4124,
+        "retrieval_latency_sec": 0.1921,
+        "generation_latency_sec": 15.2342,
+        "ram_usage_mb": 90.95,
+        "cpu_percent": 9.3
+      }
+    }
+  ]
+}

@@ -3,24 +3,22 @@ import { useAppStore } from '../../store/useAppStore.js'
 import { api } from '../../lib/api.js'
 
 export default function ChatView() {
-  // 1. Estraiamo anche setLastBenchmark dallo store
-  const { selectedProject, model, messages, pushMessage, ragProvider, setLastBenchmark } = useAppStore()
+  const { selectedProject, model, messages, pushMessage, ragProvider, openSingleMetrics } = useAppStore()
   const [input, setInput] = useState('')
   const [loading, setLoading] = useState(false)
 
   const send = async () => {
     if (!input.trim()) return
     const msg = input.trim()
-    
-    // Aggiungi subito il messaggio dell'utente alla UI
     pushMessage({ role: 'user', content: msg })
     setInput('')
     setLoading(true)
 
     try {
       let res
+      let queryMetrics = null 
+
       if (ragProvider && selectedProject) {
-        // 🔹 Query verso provider RAG con modello scelto e storico
         res = await api.ragQuery(
           ragProvider, 
           selectedProject.id, 
@@ -30,21 +28,25 @@ export default function ChatView() {
           messages 
         )
 
-        // 📊 2. CATTURA METRICHE: Se il backend manda benchmark, salvalo nello store
+        // Se arriva il benchmark, apri subito il pannello laterale col dettaglio
         if (res.benchmark) {
-          setLastBenchmark(res.benchmark)
+          queryMetrics = res.benchmark
+          openSingleMetrics(res.benchmark) // 👈 APERTURA AUTOMATICA (Opzionale, molto figo)
         }
 
       } else {
-        // 🔹 Fallback mock (non RAG)
         res = await api.sendChat({ project_id: selectedProject?.id, model, prompt: msg })
       }
 
-      pushMessage({
+      const aiMsg = {
         role: 'assistant',
         content: res.answer || '[Nessuna risposta dal modello]',
-        citations: res.citations || []
-      })
+        citations: res.citations || [],
+        metrics: queryMetrics 
+      }
+
+      pushMessage(aiMsg)
+
     } catch (err) {
       console.error(err)
       pushMessage({
@@ -58,13 +60,13 @@ export default function ChatView() {
 
   return (
     <div className="h-full flex flex-col">
-      {/* area messaggi */}
       <div className="flex-1 overflow-auto space-y-4 pr-2">
         {messages.map((m, i) => (
           <div key={i} className={`max-w-[70%] ${m.role === 'user' ? 'ml-auto text-right' : ''}`}>
             <div className={`rounded-2xl px-4 py-2 inline-block ${m.role === 'user' ? 'bg-userchat' : 'bg-soft'}`}>
               {m.content}
             </div>
+            
             {m.citations?.length ? (
               <div className="mt-2 flex gap-2 flex-wrap justify-end">
                 {m.citations.map((c, j) => (
@@ -72,11 +74,23 @@ export default function ChatView() {
                 ))}
               </div>
             ) : null}
+
+            {/* 👇 METRICHE CLICCABILI 👇 */}
+            {m.metrics && m.role === 'assistant' && (
+              <div 
+                className="text-[10px] text-muted mt-1 opacity-70 text-right cursor-pointer hover:text-blue-400 hover:underline transition-colors flex justify-end items-center gap-1"
+                onClick={() => openSingleMetrics(m.metrics)} // 👈 APRE IL DETTAGLIO DI QUESTO MESSAGGIO
+                title="Clicca per vedere i dettagli delle prestazioni"
+              >
+                <span>⏱️ {m.metrics.total_latency_sec}s</span>
+                <span>|</span>
+                <span>🧠 {m.metrics.ram_usage_mb}MB</span>
+              </div>
+            )}
           </div>
         ))}
       </div>
 
-      {/* input */}
       <div className="mt-4 flex flex-col items-center gap-2">
         <div className="flex items-center gap-2 w-full">
           <input
@@ -91,7 +105,6 @@ export default function ChatView() {
           </button>
         </div>
 
-        {/* 👇 Messaggio “sta pensando…” */}
         {loading && (
           <div className="text-sm text-muted italic mt-1 text-center animate-pulse">
             {model?.includes('cloud')

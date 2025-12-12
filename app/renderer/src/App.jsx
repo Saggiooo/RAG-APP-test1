@@ -6,7 +6,7 @@ import RagEngineSelector from './components/Header/RagEngineSelector.jsx'
 import ProjectChips from './components/LeftRail/ProjectChips.jsx'
 import FilesTree from './components/LeftRail/FilesTree.jsx'
 import ChatsSection from './components/LeftRail/ChatsSection.jsx'
-import MetricsPanel from './components/LeftRail/MetricsPanel.jsx' // ⬅️ IMPORTA IL NUOVO COMPONENTE
+import MetricsPanel from './components/LeftRail/MetricsPanel.jsx' 
 import ChatView from './components/RightPane/ChatView.jsx'
 import FileViewer from './components/RightPane/FileViewer.jsx'
 import NewProjectModal from './components/Modals/NewProjectModal.jsx'
@@ -14,8 +14,8 @@ import SaveChatModal from './components/Modals/SaveChatModal.jsx'
 import IndexingProgressBar from './components/IndexingProgressBar'
 
 export default function App() {
-  // ⬅️ Prendi showMetrics e openMetrics dallo store
-  const { setProjects, selectedProject, selectProject, view, openSaveChat, startNewChat, showMetrics, openMetrics } = useAppStore()
+  // Prendi openGlobalMetrics invece di openMetrics generico
+  const { setProjects, selectedProject, selectProject, view, openSaveChat, startNewChat, showMetrics, openGlobalMetrics } = useAppStore()
 
   useEffect(() => {
     (async () => {
@@ -35,16 +35,12 @@ export default function App() {
         {/* LEFT RAIL */}
         <aside className="panel p-4 flex flex-col overflow-hidden transition-all duration-300">
           
-          {/* 🔽 LOGICA DI SCAMBIO VISTA 🔽 */}
           {showMetrics ? (
-            // VISTA METRICHE
             <MetricsPanel />
           ) : (
-            // VISTA NORMALE (Titolo, Chips, File, Chat)
             <>
               <div className="text-3xl font-bold mb-4 flex items-center justify-between">
                 <span>RAG Studio</span>
-                {/* Tasto Dark Mode ... */}
                 <button
                   onClick={() => {
                     const root = document.documentElement
@@ -96,11 +92,11 @@ export default function App() {
             <RagEngineSelector />
             <div className="flex items-center gap-2">
               
-              {/* 📊 TASTO METRICHE: Collegato a openMetrics */}
+              {/* 📊 TASTO GLOBALE: Apre la media conversazione */}
               <button 
                 className={`iconbtn ${showMetrics ? 'bg-blue-600 text-white' : ''}`} 
-                title="Metriche Sistema"
-                onClick={openMetrics} 
+                title="Metriche Sistema (Media)"
+                onClick={openGlobalMetrics} 
               >
                 📊
               </button>
@@ -121,7 +117,6 @@ export default function App() {
         </section>
       </div>
 
-      {/* Modali */}
       <NewProjectModal />
       <SaveChatModal />
     </div>
