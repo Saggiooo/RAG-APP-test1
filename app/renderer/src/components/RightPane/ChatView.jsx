@@ -2,6 +2,8 @@ import React, { useState } from 'react'
 import { useAppStore } from '../../store/useAppStore.js'
 import { api } from '../../lib/api.js'
 
+import MarkdownRenderer from '../MarkdownRenderer.jsx'
+
 export default function ChatView() {
   const { selectedProject, model, messages, pushMessage, ragProvider, openSingleMetrics } = useAppStore()
   const [input, setInput] = useState('')
@@ -63,8 +65,13 @@ export default function ChatView() {
       <div className="flex-1 overflow-auto space-y-4 pr-2">
         {messages.map((m, i) => (
           <div key={i} className={`max-w-[70%] ${m.role === 'user' ? 'ml-auto text-right' : ''}`}>
-            <div className={`rounded-2xl px-4 py-2 inline-block ${m.role === 'user' ? 'bg-userchat' : 'bg-soft'}`}>
-              {m.content}
+            <div className={`rounded-2xl px-4 py-2 inline-block text-left ${m.role === 'user' ? 'bg-userchat text-white' : 'bg-soft text-gray-800 dark:text-gray-100'}`}>
+              {/* Se è l'utente, spesso è solo testo, ma possiamo renderizzare anche quello */}
+              {m.role === 'user' ? (
+                <div className="whitespace-pre-wrap">{m.content}</div>
+              ) : (
+                <MarkdownRenderer content={m.content} />
+              )}
             </div>
             
             {m.citations?.length ? (

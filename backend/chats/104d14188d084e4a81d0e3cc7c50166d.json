@@ -1,0 +1,32 @@
+{
+  "id": "104d14188d084e4a81d0e3cc7c50166d",
+  "project_id": 2,
+  "title": "primo con Md",
+  "model": "qwen2.5:7b",
+  "provider": "agent_rag",
+  "created_at": "2025-12-12T17:46:00",
+  "updated_at": "2025-12-12T17:46:00",
+  "messages": [
+    {
+      "role": "user",
+      "content": "riassumi tutto il sistema politico italiano",
+      "citations": null,
+      "metrics": null
+    },
+    {
+      "role": "assistant",
+      "content": "### Riassunto del Sistema Politico Italiano\n\nIl sistema politico italiano è organizzato come una repubblica parlamentare, introdotta con la Rivoluzione del 1946 attraverso un referendum che abolì la monarchia. La Costituzione italiana, entrata in vigore il 1º gennaio 1948, stabilisce i principi fondamentali della democrazia e dei diritti dell'uomo.\n\n#### Principali Organi dello Stato\n\n- **Parlamento**: Composto dal Senato di Stato e dalla Camera dei Deputati, ha la funzione legislativa. Seduta a Roma.\n  \n- **Governo (Consiglio dei Ministri)**: Spetta il potere esecutivo, con il Presidente del Consiglio alla testa. Il governo è legato al parlamento da un rapporto di fiducia.\n\n- **Magistratura**: Indipendente dall'esecutivo e dal legislativo, esercita il potere giudiziario.\n\n#### Princìpi Fondamentali della Costituzione\n\n- L'Italia è una repubblica democratica fondata sul lavoro. La sovranità appartiene al popolo, che la eserce in forme specificate dalla Costituzione.\n  \n- Tutti i cittadini sono eguali davanti alla legge e godono di certi diritti fondamentali.\n\n- Il Paese promuove lo sviluppo della cultura, la ricerca scientifica e tecnica e tutela il paesaggio e il patrimonio storico e artistico.\n\n#### Eventualità del Governo\n\n- **Rinvio alle Camere**: Verifica della sussistenza del rapporto fiduciario.\n  \n- **Governo-Bis**: Nomina di un nuovo governo con modifiche della compagine ministeriale.\n  \n- **Nomina di Nuovo Presidente**: Di uno stesso partito politico oppure di una maggioranza diversa da quella precedente.\n  \n- **Elezioni Anticipate**: Scioglimento delle Camere e convocazione di nuove elezioni.\n\n#### Partiti Politici\n\nUn partito politico è un'associazione che aspira a conquistare e gestire il potere attraverso la competizione elettorale, con un obiettivo comune sulle questioni politiche fondamentali.\n\nQuesta struttura garantisce una democratica pluralità di partiti e una separazione degli organi dello Stato.",
+      "citations": [],
+      "metrics": {
+        "total_latency_sec": 54.7018,
+        "routing_latency_sec": 5.9903,
+        "retrieval_latency_sec": 0.3767,
+        "generation_latency_sec": 48.3346,
+        "ram_usage_mb": 132.36,
+        "cpu_percent": 10.2,
+        "input_tokens": 3805,
+        "output_tokens": 545
+      }
+    }
+  ]
+}

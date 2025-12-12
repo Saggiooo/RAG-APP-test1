@@ -1,12 +1,4 @@
-# 🎓 Agent RAG: Thesis Edition
-
-> **Stato:** v3.0 (Persistent & Incremental)  
-> **Focus:** Multimodal Retrieval Augmented Generation  
-> **Engine:** Python / FastAPI / LangChain / Docling / BLIP / Tesseract
-
----
-
-## 🚀 Panoramica del Sistema
+## 🚀 Panoramica del Sistema basato su agente
 **Agent RAG** è un provider RAG avanzato progettato per supportare l'ingestione multimodale (testo + immagini) e l'indicizzazione intelligente. A differenza dei sistemi RAG tradizionali, utilizza un approccio **ibrido** che combina OCR, Vision Models (VLM) e Parsing Strutturale per massimizzare la comprensione dei documenti.
 
 Il sistema implementa una logica di **persistenza incrementale**, garantendo che solo i file nuovi o modificati vengano processati, riducendo drasticamente i tempi di aggiornamento del Knowledge Base.
@@ -85,3 +77,80 @@ Valore Tesi: Dimostra la capacità di superare i limiti del RAG vettoriale class
 ### 6. 📈 Automated Evaluation (RAGAS)
 * **Obiettivo:** Validazione scientifica per la tesi.
 * **Implementazione:** Creare un dataset di test (Domanda -> Risposta Ideale) e usare metriche automatiche per misurare *Context Precision* e *Answer Relevancy*.
+
+---------
+
+📑 PROPOSTA di Struttura dei Capitoli
+
+---------
+
+Capitolo 1: Introduzione e Scenario
+Il problema: I limiti degli LLM "congelati" (allucinazioni, conoscenze non aggiornate) e i limiti dei RAG tradizionali (cecità alle immagini, incapacità di capire l'intento complesso).
+
+L'obiettivo: Creare un sistema che non sia solo un motore di ricerca semantico, ma un Agente capace di decidere come cercare (testo vs immagini) e come rispondere, girando interamente in locale (Privacy & Cost-Efficiency).
+
+Capitolo 2: Stato dell'Arte (Background Teorico)
+RAG (Retrieval-Augmented Generation): Spiegazione teorica (Chunking, Embedding, Vector Search).
+
+Multimodalità: Come le macchine "vedono" i documenti.
+
+Differenza tra OCR puro (Tesseract) e Document Understanding (Docling/LayoutLM).
+
+Vision Language Models (BLIP) per il captioning.
+
+Agentic AI: L'evoluzione da "Chain" (sequenza fissa) a "Router" (decisione dinamica basata su LLM).
+
+Capitolo 3: Architettura del Sistema (Il cuore della tesi)
+Qui descrivi l'architettura "a microservizi" (Frontend React, Middleware FastAPI, RAG Provider).
+
+Decoupled Storage Pattern: Spiega perché abbiamo separato i vettori (embeddings.npy) dai metadati (chunks.json).
+
+Motivazione: Efficienza nel caricamento in RAM e modularità.
+
+Persistenza Incrementale: Analizza l'algoritmo del manifest.json.
+
+Teoria: Come evitare di ricalcolare vettori costosi per file che non sono cambiati (Hashing o Timestamp comparison).
+
+Agentic Router: Il diagramma di flusso logico.
+
+Input Utente -> LLM Decision -> Selezione Pipeline (Visual vs Text vs Reasoning).
+
+Capitolo 4: Implementazione Tecnica (Deep Dive)
+Entra nel dettaglio delle sfide risolte.
+
+Ingestion Pipeline Ibrida:
+
+Come gestiamo i PDF complessi con Docling (preservazione struttura).
+
+Come gestiamo le immagini con BLIP + Tesseract (fusione semantica visiva + testuale).
+
+Token Optimization: L'analisi che abbiamo fatto sui 1000-2000 token. Strategie di chunking (RecursiveCharacterTextSplitter) e selezione Top-K dinamica.
+
+Gestione del Contesto: Come il sistema mantiene la memoria della conversazione (history) per risolvere le coreferenze (es. "chi è lui?").
+
+Capitolo 5: Testing e Benchmarking (I tuoi dati!)
+Qui usi le metriche che abbiamo appena implementato. È la parte che piace ai professori.
+
+Analisi della Latenza:
+
+Grafico a torta o barre: Routing (Reasoning) vs Retrieval (I/O) vs Generation (Compute).
+
+Commento: "Il costo dell'intelligenza": quanto tempo "perde" l'agente per decidere la strategia (la barra arancione)?
+
+Consumo Risorse: Analisi RAM/CPU durante l'ingestion vs query.
+
+Token Economy: Input vs Output token ratio.
+
+Capitolo 6: Sviluppi Futuri e Conclusioni
+Cosa manca? (Reranking, GraphRAG, Audio ingestion).
+
+Riflessione finale sull'equilibrio tra precisione (modelli grandi) e velocità (modelli quantizzati) in ambiente locale.
+
+💡 Punti Chiave da "Vendere" durante la discussione
+Non è un semplice Wrapper: Non hai solo chiamato le API di OpenAI. Hai costruito un motore di ingestion personalizzato che gira in locale.
+
+L'Agente "Ragiona": Sottolinea molto il Router. Il fatto che il sistema capisca se deve "guardare" un'immagine o "leggere" un testo è un salto di qualità rispetto ai RAG standard.
+
+Osservabilità: Mostra gli screenshot della dashboard metriche. Dimostra che hai il controllo ingegneristico su ciò che accade sotto il cofano (non è una "black box").
+
+Efficienza: Il sistema di aggiornamento incrementale (che non re-indicizza tutto ogni volta) è una feature "Enterprise" molto apprezzata.

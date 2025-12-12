@@ -317,29 +317,67 @@ async def index_folder(payload: IndexIn):
 # ------------------------------------------------------------
 # ROUTER AGENTICO (LLM-Based)
 # ------------------------------------------------------------
-def agentic_router(question: str, project_data: dict, model: str):
-    # ... (logica contesto invariata) ...
-    has_images = any(c["meta"]["type"] == "image" for c in project_data["chunks"])
-    has_pdf = any(c["meta"]["type"] == "pdf" for c in project_data["chunks"])
-    
-    tools_desc = """
-    DECIDI STRUMENTO:
-    - "visual_search": SE domanda chiede di guardare/descrivere immagini e ci sono immagini.
-    - "text_search": SE domanda è su documenti, fatti, riassunti.
-    - "reasoning_search": SE domanda è filosofica, vaga o richiede ragionamento complesso.
+def agentic_router(question: str, has_images: bool, has_pdf: bool, model: str):
     """
-    context = f"Immagini nel DB: {has_images}. PDF nel DB: {has_pdf}."
-    prompt = f"{tools_desc}\n{context}\nQUERY: '{question}'\nRISPONDI SOLO COL NOME DEL TOOL."
+    Decide strategia E Top-K basandosi SOLO sulla domanda e sulla disponibilità dei media.
+    NON legge i documenti.
+    """
     
+    # Descrizione minimale per l'LLM: deve solo capire l'intento
+    prompt = f"""
+    SEI UN ROUTER DI RICERCA. IL TUO COMPITO È CONFIGURARE I PARAMETRI DI RICERCA.
+    
+    DATI DISPONIBILI NEL DB:
+    - Immagini presenti: {"SÌ" if has_images else "NO"}
+    - Documenti testo/PDF presenti: {"SÌ" if has_pdf else "NO"}
+    
+    ANALIZZA LA DOMANDA UTENTE: "{question}"
+    
+    DECIDI:
+    1. PIPELINE:
+       - "visual_search": SE l'utente chiede esplicitamente di descrivere/guardare un'immagine E ci sono immagini.
+       - "text_search": Per domande puntuali/semplici (es. "Chi è X?").
+       - "reasoning_search": Per domande vaghe, riassunti ampi o analisi complesse.
+
+    2. TOP_K (Quanto leggere?):
+       - 3-5: Domanda semplice.
+       - 10-20: Domanda complessa/riassuntiva.
+
+    FORMATO RISPOSTA (Pipeline | K):
+    Esempio: text_search | 5
+    """
+    
+    default_pipeline = "text_search"
+    default_k = 5
+
     try:
-        # Nota: qui scartiamo i token del router per semplicità, o potremmo aggiungerli al totale
+        # Chiamata LLM leggera (input token minimi: solo la domanda)
         res = call_llm(prompt, model)
-        decision = res["text"].lower().strip()
-        if "visual" in decision and has_images: return "visual_search"
-        if "reasoning" in decision: return "reasoning_search"
-    except: pass
-    
-    return "text_search"
+        decision_text = res["text"].strip()
+        
+        parts = decision_text.split("|")
+        
+        # 1. Parsing Pipeline
+        pipeline = parts[0].strip().lower()
+        
+        # Validazione coerenza (non puoi fare visual search se non ci sono immagini)
+        if "visual" in pipeline and not has_images: pipeline = "text_search"
+        if "visual" in pipeline and has_images: pipeline = "visual_search"
+        elif "reasoning" in pipeline: pipeline = "reasoning_search"
+        else: pipeline = "text_search"
+
+        # 2. Parsing Top-K
+        if len(parts) > 1:
+            k_val = int(''.join(filter(str.isdigit, parts[1])))
+            k_val = max(1, min(k_val, 25)) # Clamp tra 1 e 25
+        else:
+            k_val = 15 if pipeline == "reasoning_search" else 5
+
+        return pipeline, k_val
+
+    except Exception as e:
+        print(f"[Router Error] {e}")
+        return default_pipeline, default_k
 
 # ------------------------------------------------------------
 # QUERY ENDPOINT (ULTIMATE EDITION)
@@ -357,28 +395,37 @@ async def query(q: QueryIn):
     embeddings = project["embeddings"]
     if not chunks or embeddings is None or len(embeddings) == 0:
          return {"answer": "Progetto vuoto.", "citations": []}
+    
+    # --- 1. PREPARAZIONE METADATI (Velocissimo) ---
+    # Controlliamo solo SE esistono immagini o pdf, senza leggere il testo
+    has_images = any(c["meta"]["type"] == "image" for c in chunks)
+    has_pdf = any(c["meta"]["type"] == "pdf" for c in chunks)
 
     # 1. Routing Agentico
     t_router_start = time.time()
-    pipeline = agentic_router(q.question, project, q.model or "qwen2.5:7b")
+    pipeline, dynamic_k = agentic_router(q.question, has_images, has_pdf, q.model or "qwen2.5:7b")
     t_router_end = time.time()
     
-    print(f"[Agent] 🧠 Pipeline: {pipeline}")
+    print(f"[Agent] 🧠 Decisione: {pipeline} con Top-K={dynamic_k}")
 
     # 2. Retrieval
     t_retrieval_start = time.time()
     retrieved_context = []
     sources = set()
     
-    top_k = 8 if pipeline == "reasoning_search" else 5
+    top_k = dynamic_k
     
     if pipeline == "visual_search":
+        # Per le immagini, usiamo un K leggermente ridotto se il modello ha esagerato,
+        # perché le descrizioni immagini sono lunghe.
+        visual_k = min(dynamic_k, 5) 
+        
         img_indices = [i for i, c in enumerate(chunks) if c["meta"]["type"] == "image"]
         if img_indices:
             img_embeds = embeddings[img_indices]
             q_emb = embedder.encode([q.question], convert_to_numpy=True)
             local_scores = np.dot(img_embeds, q_emb.T).flatten()
-            top_local = np.argsort(local_scores)[::-1][:3]
+            top_local = np.argsort(local_scores)[::-1][:visual_k]
             for li in top_local:
                 real_idx = img_indices[li]
                 c = chunks[real_idx]
@@ -416,6 +463,8 @@ ISTRUZIONI:
 1. Basati sul CONTESTO fornito.
 2. Considera lo STORICO per capire i riferimenti.
 3. Se non trovi la risposta, dillo onestamente.
+4. Assicurati di non usare caratteri cinesi.
+5. Usa markdown per formattare la risposta.
 
 📘 CONTESTO RECUPERATO:
 {context_str}
