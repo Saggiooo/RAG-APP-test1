@@ -1,0 +1,30 @@
+{
+  "id": "abcc6adcd62a4ea08230c1b42afc513d",
+  "project_id": 3,
+  "title": "Chat (qwen2.5:7b)",
+  "model": "qwen2.5:7b",
+  "provider": "agent_rag",
+  "created_at": "2025-12-12T16:25:09",
+  "updated_at": "2025-12-12T16:25:09",
+  "messages": [
+    {
+      "role": "user",
+      "content": "quanti gatti sono in fila per 6?",
+      "citations": null,
+      "metrics": null
+    },
+    {
+      "role": "assistant",
+      "content": "Ci sono 44 gatti in fila per 6 con un resto di 2. Quindi, ci sarebbero 7 gatti per 6 file.",
+      "citations": [],
+      "metrics": {
+        "total_latency_sec": 12.5161,
+        "routing_latency_sec": 5.2728,
+        "retrieval_latency_sec": 0.4582,
+        "generation_latency_sec": 6.785,
+        "ram_usage_mb": 114.91,
+        "cpu_percent": 13.1
+      }
+    }
+  ]
+}

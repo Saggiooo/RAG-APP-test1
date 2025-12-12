@@ -119,9 +119,8 @@ def save_project_data(root_path: Path, manifest, chunks, embeddings):
 # HELPER: Parsing e Ingestion
 # ------------------------------------------------------------
 def call_llm(prompt: str, model: str):
-    """Gestisce chiamate a LM Studio o Ollama"""
+    """Gestisce chiamate a LM Studio o Ollama restituendo testo e metriche token"""
     try:
-        # Se il modello contiene 'gpt-oss', usa LM Studio, altrimenti Ollama
         base = LMSTUDIO if "gpt-oss" in model else OLLAMA
         url = f"{base}/api/generate"
         r = requests.post(
@@ -130,10 +129,16 @@ def call_llm(prompt: str, model: str):
             timeout=180,
         )
         r.raise_for_status()
-        return r.json().get("response", "").strip()
+        data = r.json()
+        
+        return {
+            "text": data.get("response", "").strip(),
+            "input_tokens": data.get("prompt_eval_count", 0), # Token letti (Input)
+            "output_tokens": data.get("eval_count", 0)        # Token generati (Output)
+        }
     except Exception as e:
         print(f"[LLM ERROR] {e}")
-        return f"[Errore LLM: {e}]"
+        return {"text": f"[Errore LLM: {e}]", "input_tokens": 0, "output_tokens": 0}
 
 def process_pdf_docling(file_path: Path):
     try:
@@ -166,9 +171,11 @@ def process_image_hybrid(file_path: Path):
 # ------------------------------------------------------------
 # INDEXING ENDPOINT (INCREMENTALE + BENCHMARK)
 # ------------------------------------------------------------
+# ... (imports e helper functions rimangono uguali, cambia solo l'endpoint index_folder) ...
+
 @app.post("/index")
 async def index_folder(payload: IndexIn):
-    t_start = time.time()
+    t_start_total = time.time()
     metrics_start = get_system_metrics()
 
     root = Path(payload.folder_path).expanduser().resolve()
@@ -189,7 +196,6 @@ async def index_folder(payload: IndexIn):
     to_process = []
     to_delete = []
 
-    # Calcolo Differenze
     for fname in old_manifest:
         if fname not in disk_files: to_delete.append(fname)
 
@@ -199,18 +205,11 @@ async def index_folder(payload: IndexIn):
             to_delete.append(fname)
             to_process.append(fname)
 
+    # Se non c'è nulla da fare
     if not to_process and not to_delete and payload.project_id in memory_cache:
-        t_end = time.time()
-        return {
-            "ok": True, 
-            "msg": "Up to date", 
-            "benchmark": {
-                "duration_sec": round(t_end - t_start, 4),
-                "ram_usage_mb": metrics_start["ram_used_mb"]
-            }
-        }
+        return {"ok": True, "msg": "Up to date", "processed": 0}
 
-    # Pulizia
+    # Pulizia (Veloce, trascurabile nel benchmark)
     if to_delete:
         print(f"   [Clean] Rimozione {len(to_delete)} file obsoleti...")
         indices_to_keep = [i for i, c in enumerate(current_chunks) if c["meta"]["source"] not in to_delete]
@@ -222,12 +221,13 @@ async def index_folder(payload: IndexIn):
         for fname in to_delete:
             if fname in old_manifest: del old_manifest[fname]
 
-    # Ingestion
+    # --- ⏱️ FASE 1: INGESTION (Parsing, OCR, Chunking) ---
+    t_ingest_start = time.time()
     splitter = RecursiveCharacterTextSplitter(chunk_size=1000, chunk_overlap=200, separators=["\n\n", "\n", ". ", " ", ""])
     new_chunks_data = []
 
     for fname in to_process:
-        print(f"   [Process] {fname}...")
+        print(f"   [Ingest] {fname}...")
         file_path = root / fname
         content = ""
         file_type = "unknown"
@@ -260,8 +260,12 @@ async def index_folder(payload: IndexIn):
                     "meta": {"source": fname, "type": file_type, "chunk_id": i, **meta_extra}
                 })
         old_manifest[fname] = disk_files[fname]
+    
+    t_ingest_end = time.time() # Fine Ingestion
 
-    # Embedding
+    # --- ⏱️ FASE 2: INDEXING (Embedding calculation) ---
+    t_index_start = time.time()
+    
     if new_chunks_data:
         print(f"   [Embed] Calcolo vettori per {len(new_chunks_data)} nuovi chunk...")
         texts = [c["text"] for c in new_chunks_data]
@@ -280,35 +284,33 @@ async def index_folder(payload: IndexIn):
         "embeddings": current_embeddings,
         "root": str(root)
     }
+    
+    t_index_end = time.time() # Fine Indexing
 
-    # Debug Report per Tesi
+    # Report di Debug (Logica invariata)
     debug_report = {"project_id": payload.project_id, "files": []}
     for c in current_chunks:
         if c["meta"]["type"] in ["image", "pdf"]:
             debug_report["files"].append({
                 "file": c["meta"]["source"], 
-                "caption": c["meta"].get("caption", "N/A"),
                 "preview": c["text"][:100]
             })
-    
     current_script_dir = Path(__file__).parent.resolve()
-    report_path = current_script_dir / f"_debug_report_project_{payload.project_id}.json"
-    with open(report_path, "w", encoding="utf-8") as f:
+    with open(current_script_dir / f"_debug_report_project_{payload.project_id}.json", "w", encoding="utf-8") as f:
         json.dump(debug_report, f, indent=2)
 
-    t_end = time.time()
     metrics_end = get_system_metrics()
 
     return {
         "ok": True, 
         "processed": len(to_process), 
         "total_chunks": len(current_chunks),
-        "debug_file": str(report_path),
         "benchmark": {
-            "duration_sec": round(t_end - t_start, 4),
-            "ram_start_mb": metrics_start["ram_used_mb"],
-            "ram_end_mb": metrics_end["ram_used_mb"],
-            "files_processed_per_sec": round(len(to_process) / (t_end - t_start + 0.001), 2)
+            "ingestion_sec": round(t_ingest_end - t_ingest_start, 4), # Tempo CPU/OCR
+            "indexing_sec": round(t_index_end - t_index_start, 4),    # Tempo GPU/Vector
+            "total_sec": round(time.time() - t_start_total, 4),
+            "ram_peak_mb": max(metrics_start["ram_used_mb"], metrics_end["ram_used_mb"]),
+            "cpu_percent": metrics_end["cpu_percent"]
         }
     }
 
@@ -316,9 +318,7 @@ async def index_folder(payload: IndexIn):
 # ROUTER AGENTICO (LLM-Based)
 # ------------------------------------------------------------
 def agentic_router(question: str, project_data: dict, model: str):
-    """
-    Decide la strategia usando l'LLM e i metadati.
-    """
+    # ... (logica contesto invariata) ...
     has_images = any(c["meta"]["type"] == "image" for c in project_data["chunks"])
     has_pdf = any(c["meta"]["type"] == "pdf" for c in project_data["chunks"])
     
@@ -328,22 +328,24 @@ def agentic_router(question: str, project_data: dict, model: str):
     - "text_search": SE domanda è su documenti, fatti, riassunti.
     - "reasoning_search": SE domanda è filosofica, vaga o richiede ragionamento complesso.
     """
-    
     context = f"Immagini nel DB: {has_images}. PDF nel DB: {has_pdf}."
     prompt = f"{tools_desc}\n{context}\nQUERY: '{question}'\nRISPONDI SOLO COL NOME DEL TOOL."
     
     try:
-        # Usiamo un modello veloce se possibile, altrimenti quello passato
-        decision = call_llm(prompt, model).lower().strip()
+        # Nota: qui scartiamo i token del router per semplicità, o potremmo aggiungerli al totale
+        res = call_llm(prompt, model)
+        decision = res["text"].lower().strip()
         if "visual" in decision and has_images: return "visual_search"
         if "reasoning" in decision: return "reasoning_search"
     except: pass
     
-    return "text_search" # Default
+    return "text_search"
 
 # ------------------------------------------------------------
 # QUERY ENDPOINT (ULTIMATE EDITION)
 # ------------------------------------------------------------
+# ... (il resto del file rimane uguale) ...
+
 @app.post("/query")
 async def query(q: QueryIn):
     t_start = time.time()
@@ -357,7 +359,10 @@ async def query(q: QueryIn):
          return {"answer": "Progetto vuoto.", "citations": []}
 
     # 1. Routing Agentico
+    t_router_start = time.time()
     pipeline = agentic_router(q.question, project, q.model or "qwen2.5:7b")
+    t_router_end = time.time()
+    
     print(f"[Agent] 🧠 Pipeline: {pipeline}")
 
     # 2. Retrieval
@@ -365,11 +370,9 @@ async def query(q: QueryIn):
     retrieved_context = []
     sources = set()
     
-    # Setup Ricerca
     top_k = 8 if pipeline == "reasoning_search" else 5
     
     if pipeline == "visual_search":
-        # Filtra solo immagini per la ricerca
         img_indices = [i for i, c in enumerate(chunks) if c["meta"]["type"] == "image"]
         if img_indices:
             img_embeds = embeddings[img_indices]
@@ -382,45 +385,37 @@ async def query(q: QueryIn):
                 retrieved_context.append(f"--- FOTO: {c['meta']['source']} ---\n{c['text']}")
                 sources.add(c['meta']['source'])
     else:
-        # Ricerca standard (testo/pdf)
         q_emb = embedder.encode([q.question], convert_to_numpy=True)
         scores = np.dot(embeddings, q_emb.T).flatten()
         top_indices = np.argsort(scores)[::-1][:top_k]
-        
         for idx in top_indices:
-            if scores[idx] < 0.22: continue # Soglia tollerante
+            if scores[idx] < 0.22: continue
             c = chunks[idx]
             retrieved_context.append(f"--- Doc: {c['meta']['source']} ---\n{c['text']}")
             sources.add(c['meta']['source'])
-            
+
     t_retrieval_end = time.time()
     context_str = "\n\n".join(retrieved_context)
 
     # 3. Costruzione Storico
     chat_history_str = ""
     if q.history:
-        for msg in q.history[-4:]: # Ultimi 4 scambi
+        for msg in q.history[-4:]:
             role = "UTENTE" if msg.get("role") == "user" else "ASSISTENTE"
             content = msg.get("content", "").replace("\n", " ")
             chat_history_str += f"{role}: {content}\n"
 
-    # 4. Generazione Risposta (System Prompt "Thesis-Grade")
+    # 4. Generazione Risposta
     system_prompt = f"""
 Sei un assistente intelligente.
 ⚠️ REGOLA SUPREMA: RISPONDI SEMPRE E SOLO IN ITALIANO. ⚠️
 
 MODALITÀ: {pipeline.upper()}
 
-⚠️ DIRETTIVE CRITICHE PER IL MODELLO:
-1. Rispondi ESCLUSIVAMENTE in ITALIANO. Non usare MAI caratteri cinesi, testo in inglese o altre lingue.
-2. NON includere premesse tecniche o meta-commenti sulla lingua (es. "La lingua è impostata su..."). Fornisci direttamente la risposta finale.
-3. Se devi citare termini tecnici inglesi, fallo tra parentesi, ma la frase deve essere in italiano.
-4. Dopo aver elaborato la risposta controlla che non ci siano caratteri cinesi o non italiani. Se li trovi, correggili in italiano.
-
-ISTRUZIONI OPERATIVE:
-- Usa il CONTESTO fornito per i fatti.
-- Usa lo STORICO per capire i pronomi e i riferimenti (es. "chi è lui?").
-- Se l'informazione manca, dillo chiaramente in italiano.
+ISTRUZIONI:
+1. Basati sul CONTESTO fornito.
+2. Considera lo STORICO per capire i riferimenti.
+3. Se non trovi la risposta, dillo onestamente.
 
 📘 CONTESTO RECUPERATO:
 {context_str}
@@ -435,7 +430,13 @@ ISTRUZIONI OPERATIVE:
 """
     
     t_gen_start = time.time()
-    answer = call_llm(system_prompt, q.model or "qwen2.5:7b")
+    
+    # CHIAMATA LLM CON ESTRAZIONE TOKEN
+    llm_result = call_llm(system_prompt, q.model or "qwen2.5:7b")
+    answer = llm_result["text"]
+    input_tokens = llm_result["input_tokens"]
+    output_tokens = llm_result["output_tokens"]
+    
     t_gen_end = time.time()
 
     t_total_end = time.time()
@@ -448,10 +449,14 @@ ISTRUZIONI OPERATIVE:
         "debug_info": {"retrieved": len(retrieved_context)},
         "benchmark": {
             "total_latency_sec": round(t_total_end - t_start, 4),
+            "routing_latency_sec": round(t_router_end - t_router_start, 4),
             "retrieval_latency_sec": round(t_retrieval_end - t_retrieval_start, 4),
             "generation_latency_sec": round(t_gen_end - t_gen_start, 4),
             "ram_usage_mb": metrics["ram_used_mb"],
-            "cpu_percent": metrics["cpu_percent"]
+            "cpu_percent": metrics["cpu_percent"],
+            # 👇 NUOVI DATI TOKEN
+            "input_tokens": input_tokens,
+            "output_tokens": output_tokens
         }
     }
 

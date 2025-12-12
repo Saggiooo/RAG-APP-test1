@@ -12,6 +12,7 @@ import FileViewer from './components/RightPane/FileViewer.jsx'
 import NewProjectModal from './components/Modals/NewProjectModal.jsx'
 import SaveChatModal from './components/Modals/SaveChatModal.jsx'
 import IndexingProgressBar from './components/IndexingProgressBar'
+import ToastNotification from './components/ToastNotification'
 
 export default function App() {
   // Prendi openGlobalMetrics invece di openMetrics generico
@@ -29,6 +30,7 @@ export default function App() {
   return (
     <div className="h-screen p-4">
       <IndexingProgressBar />
+      <ToastNotification />
       
       <div className="grid grid-cols-[0.42fr_0.58fr] gap-4 h-full">
         

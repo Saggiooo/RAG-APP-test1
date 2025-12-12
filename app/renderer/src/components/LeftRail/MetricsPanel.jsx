@@ -4,40 +4,41 @@ import { useAppStore } from '../../store/useAppStore'
 export default function MetricsPanel() {
   const { closeMetrics, ragProvider, metricsMode, selectedMetrics, messages } = useAppStore()
 
-  // Calcolo Logica Dati (Memoizzato per performance)
+  // Calcolo Logica Dati
   const displayData = useMemo(() => {
-    // 1. MODALITÀ SINGOLA: Usa i dati del messaggio cliccato
-    if (metricsMode === 'single') {
-      return selectedMetrics
-    }
+    if (metricsMode === 'single') return selectedMetrics
 
-    // 2. MODALITÀ GLOBALE: Calcola la media di tutti i messaggi ASSISTANT con metriche
     if (metricsMode === 'global') {
       const validMsgs = messages.filter(m => m.role === 'assistant' && m.metrics)
       const count = validMsgs.length
-
       if (count === 0) return null
 
-      // Somma tutto
       const totals = validMsgs.reduce((acc, curr) => {
         const m = curr.metrics
         return {
           total_latency_sec: acc.total_latency_sec + (m.total_latency_sec || 0),
+          routing_latency_sec: acc.routing_latency_sec + (m.routing_latency_sec || 0),
           retrieval_latency_sec: acc.retrieval_latency_sec + (m.retrieval_latency_sec || 0),
           generation_latency_sec: acc.generation_latency_sec + (m.generation_latency_sec || 0),
           ram_usage_mb: acc.ram_usage_mb + (m.ram_usage_mb || 0),
-          cpu_percent: acc.cpu_percent + (m.cpu_percent || 0)
+          cpu_percent: acc.cpu_percent + (m.cpu_percent || 0),
+          // 👇 Accumulo Token
+          input_tokens: acc.input_tokens + (m.input_tokens || 0),
+          output_tokens: acc.output_tokens + (m.output_tokens || 0)
         }
-      }, { total_latency_sec: 0, retrieval_latency_sec: 0, generation_latency_sec: 0, ram_usage_mb: 0, cpu_percent: 0 })
+      }, { total_latency_sec: 0, routing_latency_sec: 0, retrieval_latency_sec: 0, generation_latency_sec: 0, ram_usage_mb: 0, cpu_percent: 0, input_tokens: 0, output_tokens: 0 })
 
-      // Calcola medie
       return {
         total_latency_sec: totals.total_latency_sec / count,
+        routing_latency_sec: totals.routing_latency_sec / count,
         retrieval_latency_sec: totals.retrieval_latency_sec / count,
         generation_latency_sec: totals.generation_latency_sec / count,
         ram_usage_mb: totals.ram_usage_mb / count,
         cpu_percent: totals.cpu_percent / count,
-        query_count: count // Campo extra per dire su quanti messaggi è basata la media
+        // 👇 Media Token
+        input_tokens: Math.round(totals.input_tokens / count),
+        output_tokens: Math.round(totals.output_tokens / count),
+        query_count: count
       }
     }
     return null
@@ -53,22 +54,25 @@ export default function MetricsPanel() {
         <div className="text-center text-muted mt-10">
           <div className="text-4xl mb-2">📉</div>
           <p>Nessun dato disponibile.</p>
-          <p className="text-xs mt-2">Inizia una conversazione o clicca su una risposta specifica.</p>
         </div>
       </div>
     )
   }
 
-  // Estrazione dati per rendering
   const { 
     total_latency_sec, 
+    routing_latency_sec = 0,
     retrieval_latency_sec, 
     generation_latency_sec,
     ram_usage_mb,
     cpu_percent,
-    query_count // Esiste solo in global mode
+    input_tokens = 0,
+    output_tokens = 0,
+    query_count 
   } = displayData
 
+  // Calcolo percentuali
+  const routePct = (routing_latency_sec / total_latency_sec) * 100
   const retrievalPct = (retrieval_latency_sec / total_latency_sec) * 100
   const genPct = (generation_latency_sec / total_latency_sec) * 100
 
@@ -84,12 +88,7 @@ export default function MetricsPanel() {
             {ragProvider || 'RAG'} • {metricsMode === 'global' ? `${query_count} messaggi` : 'Singolo Evento'}
           </div>
         </div>
-        <button 
-          onClick={closeMetrics} 
-          className="text-gray-400 hover:text-white transition-colors p-2 rounded-full hover:bg-white/10"
-        >
-          ✕
-        </button>
+        <button onClick={closeMetrics} className="text-gray-400 hover:text-white transition-colors p-2 rounded-full hover:bg-white/10">✕</button>
       </div>
 
       {/* Body */}
@@ -105,14 +104,45 @@ export default function MetricsPanel() {
           </div>
         </div>
 
-        {/* Breakdown */}
+        {/* 🔢 TOKENS ECONOMY (NUOVA SEZIONE) */}
+        <div>
+          <h3 className="text-sm font-semibold mb-3 text-gray-300">Token Economy {metricsMode === 'global' && '(Media)'}</h3>
+          <div className="grid grid-cols-2 gap-3">
+            <div className="bg-gray-800/50 p-3 rounded-lg border border-gray-600">
+              <div className="text-xs text-gray-400 mb-1">📥 Input (Context)</div>
+              <div className="text-xl font-mono font-bold text-white">
+                {input_tokens} <span className="text-xs font-normal text-muted">tok</span>
+              </div>
+            </div>
+            <div className="bg-gray-800/50 p-3 rounded-lg border border-gray-600">
+              <div className="text-xs text-gray-400 mb-1">📤 Output (Gen)</div>
+              <div className="text-xl font-mono font-bold text-blue-300">
+                {output_tokens} <span className="text-xs font-normal text-muted">tok</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div className="border-t border-gray-700 my-2"></div>
+
+        {/* Breakdown Tempi */}
         <div>
           <h3 className="text-sm font-semibold mb-3 text-gray-300">Pipeline Breakdown</h3>
           
           <div className="mb-4">
             <div className="flex justify-between text-xs mb-1">
+              <span className="flex items-center gap-1">🧠 Reasoning</span>
+              <span className="font-mono text-orange-400">{routing_latency_sec.toFixed(2)}s</span>
+            </div>
+            <div className="h-2 w-full bg-gray-700 rounded-full overflow-hidden">
+              <div className="h-full bg-orange-500 transition-all duration-500" style={{ width: `${Math.max(routePct, 5)}%` }}></div>
+            </div>
+          </div>
+
+          <div className="mb-4">
+            <div className="flex justify-between text-xs mb-1">
               <span>🔎 Retrieval</span>
-              <span className="font-mono">{retrieval_latency_sec.toFixed(3)}s</span>
+              <span className="font-mono text-blue-400">{retrieval_latency_sec.toFixed(3)}s</span>
             </div>
             <div className="h-2 w-full bg-gray-700 rounded-full overflow-hidden">
               <div className="h-full bg-blue-500 transition-all duration-500" style={{ width: `${Math.max(retrievalPct, 5)}%` }}></div>
@@ -121,8 +151,8 @@ export default function MetricsPanel() {
 
           <div>
             <div className="flex justify-between text-xs mb-1">
-              <span>🤖 LLM Generation</span>
-              <span className="font-mono">{generation_latency_sec.toFixed(3)}s</span>
+              <span>🤖 Generation</span>
+              <span className="font-mono text-purple-400">{generation_latency_sec.toFixed(2)}s</span>
             </div>
             <div className="h-2 w-full bg-gray-700 rounded-full overflow-hidden">
               <div className="h-full bg-purple-500 transition-all duration-500" style={{ width: `${Math.max(genPct, 5)}%` }}></div>
@@ -133,28 +163,17 @@ export default function MetricsPanel() {
         <div className="border-t border-gray-700 my-2"></div>
 
         {/* Hardware Stats */}
-        <h3 className="text-sm font-semibold mb-3 text-gray-300">Risorse Server (Snapshot)</h3>
+        <h3 className="text-sm font-semibold mb-3 text-gray-300">Risorse Server</h3>
         <div className="grid grid-cols-2 gap-3">
           <div className="bg-soft p-3 rounded-lg border border-gray-700">
             <div className="text-xs text-muted mb-1">🧠 RAM</div>
-            <div className="text-lg font-mono font-bold text-yellow-400">
-              {ram_usage_mb.toFixed(0)} MB
-            </div>
+            <div className="text-lg font-mono font-bold text-yellow-400">{ram_usage_mb.toFixed(0)} MB</div>
           </div>
           <div className="bg-soft p-3 rounded-lg border border-gray-700">
             <div className="text-xs text-muted mb-1">⚡ CPU</div>
-            <div className="text-lg font-mono font-bold text-red-400">
-              {cpu_percent.toFixed(1)}%
-            </div>
+            <div className="text-lg font-mono font-bold text-red-400">{cpu_percent.toFixed(1)}%</div>
           </div>
         </div>
-
-        {/* Info Box */}
-        {metricsMode === 'global' && (
-          <div className="bg-blue-900/20 p-3 rounded-lg border border-blue-800/50 mt-4 text-xs text-blue-300">
-            <strong>Info:</strong> Stai visualizzando la media matematica di tutte le query in questa chat. Clicca sulle singole risposte per i dettagli puntuali.
-          </div>
-        )}
       </div>
     </div>
   )

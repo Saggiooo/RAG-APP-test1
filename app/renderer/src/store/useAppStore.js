@@ -28,6 +28,11 @@ export const useAppStore = create((set, get) => ({
   
   closeMetrics: () => set({ showMetrics: false }),
   // -------------------------------------------
+  // Toast Notification
+  toastData: null, // { type: 'success', title: '...', metrics: {...} }
+  setToast: (data) => set({ toastData: data }),
+  closeToast: () => set({ toastData: null }),
+  // ------------------------------------
 
   setModel: async (newModel) => {
     const { messages, saveCurrentChat, model } = get()
@@ -130,7 +135,8 @@ export const useAppStore = create((set, get) => ({
       openedFile: null,
       messages: [],
       currentChatId: null,
-      showMetrics: false
+      showMetrics: false,
+      toastData: null
     })
     
     if (project) {
@@ -140,9 +146,24 @@ export const useAppStore = create((set, get) => ({
       if (provider) {
         set({ isIndexing: true, indexingProvider: provider }) 
         try {
-          await api.ragEnsureIndex(provider, project.id)
+          // Chiamata backend
+          const res = await api.ragEnsureIndex(provider, project.id)
+          
+          // 🔥 LOGICA TOAST QUI 🔥
+          // Se 'reindexed' è true, significa che l'agent_rag ha lavorato
+          // E se c'è 'status.benchmark', abbiamo i dati da mostrare
+          if (res.reindexed && res.status?.benchmark) {
+            set({ toastData: {
+              type: 'success',
+              title: `Index Aggiornato (${res.status.processed} file)`,
+              metrics: res.status.benchmark
+            }})
+          }
+
         } catch (e) {
-          console.warn("Errore indicizzazione automatica:", e)
+          console.warn("Errore indicizzazione:", e)
+          // Opzionale: Toast di errore
+          set({ toastData: { type: 'error', title: 'Errore Indicizzazione', metrics: null } })
         } finally {
           set({ isIndexing: false, indexingProvider: null })
         }
