@@ -10,11 +10,19 @@ export const useAppStore = create((set, get) => ({
   model: 'qwen2.5 7b',
   ragProvider: null,
 
-  // --- DA AGGIUNGERE: Stato Indicizzazione ---
+  // Stato Indicizzazione
   isIndexing: false,
   indexingProvider: null,
   setIsIndexing: (status, provider = null) => set({ isIndexing: status, indexingProvider: provider }),
-  // -------------------------------------------
+
+  // --- NUOVO: Stato Metriche ---
+  showMetrics: false,          // Pannello aperto/chiuso
+  lastBenchmark: null,         // Dati ultima risposta (latenza, ram, cpu)
+  
+  openMetrics: () => set({ showMetrics: true }),
+  closeMetrics: () => set({ showMetrics: false }),
+  setLastBenchmark: (data) => set({ lastBenchmark: data }),
+  // ---------------------------
 
   setModel: async (newModel) => {
     const { messages, saveCurrentChat, model } = get()
@@ -22,30 +30,25 @@ export const useAppStore = create((set, get) => ({
       const confirmSave = confirm("Vuoi salvare la chat corrente prima di cambiare modello?")
       if (confirmSave) await saveCurrentChat(`Chat (${model})`)
     }
-    set({ model: newModel, messages: [], currentChatId: null })
+    set({ model: newModel, messages: [], currentChatId: null, lastBenchmark: null })
   },
 
   setRagProvider: async (newProvider) => {
     const { messages, saveCurrentChat, ragProvider, selectedProject } = get()
-    
-    // 1. Logica salvataggio chat (già presente)
     if (messages.length > 0 && newProvider !== ragProvider) {
       const confirmSave = confirm("Vuoi salvare la chat corrente prima di cambiare RAG?")
       if (confirmSave) await saveCurrentChat(`Chat (${ragProvider})`)
     }
+    set({ ragProvider: newProvider, messages: [], currentChatId: null, lastBenchmark: null })
 
-    // 2. Aggiorna lo stato
-    set({ ragProvider: newProvider, messages: [], currentChatId: null })
-
-    // 3. --- NUOVA PARTE: Avvia indicizzazione se c'è un progetto attivo ---
     if (selectedProject && newProvider) {
-      set({ isIndexing: true, indexingProvider: newProvider }) // <--- ATTIVA BARRA
+      set({ isIndexing: true, indexingProvider: newProvider }) 
       try {
         await api.ragEnsureIndex(newProvider, selectedProject.id)
       } catch (e) {
-        console.warn("Errore indicizzazione al cambio provider:", e)
+        console.warn("Errore indicizzazione:", e)
       } finally {
-        set({ isIndexing: false, indexingProvider: null }) // <--- DISATTIVA BARRA
+        set({ isIndexing: false, indexingProvider: null })
       }
     }
   },
@@ -77,7 +80,8 @@ export const useAppStore = create((set, get) => ({
       openedFile: null,
       messages: data.messages || [],
       model: data.model || get().model,
-      ragProvider: data.rag_provider || get().ragProvider
+      ragProvider: data.rag_provider || get().ragProvider,
+      lastBenchmark: null // Reset metriche nuova chat
     })
   },
 
@@ -86,11 +90,9 @@ export const useAppStore = create((set, get) => ({
     if (!selectedProject) return
 
     if (!currentChatId) {
-      // crea nuova chat
       const res = await api.createChat(selectedProject.id, title, model, ragProvider, messages)
       set({ currentChatId: res.id })
     } else {
-      // aggiorna esistente
       await api.updateChat(currentChatId, {
         messages,
         model,
@@ -102,10 +104,10 @@ export const useAppStore = create((set, get) => ({
   },
 
   startNewChat() {
-    set({ messages: [], currentChatId: null, view: 'chat', openedFile: null })
+    set({ messages: [], currentChatId: null, view: 'chat', openedFile: null, lastBenchmark: null })
   },
 
-  // modal nuovo progetto
+  // Modali
   newProjectOpen: false,
   openNewProject: () => set({ newProjectOpen: true }),
   closeNewProject: () => set({ newProjectOpen: false }),
@@ -122,7 +124,8 @@ export const useAppStore = create((set, get) => ({
       view: 'chat',
       openedFile: null,
       messages: [],
-      currentChatId: null
+      currentChatId: null,
+      lastBenchmark: null
     })
     
     if (project) {
@@ -130,14 +133,12 @@ export const useAppStore = create((set, get) => ({
       const provider = get().ragProvider
       
       if (provider) {
-        // --- ATTIVA LA BARRA ---
         set({ isIndexing: true, indexingProvider: provider }) 
         try {
           await api.ragEnsureIndex(provider, project.id)
         } catch (e) {
           console.warn("Errore indicizzazione automatica:", e)
         } finally {
-          // --- DISATTIVA LA BARRA ---
           set({ isIndexing: false, indexingProvider: null })
         }
       }

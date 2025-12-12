@@ -3,7 +3,8 @@ import { useAppStore } from '../../store/useAppStore.js'
 import { api } from '../../lib/api.js'
 
 export default function ChatView() {
-  const { selectedProject, model, messages, pushMessage, ragProvider } = useAppStore()
+  // 1. Estraiamo anche setLastBenchmark dallo store
+  const { selectedProject, model, messages, pushMessage, ragProvider, setLastBenchmark } = useAppStore()
   const [input, setInput] = useState('')
   const [loading, setLoading] = useState(false)
 
@@ -19,15 +20,21 @@ export default function ChatView() {
     try {
       let res
       if (ragProvider && selectedProject) {
-        // 🔹 MODIFICA QUI: Passiamo 'messages' (lo storico) come ultimo parametro
+        // 🔹 Query verso provider RAG con modello scelto e storico
         res = await api.ragQuery(
           ragProvider, 
           selectedProject.id, 
           msg, 
           4, 
           model, 
-          messages // 👈 ECCOLO: invia lo storico al backend
+          messages 
         )
+
+        // 📊 2. CATTURA METRICHE: Se il backend manda benchmark, salvalo nello store
+        if (res.benchmark) {
+          setLastBenchmark(res.benchmark)
+        }
+
       } else {
         // 🔹 Fallback mock (non RAG)
         res = await api.sendChat({ project_id: selectedProject?.id, model, prompt: msg })
