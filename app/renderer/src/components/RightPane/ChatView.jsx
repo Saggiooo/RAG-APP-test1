@@ -10,6 +10,8 @@ export default function ChatView() {
   const send = async () => {
     if (!input.trim()) return
     const msg = input.trim()
+    
+    // Aggiungi subito il messaggio dell'utente alla UI
     pushMessage({ role: 'user', content: msg })
     setInput('')
     setLoading(true)
@@ -17,13 +19,19 @@ export default function ChatView() {
     try {
       let res
       if (ragProvider && selectedProject) {
-        // 🔹 Query verso provider RAG con modello scelto
-        res = await api.ragQuery(ragProvider, selectedProject.id, msg, 4, model)
+        // 🔹 MODIFICA QUI: Passiamo 'messages' (lo storico) come ultimo parametro
+        res = await api.ragQuery(
+          ragProvider, 
+          selectedProject.id, 
+          msg, 
+          4, 
+          model, 
+          messages // 👈 ECCOLO: invia lo storico al backend
+        )
       } else {
-        // 🔹 Fallback mock
+        // 🔹 Fallback mock (non RAG)
         res = await api.sendChat({ project_id: selectedProject?.id, model, prompt: msg })
       }
-
 
       pushMessage({
         role: 'assistant',
@@ -31,6 +39,7 @@ export default function ChatView() {
         citations: res.citations || []
       })
     } catch (err) {
+      console.error(err)
       pushMessage({
         role: 'assistant',
         content: `[Errore] ${err.message}`,
@@ -61,29 +70,29 @@ export default function ChatView() {
       </div>
 
       {/* input */}
-<div className="mt-4 flex flex-col items-center gap-2">
-  <div className="flex items-center gap-2 w-full">
-    <input
-      value={input}
-      onChange={(e) => setInput(e.target.value)}
-      placeholder={ragProvider ? "Fai una domanda sul progetto (RAG attivo)" : "Fai una domanda (mock)"}
-      className="flex-1 px-4 py-3 rounded-full bg-soft outline-none"
-      onKeyDown={(e) => e.key === 'Enter' && send()}
-    />
-    <button className="btn" onClick={send} disabled={loading}>
-      {loading ? '...' : 'Invia'}
-    </button>
-  </div>
+      <div className="mt-4 flex flex-col items-center gap-2">
+        <div className="flex items-center gap-2 w-full">
+          <input
+            value={input}
+            onChange={(e) => setInput(e.target.value)}
+            placeholder={ragProvider ? "Fai una domanda sul progetto (RAG attivo)" : "Fai una domanda (mock)"}
+            className="flex-1 px-4 py-3 rounded-full bg-soft outline-none"
+            onKeyDown={(e) => e.key === 'Enter' && send()}
+          />
+          <button className="btn" onClick={send} disabled={loading}>
+            {loading ? '...' : 'Invia'}
+          </button>
+        </div>
 
-  {/* 👇 Messaggio “sta pensando…” */}
-  {loading && (
-    <div className="text-sm text-muted italic mt-1 text-center animate-pulse">
-      {model?.includes('cloud')
-        ? '💭 Il modello cloud sta pensando...'
-        : '🤔 Sto elaborando...'}
-    </div>
-  )}
-</div>
+        {/* 👇 Messaggio “sta pensando…” */}
+        {loading && (
+          <div className="text-sm text-muted italic mt-1 text-center animate-pulse">
+            {model?.includes('cloud')
+              ? '💭 Il modello cloud sta pensando...'
+              : '🤔 Sto elaborando...'}
+          </div>
+        )}
+      </div>
     </div>
   )
 }

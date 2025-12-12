@@ -1,0 +1,41 @@
+{
+  "id": "267277211c9a4dc88273ba9ae0d533dd",
+  "project_id": 2,
+  "title": "Prima chat con storia",
+  "model": "qwen2.5:7b",
+  "provider": "agent_rag",
+  "created_at": "2025-12-12T15:19:38",
+  "updated_at": "2025-12-12T15:19:38",
+  "messages": [
+    {
+      "role": "user",
+      "content": "chi è il presidente della repubblica?",
+      "citations": null
+    },
+    {
+      "role": "assistant",
+      "content": "Il Presidente della Repubblica Italiana è Sergio Mattarella. Ha preso possesso del suo ufficio nel 2015.",
+      "citations": []
+    },
+    {
+      "role": "user",
+      "content": "in che anno ha preso possesso?",
+      "citations": null
+    },
+    {
+      "role": "assistant",
+      "content": "L'ufficio di Presidente della Repubblica Italiana è stato preso possesso da Sergio Mattarella nel 2015.",
+      "citations": []
+    },
+    {
+      "role": "user",
+      "content": "e lui che ruolo ricopre?",
+      "citations": null
+    },
+    {
+      "role": "assistant",
+      "content": "Ricopre il ruolo di Presidente della Repubblica Italiana. È la testa dello Stato e ha compiti formali come la nomina del Premier e l'esercizio delle funzioni costituzionali, oltre a essere simbolo della nazione.",
+      "citations": []
+    }
+  ]
+}

@@ -1,77 +1,75 @@
 {
   "project_id": 1,
-  "total_chunks": 17,
-  "files_analysis": [
+  "files": [
     {
-      "filename": "immagini-sfondo-1.jpg",
-      "type": "image",
-      "blip_caption": "a purple flower with a yellow center",
-      "full_combined_text": "Image Filename: immagini-sfondo-1.jpg\nVisual Description: a purple flower with a yellow center\nText in Image (OCR): "
+      "file": "immagini-sfondo-1.jpg",
+      "caption": "a purple flower with a yellow center",
+      "preview": "Image Filename: immagini-sfondo-1.jpg\nVisual Description: a purple flower with a yellow center\nText "
     },
     {
-      "filename": "pdf-esempio-politica.pdf",
-      "type": "pdf",
-      "chunk_preview": "CPIA\n\nNapoli\n\nProvincia 1\n\nTREGUA NAZIONALE\n\nCORRIERE DELLA SERA\n\n<!-- image -->\n\n<!-- image -->\n\n##..."
+      "file": "pdf-esempio-politica.pdf",
+      "caption": "N/A",
+      "preview": "CPIA\n\nNapoli\n\nProvincia 1\n\nTREGUA NAZIONALE\n\nCORRIERE DELLA SERA\n\n<!-- image -->\n\n<!-- image -->\n\n##"
     },
     {
-      "filename": "pdf-esempio-politica.pdf",
-      "type": "pdf",
-      "chunk_preview": "Via San Pietro, 56 - 80020 Casavatore (NA) - Telefono: 08119201682\n\nNAMM0CR008@istruzione.it - NAMM0..."
+      "file": "pdf-esempio-politica.pdf",
+      "caption": "N/A",
+      "preview": "Via San Pietro, 56 - 80020 Casavatore (NA) - Telefono: 08119201682\n\nNAMM0CR008@istruzione.it - NAMM0"
     },
     {
-      "filename": "pdf-esempio-politica.pdf",
-      "type": "pdf",
-      "chunk_preview": "## Il sistema politico in Italia\n\n<!-- image -->\n\nL'Italia è  una repubblica  parlamentare dal 2  gi..."
+      "file": "pdf-esempio-politica.pdf",
+      "caption": "N/A",
+      "preview": "## Il sistema politico in Italia\n\n<!-- image -->\n\nL'Italia \u00e8  una repubblica  parlamentare dal 2  gi"
     },
     {
-      "filename": "pdf-esempio-politica.pdf",
-      "type": "pdf",
-      "chunk_preview": "| Parlamento                                                                                        ..."
+      "file": "pdf-esempio-politica.pdf",
+      "caption": "N/A",
+      "preview": "| Parlamento                                                                                        "
     },
     {
-      "filename": "pdf-esempio-politica.pdf",
-      "type": "pdf",
-      "chunk_preview": "|---------------------------------------------------------------------------------------------------..."
+      "file": "pdf-esempio-politica.pdf",
+      "caption": "N/A",
+      "preview": "|---------------------------------------------------------------------------------------------------"
     },
     {
-      "filename": "pdf-esempio-politica.pdf",
-      "type": "pdf",
-      "chunk_preview": "| Potere legislativo                                                                                ..."
+      "file": "pdf-esempio-politica.pdf",
+      "caption": "N/A",
+      "preview": "| Potere legislativo                                                                                "
     },
     {
-      "filename": "pdf-esempio-politica.pdf",
-      "type": "pdf",
-      "chunk_preview": "| Formato da: Camera dei Deputati (Montecitorio) Senato (Palazzo Madama)                            ..."
+      "file": "pdf-esempio-politica.pdf",
+      "caption": "N/A",
+      "preview": "| Formato da: Camera dei Deputati (Montecitorio) Senato (Palazzo Madama)                            "
     },
     {
-      "filename": "pdf-esempio-politica.pdf",
-      "type": "pdf",
-      "chunk_preview": "|                                                                                                   ..."
+      "file": "pdf-esempio-politica.pdf",
+      "caption": "N/A",
+      "preview": "|                                                                                                   "
     },
     {
-      "filename": "pdf-esempio-politica.pdf",
-      "type": "pdf",
-      "chunk_preview": "| I deputati e i senatori vengono eletti ogni 5 anni nelle elezioni politiche dai cittadini italiani..."
+      "file": "pdf-esempio-politica.pdf",
+      "caption": "N/A",
+      "preview": "| I deputati e i senatori vengono eletti ogni 5 anni nelle elezioni politiche dai cittadini italiani"
     },
     {
-      "filename": "pdf-esempio-politica.pdf",
-      "type": "pdf",
-      "chunk_preview": "<!-- image -->\n\n## Il presidente della Repubblica\n\nIl Presidente della Repubblica (Capo dello Stato)..."
+      "file": "pdf-esempio-politica.pdf",
+      "caption": "N/A",
+      "preview": "<!-- image -->\n\n## Il presidente della Repubblica\n\nIl Presidente della Repubblica (Capo dello Stato)"
     },
     {
-      "filename": "pdf-esempio-politica.pdf",
-      "type": "pdf",
-      "chunk_preview": "Elettori\n\nParlam ento\n\nPresidente della\n\nRepubblica\n\nPresidente del\n\nConsiglio\n\n<!-- image -->\n\nIl g..."
+      "file": "pdf-esempio-politica.pdf",
+      "caption": "N/A",
+      "preview": "Elettori\n\nParlam ento\n\nPresidente della\n\nRepubblica\n\nPresidente del\n\nConsiglio\n\n<!-- image -->\n\nIl g"
     },
     {
-      "filename": "pdf-esempio-politica.pdf",
-      "type": "pdf",
-      "chunk_preview": "1. Rinvio  alle  camere :  rinvio  del  governo  alle  camere  per  la  verifica  della  sussistenza..."
+      "file": "pdf-esempio-politica.pdf",
+      "caption": "N/A",
+      "preview": "1. Rinvio  alle  camere :  rinvio  del  governo  alle  camere  per  la  verifica  della  sussistenza"
     },
     {
-      "filename": "pdf-esempio-politica.pdf",
-      "type": "pdf",
-      "chunk_preview": "Hanno come fine la conquista e la gestione del potere politico mediante il processo di competizione ..."
+      "file": "pdf-esempio-politica.pdf",
+      "caption": "N/A",
+      "preview": "Hanno come fine la conquista e la gestione del potere politico mediante il processo di competizione "
     }
   ]
 }
