@@ -1,5 +1,3 @@
-const { use } = require('react');
-
 /** @type {import('tailwindcss').Config} */
 module.exports = {
   content: [
@@ -8,29 +6,38 @@ module.exports = {
   ],
   theme: {
     extend: {
+      // Mappatura delle variabili CSS ai nomi delle classi Tailwind
       colors: {
-        // Formato compatibile con opacità (bg-opacity-*)
-        bg: 'var(--color-bg)',
-        panel: 'var(--color-panel)',
-        soft: 'var(--color-soft)',
-        chat: 'var(--color-chat)',
-        text: 'var(--color-text)',
-        muted: 'var(--color-muted)',
+        // Layout Base
+        bg: 'var(--color-bg)',           // usa: bg-bg
+        panel: 'var(--color-panel)',     // usa: bg-panel
+        soft: 'var(--color-soft)',       // usa: bg-soft
+        ultrasoft: 'var(--color-ultrasoft)', // <--- MANCAVA QUESTO (usa: bg-ultrasoft)
+        
+        // Testo
+        text: 'var(--color-text)',       // usa: text-text
+        muted: 'var(--color-muted)',     // usa: text-muted
+        
+        // Chat
+        chat: 'var(--color-chat)',       // usa: bg-chat
+        userchat: 'var(--color-userchat)', // usa: bg-userchat
+        chatusedmodel: 'var(--color-chat-used-model)',
+
+        // Chips e Badge (Colori fissi)
         chipBlue: 'var(--color-chip-blue)',
         chipAmber: 'var(--color-chip-amber)',
         chipPurple: 'var(--color-chip-purple)',
-        userchat: 'var(--color-userchat)',
-        chatusedmodel: 'var(--color-chat-used-model)',
       },
-      borderRadius: { '2xl': '1.25rem' },
-      // --- AGGIUNGI QUESTO ---
+      borderRadius: { 
+        '2xl': '1.25rem' 
+      },
+      // Animazioni (Le hai già fatte bene, le lasciamo così)
       keyframes: {
         'progress-indeterminate': {
           '0%': { transform: 'translateX(-100%) scaleX(0.2)' },
           '50%': { transform: 'translateX(0%) scaleX(0.5)' },
           '100%': { transform: 'translateX(100%) scaleX(0.2)' },
         },
-        // ... dentro theme.extend.keyframes ...
         'slideUp': {
           '0%': { transform: 'translateY(100%)', opacity: '0' },
           '100%': { transform: 'translateY(0)', opacity: '1' },

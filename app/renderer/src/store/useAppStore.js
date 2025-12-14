@@ -10,6 +10,19 @@ export const useAppStore = create((set, get) => ({
   model: 'qwen2.5 7b',
   ragProvider: null,
 
+  // --- STATO TEMA ---
+  // Legge da localStorage o usa il default
+  theme: localStorage.getItem('app-theme') || 'theme-blue-ocean',
+  setTheme: (newTheme) => {
+    localStorage.setItem('app-theme', newTheme)
+    set({ theme: newTheme })
+  },
+
+  // --- STATO PANNELLO SETTINGS ---
+  showSettings: false,
+  openSettings: () => set({ showSettings: true, showMetrics: false }), // Chiude metriche se apre settings
+  closeSettings: () => set({ showSettings: false }),
+
   // Stato Indicizzazione
   isIndexing: false,
   indexingProvider: null,

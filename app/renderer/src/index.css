@@ -7,90 +7,162 @@ body { @apply bg-bg text-text; }
 
 /* glassy panels */
 @layer components {
-  .panel { @apply bg-panel bg-opacity-95 rounded-2xl shadow-lg border border-white/5; }
+  /* Ho cambiato border-white/5 con border-white/10 per renderlo più visibile come prima */
+  .panel { @apply bg-panel rounded-2xl shadow-lg border border-white/10; }
+  
+  /* Input standard */
+  .input { @apply w-full px-4 py-3 rounded-xl bg-soft border border-white/10 focus:border-blue-500 outline-none transition-colors text-text placeholder-muted; }
+  
   .btn { @apply px-3 py-1.5 rounded-full bg-soft text-sm hover:bg-white/10 transition; }
   .btn-2 { @apply px-3 py-1.5 rounded-full text-sm hover:bg-white/5 transition; }
-  .badge { @apply inline-flex items-center gap-2 px-3 py-1 rounded-full text-sm bg-soft bg-opacity-60 hover:bg-soft; }
-  .iconbtn { @apply w-10 h-10 rounded-full bg-soft flex items-center justify-center hover:bg-white/10; }
+  .badge { @apply inline-flex items-center gap-2 px-3 py-1 rounded-full text-sm bg-soft hover:bg-white/10 border border-white/5; }
+  .iconbtn { @apply w-10 h-10 rounded-full bg-soft flex items-center justify-center hover:bg-white/10 transition-colors text-muted hover:text-text; }
+  
+  /* Scrollbar custom */
+  .custom-scrollbar::-webkit-scrollbar { width: 6px; }
+  .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+  .custom-scrollbar::-webkit-scrollbar-thumb { background-color: var(--color-scrollbar-thumb); border-radius: 10px; }
+  .custom-scrollbar::-webkit-scrollbar-thumb:hover { background-color: var(--color-scrollbar-thumb-hover); }
 }
 
-/* Scrollbar dark style */
-::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
+/* --- TEMA BLUE OCEAN (Quello che stavi usando + tocco blu notte) --- */
+/* Applicalo al body o al div principale aggiungendo className="theme-blue-ocean" */
+.theme-blue-ocean {
+  /* ... altre variabili esistenti (bg, panel, soft, text...) ... */
+  --color-bg: #0b1121;       
+  --color-panel: #151e32;    
+  --color-soft: #1e2a45;     
+  --color-ultrasoft: #2a3b5e;
+  
+  --color-text: #e2e8f0;     
+  --color-muted: #94a3b8;    
+  
+  --color-chat: #0b1121;     
+  --color-userchat: #3b82f6; 
+  
+  --color-scrollbar-track: #0b1121;
+  --color-scrollbar-thumb: #1e2a45;
+  --color-scrollbar-thumb-hover: #3b82f6;
+
+  /* --- AGGIUNGI QUESTI COLORI PER LE CHIPS --- */
+  --color-chip-blue: #3b82f6;   /* Blue 500 */
+  --color-chip-amber: #f59e0b;  /* Amber 500 */
+  --color-chip-purple: #a855f7; /* Purple 500 */
+  --color-chat-used-model: rgba(245, 158, 11, 0.3); /* Amber trasparente */
 }
 
-::-webkit-scrollbar-track {
-  background: var(--color-scrollbar-track); /* colore sfondo, scuro */
+.theme-midnight {
+  /* Sfondo Nero Assoluto o quasi */
+  --color-bg: #000000;       
+  --color-panel: #111111;    /* Grigio molto scuro per stacco minimo */
+  --color-soft: #222222;     /* Input e bottoni */
+  --color-ultrasoft: #333333;/* Hover */
+  
+  --color-text: #ffffff;     /* Bianco puro per massimo contrasto */
+  --color-muted: #888888;    
+  
+  --color-chat: #000000;     
+  --color-userchat: #262626; /* Bubble utente grigio scuro elegante (stile Apple) */
+  
+  --color-scrollbar-track: #000000;
+  --color-scrollbar-thumb: #333333;
+  --color-scrollbar-thumb-hover: #555555;
+
+  /* Chips ad alto contrasto */
+  --color-chip-blue: #3b82f6;   
+  --color-chip-amber: #f59e0b;  
+  --color-chip-purple: #a855f7; 
+  --color-chat-used-model: rgba(255, 255, 255, 0.1); /* Bianco trasparente */
 }
 
-::-webkit-scrollbar-thumb {
-  background-color: var(--color-scrollbar-thumb); /* colore barra */
-  border-radius: 4px;
+.theme-forest {
+  /* Sfondo verde pino scurissimo */
+  --color-bg: #011410;       
+  --color-panel: #06211b;    
+  --color-soft: #0d382e;     
+  --color-ultrasoft: #134e40;
+  
+  --color-text: #e2e8f0;     
+  --color-muted: #6e9c91;    
+  
+  --color-chat: #011410;     
+  --color-userchat: #059669; /* Verde Smeraldo */
+  
+  --color-scrollbar-track: #011410;
+  --color-scrollbar-thumb: #0d382e;
+  --color-scrollbar-thumb-hover: #10b981;
+
+  /* Chips intonate alla natura */
+  --color-chip-blue: #0ea5e9;   /* Sky */
+  --color-chip-amber: #d97706;  /* Autumn */
+  --color-chip-purple: #8b5cf6; 
+  --color-chat-used-model: rgba(16, 185, 129, 0.2);
 }
 
-::-webkit-scrollbar-thumb:hover {
-  background-color: var(--color-scrollbar-thumb-hover); /* colore al passaggio */
+.theme-cyber {
+  /* Viola notte profondo */
+  --color-bg: #0f0a1e;       
+  --color-panel: #1a103c;    
+  --color-soft: #2e1d5e;     
+  --color-ultrasoft: #432a85;
+  
+  --color-text: #f3f4f6;     
+  --color-muted: #a78bfa;    /* Testo secondario lilla */
+  
+  --color-chat: #0f0a1e;     
+  --color-userchat: #d946ef; /* Fuchsia Neon */
+  
+  --color-scrollbar-track: #0f0a1e;
+  --color-scrollbar-thumb: #2e1d5e;
+  --color-scrollbar-thumb-hover: #d946ef;
+
+  /* Chips Neon */
+  --color-chip-blue: #06b6d4;   /* Cyan */
+  --color-chip-amber: #facc15;  /* Yellow Neon */
+  --color-chip-purple: #c026d3; /* Magenta */
+  --color-chat-used-model: rgba(217, 70, 239, 0.2);
 }
 
-/* Tema dark (default) */
+.theme-coffee {
+  /* Marrone scurissimo / Espresso */
+  --color-bg: #1c1917;       
+  --color-panel: #292524;    /* Stone 800 */
+  --color-soft: #44403c;     /* Stone 700 */
+  --color-ultrasoft: #57534e;
+  
+  --color-text: #f5f5f4;     /* Stone 100 */
+  --color-muted: #a8a29e;    /* Stone 400 */
+  
+  --color-chat: #1c1917;     
+  --color-userchat: #ea580c; /* Arancione bruciato / Ruggine */
+  
+  --color-scrollbar-track: #1c1917;
+  --color-scrollbar-thumb: #44403c;
+  --color-scrollbar-thumb-hover: #ea580c;
+
+  /* Chips Calde */
+  --color-chip-blue: #3b82f6;   
+  --color-chip-amber: #d97706;  
+  --color-chip-purple: #be185d; 
+  --color-chat-used-model: rgba(234, 88, 12, 0.2);
+}
+
+/* Tema dark (Vecchio default, teniamolo per backup) */
 :root {
-  --color-bg: #0f1115;
-  --color-panel: #151821;
-  --color-soft: #1d212e;
-  --color-ultrasoft: #353f55;
-  --color-text: #e8e8e8;
-  --color-muted: #9aa0a6;
-  --color-chat: #151821;
-  --color-chip-blue: #1e88e5;
-  --color-chip-amber: #f39c12;
-  --color-chip-purple: #8e44ad;
-  --color-userchat: #1e88e5ac;
-  --color-chat-used-model: #ff9f054d;
-  --color-scrollbar-track: #0b0c1ce9;
-  --color-scrollbar-thumb: #222632af;
-  --color-scrollbar-thumb-hover: #313551;
+  --color-bg: #111827;       /* Gray 900 */
+  --color-panel: #1f2937;    /* Gray 800 */
+  --color-soft: #374151;     /* Gray 700 */
+  --color-ultrasoft: #4b5563;
+  --color-text: #f3f4f6;
+  --color-muted: #9ca3af;
+  --color-chat: #111827;
+  --color-userchat: #2563eb;
+  --color-scrollbar-track: #111827;
+  --color-scrollbar-thumb: #374151;
+  --color-scrollbar-thumb-hover: #4b5563;
 }
 
-
-/* Tema scuro 2 */
-.theme-dark2 {
-  --color-bg: #1c1c1c;
-  --color-panel: #141414;
-  --color-soft: #262626;
-  --color-text: #e3e3e3;
-  --color-muted: #666666;
-  --color-chat: #1c1c1c;
-  --color-chip-blue: #1e88e5;
-  --color-chip-amber: #f39c12;
-  --color-chip-purple: #8e44ad;
-  --color-userchat: #2a74b59e;
-  --color-chat-used-model: #ff9f054d;
-  --color-scrollbar-track: #0d0d0d;
-  --color-scrollbar-thumb: #1e1e1e;
-  --color-scrollbar-thumb-hover: #3a3a3a;
-}
-
-
-/* Tema light NON IN USO*/
-.theme-light {
-  --color-bg: #f5f6fa;
-  --color-panel: #ffffff;
-  --color-soft: #e9eaed;
-  --color-text: #1a1a1a;
-  --color-muted: #666666;
-  --color-chat: #1c1c1c;
-  --color-chip-blue: #2980b9;
-  --color-chip-amber: #f1c40f;
-  --color-chip-purple: #9b59b6;
-  --color-userchat: #2a74b59e;
-  --color-chat-used-model: #ff9f054d;
-}
-
-
-
-/* Transizione morbida quando cambi tema */
-body, .panel, .badge, .btn {
+/* Transizioni */
+body, .panel, .badge, .btn, input, .bg-bg, .bg-panel {
   transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
 }
-

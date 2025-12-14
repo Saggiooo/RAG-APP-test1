@@ -6,6 +6,7 @@ from dotenv import load_dotenv
 import os, time, shutil, json, traceback, requests
 import numpy as np
 import psutil # <--- Monitoraggio Risorse
+from duckduckgo_search import DDGS # <--- Nuova libreria per ricerche web
 
 # --- LIBRERIE RAG & PARSING ---
 from langchain_text_splitters import RecursiveCharacterTextSplitter
@@ -167,6 +168,30 @@ def process_image_hybrid(file_path: Path):
     except Exception as e: pass
     
     return f"Image Filename: {file_path.name}\nVisual Description: {caption}\nText in Image (OCR): {ocr_text}", caption
+
+
+# ------------------------------------------------------------
+# HELPER WEB SEARCH
+# ------------------------------------------------------------
+def search_web(query: str, max_results=4):
+    """Cerca su internet usando DuckDuckGo (No API Key required)"""
+    print(f"   [Web] 🌍 Ricerca online: '{query}'...")
+    try:
+        # Usa DDGS per cercare testo
+        # Nota: DDGS().text(...) è il metodo corretto per le versioni recenti
+        results = DDGS().text(query, max_results=max_results)
+        
+        if not results:
+            return ""
+        
+        formatted = []
+        for r in results:
+            formatted.append(f"--- 🌍 WEB: {r['title']} ---\n{r['body']}\nURL: {r['href']}")
+        
+        return "\n\n".join(formatted)
+    except Exception as e:
+        print(f"   [Web] ⚠️ Errore ricerca: {e}")
+        return ""
 
 # ------------------------------------------------------------
 # INDEXING ENDPOINT (INCREMENTALE + BENCHMARK)
@@ -335,8 +360,9 @@ def agentic_router(question: str, has_images: bool, has_pdf: bool, model: str):
     
     DECIDI:
     1. PIPELINE:
+       - "web_search": SE la domanda riguarda eventi recenti, meteo, ultime notizie, prezzi attuali, età attuali, o argomenti generali che probabilmente NON sono nei documenti locali.
        - "visual_search": SE l'utente chiede esplicitamente di descrivere/guardare un'immagine E ci sono immagini.
-       - "text_search": Per domande puntuali/semplici (es. "Chi è X?").
+       - "text_search": Per domande puntuali/semplici (es. "Chi è X?", a meno che non richieda anche altre informazioni per cui è richiesta una web_search).
        - "reasoning_search": Per domande vaghe, riassunti ampi o analisi complesse.
 
     2. TOP_K (Quanto leggere?):
@@ -356,15 +382,18 @@ def agentic_router(question: str, has_images: bool, has_pdf: bool, model: str):
         decision_text = res["text"].strip()
         
         parts = decision_text.split("|")
+        raw_pipeline = parts[0].strip().lower() # Usiamo una var temporanea
         
-        # 1. Parsing Pipeline
-        pipeline = parts[0].strip().lower()
-        
-        # Validazione coerenza (non puoi fare visual search se non ci sono immagini)
-        if "visual" in pipeline and not has_images: pipeline = "text_search"
-        if "visual" in pipeline and has_images: pipeline = "visual_search"
-        elif "reasoning" in pipeline: pipeline = "reasoning_search"
-        else: pipeline = "text_search"
+        # --- LOGICA DI ASSEGNAZIONE CORRETTA ---
+        if "web" in raw_pipeline:
+            pipeline = "web_search"
+        elif "visual" in raw_pipeline and has_images:
+            pipeline = "visual_search"
+        elif "reasoning" in raw_pipeline:
+            pipeline = "reasoning_search"
+        else:
+            # Fallback su text_search per tutto il resto (o se visual ma senza immagini)
+            pipeline = "text_search"
 
         # 2. Parsing Top-K
         if len(parts) > 1:
@@ -380,10 +409,138 @@ def agentic_router(question: str, has_images: bool, has_pdf: bool, model: str):
         return default_pipeline, default_k
 
 # ------------------------------------------------------------
-# QUERY ENDPOINT (ULTIMATE EDITION)
+# QUERY ENDPOINT (versione A)
 # ------------------------------------------------------------
-# ... (il resto del file rimane uguale) ...
 
+# @app.post("/query")
+# async def query(q: QueryIn):
+#     t_start = time.time()
+    
+#     project = memory_cache.get(q.project_id)
+#     if not project: raise HTTPException(400, "Progetto non caricato. Esegui /index.")
+
+#     chunks = project["chunks"]
+#     embeddings = project["embeddings"]
+#     if not chunks or embeddings is None or len(embeddings) == 0:
+#          return {"answer": "Progetto vuoto.", "citations": []}
+    
+#     # --- 1. PREPARAZIONE METADATI (Velocissimo) ---
+#     # Controlliamo solo SE esistono immagini o pdf, senza leggere il testo
+#     has_images = any(c["meta"]["type"] == "image" for c in chunks)
+#     has_pdf = any(c["meta"]["type"] == "pdf" for c in chunks)
+
+#     # 1. Routing Agentico
+#     t_router_start = time.time()
+#     pipeline, dynamic_k = agentic_router(q.question, has_images, has_pdf, q.model or "qwen2.5:7b")
+#     t_router_end = time.time()
+    
+#     print(f"[Agent] 🧠 Decisione: {pipeline} con Top-K={dynamic_k}")
+
+#     # 2. Retrieval
+#     t_retrieval_start = time.time()
+#     retrieved_context = []
+#     sources = set()
+    
+#     top_k = dynamic_k
+    
+#     if pipeline == "visual_search":
+#         # Per le immagini, usiamo un K leggermente ridotto se il modello ha esagerato,
+#         # perché le descrizioni immagini sono lunghe.
+#         visual_k = min(dynamic_k, 5) 
+        
+#         img_indices = [i for i, c in enumerate(chunks) if c["meta"]["type"] == "image"]
+#         if img_indices:
+#             img_embeds = embeddings[img_indices]
+#             q_emb = embedder.encode([q.question], convert_to_numpy=True)
+#             local_scores = np.dot(img_embeds, q_emb.T).flatten()
+#             top_local = np.argsort(local_scores)[::-1][:visual_k]
+#             for li in top_local:
+#                 real_idx = img_indices[li]
+#                 c = chunks[real_idx]
+#                 retrieved_context.append(f"--- FOTO: {c['meta']['source']} ---\n{c['text']}")
+#                 sources.add(c['meta']['source'])
+#     else:
+#         q_emb = embedder.encode([q.question], convert_to_numpy=True)
+#         scores = np.dot(embeddings, q_emb.T).flatten()
+#         top_indices = np.argsort(scores)[::-1][:top_k]
+#         for idx in top_indices:
+#             if scores[idx] < 0.22: continue
+#             c = chunks[idx]
+#             retrieved_context.append(f"--- Doc: {c['meta']['source']} ---\n{c['text']}")
+#             sources.add(c['meta']['source'])
+
+#     t_retrieval_end = time.time()
+#     context_str = "\n\n".join(retrieved_context)
+
+#     # 3. Costruzione Storico
+#     chat_history_str = ""
+#     if q.history:
+#         for msg in q.history[-4:]:
+#             role = "UTENTE" if msg.get("role") == "user" else "ASSISTENTE"
+#             content = msg.get("content", "").replace("\n", " ")
+#             chat_history_str += f"{role}: {content}\n"
+
+#     # 4. Generazione Risposta
+#     system_prompt = f"""
+# Sei un assistente intelligente.
+# ⚠️ REGOLA SUPREMA: RISPONDI SEMPRE E SOLO IN ITALIANO. ⚠️
+
+# MODALITÀ: {pipeline.upper()}
+
+# ISTRUZIONI:
+# 1. Basati sul CONTESTO fornito.
+# 2. Considera lo STORICO per capire i riferimenti.
+# 3. Se non trovi la risposta, dillo onestamente.
+# 4. Assicurati di non usare caratteri cinesi.
+# 5. Usa markdown per formattare la risposta.
+# 6. CONTROLLA ALLA FINE DOPO AVER RISPOSTO DI NON USARE CARATTERI CINESI O ALTRI CARATTERI STRANI!! (Importante)
+
+# 📘 CONTESTO RECUPERATO:
+# {context_str}
+
+# 💬 STORICO:
+# {chat_history_str}
+
+# ❓ DOMANDA:
+# {q.question}
+
+# ✍️ RISPOSTA (ITALIANO):
+# """
+    
+#     t_gen_start = time.time()
+    
+#     # CHIAMATA LLM CON ESTRAZIONE TOKEN
+#     llm_result = call_llm(system_prompt, q.model or "qwen2.5:7b")
+#     answer = llm_result["text"]
+#     input_tokens = llm_result["input_tokens"]
+#     output_tokens = llm_result["output_tokens"]
+    
+#     t_gen_end = time.time()
+
+#     t_total_end = time.time()
+#     metrics = get_system_metrics()
+
+#     return {
+#         "answer": answer,
+#         "pipeline": pipeline,
+#         "sources": list(sources),
+#         "debug_info": {"retrieved": len(retrieved_context)},
+#         "benchmark": {
+#             "total_latency_sec": round(t_total_end - t_start, 4),
+#             "routing_latency_sec": round(t_router_end - t_router_start, 4),
+#             "retrieval_latency_sec": round(t_retrieval_end - t_retrieval_start, 4),
+#             "generation_latency_sec": round(t_gen_end - t_gen_start, 4),
+#             "ram_usage_mb": metrics["ram_used_mb"],
+#             "cpu_percent": metrics["cpu_percent"],
+#             # 👇 NUOVI DATI TOKEN
+#             "input_tokens": input_tokens,
+#             "output_tokens": output_tokens
+#         }
+#     }
+
+# ------------------------------------------------------------
+# QUERY ENDPOINT (versione B)
+# ------------------------------------------------------------
 @app.post("/query")
 async def query(q: QueryIn):
     t_start = time.time()
@@ -393,11 +550,8 @@ async def query(q: QueryIn):
 
     chunks = project["chunks"]
     embeddings = project["embeddings"]
-    if not chunks or embeddings is None or len(embeddings) == 0:
-         return {"answer": "Progetto vuoto.", "citations": []}
     
-    # --- 1. PREPARAZIONE METADATI (Velocissimo) ---
-    # Controlliamo solo SE esistono immagini o pdf, senza leggere il testo
+    # Pre-check rapido
     has_images = any(c["meta"]["type"] == "image" for c in chunks)
     has_pdf = any(c["meta"]["type"] == "pdf" for c in chunks)
 
@@ -408,18 +562,33 @@ async def query(q: QueryIn):
     
     print(f"[Agent] 🧠 Decisione: {pipeline} con Top-K={dynamic_k}")
 
-    # 2. Retrieval
+    # 2. Retrieval (Web + Locale)
     t_retrieval_start = time.time()
     retrieved_context = []
     sources = set()
     
-    top_k = dynamic_k
-    
-    if pipeline == "visual_search":
-        # Per le immagini, usiamo un K leggermente ridotto se il modello ha esagerato,
-        # perché le descrizioni immagini sono lunghe.
-        visual_k = min(dynamic_k, 5) 
+    # --- LOGICA WEB SEARCH ---
+    if pipeline == "web_search":
+        # A. Cerca su Internet
+        web_content = search_web(q.question, max_results=4)
+        if web_content:
+            retrieved_context.append(f"=== 🌍 RISULTATI WEB ===\n{web_content}\n======================\n")
+            sources.add("DuckDuckGo Web")
         
+        # B. Cerca COMUNQUE nei documenti locali (Hybrid Context)
+        # Utile se la domanda è "Confronta il mio PDF con le news online"
+        q_emb = embedder.encode([q.question], convert_to_numpy=True)
+        scores = np.dot(embeddings, q_emb.T).flatten()
+        top_indices = np.argsort(scores)[::-1][:4] # Prendiamo 4 chunk locali di supporto
+        for idx in top_indices:
+            if scores[idx] < 0.25: continue # Filtro rumore
+            c = chunks[idx]
+            retrieved_context.append(f"--- Doc Locale: {c['meta']['source']} ---\n{c['text']}")
+            sources.add(c['meta']['source'])
+            
+    # --- LOGICA VISUAL SEARCH ---
+    elif pipeline == "visual_search":
+        visual_k = min(dynamic_k, 5) 
         img_indices = [i for i, c in enumerate(chunks) if c["meta"]["type"] == "image"]
         if img_indices:
             img_embeds = embeddings[img_indices]
@@ -431,10 +600,12 @@ async def query(q: QueryIn):
                 c = chunks[real_idx]
                 retrieved_context.append(f"--- FOTO: {c['meta']['source']} ---\n{c['text']}")
                 sources.add(c['meta']['source'])
+
+    # --- LOGICA STANDARD (TEXT/REASONING) ---
     else:
         q_emb = embedder.encode([q.question], convert_to_numpy=True)
         scores = np.dot(embeddings, q_emb.T).flatten()
-        top_indices = np.argsort(scores)[::-1][:top_k]
+        top_indices = np.argsort(scores)[::-1][:dynamic_k]
         for idx in top_indices:
             if scores[idx] < 0.22: continue
             c = chunks[idx]
@@ -442,7 +613,11 @@ async def query(q: QueryIn):
             sources.add(c['meta']['source'])
 
     t_retrieval_end = time.time()
-    context_str = "\n\n".join(retrieved_context)
+    
+    if not retrieved_context:
+        context_str = "Nessun dato rilevante trovato nei documenti o sul web."
+    else:
+        context_str = "\n\n".join(retrieved_context)
 
     # 3. Costruzione Storico
     chat_history_str = ""
@@ -454,22 +629,22 @@ async def query(q: QueryIn):
 
     # 4. Generazione Risposta
     system_prompt = f"""
-Sei un assistente intelligente.
-⚠️ REGOLA SUPREMA: RISPONDI SEMPRE E SOLO IN ITALIANO. ⚠️
+Sei un assistente intelligente ibrido (Web + Documenti).
+⚠️ RISPONDI SEMPRE IN ITALIANO.
+⚠️ NON USARE CARATTERI CINESI.
 
-MODALITÀ: {pipeline.upper()}
+MODALITÀ ATTIVA: {pipeline.upper()}
 
 ISTRUZIONI:
-1. Basati sul CONTESTO fornito.
-2. Considera lo STORICO per capire i riferimenti.
-3. Se non trovi la risposta, dillo onestamente.
-4. Assicurati di non usare caratteri cinesi.
-5. Usa markdown per formattare la risposta.
+1. Usa le informazioni WEB per fatti recenti o generali.
+2. Usa i DOCUMENTI LOCALI per dettagli specifici interni.
+3. Se le fonti Web e Locali sono in conflitto, evidenzia la differenza.
+4. Cita le fonti (es. "Secondo il web...", "Secondo il documento...").
 
-📘 CONTESTO RECUPERATO:
+📘 CONTESTO IBRIDO:
 {context_str}
 
-💬 STORICO:
+💬 STORICO CHAT:
 {chat_history_str}
 
 ❓ DOMANDA:
@@ -479,23 +654,17 @@ ISTRUZIONI:
 """
     
     t_gen_start = time.time()
-    
-    # CHIAMATA LLM CON ESTRAZIONE TOKEN
     llm_result = call_llm(system_prompt, q.model or "qwen2.5:7b")
-    answer = llm_result["text"]
-    input_tokens = llm_result["input_tokens"]
-    output_tokens = llm_result["output_tokens"]
     
     t_gen_end = time.time()
-
     t_total_end = time.time()
     metrics = get_system_metrics()
 
     return {
-        "answer": answer,
+        "answer": llm_result["text"],
         "pipeline": pipeline,
         "sources": list(sources),
-        "debug_info": {"retrieved": len(retrieved_context)},
+        "debug_info": {"retrieved_chunks": len(retrieved_context)},
         "benchmark": {
             "total_latency_sec": round(t_total_end - t_start, 4),
             "routing_latency_sec": round(t_router_end - t_router_start, 4),
@@ -503,11 +672,11 @@ ISTRUZIONI:
             "generation_latency_sec": round(t_gen_end - t_gen_start, 4),
             "ram_usage_mb": metrics["ram_used_mb"],
             "cpu_percent": metrics["cpu_percent"],
-            # 👇 NUOVI DATI TOKEN
-            "input_tokens": input_tokens,
-            "output_tokens": output_tokens
+            "input_tokens": llm_result.get("input_tokens", 0),
+            "output_tokens": llm_result.get("output_tokens", 0)
         }
     }
+
 
 # ------------------------------------------------------------
 # STATUS
