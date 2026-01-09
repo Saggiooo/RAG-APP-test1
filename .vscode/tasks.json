@@ -50,10 +50,17 @@
       "isBackground": true,
       "problemMatcher": []
     },
-     {
+    {
       "label": "Avvia hybrid_rag",
       "type": "shell",
       "command": "cd rag_providers/hybrid_rag && source .venv/bin/activate && uvicorn main:app --port 8910",
+      "isBackground": true,
+      "problemMatcher": []
+    },
+    {
+      "label": "Avvia naive_rag",
+      "type": "shell",
+      "command": "cd rag_providers/naive_rag && source .venv/bin/activate && uvicorn main:app --port 8907",
       "isBackground": true,
       "problemMatcher": []
     },
@@ -65,7 +72,8 @@
         "Avvia rag_anything",
         "Avvia docling_rag",
         "Avvia allinone_rag",
-        "Avvia agent_rag"
+        "Avvia agent_rag",
+        "Avvia naive_rag"
       ],
       "dependsOrder": "parallel"
     }

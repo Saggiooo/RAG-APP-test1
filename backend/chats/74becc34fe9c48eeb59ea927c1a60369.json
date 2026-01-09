@@ -1,0 +1,37 @@
+{
+  "id": "74becc34fe9c48eeb59ea927c1a60369",
+  "project_id": 1,
+  "title": "Chat (agent_rag)",
+  "model": "gpt-oss:20b-cloud",
+  "provider": "agent_rag",
+  "created_at": "2026-01-07T16:42:42",
+  "updated_at": "2026-01-07T16:42:42",
+  "messages": [
+    {
+      "role": "user",
+      "content": "che canzone porta sayf a sanremo secondo i documenti?",
+      "citations": null,
+      "metrics": null
+    },
+    {
+      "role": "assistant",
+      "content": "Secondo il documento **sanremo‑canzoni.txt**, Sayf porta al Festival di Sanremo il brano intitolato **“Tu mi piaci tanto”**.",
+      "citations": [
+        "esempio copia.txt",
+        "sanremo-canzoni.txt",
+        "sanremo-info.txt",
+        "pdf-esempio-politica.pdf"
+      ],
+      "metrics": {
+        "total_latency_sec": 60.0538,
+        "routing_latency_sec": 26.5024,
+        "retrieval_latency_sec": 0.112,
+        "generation_latency_sec": 33.4392,
+        "ram_usage_mb": 843.03,
+        "cpu_percent": 10.8,
+        "input_tokens": 1706,
+        "output_tokens": 177
+      }
+    }
+  ]
+}

@@ -1,0 +1,86 @@
+{
+  "id": "4a157414e57e40b78441e39277dd5b53",
+  "project_id": 3,
+  "title": "Chat esempio",
+  "model": "deepseek-v3.1:671b-cloud",
+  "provider": "agent_rag",
+  "created_at": "2025-12-15T15:48:28",
+  "updated_at": "2025-12-15T15:48:28",
+  "messages": [
+    {
+      "role": "user",
+      "content": "chi sono i big a Sanremo 2026 secondo i dati nella cartella?",
+      "citations": null,
+      "metrics": null
+    },
+    {
+      "role": "assistant",
+      "content": "Certamente! Ecco l'elenco dei 30 artisti \"Big\" (sezione Campioni) che parteciperanno al Festival di Sanremo 2026, secondo quanto riportato nel documento locale \"i big del festival di Sanremo 2026.jpg\".\n\nLa lista completa è la seguente:\n\n1.  Tommaso Paradiso\n2.  J-Ax\n3.  Sal Da Vinci\n4.  Chiello\n5.  Enrico Nigiotti\n6.  Samurai Jay\n7.  Serena Brancale\n8.  Maria Antonietta & Colombre\n9.  Malika Ayane\n10. Fulminacci\n11. Francesco Renga\n12. Luche\n13. Ditonellapiaga\n14. Mara Sattei\n15. Raf\n16. Fedez & Masini\n17. LDA & Aka 7even\n18. Bambole Di Pezza\n19. Leo Gassmann\n20. Dargen D'Amico\n21. Ermal Meta\n22. Sayf\n23. Levante\n24. Nayt\n25. Arisa\n26. Eddie Brock\n27. Elettra Lamborghini\n28. Tredici Pietro\n29. Patty Pravo\n30. Michele Bravi\n\nQuesta informazione è confermata anche dal file \"sanremo-info.txt\", che specifica che la sezione Campioni è composta da 30 artisti di chiara fama.\n\n*Fonte: Secondo il documento \"i big del festival di Sanremo 2026.jpg\" e \"sanremo-info.txt\".*",
+      "citations": [
+        "DuckDuckGo Web",
+        "i big del festival di Sanremo 2026.jpg",
+        "sanremo-canzoni.txt",
+        "Regolamento Sanremo.pdf",
+        "sanremo-info.txt"
+      ],
+      "metrics": {
+        "total_latency_sec": 18.8777,
+        "routing_latency_sec": 7.7563,
+        "retrieval_latency_sec": 1.0704,
+        "generation_latency_sec": 10.0509,
+        "ram_usage_mb": 630.48,
+        "cpu_percent": 9.4,
+        "input_tokens": 1632,
+        "output_tokens": 346
+      }
+    },
+    {
+      "role": "user",
+      "content": "spiegami quante serate ci sono al festival di sanremo",
+      "citations": null,
+      "metrics": null
+    },
+    {
+      "role": "assistant",
+      "content": "Secondo i documenti locali relativi al Festival di Sanremo 2026, l'evento si articola in **cinque serate**.\n\nIl documento \"Regolamento Sanremo.pdf\" specifica che il Festival sarà composto da cinque serate (chiamate \"Serate\"), comprensive di eventuali anteprime. Queste verranno trasmesse in diretta su Rai Uno dal Teatro Ariston di Sanremo nei giorni **24, 25, 26, 27 e 28 febbraio 2026**.\n\nQuesta informazione è confermata anche dal file \"sanremo-info.txt\", che indica le stesse date.\n\nRiassumendo:\n*   **Numero di serate:** 5\n*   **Date:** 24, 25, 26, 27, 28 febbraio 2026.\n*   **Sede:** Teatro Ariston di Sanremo.\n\n*Fonte: Secondo i documenti \"Regolamento Sanremo.pdf\" e \"sanremo-info.txt\".*",
+      "citations": [
+        "Regolamento Sanremo.pdf",
+        "sanremo-info.txt"
+      ],
+      "metrics": {
+        "total_latency_sec": 13.0251,
+        "routing_latency_sec": 6.5884,
+        "retrieval_latency_sec": 0.4154,
+        "generation_latency_sec": 6.0207,
+        "ram_usage_mb": 599.08,
+        "cpu_percent": 10.4,
+        "input_tokens": 1170,
+        "output_tokens": 221
+      }
+    },
+    {
+      "role": "user",
+      "content": "che canzone porterà Dargen D'amico?",
+      "citations": null,
+      "metrics": null
+    },
+    {
+      "role": "assistant",
+      "content": "Analizzando i documenti a disposizione, posso darti informazioni dettagliate sulla canzone che Dargen D'Amico porterà a Sanremo 2026.\n\n**Secondo il documento \"sanremo-canzoni.txt\":**\n\nDargen D'Amico parteciperà con il brano intitolato **\"AI AI\"**.\n\nIl documento fornisce anche un'anticipazione sul tema della canzone: il testo \"ammicca all'intelligenza artificiale per stimolare una 'musica biologica'\". Questo suggerisce che il brano avrà un contenuto fortemente contemporaneo, riflettendo sulla relazione tra tecnologia (IA) e creatività umana (\"musica biologica\").\n\n**Secondo il documento \"Regolamento Sanremo.pdf\":**\n\nIl brano \"AI AI\" di Dargen D'Amico, in quanto canzone nella categoria \"Campioni\", deve rispettare precisi requisiti:\n*   **Novità:** Deve essere una \"canzone nuova\", ovvero non deve essere stata fruita dal pubblico (nemmeno gratuitamente online o eseguita dal vivo) prima della sua esecuzione alla Prima Serata del Festival.\n*   **Lingua:** Il testo deve essere in italiano (sono ammesse solo brevi locuzioni in altre lingue che non snaturino il carattere italiano del brano).\n*   **Durata:** La sua esecuzione non dovrà superare i **3 minuti e 30 secondi**.\n\nIn sintesi, Dargen D'Amico canterà **\"AI AI\"**, un brano inedito che esplora il tema dell'intelligenza artificiale, in conformità con tutte le regole del Regolamento del Festival.\n\n*Fonte: Secondo i documenti \"sanremo-canzoni.txt\" e \"Regolamento Sanremo.pdf\".*",
+      "citations": [
+        "Regolamento Sanremo.pdf",
+        "sanremo-canzoni.txt"
+      ],
+      "metrics": {
+        "total_latency_sec": 28.327,
+        "routing_latency_sec": 9.235,
+        "retrieval_latency_sec": 0.3947,
+        "generation_latency_sec": 18.6972,
+        "ram_usage_mb": 508.73,
+        "cpu_percent": 11.2,
+        "input_tokens": 6745,
+        "output_tokens": 408
+      }
+    }
+  ]
+}

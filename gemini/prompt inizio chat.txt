@@ -1,0 +1,1536 @@
+Allora ti faccio il punto della situazione così poi continuiamo. Stavamo scrivendo i capitoli della tesi:
+
+# Bozza Capitoli Tesi
+
+## Capitolo 1: Introduzione e Scenario
+
+### Il problema: i limiti degli LLM
+Gli LLM, pur essendo modelli estremamente potenti, presentano limiti strutturali legati all’assenza di conoscenza aggiornata e verificabile e alla tendenza a generare allucinazioni.
+
+### L'obiettivo
+Creare un sistema che non sia solo un motore di ricerca semantico, ma un **Agente** capace di:
+- decidere **come cercare** (testo vs immagini),
+- decidere **come rispondere**,
+- funzionare **interamente in locale**, garantendo **Privacy** e **Cost-Efficiency**.
+
+---
+
+## Capitolo 2: Stato dell’Arte (Background Teorico)
+
+### RAG (Retrieval-Augmented Generation)
+- Spiegazione teorica:
+  - Chunking
+  - Embedding
+  - Vector Search
+
+### Multimodalità
+- Come le macchine “vedono” i documenti.
+- Differenza tra:
+  - OCR puro (Tesseract)
+  - Document Understanding (Docling, LayoutLM)
+
+### Vision Language Models
+- Image Captioning con modelli come BLIP.
+
+### Agentic AI
+- Evoluzione da:
+  - **Chain**: sequenza fissa di operazioni
+  - **Router**: decisione dinamica basata su LLM
+
+---
+
+### 2.1 L’evoluzione dei Large Language Models (LLM)
+
+- Dai Transformer ai Generative Pre-trained Transformers (GPT)
+  - Citazione del paper *“Attention is All You Need”* (2017) come base teorica.
+- Problema delle allucinazioni:
+  - Gli LLM possono inventare fatti se non hanno accesso a dati esterni.
+  - Questo giustifica l’uso del RAG.
+- Open Source vs Closed Source:
+  - Esplosione dei modelli locali (Llama 3, Qwen).
+  - Importanza dell’esecuzione locale per le aziende:
+    - Privacy
+    - Riduzione dei costi
+    - Controllo dei dati
+
+---
+
+### 2.2 Retrieval-Augmented Generation (RAG)
+
+- Funzionamento del RAG classico e motivazioni della sua obsolescenza.
+
+#### RAG “Naive” (Classico)
+Flusso standard:
+1. Documento
+2. Chunking
+3. Embedding
+4. Vector Search
+5. Generazione della risposta
+
+#### Limiti del RAG classico
+- **Perdita di contesto**:
+  - Chunking fisso può spezzare il significato semantico.
+- **Cecità alla struttura**:
+  - Tabelle, titoli e layout trattati come testo piatto.
+
+---
+
+### 2.3 Document Understanding & Multimodalità
+
+- **Embeddings**:
+  - Rappresentazioni vettoriali del significato.
+  - Citazione di modelli come `BAAI/bge`.
+- Motivazioni dell’uso di Docling e BLIP.
+- Il problema dei PDF:
+  - I PDF sono istruzioni di stampa, non file di testo.
+  - Estrazione semantica complessa.
+- **Layout Analysis**:
+  - Importanza della comprensione visiva della pagina.
+  - Riferimenti a Docling (IBM) e LayoutLM.
+- **Multimodal RAG**:
+  - I documenti reali contengono immagini.
+- OCR:
+  - Tesseract come approccio tradizionale.
+- Vision Language Models (VLM):
+  - Modelli che descrivono le immagini.
+  - Image Captioning con BLIP.
+
+---
+
+### 2.4 Agentic AI e Routing Semantico
+
+- **Chain vs Agent**:
+  - Chain: A → B → C sempre uguale.
+  - Agent: osserva l’input e decide cosa fare.
+- **Semantic Routing**:
+  - Classificazione preventiva della query.
+  - Scelta dinamica dello strumento:
+    - Ricerca testuale
+    - Analisi visiva
+    - Ragionamento puro
+- Benefici:
+  - Riduzione della latenza
+  - Minore costo computazionale
+
+---
+
+### 2.5 Metriche di Valutazione per RAG
+
+- **Latenza**:
+  - Time-to-First-Token (TTFT)
+  - Tempo totale di risposta
+- **Retrieval Precision**:
+  - Capacità di recuperare i documenti rilevanti
+- **Token Economy**:
+  - Gestione efficiente della Context Window
+
+---
+
+## Capitolo 3: Architettura del Sistema
+
+- Architettura a microservizi:
+  - Frontend React
+  - Middleware FastAPI
+  - RAG Provider
+- **Decoupled Storage Pattern**:
+  - Separazione tra:
+    - vettori (`embeddings.npy`)
+    - metadati (`chunks.json`)
+- Benefici:
+  - Efficienza di caricamento in RAM
+  - Modularità
+- **Persistenza Incrementale**:
+  - Analisi dell’algoritmo `manifest.json`
+- Teoria:
+  - Evitare il ricalcolo degli embedding
+  - Hashing o confronto dei timestamp
+- **Agentic Router**:
+  - Diagramma di flusso logico:
+    - Input utente
+    - Decisione LLM
+    - Selezione pipeline (Visual / Text / Reasoning)
+
+---
+
+## Capitolo 4: Implementazione Tecnica
+
+- **Ingestion Pipeline Ibrida**:
+  - PDF complessi con Docling (preservazione della struttura)
+  - Immagini con BLIP + Tesseract
+  - Fusione semantica visiva e testuale
+- **Token Optimization**:
+  - Strategie di chunking
+  - `RecursiveCharacterTextSplitter`
+  - Selezione Top-K dinamica
+- **Gestione del Contesto**:
+  - Memoria della conversazione
+  - Risoluzione delle coreferenze
+
+---
+
+## Capitolo 5: Testing e Benchmarking
+
+- **Analisi della Latenza**:
+  - Grafici a torta o barre:
+    - Routing (Reasoning)
+    - Retrieval (I/O)
+    - Generation (Compute)
+- Commento:
+  - *Il costo dell’intelligenza*
+  - Tempo speso dall’agente per decidere la strategia
+- **Consumo Risorse**:
+  - Analisi RAM e CPU
+  - Ingestion vs Query
+- **Token Economy**:
+  - Rapporto token input/output
+
+--------------------------------------
+FINE BOZZA CAPITOLI TESI
+--------------------------------------
+
+E stavamo anche costuendo una webapp per implemtare appunto queste cose. Quindi abbiamo deciso di concentrarci prevalentemente su un sistema basato su Agente
+che decide la pipeline da usare e anche il top_k. Poi avviene la fase di ricerca e la risposta. Ti lascio alcuni file di sviluppo.
+
+--------------------------------------
+main.py (backend generale di tutto)
+--------------------------------------
+
+from fastapi import FastAPI, Query, HTTPException, Body
+from fastapi.middleware.cors import CORSMiddleware
+from pydantic import BaseModel, Field
+from typing import List, Dict, Any
+from pathlib import Path
+import json
+import os
+import mimetypes
+import base64
+import time
+import uuid, datetime
+import requests
+
+app = FastAPI(title="RAG Desktop Backend", version="0.4.2")
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
+DATA_DIR = Path(__file__).parent
+DB_PATH = DATA_DIR / "projects.json"
+CHATS_DIR = DATA_DIR / "chats"
+INDEX_STATE_PATH = DATA_DIR / "index_state.json"
+
+# Assicuriamo esistenza cartelle/file
+if not DB_PATH.exists(): DB_PATH.write_text("[]", encoding="utf-8")
+if not CHATS_DIR.exists(): CHATS_DIR.mkdir(parents=True, exist_ok=True)
+if not INDEX_STATE_PATH.exists(): INDEX_STATE_PATH.write_text("{}", encoding="utf-8")
+
+# ------------------------------------------------------------
+# CONFIGURAZIONE MODELLI
+# ------------------------------------------------------------
+class Project(BaseModel):
+    id: int
+    name: str = Field(..., min_length=1)
+    folder_path: str
+
+class ProjectIn(BaseModel):
+    name: str = Field(..., min_length=1)
+    folder_path: str
+
+class ChatIn(BaseModel):
+    project_id: int
+    model: str
+    prompt: str
+
+TEXT_EXTS = {
+    ".txt", ".md", ".csv", ".json", ".py", ".js", ".ts",
+    ".tsx", ".jsx", ".log", ".ini", ".yaml", ".yml", ".html", ".css"
+}
+PREVIEWABLE_B64 = {".png", ".jpg", ".jpeg", ".pdf"}
+
+# ------------------------------------------------------------
+# GESTIONE PROGETTI
+# ------------------------------------------------------------
+def load_projects() -> List[Project]:
+    try:
+        raw = json.loads(DB_PATH.read_text(encoding="utf-8"))
+        return [Project(**p) for p in raw]
+    except Exception:
+        return []
+
+def save_projects(projects: List[Project]) -> None:
+    DB_PATH.write_text(
+        json.dumps([p.dict() for p in projects], ensure_ascii=False, indent=2),
+        encoding="utf-8"
+    )
+
+def next_id(projects: List[Project]) -> int:
+    return (max((p.id for p in projects), default=0) + 1)
+
+def normalize_folder(p: str) -> Path:
+    return Path(os.path.expandvars(os.path.expanduser(p))).resolve()
+
+@app.get("/health")
+def health():
+    return {"status": "ok"}
+
+@app.get("/projects", response_model=List[Project])
+def list_projects():
+    return load_projects()
+
+@app.post("/projects", response_model=Project)
+def create_project(p: ProjectIn):
+    projects = load_projects()
+    folder = normalize_folder(p.folder_path)
+    if not folder.exists() or not folder.is_dir():
+        raise HTTPException(status_code=400, detail="La cartella indicata non esiste o non è una directory.")
+    new_proj = Project(id=next_id(projects), name=p.name.strip(), folder_path=str(folder))
+    projects.append(new_proj)
+    save_projects(projects)
+    return new_proj
+
+# ------------------------------------------------------------
+# GESTIONE FILE E ALBERO
+# ------------------------------------------------------------
+@app.get("/projects/{pid}/files")
+def list_files(pid: int):
+    projects = load_projects()
+    proj = next((x for x in projects if x.id == pid), None)
+    if not proj:
+        raise HTTPException(status_code=404, detail="Progetto non trovato.")
+    folder = normalize_folder(proj.folder_path)
+    if not folder.exists() or not folder.is_dir():
+        return {"files": []}
+    files: List[str] = []
+    for entry in folder.iterdir():
+        try:
+            if entry.is_file() and not entry.name.startswith("."):
+                files.append(str(entry))
+        except Exception:
+            continue
+    return {"files": files}
+
+def build_tree(root: Path) -> Dict[str, Any]:
+    """Crea albero ricorsivo ignorando nascosti"""
+    node = {
+        "name": root.name,
+        "path": str(root),
+        "type": "dir" if root.is_dir() else "file",
+        "size": root.stat().st_size if root.is_file() else None,
+        "children": []
+    }
+    if root.is_dir():
+        try:
+            for entry in sorted(root.iterdir(), key=lambda p: (not p.is_dir(), p.name.lower())):
+                if entry.name.startswith(".") or entry.name == "__pycache__" or entry.name == ".agent_rag_store":
+                    continue
+                if entry.is_dir():
+                    node["children"].append(build_tree(entry))
+                else:
+                    node["children"].append({
+                        "name": entry.name,
+                        "path": str(entry.resolve()),
+                        "type": "file",
+                        "size": entry.stat().st_size,
+                        "children": None
+                    })
+        except Exception:
+            pass
+    return node
+
+@app.get("/projects/{pid}/tree")
+def get_tree(pid: int):
+    projects = load_projects()
+    proj = next((x for x in projects if x.id == pid), None)
+    if not proj:
+        raise HTTPException(status_code=404, detail="Progetto non trovato.")
+    root = normalize_folder(proj.folder_path)
+    if not root.exists() or not root.is_dir():
+        raise HTTPException(status_code=400, detail="Cartella del progetto non valida.")
+    return build_tree(root)
+
+@app.delete("/file")
+def delete_path(path: str = Query(...), recursive: bool = Query(False)):
+    p = Path(path).resolve()
+    if not p.exists():
+        raise HTTPException(status_code=404, detail="Percorso inesistente.")
+    try:
+        if p.is_file():
+            p.unlink()
+        else:
+            if recursive:
+                for sub in sorted(p.rglob("*"), reverse=True):
+                    try:
+                        if sub.is_file(): sub.unlink()
+                        else: sub.rmdir()
+                    except: pass
+                p.rmdir()
+            else:
+                p.rmdir()
+        return {"ok": True}
+    except Exception as e:
+        raise HTTPException(status_code=400, detail=f"Impossibile eliminare: {e}")
+
+@app.get("/file")
+def get_file(path: str = Query(..., description="Percorso assoluto del file da leggere")):
+    p = Path(path).resolve()
+    if not p.exists() or not p.is_file():
+        return {"content": "[File non trovato]"}
+    try:
+        if p.suffix.lower() in TEXT_EXTS and p.stat().st_size <= 2 * 1024 * 1024:
+            return {"content": p.read_text(encoding="utf-8", errors="ignore")}
+        else:
+            return {"content": "[Anteprima testuale non disponibile. Usa 'Apri con…']"}
+    except Exception:
+        return {"content": "[Errore lettura file]"}
+
+@app.get("/file/b64")
+def get_file_b64(path: str = Query(...)):
+    p = Path(path).resolve()
+    if not p.exists() or not p.is_file():
+        raise HTTPException(status_code=404, detail="File non trovato.")
+    ext = p.suffix.lower()
+    if ext not in PREVIEWABLE_B64:
+        raise HTTPException(status_code=400, detail="Preview base64 non supportata per questo tipo.")
+    mime, _ = mimetypes.guess_type(str(p))
+    if not mime:
+        if ext in {".jpg", ".jpeg"}: mime = "image/jpeg"
+        elif ext == ".png": mime = "image/png"
+        elif ext == ".pdf": mime = "application/pdf"
+        else: mime = "application/octet-stream"
+    data = base64.b64encode(p.read_bytes()).decode("ascii")
+    return {"mime": mime, "data": data}
+
+@app.post("/chat")
+def chat(body: ChatIn):
+    return {
+        "answer": "Risposta Mock",
+        "citations": []
+    }
+
+# ------------------------------------------------------------
+# RAG PROVIDERS BRIDGE
+# ------------------------------------------------------------
+RAG_PROVIDERS = {
+    "chroma_ollama": os.getenv("RAG_PROVIDER_CHROMA_OLLAMA", "http://127.0.0.1:8901"),
+    "rag_anything":  os.getenv("RAG_PROVIDER_RANYTHING", "http://127.0.0.1:8902"),
+    "lightrag":      os.getenv("RAG_PROVIDER_LIGHTRAG",      "http://127.0.0.1:8903"),
+    "docling_rag":   os.getenv("RAG_PROVIDER_DOCLING",      "http://127.0.0.1:8904"),
+    "allinone_rag":  os.getenv("RAG_PROVIDER_ALLINONE",      "http://127.0.0.1:8905"),
+    "agent_rag":     os.getenv("RAG_PROVIDER_AGENT",      "http://127.0.0.1:8906"),
+    "hybrid_rag":    os.getenv("RAG_PROVIDER_HYBRID", "http://127.0.0.1:8910"),
+}
+
+@app.get("/rag/providers")
+def rag_providers():
+    out = {}
+    for name, base in RAG_PROVIDERS.items():
+        try:
+            r = requests.get(f"{base}/status", timeout=1.5)
+            out[name] = {"url": base, "online": r.ok, "info": r.json() if r.ok else None}
+        except Exception:
+            out[name] = {"url": base, "online": False, "info": None}
+    return out
+
+class RAGIndexIn(BaseModel):
+    provider: str
+    project_id: int
+    folder_path: str
+
+@app.post("/rag/index")
+def rag_index(body: RAGIndexIn):
+    base = RAG_PROVIDERS.get(body.provider)
+    if not base:
+        raise HTTPException(status_code=400, detail="Provider sconosciuto")
+    try:
+        r = requests.post(f"{base}/index", json=body.model_dump(), timeout=600)
+        return r.json()
+    except Exception as e:
+        raise HTTPException(status_code=502, detail=f"Provider offline o errore: {e}")
+
+# ============================================================
+# MODIFICA CRITICA QUI SOTTO (Fix 422 Error)
+# ============================================================
+class RAGQuery(BaseModel):
+    provider: str
+    project_id: int
+    question: str
+    model: str | None = None
+    top_k: int | None = 4
+    max_citations: int | None = 3
+    # Prima era Dict[str, str], ora è Dict[str, Any] per accettare liste nei messaggi
+    history: List[Dict[str, Any]] = [] 
+
+@app.post("/rag/query")
+def rag_query(q: RAGQuery):
+    base = RAG_PROVIDERS.get(q.provider)
+    if not base:
+        raise HTTPException(status_code=400, detail="Provider sconosciuto")
+
+    payload = q.model_dump()
+    if not payload.get("model"):
+        payload["model"] = "qwen2.5:7b"
+
+    try:
+        # Ora payload include history correttamente tipizzata
+        r = requests.post(f"{base}/query", json=payload, timeout=120)
+        return r.json()
+    except Exception as e:
+        raise HTTPException(status_code=502, detail=f"Provider offline o errore: {e}")
+
+# ------------------------------------------------------------
+# RAG AUTOMATIC INDEXING STATE
+# ------------------------------------------------------------
+
+INDEX_STATE_PATH = DATA_DIR / "index_state.json"
+if not INDEX_STATE_PATH.exists():
+    INDEX_STATE_PATH.write_text("{}", encoding="utf-8")
+
+def load_index_state():
+    try: return json.loads(INDEX_STATE_PATH.read_text(encoding="utf-8"))
+    except Exception: return {}
+
+def save_index_state(state: dict):
+    INDEX_STATE_PATH.write_text(json.dumps(state, indent=2, ensure_ascii=False), encoding="utf-8")
+
+@app.post("/rag/ensure_index")
+def ensure_index(provider: str = Body(...), project_id: int = Body(...)):
+    projects = load_projects()
+    proj = next((x for x in projects if x.id == project_id), None)
+    if not proj: raise HTTPException(status_code=404, detail="Progetto non trovato.")
+    folder = normalize_folder(proj.folder_path)
+    if not folder.exists(): raise HTTPException(status_code=400, detail="Cartella non valida.")
+    
+    state = load_index_state()
+    prov_state = state.get(provider, {})
+    last_ts = prov_state.get(str(project_id))
+    
+    latest_change = max((p.stat().st_mtime for p in folder.rglob('*') if p.is_file() and not p.name.startswith('.')), default=0)
+    
+    # Provider Intelligenti (gestione interna persistenza)
+    SMART_PROVIDERS = ["agent_rag"]
+    force_update = (provider in SMART_PROVIDERS)
+    files_changed = (not last_ts or latest_change > float(last_ts))
+
+    if force_update or files_changed:
+        try:
+            base = RAG_PROVIDERS.get(provider)
+            if not base: raise HTTPException(status_code=400, detail="Provider sconosciuto.")
+            r = requests.post(f"{base}/index", json={
+                "provider": provider,
+                "project_id": project_id,
+                "folder_path": str(folder)
+            }, timeout=600)
+            if r.ok:
+                prov_state[str(project_id)] = str(time.time())
+                state[provider] = prov_state
+                save_index_state(state)
+            return {"reindexed": True, "status": r.json()}
+        except Exception as e:
+            raise HTTPException(status_code=502, detail=f"Errore indicizzazione: {e}")
+    else:
+        return {"reindexed": False, "status": "Up to date"}
+
+# ------------------------------------------------------------
+# CHAT PERSISTENTI
+# ------------------------------------------------------------
+CHATS_DIR = DATA_DIR / "chats"
+CHATS_DIR.mkdir(exist_ok=True)
+
+def _now_iso():
+    return datetime.datetime.now().isoformat(timespec="seconds")
+
+class ChatMessage(BaseModel):
+    role: str
+    content: str
+    citations: list | None = None
+    metrics: Dict[str, Any] | None = None
+
+class ChatCreateIn(BaseModel):
+    project_id: int
+    title: str
+    model: str | None = None
+    provider: str | None = None
+    messages: list[ChatMessage] = []
+
+class ChatUpdateIn(BaseModel):
+    title: str | None = None
+    model: str | None = None
+    provider: str | None = None
+    messages: list[ChatMessage] | None = None
+
+def _chat_path(cid: str) -> Path:
+    return CHATS_DIR / f"{cid}.json"
+
+def _read_chat(cid: str) -> dict:
+    p = _chat_path(cid)
+    if not p.exists():
+        raise HTTPException(status_code=404, detail="Chat non trovata")
+    return json.loads(p.read_text(encoding="utf-8"))
+
+def _write_chat(obj: dict):
+    p = _chat_path(obj["id"])
+    p.write_text(json.dumps(obj, ensure_ascii=False, indent=2), encoding="utf-8")
+
+@app.get("/projects/{pid}/chats")
+def list_chats(pid: int):
+    out = []
+    for f in CHATS_DIR.glob("*.json"):
+        try:
+            j = json.loads(f.read_text(encoding="utf-8"))
+            if j.get("project_id") == pid:
+                out.append({
+                    "id": j["id"],
+                    "title": j["title"],
+                    "model": j.get("model"),
+                    "provider": j.get("provider"),
+                    "created_at": j.get("created_at"),
+                    "updated_at": j.get("updated_at"),
+                    "messages_count": len(j.get("messages", []))
+                })
+        except Exception: continue
+    out.sort(key=lambda x: x.get("updated_at") or "", reverse=True)
+    return out
+
+@app.get("/chats/{cid}")
+def get_chat(cid: str):
+    return _read_chat(cid)
+
+@app.post("/chats")
+def create_chat(body: ChatCreateIn):
+    projects = load_projects()
+    if not any(p.id == body.project_id for p in projects):
+        raise HTTPException(status_code=404, detail="Progetto non trovato")
+
+    cid = uuid.uuid4().hex
+    obj = {
+        "id": cid,
+        "project_id": body.project_id,
+        "title": body.title.strip() or "Senza titolo",
+        "model": body.model,
+        "provider": body.provider,
+        "created_at": _now_iso(),
+        "updated_at": _now_iso(),
+        "messages": [m.model_dump() for m in body.messages]
+    }
+    _write_chat(obj)
+    return {"id": cid}
+
+@app.post("/chats/save_legacy")
+def save_chat_legacy(data: Dict[str, Any]):
+    from datetime import datetime
+    fname = f"chat_{data.get('project_id', 'x')}_{datetime.now().strftime('%Y%m%d_%H%M%S')}.json"
+    payload = {
+        "title": data.get("title", "Senza titolo"),
+        "project_id": data.get("project_id"),
+        "rag_provider": data.get("rag_provider"),
+        "model": data.get("model"),
+        "messages": data.get("messages", []),
+        "created_at": datetime.now().isoformat()
+    }
+    with open(CHATS_DIR / fname, "w", encoding="utf-8") as f:
+        import json
+        json.dump(payload, f, ensure_ascii=False, indent=2)
+    return {"ok": True, "file": fname}
+
+@app.put("/chats/{cid}")
+def update_chat(cid: str, body: ChatUpdateIn):
+    obj = _read_chat(cid)
+    if body.title is not None: obj["title"] = body.title.strip() or obj["title"]
+    if body.model is not None: obj["model"] = body.model
+    if body.provider is not None: obj["provider"] = body.provider
+    if body.messages is not None: obj["messages"] = [m.model_dump() for m in body.messages]
+    obj["updated_at"] = _now_iso()
+    _write_chat(obj)
+    return {"ok": True}
+
+@app.delete("/chats/{cid}")
+def delete_chat(cid: str):
+    p = _chat_path(cid)
+    if not p.exists():
+        raise HTTPException(status_code=404, detail="Chat non trovata")
+    p.unlink()
+    return {"ok": True}
+
+
+--------------------------------------
+main.py (backend del agent_rag)
+--------------------------------------
+
+from fastapi import FastAPI, HTTPException
+from fastapi.middleware.cors import CORSMiddleware
+from pydantic import BaseModel
+from pathlib import Path
+from dotenv import load_dotenv
+import os, time, shutil, json, traceback, requests
+import numpy as np
+import psutil # <--- Monitoraggio Risorse
+from duckduckgo_search import DDGS # <--- Nuova libreria per ricerche web
+
+# --- LIBRERIE RAG & PARSING ---
+from langchain_text_splitters import RecursiveCharacterTextSplitter
+from sentence_transformers import SentenceTransformer
+from PIL import Image
+import pytesseract
+import docx
+import torch # <--- Monitoraggio GPU
+
+# Docling (Parsing avanzato PDF)
+from docling.document_converter import DocumentConverter, PdfFormatOption
+
+# Docling aggiunta implementazione per immagini nei PDF
+from docling.datamodel.base_models import InputFormat
+from docling.datamodel.pipeline_options import PdfPipelineOptions, TableStructureOptions
+
+# Vision Models
+from transformers import BlipProcessor, BlipForConditionalGeneration
+
+# ------------------------------------------------------------
+# CONFIGURAZIONE
+# ------------------------------------------------------------
+load_dotenv()
+OLLAMA = os.getenv("OLLAMA_BASE_URL", "http://127.0.0.1:11434")
+LMSTUDIO = os.getenv("LMSTUDIO_BASE_URL", "http://127.0.0.1:1234")
+
+app = FastAPI(title="RAG Provider - Agent_RAG (Thesis Ultimate Edition)", version="3.3.0")
+
+# Cache in-memory
+memory_cache = {}
+
+# --- BENCHMARK HELPER ---
+def get_system_metrics():
+    """Restituisce snapshot di CPU, RAM e GPU per la tesi."""
+    process = psutil.Process(os.getpid())
+    mem_info = process.memory_info()
+    
+    metrics = {
+        "cpu_percent": psutil.cpu_percent(interval=None),
+        "ram_used_mb": round(mem_info.rss / 1024 / 1024, 2),
+        "gpu_info": "Not Available"
+    }
+
+    if torch.backends.mps.is_available():
+        metrics["gpu_info"] = "MPS (Apple Silicon) Active"
+    elif torch.cuda.is_available():
+        metrics["gpu_info"] = {
+            "allocated_mb": round(torch.cuda.memory_allocated() / 1024 / 1024, 2),
+            "reserved_mb": round(torch.cuda.memory_reserved() / 1024 / 1024, 2)
+        }
+    return metrics
+
+# Inizializzazione Modelli Globali
+print("[Init] Caricamento modelli di embedding e parsing...")
+st_load = time.time()
+embedder = SentenceTransformer("BAAI/bge-small-en-v1.5")
+doc_converter = DocumentConverter() # Docling
+
+try:
+    blip_processor = BlipProcessor.from_pretrained("Salesforce/blip-image-captioning-base")
+    blip_model = BlipForConditionalGeneration.from_pretrained("Salesforce/blip-image-captioning-base")
+    print(f"[Init] Modelli caricati in {round(time.time() - st_load, 2)}s")
+except Exception as e:
+    blip_model = None
+    print(f"[Init] ⚠️ BLIP non caricato (modalità solo OCR): {e}")
+
+# ------------------------------------------------------------
+# MODELLI INPUT
+# ------------------------------------------------------------
+class IndexIn(BaseModel):
+    project_id: int
+    folder_path: str
+
+class QueryIn(BaseModel):
+    project_id: int
+    question: str
+    model: str | None = "qwen2.5:7b" # Default Ollama per stabilità
+    history: list[dict] = []         # Storico Chat
+
+# ------------------------------------------------------------
+# STORAGE MANAGER (Gestione Persistenza)
+# ------------------------------------------------------------
+STORE_DIR_NAME = ".agent_rag_store"
+
+def get_store_paths(root_path: Path):
+    store_dir = root_path / STORE_DIR_NAME
+    store_dir.mkdir(exist_ok=True)
+    return {
+        "manifest": store_dir / "manifest.json",
+        "chunks": store_dir / "chunks.json",
+        "embeddings": store_dir / "embeddings.npy"
+    }
+
+def load_project_data(root_path: Path):
+    paths = get_store_paths(root_path)
+    if not (paths["manifest"].exists() and paths["chunks"].exists() and paths["embeddings"].exists()):
+        return {"manifest": {}, "chunks": [], "embeddings": None}
+    try:
+        with open(paths["manifest"], "r", encoding="utf-8") as f: manifest = json.load(f)
+        with open(paths["chunks"], "r", encoding="utf-8") as f: chunks = json.load(f)
+        embeddings = np.load(paths["embeddings"])
+        return {"manifest": manifest, "chunks": chunks, "embeddings": embeddings}
+    except Exception as e:
+        print(f"[Storage] Errore caricamento: {e}. Reset.")
+        return {"manifest": {}, "chunks": [], "embeddings": None}
+
+def save_project_data(root_path: Path, manifest, chunks, embeddings):
+    paths = get_store_paths(root_path)
+    with open(paths["manifest"], "w", encoding="utf-8") as f: json.dump(manifest, f, indent=2)
+    with open(paths["chunks"], "w", encoding="utf-8") as f: json.dump(chunks, f, indent=2, ensure_ascii=False)
+    if embeddings is not None and len(embeddings) > 0: np.save(paths["embeddings"], embeddings)
+    else: np.save(paths["embeddings"], np.array([]))
+
+# ------------------------------------------------------------
+# HELPER: Parsing e Ingestion
+# ------------------------------------------------------------
+def call_llm(prompt: str, model: str):
+    """Gestisce chiamate a LM Studio o Ollama restituendo testo e metriche token"""
+    try:
+        base = LMSTUDIO if "ewyuqwu" in model else OLLAMA #gpt-oss tolo da if "..." inserisco "ewyuqwu"
+        url = f"{base}/api/generate"
+        r = requests.post(
+            url,
+            json={"model": model, "prompt": prompt, "stream": False},
+            timeout=180,
+        )
+        r.raise_for_status()
+        data = r.json()
+        
+        return {
+            "text": data.get("response", "").strip(),
+            "input_tokens": data.get("prompt_eval_count", 0), # Token letti (Input)
+            "output_tokens": data.get("eval_count", 0)        # Token generati (Output)
+        }
+    except Exception as e:
+        print(f"[LLM ERROR] {e}")
+        return {"text": f"[Errore LLM: {e}]", "input_tokens": 0, "output_tokens": 0}
+
+def process_pdf_docling(file_path: Path):
+    try:
+        result = doc_converter.convert(file_path)
+        return result.document.export_to_markdown()
+    except Exception as e:
+        print(f"⚠️ Errore Docling su {file_path.name}: {e}")
+        return ""
+    
+
+def process_pdf_docling_with_images(file_path: Path):
+    # 1. Configura le opzioni della Pipeline
+    pipeline_options = PdfPipelineOptions()
+    pipeline_options.do_ocr = True
+    pipeline_options.do_table_structure = True 
+    pipeline_options.generate_picture_images = True  
+
+    # 2. Crea il converter
+    doc_converter = DocumentConverter(
+        format_options={
+            InputFormat.PDF: PdfFormatOption(pipeline_options=pipeline_options)
+        }
+    )
+
+    # 3. Converti
+    result = doc_converter.convert(file_path)
+    
+    # 4. Export del testo base
+    full_text = result.document.export_to_markdown()
+
+    # 5. Iterazione immagini
+    extracted_captions = []
+    
+    for element, level in result.document.iterate_items():
+        if element.label == "picture" or element.label == "figure":
+            
+            # --- FIX QUI SOTTO ---
+            # element.image è un ImageRef. Dobbiamo accedere alla proprietà .pil_image
+            image_ref = getattr(element, "image", None)
+            image_pil = getattr(image_ref, "pil_image", None) if image_ref else None
+            
+            if image_pil:
+                try:
+                    if blip_model and blip_processor:
+                        # Ora image_pil è un vero oggetto PIL Image
+                        inputs = blip_processor(image_pil, return_tensors="pt")
+                        out = blip_model.generate(**inputs, max_new_tokens=50)
+                        caption = blip_processor.decode(out[0], skip_special_tokens=True)
+                        
+                        print(f"   [Vision] Immagine analizzata: '{caption}'") # Debug utile
+                        extracted_captions.append(f"\n> [IMMAGINE RILEVATA: {caption}]\n")
+                except Exception as e:
+                    print(f"Errore captioning immagine PDF: {e}")
+    
+    return full_text + "\n".join(extracted_captions)
+
+def process_docx(file_path: Path):
+    try:
+        doc = docx.Document(file_path)
+        return "\n".join([para.text for para in doc.paragraphs])
+    except Exception as e: return ""
+
+def process_image_hybrid(file_path: Path):
+    ocr_text = ""
+    caption = ""
+    try:
+        raw_image = Image.open(file_path).convert("RGB")
+        ocr_text = pytesseract.image_to_string(raw_image, lang='ita+eng')
+        if blip_model:
+            inputs = blip_processor(raw_image, return_tensors="pt")
+            out = blip_model.generate(**inputs, max_new_tokens=80)
+            caption = blip_processor.decode(out[0], skip_special_tokens=True)
+    except Exception as e: pass
+    
+    return f"Image Filename: {file_path.name}\nVisual Description: {caption}\nText in Image (OCR): {ocr_text}", caption
+
+
+# ------------------------------------------------------------
+# HELPER WEB SEARCH
+# ------------------------------------------------------------
+def search_web(query: str, max_results=4):
+    """Cerca su internet usando DuckDuckGo (No API Key required)"""
+    print(f"   [Web] 🌍 Ricerca online: '{query}'...")
+    try:
+        # Usa DDGS per cercare testo
+        # Nota: DDGS().text(...) è il metodo corretto per le versioni recenti
+        results = DDGS().text(query, max_results=max_results)
+        
+        if not results:
+            return ""
+        
+        formatted = []
+        for r in results:
+            formatted.append(f"--- 🌍 WEB: {r['title']} ---\n{r['body']}\nURL: {r['href']}")
+        
+        return "\n\n".join(formatted)
+    except Exception as e:
+        print(f"   [Web] ⚠️ Errore ricerca: {e}")
+        return ""
+
+# ------------------------------------------------------------
+# INDEXING ENDPOINT (INCREMENTALE + BENCHMARK)
+# ------------------------------------------------------------
+# ... (imports e helper functions rimangono uguali, cambia solo l'endpoint index_folder) ...
+
+@app.post("/index")
+async def index_folder(payload: IndexIn):
+    t_start_total = time.time()
+    metrics_start = get_system_metrics()
+
+    root = Path(payload.folder_path).expanduser().resolve()
+    if not root.exists(): raise HTTPException(400, "Cartella non valida")
+
+    print(f"\n[Index] 🚀 Avvio indicizzazione incrementale...")
+    
+    data = load_project_data(root)
+    old_manifest = data["manifest"]
+    current_chunks = data["chunks"]
+    current_embeddings = data["embeddings"]
+
+    disk_files = {} 
+    for f in root.glob("*"):
+        if f.is_file() and not f.name.startswith(".") and f.name != STORE_DIR_NAME:
+            disk_files[f.name] = f.stat().st_mtime
+
+    to_process = []
+    to_delete = []
+
+    for fname in old_manifest:
+        if fname not in disk_files: to_delete.append(fname)
+
+    for fname, mtime in disk_files.items():
+        if fname not in old_manifest: to_process.append(fname)
+        elif mtime > old_manifest[fname]:
+            to_delete.append(fname)
+            to_process.append(fname)
+
+    # Se non c'è nulla da fare
+    if not to_process and not to_delete and payload.project_id in memory_cache:
+        return {"ok": True, "msg": "Up to date", "processed": 0}
+
+    # Pulizia (Veloce, trascurabile nel benchmark)
+    if to_delete:
+        print(f"   [Clean] Rimozione {len(to_delete)} file obsoleti...")
+        indices_to_keep = [i for i, c in enumerate(current_chunks) if c["meta"]["source"] not in to_delete]
+        current_chunks = [current_chunks[i] for i in indices_to_keep]
+        if current_embeddings is not None and len(current_embeddings) > 0:
+            current_embeddings = current_embeddings[indices_to_keep]
+        else:
+            current_embeddings = np.array([])
+        for fname in to_delete:
+            if fname in old_manifest: del old_manifest[fname]
+
+    # --- ⏱️ FASE 1: INGESTION (Parsing, OCR, Chunking) ---
+    t_ingest_start = time.time()
+    splitter = RecursiveCharacterTextSplitter(chunk_size=1000, chunk_overlap=200, separators=["\n\n", "\n", ". ", " ", ""])
+    new_chunks_data = []
+
+    for fname in to_process:
+        print(f"   [Ingest] {fname}...")
+        file_path = root / fname
+        content = ""
+        file_type = "unknown"
+        meta_extra = {}
+        ext = file_path.suffix.lower()
+
+        if ext == ".pdf":
+            #content = process_pdf_docling(file_path) # Indiciz. con Docling standard
+            content = process_pdf_docling_with_images(file_path) # Indiciz. con Docling + Immagini
+            file_type = "pdf"
+        elif ext in [".png", ".jpg", ".jpeg", ".bmp", ".dng"]:
+            content, caption = process_image_hybrid(file_path)
+            file_type = "image"
+            meta_extra["caption"] = caption
+        elif ext == ".docx":
+            content = process_docx(file_path)
+            file_type = "docx"
+        elif ext in [".txt", ".md", ".json", ".js", ".py"]:
+            try:
+                content = file_path.read_text(encoding="utf-8", errors="ignore")
+                file_type = "text"
+            except: pass
+
+        if content.strip():
+            if file_type == "image": chunks = [content]
+            else: chunks = splitter.split_text(content)
+            
+            for i, txt in enumerate(chunks):
+                new_chunks_data.append({
+                    "text": txt,
+                    "meta": {"source": fname, "type": file_type, "chunk_id": i, **meta_extra}
+                })
+        old_manifest[fname] = disk_files[fname]
+    
+    t_ingest_end = time.time() # Fine Ingestion
+
+    # --- ⏱️ FASE 2: INDEXING (Embedding calculation) ---
+    t_index_start = time.time()
+    
+    if new_chunks_data:
+        print(f"   [Embed] Calcolo vettori per {len(new_chunks_data)} nuovi chunk...")
+        texts = [c["text"] for c in new_chunks_data]
+        new_embeds = embedder.encode(texts, convert_to_numpy=True)
+        current_chunks.extend(new_chunks_data)
+        if current_embeddings is not None and len(current_embeddings) > 0:
+            current_embeddings = np.vstack([current_embeddings, new_embeds])
+        else:
+            current_embeddings = new_embeds
+
+    save_project_data(root, old_manifest, current_chunks, current_embeddings)
+    
+    memory_cache[payload.project_id] = {
+        "manifest": old_manifest,
+        "chunks": current_chunks,
+        "embeddings": current_embeddings,
+        "root": str(root)
+    }
+    
+    t_index_end = time.time() # Fine Indexing
+
+    # Report di Debug (Logica invariata)
+    debug_report = {"project_id": payload.project_id, "files": []}
+    for c in current_chunks:
+        if c["meta"]["type"] in ["image", "pdf"]:
+            debug_report["files"].append({
+                "file": c["meta"]["source"], 
+                "preview": c["text"][:100]
+            })
+    current_script_dir = Path(__file__).parent.resolve()
+    with open(current_script_dir / f"_debug_report_project_{payload.project_id}.json", "w", encoding="utf-8") as f:
+        json.dump(debug_report, f, indent=2)
+
+    metrics_end = get_system_metrics()
+
+    return {
+        "ok": True, 
+        "processed": len(to_process), 
+        "total_chunks": len(current_chunks),
+        "benchmark": {
+            "ingestion_sec": round(t_ingest_end - t_ingest_start, 4), # Tempo CPU/OCR
+            "indexing_sec": round(t_index_end - t_index_start, 4),    # Tempo GPU/Vector
+            "total_sec": round(time.time() - t_start_total, 4),
+            "ram_peak_mb": max(metrics_start["ram_used_mb"], metrics_end["ram_used_mb"]),
+            "cpu_percent": metrics_end["cpu_percent"]
+        }
+    }
+
+# ------------------------------------------------------------
+# ROUTER AGENTICO (LLM-Based)
+# ------------------------------------------------------------
+def agentic_router(question: str, has_images: bool, has_pdf: bool, model: str):
+    """
+    Decide strategia E Top-K basandosi SOLO sulla domanda e sulla disponibilità dei media.
+    NON legge i documenti.
+    """
+    
+    # Descrizione minimale per l'LLM: deve solo capire l'intento
+    prompt = f"""
+    SEI UN ROUTER DI RICERCA. IL TUO COMPITO È CONFIGURARE I PARAMETRI DI RICERCA.
+    
+    DATI DISPONIBILI NEL DB:
+    - Immagini presenti: {"SÌ" if has_images else "NO"}
+    - Documenti testo/PDF presenti: {"SÌ" if has_pdf else "NO"}
+    
+    ANALIZZA LA DOMANDA UTENTE: "{question}"
+    
+    DECIDI:
+    1. PIPELINE:
+       - "web_search": SE la domanda riguarda eventi recenti, meteo, ultime notizie, prezzi attuali, età attuali, o argomenti generali che probabilmente NON sono nei documenti locali.
+       - "visual_search": SE l'utente chiede esplicitamente di descrivere/guardare un'immagine E ci sono immagini.
+       - "text_search": Per domande puntuali/semplici (es. "Chi è X?", a meno che non richieda anche altre informazioni per cui è richiesta una web_search).
+       - "reasoning_search": Per domande vaghe, riassunti ampi o analisi complesse.
+
+    2. TOP_K (Quanto leggere?):
+       - 3-5: Domanda semplice.
+       - 10-20: Domanda complessa/riassuntiva.
+
+    FORMATO RISPOSTA (Pipeline | K):
+    Esempio: text_search | 5
+    """
+    
+    default_pipeline = "text_search"
+    default_k = 5
+
+    try:
+        # Chiamata LLM leggera (input token minimi: solo la domanda)
+        res = call_llm(prompt, model)
+        decision_text = res["text"].strip()
+        
+        parts = decision_text.split("|")
+        raw_pipeline = parts[0].strip().lower() # Usiamo una var temporanea
+        
+        # --- LOGICA DI ASSEGNAZIONE CORRETTA ---
+        if "web" in raw_pipeline:
+            pipeline = "web_search"
+        elif "visual" in raw_pipeline and has_images:
+            pipeline = "visual_search"
+        elif "reasoning" in raw_pipeline:
+            pipeline = "reasoning_search"
+        else:
+            # Fallback su text_search per tutto il resto (o se visual ma senza immagini)
+            pipeline = "text_search"
+
+        # 2. Parsing Top-K
+        if len(parts) > 1:
+            k_val = int(''.join(filter(str.isdigit, parts[1])))
+            k_val = max(1, min(k_val, 25)) # Clamp tra 1 e 25
+        else:
+            k_val = 15 if pipeline == "reasoning_search" else 5
+
+        return pipeline, k_val
+
+    except Exception as e:
+        print(f"[Router Error] {e}")
+        return default_pipeline, default_k
+
+# ------------------------------------------------------------
+# QUERY ENDPOINT (versione A)
+# ------------------------------------------------------------
+
+# @app.post("/query")
+# async def query(q: QueryIn):
+#     t_start = time.time()
+    
+#     project = memory_cache.get(q.project_id)
+#     if not project: raise HTTPException(400, "Progetto non caricato. Esegui /index.")
+
+#     chunks = project["chunks"]
+#     embeddings = project["embeddings"]
+#     if not chunks or embeddings is None or len(embeddings) == 0:
+#          return {"answer": "Progetto vuoto.", "citations": []}
+    
+#     # --- 1. PREPARAZIONE METADATI (Velocissimo) ---
+#     # Controlliamo solo SE esistono immagini o pdf, senza leggere il testo
+#     has_images = any(c["meta"]["type"] == "image" for c in chunks)
+#     has_pdf = any(c["meta"]["type"] == "pdf" for c in chunks)
+
+#     # 1. Routing Agentico
+#     t_router_start = time.time()
+#     pipeline, dynamic_k = agentic_router(q.question, has_images, has_pdf, q.model or "qwen2.5:7b")
+#     t_router_end = time.time()
+    
+#     print(f"[Agent] 🧠 Decisione: {pipeline} con Top-K={dynamic_k}")
+
+#     # 2. Retrieval
+#     t_retrieval_start = time.time()
+#     retrieved_context = []
+#     sources = set()
+    
+#     top_k = dynamic_k
+    
+#     if pipeline == "visual_search":
+#         # Per le immagini, usiamo un K leggermente ridotto se il modello ha esagerato,
+#         # perché le descrizioni immagini sono lunghe.
+#         visual_k = min(dynamic_k, 5) 
+        
+#         img_indices = [i for i, c in enumerate(chunks) if c["meta"]["type"] == "image"]
+#         if img_indices:
+#             img_embeds = embeddings[img_indices]
+#             q_emb = embedder.encode([q.question], convert_to_numpy=True)
+#             local_scores = np.dot(img_embeds, q_emb.T).flatten()
+#             top_local = np.argsort(local_scores)[::-1][:visual_k]
+#             for li in top_local:
+#                 real_idx = img_indices[li]
+#                 c = chunks[real_idx]
+#                 retrieved_context.append(f"--- FOTO: {c['meta']['source']} ---\n{c['text']}")
+#                 sources.add(c['meta']['source'])
+#     else:
+#         q_emb = embedder.encode([q.question], convert_to_numpy=True)
+#         scores = np.dot(embeddings, q_emb.T).flatten()
+#         top_indices = np.argsort(scores)[::-1][:top_k]
+#         for idx in top_indices:
+#             if scores[idx] < 0.22: continue
+#             c = chunks[idx]
+#             retrieved_context.append(f"--- Doc: {c['meta']['source']} ---\n{c['text']}")
+#             sources.add(c['meta']['source'])
+
+#     t_retrieval_end = time.time()
+#     context_str = "\n\n".join(retrieved_context)
+
+#     # 3. Costruzione Storico
+#     chat_history_str = ""
+#     if q.history:
+#         for msg in q.history[-4:]:
+#             role = "UTENTE" if msg.get("role") == "user" else "ASSISTENTE"
+#             content = msg.get("content", "").replace("\n", " ")
+#             chat_history_str += f"{role}: {content}\n"
+
+#     # 4. Generazione Risposta
+#     system_prompt = f"""
+# Sei un assistente intelligente.
+# ⚠️ REGOLA SUPREMA: RISPONDI SEMPRE E SOLO IN ITALIANO. ⚠️
+
+# MODALITÀ: {pipeline.upper()}
+
+# ISTRUZIONI:
+# 1. Basati sul CONTESTO fornito.
+# 2. Considera lo STORICO per capire i riferimenti.
+# 3. Se non trovi la risposta, dillo onestamente.
+# 4. Assicurati di non usare caratteri cinesi.
+# 5. Usa markdown per formattare la risposta.
+# 6. CONTROLLA ALLA FINE DOPO AVER RISPOSTO DI NON USARE CARATTERI CINESI O ALTRI CARATTERI STRANI!! (Importante)
+
+# 📘 CONTESTO RECUPERATO:
+# {context_str}
+
+# 💬 STORICO:
+# {chat_history_str}
+
+# ❓ DOMANDA:
+# {q.question}
+
+# ✍️ RISPOSTA (ITALIANO):
+# """
+    
+#     t_gen_start = time.time()
+    
+#     # CHIAMATA LLM CON ESTRAZIONE TOKEN
+#     llm_result = call_llm(system_prompt, q.model or "qwen2.5:7b")
+#     answer = llm_result["text"]
+#     input_tokens = llm_result["input_tokens"]
+#     output_tokens = llm_result["output_tokens"]
+    
+#     t_gen_end = time.time()
+
+#     t_total_end = time.time()
+#     metrics = get_system_metrics()
+
+#     return {
+#         "answer": answer,
+#         "pipeline": pipeline,
+#         "sources": list(sources),
+#         "debug_info": {"retrieved": len(retrieved_context)},
+#         "benchmark": {
+#             "total_latency_sec": round(t_total_end - t_start, 4),
+#             "routing_latency_sec": round(t_router_end - t_router_start, 4),
+#             "retrieval_latency_sec": round(t_retrieval_end - t_retrieval_start, 4),
+#             "generation_latency_sec": round(t_gen_end - t_gen_start, 4),
+#             "ram_usage_mb": metrics["ram_used_mb"],
+#             "cpu_percent": metrics["cpu_percent"],
+#             # 👇 NUOVI DATI TOKEN
+#             "input_tokens": input_tokens,
+#             "output_tokens": output_tokens
+#         }
+#     }
+
+# ------------------------------------------------------------
+# QUERY ENDPOINT (versione B)
+# ------------------------------------------------------------
+@app.post("/query")
+async def query(q: QueryIn):
+    t_start = time.time()
+    
+    project = memory_cache.get(q.project_id)
+    if not project: raise HTTPException(400, "Progetto non caricato. Esegui /index.")
+
+    chunks = project["chunks"]
+    embeddings = project["embeddings"]
+    
+    # Pre-check rapido
+    has_images = any(c["meta"]["type"] == "image" for c in chunks)
+    has_pdf = any(c["meta"]["type"] == "pdf" for c in chunks)
+
+    # 1. Routing Agentico
+    t_router_start = time.time()
+    pipeline, dynamic_k = agentic_router(q.question, has_images, has_pdf, q.model or "qwen2.5:7b")
+    t_router_end = time.time()
+    
+    print(f"[Agent] 🧠 Decisione: {pipeline} con Top-K={dynamic_k}")
+
+    # 2. Retrieval (Web + Locale)
+    t_retrieval_start = time.time()
+    retrieved_context = []
+    sources = set()
+    
+    # --- LOGICA WEB SEARCH ---
+    if pipeline == "web_search":
+        # A. Cerca su Internet
+        web_content = search_web(q.question, max_results=4)
+        if web_content:
+            retrieved_context.append(f"=== 🌍 RISULTATI WEB ===\n{web_content}\n======================\n")
+            sources.add("DuckDuckGo Web")
+        
+        # B. Cerca COMUNQUE nei documenti locali (Hybrid Context)
+        # Utile se la domanda è "Confronta il mio PDF con le news online"
+        q_emb = embedder.encode([q.question], convert_to_numpy=True)
+        scores = np.dot(embeddings, q_emb.T).flatten()
+        top_indices = np.argsort(scores)[::-1][:4] # Prendiamo 4 chunk locali di supporto
+        for idx in top_indices:
+            if scores[idx] < 0.25: continue # Filtro rumore
+            c = chunks[idx]
+            retrieved_context.append(f"--- Doc Locale: {c['meta']['source']} ---\n{c['text']}")
+            sources.add(c['meta']['source'])
+            
+    # --- LOGICA VISUAL SEARCH ---
+    elif pipeline == "visual_search":
+        visual_k = min(dynamic_k, 5) 
+        img_indices = [i for i, c in enumerate(chunks) if c["meta"]["type"] == "image"]
+        if img_indices:
+            img_embeds = embeddings[img_indices]
+            q_emb = embedder.encode([q.question], convert_to_numpy=True)
+            local_scores = np.dot(img_embeds, q_emb.T).flatten()
+            top_local = np.argsort(local_scores)[::-1][:visual_k]
+            for li in top_local:
+                real_idx = img_indices[li]
+                c = chunks[real_idx]
+                retrieved_context.append(f"--- FOTO: {c['meta']['source']} ---\n{c['text']}")
+                sources.add(c['meta']['source'])
+
+    # --- LOGICA STANDARD (TEXT/REASONING) ---
+    else:
+        q_emb = embedder.encode([q.question], convert_to_numpy=True)
+        scores = np.dot(embeddings, q_emb.T).flatten()
+        top_indices = np.argsort(scores)[::-1][:dynamic_k]
+        for idx in top_indices:
+            if scores[idx] < 0.22: continue
+            c = chunks[idx]
+            retrieved_context.append(f"--- Doc: {c['meta']['source']} ---\n{c['text']}")
+            sources.add(c['meta']['source'])
+
+    t_retrieval_end = time.time()
+    
+    if not retrieved_context:
+        context_str = "Nessun dato rilevante trovato nei documenti o sul web."
+    else:
+        context_str = "\n\n".join(retrieved_context)
+
+    # 3. Costruzione Storico
+    chat_history_str = ""
+    if q.history:
+        for msg in q.history[-4:]:
+            role = "UTENTE" if msg.get("role") == "user" else "ASSISTENTE"
+            content = msg.get("content", "").replace("\n", " ")
+            chat_history_str += f"{role}: {content}\n"
+
+    # 4. Generazione Risposta
+    system_prompt = f"""
+Sei un assistente intelligente ibrido (Web + Documenti).
+⚠️ RISPONDI SEMPRE IN ITALIANO.
+⚠️ NON USARE CARATTERI CINESI.
+
+MODALITÀ ATTIVA: {pipeline.upper()}
+
+ISTRUZIONI:
+1. Usa le informazioni WEB per fatti recenti o generali.
+2. Usa i DOCUMENTI LOCALI per dettagli specifici interni.
+3. Se le fonti Web e Locali sono in conflitto, evidenzia la differenza.
+4. Cita le fonti (es. "Secondo il web...", "Secondo il documento...").
+
+📘 CONTESTO IBRIDO:
+{context_str}
+
+💬 STORICO CHAT:
+{chat_history_str}
+
+❓ DOMANDA:
+{q.question}
+
+✍️ RISPOSTA (ITALIANO):
+"""
+    
+    t_gen_start = time.time()
+    llm_result = call_llm(system_prompt, q.model or "qwen2.5:7b")
+    
+    t_gen_end = time.time()
+    t_total_end = time.time()
+    metrics = get_system_metrics()
+
+    return {
+        "answer": llm_result["text"],
+        "pipeline": pipeline,
+        "sources": list(sources),
+        "debug_info": {"retrieved_chunks": len(retrieved_context)},
+        "benchmark": {
+            "total_latency_sec": round(t_total_end - t_start, 4),
+            "routing_latency_sec": round(t_router_end - t_router_start, 4),
+            "retrieval_latency_sec": round(t_retrieval_end - t_retrieval_start, 4),
+            "generation_latency_sec": round(t_gen_end - t_gen_start, 4),
+            "ram_usage_mb": metrics["ram_used_mb"],
+            "cpu_percent": metrics["cpu_percent"],
+            "input_tokens": llm_result.get("input_tokens", 0),
+            "output_tokens": llm_result.get("output_tokens", 0)
+        }
+    }
+
+
+# ------------------------------------------------------------
+# STATUS
+# ------------------------------------------------------------
+@app.get("/status")
+def status():
+    return {
+        "status": "ok", 
+        "indexed_projects": list(memory_cache.keys()),
+        "telemetry": get_system_metrics()
+    }
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
+
+--------------------------------------
+App.jsx 
+--------------------------------------
+
+import React, { useEffect } from 'react'
+import { useAppStore } from './store/useAppStore.js'
+import { api } from './lib/api.js'
+
+import RagEngineSelector from './components/Header/RagEngineSelector.jsx'
+import ProjectChips from './components/LeftRail/ProjectChips.jsx'
+import FilesTree from './components/LeftRail/FilesTree.jsx'
+import ChatsSection from './components/LeftRail/ChatsSection.jsx'
+import MetricsPanel from './components/LeftRail/MetricsPanel.jsx' 
+import ChatView from './components/RightPane/ChatView.jsx'
+import FileViewer from './components/RightPane/FileViewer.jsx'
+import NewProjectModal from './components/Modals/NewProjectModal.jsx'
+import SaveChatModal from './components/Modals/SaveChatModal.jsx'
+import IndexingProgressBar from './components/IndexingProgressBar'
+import ToastNotification from './components/ToastNotification'
+import SettingsPanel from './components/LeftRail/SettingsPanel.jsx'
+
+export default function App() {
+  const { setProjects, selectedProject, selectProject, view, openSaveChat, startNewChat, showMetrics, openGlobalMetrics, theme, showSettings, openSettings } = useAppStore()
+
+  useEffect(() => {
+    (async () => {
+      const data = await api.listProjects()
+      setProjects(data)
+      if (data.length && !selectedProject) selectProject(data[0])
+    })()
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [selectedProject])
+
+  return (
+    // 1. APPLICA IL TEMA DINAMICO QUI (className={theme})
+    <div className={`${theme} h-screen w-screen bg-bg text-text overflow-hidden flex flex-col font-sans transition-colors duration-500`}>
+      
+      <IndexingProgressBar />
+      <ToastNotification />
+
+      <div className="flex-1 grid grid-cols-[0.42fr_0.58fr] gap-4 p-4 h-full min-h-0">
+        
+        {/* --- SINISTRA (Logic switch) --- */}
+        <aside className="panel flex flex-col overflow-hidden h-full">
+          {showSettings ? (
+             // CASO 1: IMPOSTAZIONI APERTE
+             <SettingsPanel />
+          ) : showMetrics ? (
+             // CASO 2: METRICHE APERTE
+             <div className="flex-1 overflow-hidden h-full px-4 py-2">
+                <MetricsPanel />
+             </div>
+          ) : (
+             // CASO 3: NAVIGAZIONE STANDARD (File + Chat)
+             <div className="flex flex-col h-full overflow-hidden p-4">
+                {/* ... codice esistente Header Sinistro ... */}
+                <div className="flex-none mb-4">
+                  <div className="text-2xl font-bold flex items-center justify-between mb-4 text-text">
+                    <span className="tracking-tight">RAG Studio</span>
+                  </div>
+                  <ProjectChips />
+                </div>
+
+                <div className="flex-1 overflow-y-auto pr-2 custom-scrollbar space-y-6">
+                  <div>
+                    <div className="text-xl font-semibold mb-2 sticky top-0 bg-panel z-10 py-2">Cartella</div>
+                    {selectedProject && <FilesTree projectId={selectedProject.id} />}
+                  </div>
+                  <div>
+                    <div className="text-xl font-semibold mb-2 flex justify-between items-center sticky top-0 bg-panel z-10 py-2">
+                      Chat
+                      <button className="btn text-xs" onClick={startNewChat}>+ Nuova</button>
+                    </div>
+                    <ChatsSection />
+                  </div>
+                </div>
+             </div>
+          )}
+        </aside>
+
+        {/* --- DESTRA --- */}
+        <section className="panel flex flex-col overflow-hidden h-full relative">
+            
+            {/* Header Destro */}
+            <div className="flex-none p-4 flex items-center justify-between border-b border-white/10 bg-panel/50 backdrop-blur-sm z-20">
+              <RagEngineSelector />
+              <div className="flex items-center gap-2">
+                
+                {/* Tasto Metriche */}
+                <button className={`iconbtn ${showMetrics ? 'bg-userchat text-white' : ''}`} onClick={openGlobalMetrics} title="Metriche">
+                  📊
+                </button>
+                
+                {/* Tasto Salva */}
+                <button className="iconbtn" onClick={openSaveChat} title="Salva Chat">
+                  💾
+                </button>
+
+                {/* --- NUOVO TASTO SETTINGS --- */}
+                <button 
+                  className={`iconbtn ${showSettings ? 'bg-userchat text-white' : ''}`} 
+                  onClick={openSettings} 
+                  title="Impostazioni"
+                >
+                  ⚙️
+                </button>
+
+              </div>
+            </div>
+
+            <div className="flex-1 overflow-hidden relative bg-bg/30">
+              {view === 'file' ? <FileViewer /> : <ChatView />}
+            </div>
+
+        </section>
+      </div>
+
+      <NewProjectModal />
+      <SaveChatModal />
+    </div>
+  )
+}

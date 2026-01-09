@@ -1,0 +1,13 @@
+Model,Provider,Question_Type,Question,Success,Total_Time_sec,Routing_Time_sec,Retrieval_Time_sec,Gen_Time_sec,RAM_Usage_MB,Tokens_In,Tokens_Out,Pipeline,Sources_Count,Error,Answer_Preview
+qwen2.5:7b,agent_rag,general_summary,cosa decide il Tribunale Amministrativo Regionale (TAR) della Liguria in merito a Sanremo?,0,0.0151,0,0,0,0,0,0,n/a,0,400 Client Error: Bad Request for url: http://127.0.0.1:8906/query,
+qwen2.5:7b,naive_rag,general_summary,cosa decide il Tribunale Amministrativo Regionale (TAR) della Liguria in merito a Sanremo?,0,0.0079,0,0,0,0,0,0,n/a,0,400 Client Error: Bad Request for url: http://127.0.0.1:8907/query,
+qwen2.5:7b,agent_rag,specific_lookup,Chi porta la canzone 'Tu mi piaci tanto' a Sanremo?,0,0.0013,0,0,0,0,0,0,n/a,0,400 Client Error: Bad Request for url: http://127.0.0.1:8906/query,
+qwen2.5:7b,naive_rag,specific_lookup,Chi porta la canzone 'Tu mi piaci tanto' a Sanremo?,0,0.0012,0,0,0,0,0,0,n/a,0,400 Client Error: Bad Request for url: http://127.0.0.1:8907/query,
+deepseek-v3.1:671b-cloud,agent_rag,general_summary,cosa decide il Tribunale Amministrativo Regionale (TAR) della Liguria in merito a Sanremo?,0,0.001,0,0,0,0,0,0,n/a,0,400 Client Error: Bad Request for url: http://127.0.0.1:8906/query,
+deepseek-v3.1:671b-cloud,naive_rag,general_summary,cosa decide il Tribunale Amministrativo Regionale (TAR) della Liguria in merito a Sanremo?,0,0.0015,0,0,0,0,0,0,n/a,0,400 Client Error: Bad Request for url: http://127.0.0.1:8907/query,
+deepseek-v3.1:671b-cloud,agent_rag,specific_lookup,Chi porta la canzone 'Tu mi piaci tanto' a Sanremo?,0,0.0013,0,0,0,0,0,0,n/a,0,400 Client Error: Bad Request for url: http://127.0.0.1:8906/query,
+deepseek-v3.1:671b-cloud,naive_rag,specific_lookup,Chi porta la canzone 'Tu mi piaci tanto' a Sanremo?,0,0.0014,0,0,0,0,0,0,n/a,0,400 Client Error: Bad Request for url: http://127.0.0.1:8907/query,
+gpt-oss:20b-cloud,agent_rag,general_summary,cosa decide il Tribunale Amministrativo Regionale (TAR) della Liguria in merito a Sanremo?,0,0.0013,0,0,0,0,0,0,n/a,0,400 Client Error: Bad Request for url: http://127.0.0.1:8906/query,
+gpt-oss:20b-cloud,naive_rag,general_summary,cosa decide il Tribunale Amministrativo Regionale (TAR) della Liguria in merito a Sanremo?,0,0.0015,0,0,0,0,0,0,n/a,0,400 Client Error: Bad Request for url: http://127.0.0.1:8907/query,
+gpt-oss:20b-cloud,agent_rag,specific_lookup,Chi porta la canzone 'Tu mi piaci tanto' a Sanremo?,0,0.0013,0,0,0,0,0,0,n/a,0,400 Client Error: Bad Request for url: http://127.0.0.1:8906/query,
+gpt-oss:20b-cloud,naive_rag,specific_lookup,Chi porta la canzone 'Tu mi piaci tanto' a Sanremo?,0,0.0015,0,0,0,0,0,0,n/a,0,400 Client Error: Bad Request for url: http://127.0.0.1:8907/query,

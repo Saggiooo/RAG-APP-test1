@@ -17,7 +17,11 @@ import docx
 import torch # <--- Monitoraggio GPU
 
 # Docling (Parsing avanzato PDF)
-from docling.document_converter import DocumentConverter
+from docling.document_converter import DocumentConverter, PdfFormatOption
+
+# Docling aggiunta implementazione per immagini nei PDF
+from docling.datamodel.base_models import InputFormat
+from docling.datamodel.pipeline_options import PdfPipelineOptions, TableStructureOptions
 
 # Vision Models
 from transformers import BlipProcessor, BlipForConditionalGeneration
@@ -122,7 +126,7 @@ def save_project_data(root_path: Path, manifest, chunks, embeddings):
 def call_llm(prompt: str, model: str):
     """Gestisce chiamate a LM Studio o Ollama restituendo testo e metriche token"""
     try:
-        base = LMSTUDIO if "gpt-oss" in model else OLLAMA
+        base = LMSTUDIO if "ewyuqwu" in model else OLLAMA #gpt-oss tolo da if "..." inserisco "ewyuqwu"
         url = f"{base}/api/generate"
         r = requests.post(
             url,
@@ -148,6 +152,53 @@ def process_pdf_docling(file_path: Path):
     except Exception as e:
         print(f"⚠️ Errore Docling su {file_path.name}: {e}")
         return ""
+    
+
+def process_pdf_docling_with_images(file_path: Path):
+    # 1. Configura le opzioni della Pipeline
+    pipeline_options = PdfPipelineOptions()
+    pipeline_options.do_ocr = True
+    pipeline_options.do_table_structure = True 
+    pipeline_options.generate_picture_images = True  
+
+    # 2. Crea il converter
+    doc_converter = DocumentConverter(
+        format_options={
+            InputFormat.PDF: PdfFormatOption(pipeline_options=pipeline_options)
+        }
+    )
+
+    # 3. Converti
+    result = doc_converter.convert(file_path)
+    
+    # 4. Export del testo base
+    full_text = result.document.export_to_markdown()
+
+    # 5. Iterazione immagini
+    extracted_captions = []
+    
+    for element, level in result.document.iterate_items():
+        if element.label == "picture" or element.label == "figure":
+            
+            # --- FIX QUI SOTTO ---
+            # element.image è un ImageRef. Dobbiamo accedere alla proprietà .pil_image
+            image_ref = getattr(element, "image", None)
+            image_pil = getattr(image_ref, "pil_image", None) if image_ref else None
+            
+            if image_pil:
+                try:
+                    if blip_model and blip_processor:
+                        # Ora image_pil è un vero oggetto PIL Image
+                        inputs = blip_processor(image_pil, return_tensors="pt")
+                        out = blip_model.generate(**inputs, max_new_tokens=50)
+                        caption = blip_processor.decode(out[0], skip_special_tokens=True)
+                        
+                        print(f"   [Vision] Immagine analizzata: '{caption}'") # Debug utile
+                        extracted_captions.append(f"\n> [IMMAGINE RILEVATA: {caption}]\n")
+                except Exception as e:
+                    print(f"Errore captioning immagine PDF: {e}")
+    
+    return full_text + "\n".join(extracted_captions)
 
 def process_docx(file_path: Path):
     try:
@@ -260,7 +311,8 @@ async def index_folder(payload: IndexIn):
         ext = file_path.suffix.lower()
 
         if ext == ".pdf":
-            content = process_pdf_docling(file_path)
+            #content = process_pdf_docling(file_path) # Indiciz. con Docling standard
+            content = process_pdf_docling_with_images(file_path) # Indiciz. con Docling + Immagini
             file_type = "pdf"
         elif ext in [".png", ".jpg", ".jpeg", ".bmp", ".dng"]:
             content, caption = process_image_hybrid(file_path)
@@ -366,15 +418,15 @@ def agentic_router(question: str, has_images: bool, has_pdf: bool, model: str):
        - "reasoning_search": Per domande vaghe, riassunti ampi o analisi complesse.
 
     2. TOP_K (Quanto leggere?):
-       - 3-5: Domanda semplice.
-       - 10-20: Domanda complessa/riassuntiva.
+       - 8-10: Domanda semplice.
+       - 15-25: Domanda complessa/riassuntiva.
 
     FORMATO RISPOSTA (Pipeline | K):
-    Esempio: text_search | 5
+    Esempio: text_search | 20
     """
     
     default_pipeline = "text_search"
-    default_k = 5
+    default_k = 15
 
     try:
         # Chiamata LLM leggera (input token minimi: solo la domanda)
@@ -581,7 +633,7 @@ async def query(q: QueryIn):
         scores = np.dot(embeddings, q_emb.T).flatten()
         top_indices = np.argsort(scores)[::-1][:4] # Prendiamo 4 chunk locali di supporto
         for idx in top_indices:
-            if scores[idx] < 0.25: continue # Filtro rumore
+            if scores[idx] < 0.10: continue # Filtro rumore
             c = chunks[idx]
             retrieved_context.append(f"--- Doc Locale: {c['meta']['source']} ---\n{c['text']}")
             sources.add(c['meta']['source'])
