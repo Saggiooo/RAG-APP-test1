@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react'
 import { useAppStore } from '../../store/useAppStore.js'
 import { api } from '../../lib/api.js'
+import UIIcon from '../UIIcon.jsx'
 
 export default function FileViewer(){
   const { openedFile, closeFile } = useAppStore()
@@ -33,31 +34,31 @@ export default function FileViewer(){
   const filename = openedFile.split('/').pop()
 
   return (
-    <div className="h-full flex flex-col">
-      <div className="flex items-center gap-3 mb-3">
-        <span className="badge">{filename}</span>
-        <button className="btn" onClick={()=>window.electronAPI.openPath(openedFile)}>Apri con…</button>
-        <button className="ml-auto iconbtn" onClick={closeFile}>✕</button>
+    <div className="file-viewer">
+      <div className="file-viewer-header">
+        <div className="file-name-chip"><UIIcon name="document" size={14} /><span>{filename}</span></div>
+        <button className="secondary-btn" onClick={()=>window.electronAPI?.openPath(openedFile)}><UIIcon name="external" size={13} />Apri con…</button>
+        <button className="ml-auto iconbtn" onClick={closeFile} aria-label="Chiudi anteprima"><UIIcon name="close" size={15} /></button>
       </div>
 
-      <div className="flex-1 overflow-auto panel p-4 flex items-center justify-center">
+      <div className="file-preview custom-scrollbar">
 
         {b64 ? (
           b64.mime === 'application/pdf' ? (
             <iframe
               title="pdf"
-              className="w-full h-full"
+              className="h-full w-full rounded-lg border-0"
               src={`data:${b64.mime};base64,${b64.data}`}
             />
           ) : (
             <img
               alt={filename}
-              className="max-w-full h-auto"
+              className="h-auto max-w-full rounded-lg"
               src={`data:${b64.mime};base64,${b64.data}`}
             />
           )
         ) : (
-          <pre className="whitespace-pre-wrap leading-relaxed text-sm">
+          <pre>
             {content || 'Anteprima non disponibile per questo file.'}
           </pre>
         )}

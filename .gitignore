@@ -8,7 +8,21 @@ __pycache__/
 *.pyc
 .venv
 env/
+
+# Dati runtime (non versionare dati utente)
 backend/projects.json
+backend/index_state.json
+backend/settings.json
+backend/chats/
+rag_providers/**/projects_registry.json
+rag_providers/**/_debug_report*.json
+rag_providers/**/.data/
+data/documents/*
+!data/documents/.gitkeep
+
+# Config locale
+.env
+.rag-studio-runtime/
 
 # Logs
 *.log

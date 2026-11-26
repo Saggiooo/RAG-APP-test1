@@ -1,0 +1,18 @@
+# Context della build frontend = root del repo: escludi tutto il superfluo
+node_modules
+**/node_modules
+**/dist
+.git
+.vscode
+**/.venv
+**/__pycache__
+**/.DS_Store
+*.csv
+backend/chats
+backend/projects.json
+backend/index_state.json
+test
+gemini
+data
+*.md
+!README.md

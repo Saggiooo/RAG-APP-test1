@@ -1,0 +1,52 @@
+- generic [ref=e4]:
+  - complementary [ref=e5]:
+    - generic [ref=e6]:
+      - generic [ref=e14]:
+        - heading "RAG Studio" [level=1] [ref=e15]
+        - paragraph [ref=e16]: Di Simone Saggese
+      - generic [ref=e17]:
+        - generic [ref=e18]:
+          - generic [ref=e19]: Workspace
+          - button "Nuovo progetto" [ref=e20] [cursor=pointer]
+        - button "PRIMO" [ref=e24] [cursor=pointer]
+      - generic [ref=e30]:
+        - generic [ref=e31]:
+          - heading "Documenti" [level=2] [ref=e36]
+          - generic [ref=e37]: Caricamento...
+        - generic [ref=e38]:
+          - generic [ref=e39]:
+            - heading "Conversazioni" [level=2] [ref=e44]
+            - button "Nuova chat" [ref=e45] [cursor=pointer]
+          - generic [ref=e48]: Nessuna conversazione salvata
+  - main [ref=e54]:
+    - generic [ref=e55]:
+      - generic [ref=e56]:
+        - generic [ref=e57]:
+          - generic [ref=e58]: Pipeline
+          - combobox "Pipeline" [ref=e60]:
+            - option "Seleziona pipeline" [selected]
+        - button "Prepara confronto" [ref=e61] [cursor=pointer]
+        - generic [ref=e66]:
+          - generic [ref=e67]: Modello
+          - combobox "Modello" [disabled] [ref=e69]:
+            - option "Nessun modello" [selected]
+        - generic "Caricamento modelli" [ref=e70]
+      - generic [ref=e71]:
+        - button "Metriche sessione" [ref=e72] [cursor=pointer]
+        - button "Salva chat" [ref=e75] [cursor=pointer]
+        - button "Impostazioni" [ref=e79] [cursor=pointer]
+    - generic [ref=e84]:
+      - generic [ref=e86]:
+        - paragraph [ref=e92]: Research console
+        - heading "Interroga la tua conoscenza, con prove." [level=2] [ref=e93]
+        - paragraph [ref=e94]: Esplora i documenti del workspace, confronta le fonti e ottieni risposte tracciabili attraverso la pipeline RAG selezionata.
+        - generic [ref=e95]:
+          - button "Trova le evidenze più rilevanti nei documenti" [ref=e96] [cursor=pointer]
+          - button "Riassumi i concetti principali con le fonti" [ref=e101] [cursor=pointer]
+          - button "Confronta le posizioni espresse nei file" [ref=e106] [cursor=pointer]
+          - button "Evidenzia lacune o informazioni discordanti" [ref=e111] [cursor=pointer]
+      - generic [ref=e117]:
+        - generic [ref=e118]:
+          - textbox "Seleziona una pipeline per iniziare" [ref=e122]
+          - button "Invia messaggio" [disabled] [ref=e123]
+        - generic [ref=e126]: Le risposte possono contenere errori. Verifica sempre le fonti.

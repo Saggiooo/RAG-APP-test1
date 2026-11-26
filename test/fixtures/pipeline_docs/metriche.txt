@@ -1,0 +1,1 @@
+Nel protocollo sperimentale la latenza viene riportata con mediana e percentile 95. La qualità del retrieval viene misurata con Recall@k e nDCG. Le citazioni conservano documento, pagina e identificatore del chunk.

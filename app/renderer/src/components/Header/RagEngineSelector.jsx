@@ -1,96 +1,119 @@
 import React, { useEffect, useState } from 'react'
 import { api } from '../../lib/api.js'
 import { useAppStore } from '../../store/useAppStore.js'
+import UIIcon from '../UIIcon.jsx'
+
+const FALLBACK_PIPELINES = [
+  { id: 'dense_naive', label: 'Dense Naive', description: 'Dense retrieval baseline' },
+  { id: 'hybrid_rrf', label: 'Hybrid RRF', description: 'Dense + BM25 + RRF' },
+  { id: 'hybrid_reranked', label: 'Hybrid + Reranker', description: 'Hybrid con cross-encoder' },
+  { id: 'agentic_iterative', label: 'Agentic Iterative', description: 'Decomposizione e ciclo correttivo' },
+  { id: 'adaptive_selective', label: 'Adaptive Selective', description: 'Router query/evidence-aware' },
+  { id: 'selective_multimodal', label: 'Selective Multimodal Adaptive-k', description: 'Escalation visuale selettiva' },
+]
+
+const OPENAI_MODELS = [
+  { id: 'gpt-5.6-luna', label: 'GPT Luna' },
+  { id: 'gpt-5.6-terra', label: 'GPT Terra' },
+  { id: 'gpt-4o-mini', label: 'GPT-4o mini' },
+]
 
 export default function RagEngineSelector() {
-  const { ragProvider, setRagProvider, model, setModel } = useAppStore()
-  const [providers, setProviders] = useState({})
+  const {
+    ragPipeline,
+    setRagPipeline,
+    model,
+    setModel,
+    selectedProject,
+    isIndexing,
+    openAIKey,
+  } = useAppStore()
+  const [pipelines, setPipelines] = useState([])
   const [models, setModels] = useState([])
   const [loading, setLoading] = useState(true)
+  const availableModelIds = [
+    ...models,
+    ...(openAIKey ? OPENAI_MODELS.map((item) => item.id) : []),
+  ]
 
-  // 🔹 carica lista provider RAG
+  // Carica pipeline dichiarate dal motore + modelli generativi validati da Ollama
   useEffect(() => {
-    (async () => {
+    if (isIndexing) return
+    setLoading(true)
+    void (async () => {
       try {
-        const res = await api.ragProviders()
-        // forziamo a usare chiavi pulite (lowercase e underscore)
-        const normalized = {}
-        for (const [key, val] of Object.entries(res)) {
-          const clean = key.toLowerCase().replaceAll('-', '_').trim()
-          normalized[clean] = val
-        }
-        setProviders(normalized)
+        const [pipelineRes, modelRes] = await Promise.all([
+          api.ragPipelines(selectedProject?.id).catch(() => ({ pipelines: FALLBACK_PIPELINES })),
+          api.listModels().catch(() => ({ models: [], ollama_online: false })),
+        ])
+        setPipelines(pipelineRes.pipelines?.length ? pipelineRes.pipelines : FALLBACK_PIPELINES)
+
+        setModels(modelRes.ollama_online ? (modelRes.models || []) : [])
       } catch (err) {
-        console.error('[RAGSelector] errore caricando providers', err)
+        console.error('[RAGSelector] errore inizializzazione', err)
+        setModels([])
       } finally {
         setLoading(false)
       }
     })()
-  }, [])
+  }, [selectedProject?.id, isIndexing])
 
-  // 🔹 aggiorna modelli in base al provider selezionato
+  // Alla selezione di una pipeline, assicura un modello valido selezionato
   useEffect(() => {
-    if (!ragProvider) {
-      setModels([])
-      setModel('') // 👈 resetta il vecchio valore
-      return
-    }
+    if (!ragPipeline) { setModel(''); return }
+    if (loading) return
+    if (!model || !availableModelIds.includes(model)) setModel(availableModelIds[0] || '')
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [ragPipeline, models, loading, openAIKey])
 
-    const modelOptions = {
-      //chroma_ollama: ['qwen2.5:7b', 'gpt-oss:120b-cloud', 'deepseek-v3.1:671b-cloud'],
-      //rag_anything: ['qwen2.5:7b', 'gemma2', 'gpt-4o'],
-      //lightrag: ['qwen2.5 1.5b', 'mistral-lite', 'mixtral'],
-      //docling: ['qwen2.5:7b', 'gpt-oss:120b-cloud', 'deepseek-v3.1:671b-cloud'], 
-      //allinone_rag: ['qwen2.5:7b', 'gpt-oss:120b-cloud', 'deepseek-v3.1:671b-cloud'],
-      //hybrid_rag: ['qwen2.5:7b', 'gpt-oss:120b-cloud', 'deepseek-v3.1:671b-cloud'],
-      agent_rag: ['qwen2.5:7b', 'deepseek-v3.1:671b-cloud', 'gpt-oss:20b-cloud'],
-      naive_rag: ['qwen2.5:7b', 'deepseek-v3.1:671b-cloud', 'gpt-oss:20b-cloud'],
-    }
-
-
-    setModels(modelOptions[ragProvider] || [])
-    setModel(modelOptions[ragProvider]?.[0] || '') // 👈 forza aggiornamento
-  }, [ragProvider])
-
-  const entries = Object.entries(providers)
+  const localModels = models.filter((name) => !name.endsWith('-cloud'))
+  const cloudModels = models.filter((name) => name.endsWith('-cloud'))
 
   return (
-    <div className="flex items-center gap-4">
-      {/* Provider selector */}
-      <div className="flex items-center gap-2">
-        <span className="text-sm text-muted">RAG:</span>
-        <select
-          className="px-2 py-1 rounded-lg bg-soft outline-none"
-          value={ragProvider || ''}
-          onChange={(e) => setRagProvider(e.target.value || null)}
-        >
-          <option value="">—</option>
-          {entries.map(([name, info]) => (
-            <option key={name} value={name}>
-              {name}
-              {info?.online === false ? ' (offline)' : ''}
-            </option>
-          ))}
-        </select>
+    <div className="pipeline-controls">
+      <div className="control-group">
+        <label className="control-label" htmlFor="pipeline-select">Pipeline</label>
+        <div className="select-wrap">
+          <select id="pipeline-select" className="control-select pipeline" value={ragPipeline || ''} onChange={(e) => setRagPipeline(e.target.value || null)}>
+            <option value="">Seleziona pipeline</option>
+            {pipelines.map((pipeline) => (
+              <option key={pipeline.id} value={pipeline.id} title={pipeline.description}>
+                {pipeline.label || pipeline.id}
+                {pipeline.ready === false ? ' · prepara' : ''}
+                {pipeline.benchmark_only ? ' · baseline' : ''}
+              </option>
+            ))}
+          </select>
+          <UIIcon name="chevronDown" size={13} />
+        </div>
       </div>
 
-      {/* Model selector */}
-      <div className="flex items-center gap-2">
-        <span className="text-sm text-muted">Model:</span>
-        <select
-          className="px-2 py-1 rounded-lg bg-soft outline-none"
-          value={model}
-          onChange={(e) => setModel(e.target.value)}
-          disabled={!ragProvider}
-        >
-          {(!ragProvider || !models.length) && <option value="">—</option>}
-          {models.map((m) => (
-            <option key={m} value={m}>{m}</option>
-          ))}
-        </select>
+      <div className="control-group">
+        <label className="control-label" htmlFor="model-select">Modello</label>
+        <div className="select-wrap">
+          <select id="model-select" className="control-select" value={model} onChange={(e) => setModel(e.target.value)} disabled={!ragPipeline}>
+            {(!ragPipeline || !availableModelIds.length) && <option value="">Nessun modello</option>}
+            {localModels.length > 0 && (
+              <optgroup label="Locali">
+                {localModels.map((m) => <option key={m} value={m}>{m}</option>)}
+              </optgroup>
+            )}
+            {cloudModels.length > 0 && (
+              <optgroup label="Ollama Cloud">
+                {cloudModels.map((m) => <option key={m} value={m}>{m}</option>)}
+              </optgroup>
+            )}
+            {openAIKey && (
+              <optgroup label="OpenAI">
+                {OPENAI_MODELS.map((item) => <option key={item.id} value={item.id}>{item.label}</option>)}
+              </optgroup>
+            )}
+          </select>
+          <UIIcon name="chevronDown" size={13} />
+        </div>
       </div>
 
-      {loading && <span className="text-xs text-muted">…</span>}
+      {loading && <span className="thinking-dot mt-[11px]" title="Caricamento modelli" />}
     </div>
   )
 }

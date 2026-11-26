@@ -1,80 +1,144 @@
-# 🧠 RAG Studio (Agentic & Hybrid)
-> **Versione:** Alpha 0.3.0 | **Status:** Tesi Sperimentale
+# RAG Studio — Selective Adaptive RAG
 
-![License](https://img.shields.io/badge/license-MIT-blue.svg)
-![Python](https://img.shields.io/badge/backend-FastAPI-green)
-![React](https://img.shields.io/badge/frontend-React%20%2B%20Vite-blue)
-![AI](https://img.shields.io/badge/AI-Ollama%20%2B%20LangChain-orange)
+> **Versione:** 5.0 · motore multi-pipeline con indici condivisi
 
-**RAG Studio** è un sistema di **Retrieval-Augmented Generation (RAG)** di nuova generazione che supera i limiti dei sistemi classici. Invece di una semplice ricerca vettoriale, utilizza un **Router Agentico** che comprende l'intento dell'utente e decide dinamicamente se consultare documenti locali, cercare sul web o analizzare immagini.
+RAG Studio è un laboratorio locale per confrontare strategie di Retrieval-Augmented Generation sullo stesso corpus e sugli stessi chunk. Le pipeline non possiedono copie separate dei documenti: dichiarano gli artifact di cui hanno bisogno e riutilizzano uno store centrale versionato.
 
-Il tutto gira **100% in locale** per garantire la massima privacy sui dati.
+Il solo provider attivo è `rag_providers/pipeline_rag`. Le vecchie implementazioni `agent_rag` e `naive_rag` sono archiviate in `rag_providers/old-provider` e non vengono avviate da Docker.
 
----
+Documenti principali:
 
-## ✨ Caratteristiche Principali
+- [Architettura delle pipeline](PIPELINE_ARCHITECTURE.md)
+- [Report tecnico e scientifico](REPORT_ANALISI_PROGETTO_TESI_RAG_2026.md)
+- [Proposta sostitutiva per i Capitoli 3–5](TESI/CAPITOLI_3_4_5_PROPOSTA.md)
+- [Documentazione v4 e storico](DOCUMENTAZIONE.md)
 
-### 🤖 Intelligenza Agentica
-- **Smart Router:** Un piccolo LLM analizza la tua domanda prima di agire.
-- **Strategie Dinamiche:** Decide autonomamente se usare `Web Search`, `Visual Search` (immagini), o `Text Search` (documenti).
-- **Adaptive Top-K:** Regola la quantità di contesto letto in base alla complessità della domanda.
+## Pipeline disponibili
 
-### 🌐 Hybrid Search (Web + Local)
-- Integrazione con **DuckDuckGo Search** (senza API Key).
-- Capacità di rispondere a domande su eventi recenti (es. "Prezzo Bitcoin oggi") o confrontare i tuoi PDF con dati dal vivo.
+| ID | Pipeline | Artifact persistenti |
+|---|---|---|
+| `bm25_only` | BM25 Only | chunk comuni + SQLite FTS5 |
+| `dense_naive` | Dense Naive | chunk comuni + E5 |
+| `hybrid_rrf` | Hybrid RRF | E5 + FTS5 |
+| `hybrid_reranked` | Hybrid + Reranker | stessi indici; cross-encoder query-time |
+| `agentic_iterative` | Agentic Iterative | stessi indici; planner e correzione query-time |
+| `adaptive_selective` | Adaptive Selective | router query/evidence-aware sugli indici testuali |
+| `selective_multimodal` | Selective Multimodal Adaptive-k | indici testuali + indice CLIP di pagine, tabelle e figure |
 
-### 👁️ Multimodalità & Parsing Avanzato
-- Supporto nativo per **PDF, DOCX, CSV, MD**.
-- **OCR Integrato:** Legge testo dentro le immagini (PNG, JPG) usando Tesseract.
-- **Vision:** Descrive il contenuto delle immagini per renderle ricercabili.
+Tutte e sette le pipeline consumano la stessa ingestion PDF strutturata di Docling: ordine di lettura, titoli, testo, OCR, tabelle ricostruite, didascalie e coordinate normalizzate. Un quality gate per pagina riconosce text layer mancanti o corrotti e li sostituisce con OCR completo `ita+eng` soltanto quando produce testo sensibilmente migliore; la decisione resta auditabile in `ocr_quality.json`. Le tabelle diventano chunk Markdown interrogabili anche da BM25 e Dense; pagine e crop di tabelle/figure sono inoltre artifact visuali. Solo `selective_multimodal` costruisce e interroga l'indice CLIP e passa gli elementi recuperati al modello vision cloud OpenAI. Retrieval CLIP, OCR e preselezione restano locali; vengono trasmesse soltanto le immagini top-k selezionate. La pipeline multimodale usa una baseline locale **CLIP single-vector** con adaptive-k euristico e un VLM cloud, non una riproduzione di ColPali o ViSAR.
 
-### 🎨 UI/UX Moderna
-- Interfaccia Desktop-like (React + TailwindCSS).
-- **Temi Personalizzabili:** Blue Ocean, Midnight Pro (OLED), Cyber Punk, Forest.
-- Gestione File con icone vettoriali e anteprima albero.
-- Citazione delle fonti precisa (distinzione tra 📄 File Locale e 🌍 Web).
+## Storage
 
----
+Per ogni progetto il motore crea, fuori dalla cartella dei documenti:
 
-## 🛠️ Architettura
+```text
+DATA_DIR/projects/<project_id>/
+├── catalog.sqlite
+├── documents/<document+hash>/
+│   ├── canonical.json
+│   ├── document.md
+│   ├── visual_manifest.json
+│   ├── pages/
+│   ├── tables/        # Markdown, CSV, HTML, JSON e crop
+│   └── figures/       # crop e testo OCR associato
+└── indexes/
+    ├── dense/<model+hash>/
+    └── visual/<model+hash>/
+```
 
-Il sistema è composto da due blocchi principali:
+SQLite conserva documenti, hash, chunk, provenance (pagina, sezione, modalità e bounding box), FTS5, elementi visuali, artifact e decisioni del router. Gli array NumPy vengono caricati con memory mapping. Una modifica al prompt o al reranker non causa una reindicizzazione; una modifica a parser, chunking, embedding o rappresentazione visuale sì. Per un benchmark testuale riproducibile si può impostare `PDF_PARSER=pdfium`; il default applicativo è `docling` e il fallback PDFium/OCR viene marcato nel catalogo e riprovato alla preparazione successiva.
 
-1.  **Backend (Python/FastAPI):** Gestisce l'ingestion dei file, il chunking, gli embedding (BAAI/bge-small), il routing e la comunicazione con Ollama.
-2.  **Frontend (React/Electron-ready):** Interfaccia utente reattiva per caricare file, gestire chat e visualizzare metriche in tempo reale.
+## Avvio con Docker
 
----
-
-## 🚀 Installazione
-
-### Prerequisiti
-Assicurati di avere installato:
-- **Python 3.10+**
-- **Node.js 18+**
-- **Ollama** (in esecuzione con il modello `qwen2.5:7b` o simili).
-- **Tesseract OCR** (Opzionale, per leggere testo nelle immagini).
-
-### 1. Setup Backend
 ```bash
-cd rag_providers/agent_rag
+cp .env.example .env
+mkdir -p data/documents/mio-progetto
+ollama pull qwen2.5:7b
+docker compose up --build
+```
 
-# Crea ambiente virtuale
-python -m venv .venv
-source .venv/bin/activate  # Su Windows: .venv\Scripts\activate
+Se era già in esecuzione la vecchia configurazione con i container separati `rag-agent` e `rag-naive`, usare una volta:
 
-# Installa dipendenze
-pip install -r requirements.txt
-# Assicurati di avere: fastapi, uvicorn, sentence-transformers, docling, duckduckgo-search, ...
+```bash
+docker compose up -d --build --remove-orphans
+```
 
-# Avvia il server API
-uvicorn main:app --port 8906 --reload
+Il comando sostituisce i container dello stack ma non elimina i volumi persistenti.
 
-#NUOVO TERMINALE:
+- UI: [http://localhost:8081](http://localhost:8081)
+- Backend: [http://localhost:8765](http://localhost:8765)
+- RAG engine per benchmark locali: `http://127.0.0.1:8906`
+- Nell'app Docker il progetto usa internamente `/documents/mio-progetto`, ma il file explorer mostra il percorso reale configurato con `DOCUMENTS_DIR`.
+- Su macOS è consigliato Ollama nativo, configurato come in `.env.example`.
+- Il selettore mostra soltanto modelli generativi realmente disponibili: il backend valida ogni tag con Ollama `/api/show`, esclude i modelli embedding-only e i riferimenti cloud ritirati, e separa modelli locali e Ollama Cloud.
 
-cd app/renderer
+La vision è esclusivamente cloud tramite OpenAI Responses API: `gpt-5.6-luna` è il default orientato al costo, mentre `gpt-5.6-terra` può essere impostato con `VISION_MODEL` per l'esperimento qualità/costo. La chiave si inserisce nelle impostazioni dell'app e viene inoltrata per richiesta senza essere persistita dal backend. Senza chiave, la pipeline dichiara la modalità degradata e continua con retrieval visuale locale più OCR/testo pagina. Cambiare il VLM non richiede reindicizzazione.
 
-# Installa pacchetti Node
+## Sviluppo locale ed Electron
+
+```bash
+python3 -m venv rag_providers/pipeline_rag/.venv
+rag_providers/pipeline_rag/.venv/bin/pip install -r rag_providers/pipeline_rag/requirements.txt
+
+python3 -m venv backend/.venv
+backend/.venv/bin/pip install -r backend/requirements.txt
+
 npm install
-
-# Avvia interfaccia
 npm run dev
+```
+
+Electron avvia sia il motore RAG sia il backend. Per impostazione predefinita salva lo stato nella directory `userData` dell'app; `RAG_STUDIO_DATA_DIR` consente di scegliere una root differente.
+
+## Maxi confronto
+
+1. Copiare e compilare il dataset:
+
+```bash
+cp test/dataset_pipelines_template.csv test/dataset_pipelines.csv
+```
+
+2. Preparare una volta tutti gli artifact ed eseguire il confronto paired:
+
+```bash
+python test/benchmark_pipelines.py \
+  --dataset test/dataset_pipelines.csv \
+  --project-id 1 \
+  --folder /percorso/assoluto/documenti \
+  --prepare-all \
+  --model qwen2.5:7b \
+  --repetitions 5
+```
+
+Per includere la vision cloud nel subset multimodale, esportare `OPENAI_API_KEY` prima del benchmark. Il runner invia la chiave per richiesta ma registra nel manifest soltanto la presenza della credenziale, mai il valore.
+
+Ogni run salva risposta completa, evidenza esatta, route, citazioni e tempi component-level in una directory immutabile sotto `test/results/`. Il `manifest.json` fissa hash del dataset, versione del corpus, modelli, revisioni, profilo di ingestion, versione del prompt, configurazione e stato degli artifact. Se il dataset include `gold_chunk_ids`, il runner calcola anche Recall@k e nDCG sui chunk stabili; con `ground_truth` calcola un token-F1 deterministico e con `answerable=false` misura il corretto rifiuto. Queste misure non vengono chiamate RAGAS e non sostituiscono una valutazione umana o un judge esplicitamente dichiarato.
+
+Per annotare i chunk gold dopo la preparazione:
+
+```bash
+curl 'http://127.0.0.1:8906/projects/1/chunks?limit=1000'
+```
+
+Per ispezionare la rappresentazione prodotta per un PDF:
+
+```bash
+curl 'http://127.0.0.1:8906/projects/1/documents'
+curl 'http://127.0.0.1:8906/projects/1/documents/<document_id>/structure'
+curl 'http://127.0.0.1:8906/projects/1/visual-elements/<visual_id>/image' -o elemento.jpg
+```
+
+## Verifica rapida
+
+```bash
+python3 -m py_compile backend/main.py rag_providers/pipeline_rag/main.py rag_providers/pipeline_rag/rag_engine/*.py
+rag_providers/pipeline_rag/.venv/bin/python test/test_pipeline_core.py -v
+npm run build
+docker compose config --quiet
+```
+
+## Limiti dichiarati
+
+- `adaptive_selective` usa attualmente un router deterministico `rules_v1`; il catalogo registra le decisioni necessarie per addestrare una versione supervisionata dopo la creazione del dataset.
+- La confidence dell'evidenza è `heuristic_v1`, non una probabilità calibrata.
+- L'indice visuale è CLIP single-vector; un retriever late-interaction può essere aggiunto come nuovo artifact senza cambiare le pipeline testuali.
+- Le metriche automatiche non sostituiscono gold retrieval e valutazione umana.

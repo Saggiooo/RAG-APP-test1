@@ -6,109 +6,150 @@ import RagEngineSelector from './components/Header/RagEngineSelector.jsx'
 import ProjectChips from './components/LeftRail/ProjectChips.jsx'
 import FilesTree from './components/LeftRail/FilesTree.jsx'
 import ChatsSection from './components/LeftRail/ChatsSection.jsx'
-import MetricsPanel from './components/LeftRail/MetricsPanel.jsx' 
+import MetricsPanel from './components/LeftRail/MetricsPanel.jsx'
+import SettingsPanel from './components/LeftRail/SettingsPanel.jsx'
 import ChatView from './components/RightPane/ChatView.jsx'
 import FileViewer from './components/RightPane/FileViewer.jsx'
 import NewProjectModal from './components/Modals/NewProjectModal.jsx'
 import SaveChatModal from './components/Modals/SaveChatModal.jsx'
 import IndexingProgressBar from './components/IndexingProgressBar'
 import ToastNotification from './components/ToastNotification'
-import SettingsPanel from './components/LeftRail/SettingsPanel.jsx'
+import UIIcon, { BrandMark } from './components/UIIcon.jsx'
 
 export default function App() {
-  const { setProjects, selectedProject, selectProject, view, openSaveChat, startNewChat, showMetrics, openGlobalMetrics, theme, showSettings, openSettings } = useAppStore()
+  const {
+    setProjects,
+    selectedProject,
+    selectProject,
+    view,
+    openSaveChat,
+    startNewChat,
+    showMetrics,
+    openGlobalMetrics,
+    openNewProject,
+    showSettings,
+    openSettings,
+    initializeOpenAIKey,
+    chats,
+    currentChatId,
+    deleteCurrentChat,
+    isDeletingChat,
+  } = useAppStore()
+
+  const deleteOpenChat = () => {
+    const activeChat = chats.find((chat) => chat.id === currentChatId)
+    const chatName = activeChat?.title ? ` “${activeChat.title}”` : ''
+    if (!window.confirm(`Eliminare definitivamente la conversazione${chatName}?`)) return
+    void deleteCurrentChat()
+  }
 
   useEffect(() => {
-    (async () => {
+    void initializeOpenAIKey()
+  }, [initializeOpenAIKey])
+
+  useEffect(() => {
+    void (async () => {
       const data = await api.listProjects()
       setProjects(data)
-      if (data.length && !selectedProject) selectProject(data[0])
+      if (data.length && !useAppStore.getState().selectedProject) selectProject(data[0])
     })()
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [selectedProject])
+  }, [selectProject, setProjects])
 
   return (
-    // 1. APPLICA IL TEMA DINAMICO QUI (className={theme})
-    <div className={`${theme} h-screen w-screen bg-bg text-text overflow-hidden flex flex-col font-sans transition-colors duration-500`}>
-      
+    <div className="app-shell h-screen w-screen overflow-hidden text-text">
       <IndexingProgressBar />
       <ToastNotification />
 
-      <div className="flex-1 grid grid-cols-[0.42fr_0.58fr] gap-4 p-4 h-full min-h-0">
-        
-        {/* --- SINISTRA (Logic switch) --- */}
-        <aside className="panel flex flex-col overflow-hidden h-full">
+      <div className="workspace-grid h-full min-h-0">
+        <aside className="sidebar-shell min-h-0 overflow-hidden">
           {showSettings ? (
-             // CASO 1: IMPOSTAZIONI APERTE
-             <SettingsPanel />
+            <SettingsPanel />
           ) : showMetrics ? (
-             // CASO 2: METRICHE APERTE
-             <div className="flex-1 overflow-hidden h-full px-4 py-2">
-                <MetricsPanel />
-             </div>
+            <MetricsPanel />
           ) : (
-             // CASO 3: NAVIGAZIONE STANDARD (File + Chat)
-             <div className="flex flex-col h-full overflow-hidden p-4">
-                {/* ... codice esistente Header Sinistro ... */}
-                <div className="flex-none mb-4">
-                  <div className="text-2xl font-bold flex items-center justify-between mb-4 text-text">
-                    <span className="tracking-tight">RAG Studio</span>
+            <div className="flex h-full min-h-0 flex-col">
+              <header className="brand-header">
+                <div className="flex items-center gap-3">
+                  <div className="brand-mark-wrap">
+                    <BrandMark className="h-8 w-8" />
                   </div>
-                  <ProjectChips />
+                  <div className="min-w-0">
+                    <h1 className="brand-title">RAG Studio</h1>
+                    <p className="brand-kicker">Di Simone Saggese</p>
+                  </div>
                 </div>
+              </header>
 
-                <div className="flex-1 overflow-y-auto pr-2 custom-scrollbar space-y-6">
-                  <div>
-                    <div className="text-xl font-semibold mb-2 sticky top-0 bg-panel z-10 py-2">Cartella</div>
-                    {selectedProject && <FilesTree projectId={selectedProject.id} />}
-                  </div>
-                  <div>
-                    <div className="text-xl font-semibold mb-2 flex justify-between items-center sticky top-0 bg-panel z-10 py-2">
-                      Chat
-                      <button className="btn text-xs" onClick={startNewChat}>+ Nuova</button>
-                    </div>
-                    <ChatsSection />
-                  </div>
+              <div className="sidebar-section project-section">
+                <div className="section-heading-row">
+                  <span className="section-eyebrow">Workspace</span>
+                  <button className="quiet-icon-btn" onClick={openNewProject} title="Nuovo progetto" aria-label="Nuovo progetto">
+                    <UIIcon name="plus" size={15} />
+                  </button>
                 </div>
-             </div>
+                <ProjectChips />
+              </div>
+
+              <div className="sidebar-scroll custom-scrollbar">
+                <section className="sidebar-section">
+                  <div className="section-heading-row">
+                    <div className="flex items-center gap-2">
+                      <UIIcon name="folder" size={15} />
+                      <h2 className="section-title">Documenti</h2>
+                    </div>
+                  </div>
+                  {selectedProject ? <FilesTree projectId={selectedProject.id} /> : <div className="compact-empty">Crea un progetto per aggiungere documenti.</div>}
+                </section>
+
+                <section className="sidebar-section chat-section">
+                  <div className="section-heading-row">
+                    <div className="flex items-center gap-2">
+                      <UIIcon name="archive" size={15} />
+                      <h2 className="section-title">Conversazioni</h2>
+                    </div>
+                    <button className="quiet-icon-btn" onClick={startNewChat} title="Nuova chat" aria-label="Nuova chat">
+                      <UIIcon name="plus" size={15} />
+                    </button>
+                  </div>
+                  <ChatsSection />
+                </section>
+              </div>
+            </div>
           )}
         </aside>
 
-        {/* --- DESTRA --- */}
-        <section className="panel flex flex-col overflow-hidden h-full relative">
-            
-            {/* Header Destro */}
-            <div className="flex-none p-4 flex items-center justify-between border-b border-white/10 bg-panel/50 backdrop-blur-sm z-20">
-              <RagEngineSelector />
-              <div className="flex items-center gap-2">
-                
-                {/* Tasto Metriche */}
-                <button className={`iconbtn ${showMetrics ? 'bg-userchat text-white' : ''}`} onClick={openGlobalMetrics} title="Metriche">
-                  📊
-                </button>
-                
-                {/* Tasto Salva */}
-                <button className="iconbtn" onClick={openSaveChat} title="Salva Chat">
-                  💾
-                </button>
-
-                {/* --- NUOVO TASTO SETTINGS --- */}
-                <button 
-                  className={`iconbtn ${showSettings ? 'bg-userchat text-white' : ''}`} 
-                  onClick={openSettings} 
-                  title="Impostazioni"
+        <main className="content-shell min-h-0 overflow-hidden">
+          <header className="command-bar">
+            <RagEngineSelector />
+            <div className="command-actions">
+              <button className={`command-icon-btn ${showMetrics ? 'is-active' : ''}`} onClick={openGlobalMetrics} title="Metriche sessione" aria-label="Metriche sessione">
+                <UIIcon name="chart" />
+              </button>
+              <button className="command-icon-btn" onClick={openSaveChat} title="Salva chat" aria-label="Salva chat">
+                <UIIcon name="save" />
+              </button>
+              <button className={`command-icon-btn ${showSettings ? 'is-active' : ''}`} onClick={openSettings} title="Impostazioni" aria-label="Impostazioni">
+                <UIIcon name="key" />
+              </button>
+              {currentChatId && view === 'chat' && (
+                <button
+                  type="button"
+                  className="command-icon-btn is-danger"
+                  onClick={deleteOpenChat}
+                  disabled={isDeletingChat}
+                  title="Elimina conversazione"
+                  aria-label="Elimina conversazione aperta"
                 >
-                  ⚙️
+                  <UIIcon name="trash" />
                 </button>
-
-              </div>
+              )}
             </div>
+          </header>
 
-            <div className="flex-1 overflow-hidden relative bg-bg/30">
-              {view === 'file' ? <FileViewer /> : <ChatView />}
-            </div>
-
-        </section>
+          <div className="content-stage">
+            {view === 'file' ? <FileViewer /> : <ChatView />}
+          </div>
+        </main>
       </div>
 
       <NewProjectModal />

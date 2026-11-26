@@ -4,19 +4,20 @@ import remarkGfm from 'remark-gfm'
 
 const MarkdownRenderer = ({ content }) => {
   return (
-    <ReactMarkdown
-      remarkPlugins={[remarkGfm]}
-      components={{
+    <div className="markdown-body">
+      <ReactMarkdown
+        remarkPlugins={[remarkGfm]}
+        components={{
         // 1. Paragrafi
-        p: ({ node, ...props }) => <p className="mb-2 leading-relaxed break-words" {...props} />,
+        p: ({ node, ...props }) => <p className="mb-3 break-words leading-relaxed" {...props} />,
         
         // 2. Grassetto (**testo**)
-        strong: ({ node, ...props }) => <span className="font-bold text-blue-600 dark:text-blue-400" {...props} />,
+        strong: ({ node, ...props }) => <strong {...props} />,
         
         // 3. Titoli (# ## ###)
-        h1: ({ node, ...props }) => <h1 className="text-xl font-bold mt-4 mb-2 border-b border-gray-300 pb-1" {...props} />,
-        h2: ({ node, ...props }) => <h2 className="text-lg font-bold mt-3 mb-2" {...props} />,
-        h3: ({ node, ...props }) => <h3 className="text-md font-semibold mt-2 mb-1" {...props} />,
+        h1: ({ node, ...props }) => <h1 className="mb-3 mt-5 border-b border-[#2b2c27] pb-2 font-serif text-xl font-normal text-text" {...props} />,
+        h2: ({ node, ...props }) => <h2 className="mb-2 mt-4 font-serif text-lg font-normal text-text" {...props} />,
+        h3: ({ node, ...props }) => <h3 className="mb-2 mt-3 text-sm font-semibold text-text" {...props} />,
 
         // 4. Liste (- item)
         ul: ({ node, ...props }) => <ul className="list-disc list-inside mb-2 pl-2 space-y-1" {...props} />,
@@ -26,27 +27,28 @@ const MarkdownRenderer = ({ content }) => {
         // 5. Code Blocks (```code```)
         code: ({ node, inline, className, children, ...props }) => {
           return inline ? (
-            <code className="bg-gray-200 dark:bg-gray-700 px-1 py-0.5 rounded text-sm font-mono text-red-500 dark:text-red-400" {...props}>
+            <code className="rounded px-1 py-0.5 font-mono text-[.9em]" {...props}>
               {children}
             </code>
           ) : (
-            <pre className="bg-gray-900 text-gray-100 p-3 rounded-lg overflow-x-auto text-sm font-mono my-2 shadow-inner">
+            <pre className="my-3 overflow-x-auto rounded-lg p-3 font-mono text-[11px] text-[#cbcfc5]">
               <code {...props}>{children}</code>
             </pre>
           )
         },
 
         // 6. Tabelle
-        table: ({ node, ...props }) => <div className="overflow-x-auto my-3"><table className="min-w-full divide-y divide-gray-300 border border-gray-300 rounded-lg" {...props} /></div>,
-        th: ({ node, ...props }) => <th className="bg-gray-100 dark:bg-gray-700 px-3 py-2 text-left text-xs font-medium uppercase tracking-wider border-b" {...props} />,
-        td: ({ node, ...props }) => <td className="px-3 py-2 text-sm border-b border-gray-200 dark:border-gray-700" {...props} />,
+        table: ({ node, ...props }) => <div className="my-3 overflow-x-auto"><table className="min-w-full border-collapse overflow-hidden rounded-lg border border-[#30312c]" {...props} /></div>,
+        th: ({ node, ...props }) => <th className="border-b border-[#30312c] bg-[#1c1d1a] px-3 py-2 text-left text-[9px] font-semibold uppercase tracking-wider" {...props} />,
+        td: ({ node, ...props }) => <td className="border-b border-[#292a26] px-3 py-2 text-xs" {...props} />,
         
         // 7. Link
-        a: ({ node, ...props }) => <a className="text-blue-500 hover:underline cursor-pointer" target="_blank" rel="noopener noreferrer" {...props} />,
-      }}
-    >
-      {content}
-    </ReactMarkdown>
+        a: ({ node, ...props }) => <a className="cursor-pointer" target="_blank" rel="noopener noreferrer" {...props} />,
+        }}
+      >
+        {content}
+      </ReactMarkdown>
+    </div>
   )
 }
 

@@ -1,0 +1,257 @@
+from __future__ import annotations
+
+import os
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+from unittest.mock import patch
+
+import numpy as np
+from PIL import Image
+
+
+TEMP_DATA = tempfile.TemporaryDirectory()
+os.environ["DATA_DIR"] = str(Path(TEMP_DATA.name) / "rag-data")
+# I test unitari usano la baseline veloce; Docling è coperto dal test di integrazione PDF.
+os.environ["PDF_PARSER"] = "pdfium"
+os.environ["VISION_PROVIDER"] = "openai"
+os.environ["VISION_MODEL"] = "gpt-5.6-luna"
+os.environ["VISION_IMAGE_DETAIL"] = "high"
+PIPELINE_PROVIDER = Path(__file__).resolve().parents[1] / "rag_providers" / "pipeline_rag"
+sys.path.insert(0, str(PIPELINE_PROVIDER))
+
+from rag_engine.engine import RagEngine  # noqa: E402
+from rag_engine.docling_parser import _needs_adaptive_ocr, _quality_score, _text_quality  # noqa: E402
+from rag_engine.indexes import ensure_dense_index, ensure_visual_index, load_dense_index  # noqa: E402
+from rag_engine.ingestion import build_visual_pages, sync_corpus  # noqa: E402
+from rag_engine.llm import inspect_visual_pages  # noqa: E402
+from rag_engine.models import PageRecord  # noqa: E402
+from rag_engine.pipelines import (  # noqa: E402
+    adaptive_k,
+    choose_adaptive_route,
+    focus_visual_candidates,
+    query_features,
+)
+from rag_engine.registry import PIPELINES  # noqa: E402
+from rag_engine.store import ProjectStore  # noqa: E402
+
+
+def fake_embeddings(texts: list[str]) -> np.ndarray:
+    rows = []
+    for text in texts:
+        values = np.array(
+            [len(text), sum(ord(c) for c in text) % 997, text.count("rag") + 1],
+            dtype=np.float32,
+        )
+        values /= np.linalg.norm(values)
+        rows.append(values)
+    return np.vstack(rows) if rows else np.empty((0, 3), dtype=np.float32)
+
+
+def fake_visual_embeddings(paths: list[str]) -> np.ndarray:
+    return np.tile(np.array([[1.0, 0.0, 0.0]], dtype=np.float32), (len(paths), 1))
+
+
+class PipelineCoreTest(unittest.TestCase):
+    def setUp(self):
+        self.workspace = tempfile.TemporaryDirectory()
+        self.root = Path(self.workspace.name)
+        (self.root / "intro.md").write_text(
+            "# Introduzione\nIl retrieval augmented generation usa fonti esterne.\n\n"
+            "## Indici\nUn indice denso usa embedding, BM25 usa termini.",
+            encoding="utf-8",
+        )
+        nested = self.root / "documenti"
+        nested.mkdir()
+        (nested / "note.txt").write_text(
+            "Il router adattivo sceglie la pipeline meno costosa.", encoding="utf-8"
+        )
+        image = Image.new("RGB", (64, 48), color=(240, 240, 240))
+        image.save(self.root / "schema.png")
+        self.store = ProjectStore(101, self.root)
+
+    def tearDown(self):
+        self.workspace.cleanup()
+
+    @classmethod
+    def tearDownClass(cls):
+        TEMP_DATA.cleanup()
+
+    def test_registry_contains_shared_and_visual_pipelines(self):
+        self.assertEqual(
+            PIPELINES["dense_naive"].artifacts,
+            ("text", "dense"),
+        )
+        self.assertIn("visual", PIPELINES["selective_multimodal"].artifacts)
+        self.assertIn("visual_pages", PIPELINES["selective_multimodal"].artifacts)
+        self.assertNotIn("visual", PIPELINES["adaptive_selective"].artifacts)
+
+    def test_corrupted_pdf_text_layer_triggers_adaptive_ocr(self):
+        corrupted = _text_quality('! ! " # ! $ % & !! 001000000116042915')
+        readable = _text_quality(
+            "Quietanza di pagamento dell'importo di euro 403,00 per tasse universitarie."
+        )
+        self.assertTrue(_needs_adaptive_ocr(corrupted))
+        self.assertFalse(_needs_adaptive_ocr(readable))
+        self.assertGreater(_quality_score(readable), _quality_score(corrupted) + 0.12)
+
+    def test_ingestion_is_recursive_and_fts_is_shared(self):
+        result = sync_corpus(self.store, self.root)
+        self.assertEqual(result["documents"], 3)
+        self.assertGreaterEqual(result["total_chunks"], 3)
+        paths = {doc["relative_path"] for doc in self.store.documents()}
+        self.assertIn("documenti/note.txt", paths)
+        hits = self.store.search_fts("router adattivo", 5)
+        self.assertTrue(hits)
+        chunk = self.store.chunks()[0]
+        self.assertNotIn("bbox_json", chunk)
+        self.assertIn("bbox", chunk)
+
+    def test_corpus_version_includes_the_effective_parser(self):
+        first = sync_corpus(self.store, self.root)
+        with self.store.connection() as conn:
+            conn.execute(
+                "UPDATE documents SET parser=? WHERE relative_path=?",
+                ("synthetic-fallback", "intro.md"),
+            )
+        second = sync_corpus(self.store, self.root)
+        self.assertNotEqual(first["corpus_version"], second["corpus_version"])
+        self.assertEqual(second["processed"], 0)
+
+    def test_dense_index_reuses_stable_chunks_and_is_memory_mapped(self):
+        sync_corpus(self.store, self.root)
+        first = ensure_dense_index(self.store, encode_passages=fake_embeddings)
+        second = ensure_dense_index(self.store, encode_passages=fake_embeddings)
+        ids, vectors = load_dense_index(self.store)
+        self.assertTrue(first["rebuilt"])
+        self.assertFalse(second["rebuilt"])
+        self.assertEqual(len(ids), len(self.store.chunks()))
+        self.assertIsInstance(vectors, np.memmap)
+
+    def test_visual_pages_are_a_separate_artifact(self):
+        sync_corpus(self.store, self.root)
+        result = build_visual_pages(self.store)
+        self.assertTrue(result["rebuilt"])
+        pages = self.store.visual_pages()
+        self.assertEqual(len(pages), 1)
+        self.assertTrue(Path(pages[0]["image_path"]).exists())
+        visual = ensure_visual_index(self.store, encode_visual_pages=fake_visual_embeddings)
+        self.assertTrue(visual["rebuilt"])
+        self.assertEqual(visual["pages"], 1)
+
+    def test_visual_store_supports_page_table_and_figure_regions(self):
+        sync_corpus(self.store, self.root)
+        document = next(
+            item for item in self.store.documents() if item["relative_path"] == "intro.md"
+        )
+        image_path = self.root / "schema.png"
+        common = {
+            "document_id": document["document_id"],
+            "page": 1,
+            "image_path": str(image_path),
+            "content_hash": "fixture-hash",
+            "width": 64,
+            "height": 48,
+        }
+        self.store.replace_visual_pages([
+            PageRecord(page_id="page-1", **common),
+            PageRecord(
+                page_id="table-1",
+                element_type="table",
+                bbox=[0.1, 0.2, 0.8, 0.6],
+                text="[TABELLA]\n| A | B |",
+                section="Risultati",
+                **common,
+            ),
+        ])
+        elements = self.store.visual_pages()
+        self.assertEqual([item["element_type"] for item in elements], ["page", "table"])
+        self.assertEqual(elements[1]["bbox"], [0.1, 0.2, 0.8, 0.6])
+        self.assertIn("[TABELLA]", elements[1]["text"])
+
+    def test_visual_inspection_uses_openai_responses_with_selected_images_only(self):
+        image_path = self.root / "schema.png"
+
+        class FakeResponse:
+            def raise_for_status(self):
+                return None
+
+            def json(self):
+                return {
+                    "output_text": "La figura mostra uno schema RAG.",
+                    "usage": {"input_tokens": 42, "output_tokens": 9},
+                }
+
+        with patch("rag_engine.llm.requests.post", return_value=FakeResponse()) as post:
+            result = inspect_visual_pages(
+                "Cosa mostra la figura?",
+                [{"relative_path": "schema.png", "page": 1, "image_path": str(image_path)}],
+                api_key="test-key",
+            )
+
+        request = post.call_args
+        self.assertEqual(request.args[0], "https://api.openai.com/v1/responses")
+        self.assertEqual(request.kwargs["headers"]["Authorization"], "Bearer test-key")
+        payload = request.kwargs["json"]
+        self.assertFalse(payload["store"])
+        self.assertEqual(payload["model"], "gpt-5.6-luna")
+        image_blocks = [
+            item
+            for item in payload["input"][0]["content"]
+            if item["type"] == "input_image"
+        ]
+        self.assertEqual(len(image_blocks), 1)
+        self.assertTrue(image_blocks[0]["image_url"].startswith("data:image/png;base64,"))
+        self.assertEqual(image_blocks[0]["detail"], "high")
+        self.assertEqual(result["provider"], "openai")
+        self.assertEqual(result["input_tokens"], 42)
+        self.assertFalse(result["degraded"])
+
+    def test_adaptive_k_and_router_are_deterministic(self):
+        self.assertEqual(adaptive_k([0.91, 0.89, 0.50, 0.49], 2, 4), 2)
+        route = choose_adaptive_route("Confronta i due documenti e spiega le differenze", [])
+        self.assertEqual(route["selected"], "agentic_iterative")
+        self.assertTrue(
+            query_features("Analizza visivamente le immagini e il codice QR")["visual_marker"]
+        )
+        self.assertTrue(query_features("Cosa c'è nello screenshot?")["visual_marker"])
+        self.assertTrue(query_features("Mostra lo screenhsot")["visual_marker"])
+
+    def test_visual_candidates_focus_on_an_explicit_filename(self):
+        candidates = [
+            ({"relative_path": "biglietto.pdf", "page": 1}, 0.31),
+            ({"relative_path": "Screenshot 2025-12-08.png", "page": 1}, 0.29),
+            ({"relative_path": "biglietto.pdf", "page": 2}, 0.28),
+        ]
+        focused, sources = focus_visual_candidates("Cosa c'è nello screenshot?", candidates)
+        self.assertEqual(sources, ["Screenshot 2025-12-08.png"])
+        self.assertEqual([item[0]["relative_path"] for item in focused], sources)
+
+    def test_pipeline_readiness_reports_only_missing_artifacts(self):
+        sync_corpus(self.store, self.root)
+        engine = RagEngine()
+        status = {item["id"]: item for item in engine.pipeline_status(101)}
+        self.assertTrue(status["bm25_only"]["ready"] is False)
+        self.assertIn("sparse", status["bm25_only"]["missing_artifacts"])
+        self.assertIn("visual", status["selective_multimodal"]["missing_artifacts"])
+
+    def test_prepare_reports_indexing_cpu_and_peak_ram_metrics(self):
+        engine = RagEngine()
+        ingestion = {"processed": 0, "total_chunks": 0}
+        with (
+            patch("rag_engine.engine.sync_corpus", return_value=ingestion),
+            patch("rag_engine.engine.ensure_dense_index", return_value={"rebuilt": False}),
+            patch.object(engine, "pipeline_status", return_value=[]),
+        ):
+            result = engine.prepare(101, str(self.root), "dense_naive")
+
+        benchmark = result["benchmark"]
+        self.assertIn("dense_indexing_sec", benchmark)
+        self.assertEqual(benchmark["indexing_sec"], benchmark["dense_indexing_sec"])
+        self.assertGreaterEqual(benchmark["rag_engine_cpu_percent"], 0)
+        self.assertGreater(benchmark["ram_peak_mb"], 0)
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -1,0 +1,4 @@
+question_id,category,question,ground_truth,gold_sources,gold_pages,gold_chunk_ids,answerable,requires_visual
+q0001,fact,Inserire una domanda fattuale,Inserire la risposta gold,documento.pdf,documento.pdf#1,chunk_id_gold_1,true,false
+q0002,visual,Inserire una domanda su tabella o figura,Inserire la risposta gold,documento.pdf,documento.pdf#2,chunk_id_gold_2,true,true
+q0003,unanswerable,Inserire una domanda non rispondibile,,,,,false,false

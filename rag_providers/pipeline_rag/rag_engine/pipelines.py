@@ -1,0 +1,549 @@
+from __future__ import annotations
+
+import math
+import re
+import time
+from dataclasses import dataclass, field
+from difflib import SequenceMatcher
+from typing import Any
+
+from .config import (
+    MAX_VISUAL_PAGES,
+    RERANK_CANDIDATES,
+    RRF_K,
+    VISION_IMAGE_DETAIL,
+    VISION_MAX_OUTPUT_TOKENS,
+    VISION_MODEL,
+    VISION_PROVIDER,
+)
+from .indexes import dense_search, rerank, visual_search
+from .llm import corrective_query, inspect_visual_pages, plan_queries
+from .models import Evidence
+from .registry import get_pipeline
+from .store import ProjectStore, stable_hash
+
+
+COMPLEX_MARKERS = {
+    "confronta",
+    "confronto",
+    "differenze",
+    "relazione",
+    "collega",
+    "perché",
+    "cause",
+    "conseguenze",
+    "tutti i documenti",
+    "tra i documenti",
+    "prima e dopo",
+}
+VISUAL_MARKERS = {
+    "figura",
+    "figure",
+    "grafico",
+    "grafici",
+    "diagramma",
+    "diagrammi",
+    "immagine",
+    "immagini",
+    "tabella",
+    "tabelle",
+    "layout",
+    "asse",
+    "curva",
+    "curve",
+    "schema",
+    "schemi",
+    "mappa",
+    "mappe",
+    "foto",
+    "fotografia",
+    "fotografie",
+    "screenshot",
+    "screen shot",
+    "schermata",
+    "schermate",
+    "cattura schermo",
+    "visivo",
+    "visiva",
+    "visivi",
+    "visive",
+    "visivamente",
+    "codice qr",
+    "qr code",
+}
+SOURCE_REFERENCE_IGNORED = {
+    "document",
+    "documento",
+    "file",
+    "foto",
+    "fotografia",
+    "immagine",
+    "pagina",
+}
+
+
+@dataclass(slots=True)
+class RetrievalResult:
+    requested_pipeline: str
+    executed_pipeline: str
+    evidence: list[Evidence]
+    route: dict[str, Any]
+    timings: dict[str, float]
+    input_tokens: int = 0
+    output_tokens: int = 0
+    warnings: list[str] = field(default_factory=list)
+
+
+def adaptive_k(scores: list[float], minimum: int = 2, maximum: int = 6) -> int:
+    """Training-free score-gap policy inspired by adaptive-k visual retrieval.
+
+    This is deliberately labelled as a local heuristic, not as a reproduction of ViSAR.
+    """
+    if not scores:
+        return 0
+    maximum = min(maximum, len(scores))
+    minimum = min(max(1, minimum), maximum)
+    if maximum <= minimum:
+        return maximum
+    values = scores[:maximum]
+    high, low = values[0], values[-1]
+    span = max(abs(high - low), 1e-6)
+    normalised = [(value - low) / span for value in values]
+    for index in range(minimum, maximum):
+        gap = normalised[index - 1] - normalised[index]
+        if gap >= 0.18 and normalised[index] <= 0.55:
+            return index
+    return maximum
+
+
+def query_features(question: str) -> dict[str, Any]:
+    folded = question.casefold()
+    tokens = re.findall(r"\w+", folded, flags=re.UNICODE)
+    fuzzy_screenshot = any(
+        len(token) >= 8 and SequenceMatcher(None, token, "screenshot").ratio() >= 0.8
+        for token in tokens
+    )
+    return {
+        "token_count": len(tokens),
+        "complex_marker": any(marker in folded for marker in COMPLEX_MARKERS),
+        "visual_marker": any(marker in folded for marker in VISUAL_MARKERS) or fuzzy_screenshot,
+        "quoted_or_code": bool(re.search(r"[\"'`]|\b[A-Z]{2,}\b|\d{3,}", question)),
+        "multi_clause": len(re.findall(r"\b(e|oppure|ma|mentre|rispetto a)\b", folded)) >= 2,
+    }
+
+
+def focus_visual_candidates(
+    question: str,
+    candidates: list[tuple[dict, float]],
+) -> tuple[list[tuple[dict, float]], list[str]]:
+    """Prefer explicitly named files without changing their CLIP ordering.
+
+    A query such as "nello screenshot" must not be diluted by unrelated PDF pages.
+    Source matching is only activated by meaningful filename tokens; generic words and
+    numeric timestamp fragments are ignored.
+    """
+    question_tokens = set(re.findall(r"\w+", question.casefold(), flags=re.UNICODE))
+    source_matches: dict[str, int] = {}
+    for page, _ in candidates:
+        source = str(page.get("relative_path", ""))
+        filename_tokens = {
+            token
+            for token in re.findall(r"\w+", source.rsplit(".", 1)[0].casefold(), flags=re.UNICODE)
+            if len(token) >= 4 and not token.isdigit() and token not in SOURCE_REFERENCE_IGNORED
+        }
+        overlap = filename_tokens & question_tokens
+        if overlap:
+            source_matches[source] = len(overlap)
+
+    if not source_matches:
+        return candidates, []
+    best_overlap = max(source_matches.values())
+    selected_sources = sorted(
+        source for source, overlap in source_matches.items() if overlap == best_overlap
+    )
+    selected_set = set(selected_sources)
+    return [item for item in candidates if item[0].get("relative_path") in selected_set], selected_sources
+
+
+def _score_maps(results: list[tuple[str, float]]) -> tuple[list[str], dict[str, float]]:
+    return [chunk_id for chunk_id, _ in results], {chunk_id: score for chunk_id, score in results}
+
+
+def _evidence_from_ids(
+    store: ProjectStore,
+    ids: list[str],
+    score_maps: dict[str, dict[str, float]],
+) -> list[Evidence]:
+    chunks = store.chunks_by_ids(ids)
+    root = store.root_path
+    evidence: list[Evidence] = []
+    for chunk in chunks:
+        scores = {
+            name: float(values[chunk["chunk_id"]])
+            for name, values in score_maps.items()
+            if chunk["chunk_id"] in values
+        }
+        evidence.append(
+            Evidence(
+                chunk_id=chunk["chunk_id"],
+                document_id=chunk["document_id"],
+                source=chunk["relative_path"],
+                text=chunk["text"],
+                page=chunk["page"],
+                section=chunk["section"],
+                modality=chunk["modality"],
+                path=str((root / chunk["relative_path"]).resolve()),
+                bbox=chunk.get("bbox"),
+                scores=scores,
+            )
+        )
+    return evidence
+
+
+def dense_retrieve(store: ProjectStore, question: str, top_k: int) -> list[Evidence]:
+    results = dense_search(store, question, max(top_k, 1))
+    ids, dense_scores = _score_maps(results)
+    return _evidence_from_ids(store, ids[:top_k], {"dense": dense_scores})
+
+
+def sparse_retrieve(store: ProjectStore, question: str, top_k: int) -> list[Evidence]:
+    results = store.search_fts(question, max(top_k, 1))
+    ids, sparse_scores = _score_maps(results)
+    return _evidence_from_ids(store, ids[:top_k], {"bm25": sparse_scores})
+
+
+def hybrid_retrieve(
+    store: ProjectStore,
+    questions: list[str],
+    top_k: int,
+    pool_size: int | None = None,
+) -> list[Evidence]:
+    pool_size = pool_size or max(RERANK_CANDIDATES, top_k * 3)
+    fused: dict[str, float] = {}
+    dense_values: dict[str, float] = {}
+    bm25_values: dict[str, float] = {}
+    for question in questions:
+        dense = dense_search(store, question, pool_size)
+        sparse = store.search_fts(question, pool_size)
+        for rank, (chunk_id, score) in enumerate(dense, start=1):
+            fused[chunk_id] = fused.get(chunk_id, 0.0) + 1.0 / (RRF_K + rank)
+            dense_values[chunk_id] = max(dense_values.get(chunk_id, -1.0), score)
+        for rank, (chunk_id, score) in enumerate(sparse, start=1):
+            fused[chunk_id] = fused.get(chunk_id, 0.0) + 1.0 / (RRF_K + rank)
+            bm25_values[chunk_id] = max(bm25_values.get(chunk_id, 0.0), score)
+    ordered = [chunk_id for chunk_id, _ in sorted(fused.items(), key=lambda item: item[1], reverse=True)]
+    return _evidence_from_ids(
+        store,
+        ordered[:pool_size],
+        {"dense": dense_values, "bm25": bm25_values, "rrf": fused},
+    )
+
+
+def rerank_evidence(question: str, evidence: list[Evidence], top_k: int) -> list[Evidence]:
+    if not evidence:
+        return []
+    scores = rerank(question, [item.text for item in evidence])
+    for item, score in zip(evidence, scores):
+        item.scores["reranker"] = score
+    return sorted(evidence, key=lambda item: item.scores["reranker"], reverse=True)[:top_k]
+
+
+def evidence_sufficiency(evidence: list[Evidence]) -> dict[str, Any]:
+    if not evidence:
+        return {"sufficient": False, "confidence": 0.0, "reason": "no_evidence"}
+    dense = sorted(
+        [item.scores["dense"] for item in evidence if "dense" in item.scores], reverse=True
+    )
+    reranker_scores = sorted(
+        [item.scores["reranker"] for item in evidence if "reranker" in item.scores], reverse=True
+    )
+    source_count = len({item.source for item in evidence})
+    best_dense = dense[0] if dense else 0.0
+    dense_margin = dense[0] - dense[1] if len(dense) > 1 else best_dense
+    best_reranker = reranker_scores[0] if reranker_scores else None
+    dense_component = max(0.0, min(1.0, (best_dense - 0.45) / 0.35))
+    margin_component = max(0.0, min(1.0, dense_margin / 0.12))
+    coverage_component = min(1.0, len(evidence) / 3.0)
+    rerank_component = 0.5 if best_reranker is None else 1.0 / (1.0 + math.exp(-best_reranker))
+    confidence = (
+        0.45 * dense_component
+        + 0.15 * margin_component
+        + 0.15 * coverage_component
+        + 0.25 * rerank_component
+    )
+    sufficient = confidence >= 0.52
+    return {
+        "sufficient": sufficient,
+        "confidence": round(confidence, 4),
+        "reason": "heuristic_v1",
+        "best_dense": round(best_dense, 4),
+        "dense_margin": round(dense_margin, 4),
+        "best_reranker": round(best_reranker, 4) if best_reranker is not None else None,
+        "source_count": source_count,
+    }
+
+
+def choose_adaptive_route(question: str, probe: list[Evidence]) -> dict[str, Any]:
+    features = query_features(question)
+    sufficiency = evidence_sufficiency(probe)
+    dense_scores = [item.scores.get("dense", -1.0) for item in probe]
+    bm25_hits = sum(1 for item in probe if item.scores.get("bm25", 0.0) > 0)
+    if features["complex_marker"] or features["multi_clause"]:
+        selected = "agentic_iterative"
+        reason = "query_complexity"
+    elif sufficiency["confidence"] >= 0.72 and dense_scores and dense_scores[0] >= 0.72:
+        selected = "dense_naive"
+        reason = "high_dense_confidence"
+    elif features["quoted_or_code"] or bm25_hits >= 2:
+        selected = "hybrid_rrf"
+        reason = "lexical_signal"
+    else:
+        selected = "hybrid_reranked"
+        reason = "ambiguous_evidence"
+    return {
+        "router": "rules_v1",
+        "selected": selected,
+        "reason": reason,
+        "features": features,
+        "probe_sufficiency": sufficiency,
+    }
+
+
+def _assign_citations(evidence: list[Evidence]) -> list[Evidence]:
+    for index, item in enumerate(evidence, start=1):
+        item.citation_id = f"C{index}"
+    return evidence
+
+
+class PipelineRunner:
+    def __init__(self, store: ProjectStore):
+        self.store = store
+
+    def run(
+        self,
+        pipeline_id: str,
+        question: str,
+        model: str,
+        top_k: int = 4,
+        openai_api_key: str | None = None,
+    ) -> RetrievalResult:
+        get_pipeline(pipeline_id)
+        started = time.perf_counter()
+        timings: dict[str, float] = {}
+        warnings: list[str] = []
+        route: dict[str, Any] = {"router": "static", "selected": pipeline_id}
+        input_tokens = output_tokens = 0
+
+        retrieval_started = time.perf_counter()
+        if pipeline_id == "bm25_only":
+            evidence = sparse_retrieve(self.store, question, top_k)
+            executed = pipeline_id
+        elif pipeline_id == "dense_naive":
+            evidence = dense_retrieve(self.store, question, top_k)
+            executed = pipeline_id
+        elif pipeline_id == "hybrid_rrf":
+            evidence = hybrid_retrieve(self.store, [question], top_k)[:top_k]
+            executed = pipeline_id
+        elif pipeline_id == "hybrid_reranked":
+            candidates = hybrid_retrieve(self.store, [question], top_k)
+            rerank_started = time.perf_counter()
+            evidence = rerank_evidence(question, candidates, top_k)
+            timings["reranking_sec"] = round(time.perf_counter() - rerank_started, 6)
+            executed = pipeline_id
+        elif pipeline_id == "agentic_iterative":
+            plan_started = time.perf_counter()
+            plan = plan_queries(question, model, openai_api_key)
+            timings["routing_sec"] = round(time.perf_counter() - plan_started, 6)
+            input_tokens += plan["input_tokens"]
+            output_tokens += plan["output_tokens"]
+            candidates = hybrid_retrieve(self.store, plan["queries"], max(top_k, 6))
+            rerank_started = time.perf_counter()
+            evidence = rerank_evidence(question, candidates, top_k)
+            timings["reranking_sec"] = round(time.perf_counter() - rerank_started, 6)
+            sufficiency = evidence_sufficiency(evidence)
+            route = {"router": "llm_planner", "selected": pipeline_id, "plan": plan, "sufficiency": sufficiency}
+            if not sufficiency["sufficient"]:
+                correction = corrective_query(
+                    question,
+                    "\n\n".join(item.text[:800] for item in evidence),
+                    model,
+                    openai_api_key,
+                )
+                input_tokens += correction["input_tokens"]
+                output_tokens += correction["output_tokens"]
+                extra = hybrid_retrieve(self.store, [correction["query"]], max(top_k, 6))
+                by_id = {item.chunk_id: item for item in evidence + extra}
+                rerank_started = time.perf_counter()
+                evidence = rerank_evidence(question, list(by_id.values()), top_k)
+                timings["reranking_sec"] += round(time.perf_counter() - rerank_started, 6)
+                route["correction"] = correction
+                route["escalated"] = True
+            executed = pipeline_id
+        elif pipeline_id == "adaptive_selective":
+            probe = hybrid_retrieve(self.store, [question], max(top_k, 6))
+            route = choose_adaptive_route(question, probe[:top_k])
+            executed = str(route["selected"])
+            if executed == "dense_naive":
+                evidence = dense_retrieve(self.store, question, top_k)
+            elif executed == "hybrid_rrf":
+                evidence = probe[:top_k]
+            elif executed == "agentic_iterative":
+                nested = self.run("agentic_iterative", question, model, top_k, openai_api_key)
+                evidence = nested.evidence
+                input_tokens += nested.input_tokens
+                output_tokens += nested.output_tokens
+                for timing_name in ("routing_sec", "reranking_sec", "visual_sec"):
+                    timings[timing_name] = timings.get(timing_name, 0.0) + nested.timings.get(timing_name, 0.0)
+                route["nested_route"] = nested.route
+            else:
+                rerank_started = time.perf_counter()
+                evidence = rerank_evidence(question, probe, top_k)
+                timings["reranking_sec"] = round(time.perf_counter() - rerank_started, 6)
+            final_sufficiency = evidence_sufficiency(evidence)
+            route["final_sufficiency"] = final_sufficiency
+            if not final_sufficiency["sufficient"] and executed not in {"agentic_iterative", "hybrid_reranked"}:
+                rerank_started = time.perf_counter()
+                evidence = rerank_evidence(question, probe, top_k)
+                timings["reranking_sec"] = timings.get("reranking_sec", 0.0) + round(
+                    time.perf_counter() - rerank_started, 6
+                )
+                route["escalated_to"] = "hybrid_reranked"
+                executed = "hybrid_reranked"
+        elif pipeline_id == "selective_multimodal":
+            text_candidates = hybrid_retrieve(self.store, [question], max(top_k, 6))
+            rerank_started = time.perf_counter()
+            text_evidence = rerank_evidence(question, text_candidates, top_k)
+            timings["reranking_sec"] = round(time.perf_counter() - rerank_started, 6)
+            sufficiency = evidence_sufficiency(text_evidence)
+            features = query_features(question)
+            should_escalate = features["visual_marker"] or not sufficiency["sufficient"]
+            route = {
+                "router": "selective_multimodal_rules_v1",
+                "selected": "hybrid_reranked",
+                "features": features,
+                "text_sufficiency": sufficiency,
+                "visual_escalation": should_escalate,
+            }
+            evidence = text_evidence
+            executed = "hybrid_reranked"
+            if should_escalate:
+                visual_started = time.perf_counter()
+                visual_candidates = visual_search(
+                    self.store,
+                    question,
+                    max(MAX_VISUAL_PAGES * 4, MAX_VISUAL_PAGES),
+                )
+                visual_candidates, focused_sources = focus_visual_candidates(
+                    question,
+                    visual_candidates,
+                )
+                visual_candidates = visual_candidates[:MAX_VISUAL_PAGES]
+                route["visual_source_filter"] = focused_sources
+                if focused_sources:
+                    previous_text_count = len(text_evidence)
+                    focused_set = set(focused_sources)
+                    text_evidence = [
+                        item for item in text_evidence if item.source in focused_set
+                    ]
+                    route["text_source_filter"] = focused_sources
+                    route["discarded_unrelated_text_evidence"] = (
+                        previous_text_count - len(text_evidence)
+                    )
+                selected_k = adaptive_k(
+                    [score for _, score in visual_candidates],
+                    minimum=1 if len(visual_candidates) == 1 else 2,
+                    maximum=MAX_VISUAL_PAGES,
+                )
+                selected_pages = [page for page, _ in visual_candidates[:selected_k]]
+                route["visual_adaptive_k"] = selected_k
+                route["visual_backend"] = "clip-single-vector"
+                try:
+                    visual_result = inspect_visual_pages(
+                        question,
+                        selected_pages,
+                        api_key=openai_api_key,
+                    )
+                except Exception as exc:
+                    visual_result = {
+                        "text": "",
+                        "input_tokens": 0,
+                        "output_tokens": 0,
+                        "model": VISION_MODEL or None,
+                        "provider": VISION_PROVIDER,
+                        "image_detail": VISION_IMAGE_DETAIL,
+                        "degraded": True,
+                    }
+                    warnings.append(
+                        f"Interpretazione vision cloud fallita; fallback a OCR/testo pagina: {exc}"
+                    )
+                input_tokens += visual_result["input_tokens"]
+                output_tokens += visual_result["output_tokens"]
+                if not selected_pages:
+                    warnings.append(
+                        "Nessuna pagina visuale disponibile: fallback alla pipeline testuale reranked."
+                    )
+                elif visual_result["degraded"] and not any(
+                    "vision cloud fallita" in item for item in warnings
+                ):
+                    warnings.append(
+                        "Vision cloud disabilitata: retrieval visuale attivo, interpretazione basata su OCR/testo pagina."
+                    )
+                visual_evidence: list[Evidence] = []
+                for index, (page, score) in enumerate(visual_candidates[:selected_k], start=1):
+                    element_type = str(page.get("element_type", "page"))
+                    page_text = str(page.get("text", "")).strip()
+                    if not page_text:
+                        page_text = self.store.page_text(page["document_id"], page["page"])
+                    if index == 1 and visual_result["text"]:
+                        page_text = f"Analisi VLM delle pagine selezionate:\n{visual_result['text']}\n\n{page_text}"
+                    visual_evidence.append(
+                        Evidence(
+                            chunk_id=stable_hash("visual", page["page_id"]),
+                            document_id=page["document_id"],
+                            source=page["relative_path"],
+                            text=page_text[:5000] or "Pagina recuperata visualmente.",
+                            page=page["page"],
+                            section=str(page.get("section", "")) or f"Elemento visuale: {element_type}",
+                            modality=f"visual_{element_type}",
+                            path=str((self.store.root_path / page["relative_path"]).resolve()),
+                            bbox=page.get("bbox"),
+                            scores={"visual": score},
+                        )
+                    )
+                # Visual evidence is primary for an explicitly visual question. Keeping it
+                # first also prevents generic text hits from distracting a small generator.
+                dedup = {item.chunk_id: item for item in visual_evidence + text_evidence}
+                evidence = list(dedup.values())[: max(top_k, top_k + selected_k)]
+                route["selected"] = "selective_multimodal"
+                route["vision_provider"] = visual_result["provider"]
+                route["vision_model"] = visual_result["model"]
+                route["vision_image_detail"] = visual_result["image_detail"]
+                route["vision_max_output_tokens"] = VISION_MAX_OUTPUT_TOKENS
+                route["visual_degraded"] = visual_result["degraded"]
+                timings["visual_sec"] = round(time.perf_counter() - visual_started, 6)
+                if selected_pages:
+                    executed = "selective_multimodal"
+                else:
+                    route["selected"] = "hybrid_reranked"
+                    route["fallback_reason"] = "no_visual_pages"
+                    executed = "hybrid_reranked"
+        else:  # protected by get_pipeline
+            raise ValueError(f"Pipeline non implementata: {pipeline_id}")
+
+        retrieval_total = time.perf_counter() - retrieval_started
+        component_time = sum(
+            timings.get(name, 0.0) for name in ("routing_sec", "reranking_sec", "visual_sec")
+        )
+        timings["retrieval_total_sec"] = round(retrieval_total, 6)
+        timings["retrieval_sec"] = round(max(0.0, retrieval_total - component_time), 6)
+        timings["pipeline_sec"] = round(time.perf_counter() - started, 6)
+        return RetrievalResult(
+            requested_pipeline=pipeline_id,
+            executed_pipeline=executed,
+            evidence=_assign_citations(evidence),
+            route=route,
+            timings=timings,
+            input_tokens=input_tokens,
+            output_tokens=output_tokens,
+            warnings=warnings,
+        )

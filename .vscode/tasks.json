@@ -16,51 +16,9 @@
       "problemMatcher": []
     },
     {
-      "label": "Avvia chroma_ollama RAG",
+      "label": "Avvia Pipeline RAG",
       "type": "shell",
-      "command": "cd rag_providers/chroma_ollama && source .venv/bin/activate && uvicorn main:app --port 8901",
-      "isBackground": true,
-      "problemMatcher": []
-    },
-    {
-      "label": "Avvia rag_anything",
-      "type": "shell",
-      "command": "cd rag_providers/rag_anything && source .venv/bin/activate && uvicorn main:app --port 8902",
-      "isBackground": true,
-      "problemMatcher": []
-    },
-    {
-      "label": "Avvia docling_rag",
-      "type": "shell",
-      "command": "cd rag_providers/docling_rag && source .venv/bin/activate && uvicorn main:app --port 8904",
-      "isBackground": true,
-      "problemMatcher": []
-    },
-    {
-      "label": "Avvia allinone_rag",
-      "type": "shell",
-      "command": "cd rag_providers/allinone_rag && source .venv/bin/activate && uvicorn main:app --port 8905",
-      "isBackground": true,
-      "problemMatcher": []
-    },
-    {
-      "label": "Avvia agent_rag",
-      "type": "shell",
-      "command": "cd rag_providers/agent_rag && source .venv/bin/activate && uvicorn main:app --port 8906",
-      "isBackground": true,
-      "problemMatcher": []
-    },
-    {
-      "label": "Avvia hybrid_rag",
-      "type": "shell",
-      "command": "cd rag_providers/hybrid_rag && source .venv/bin/activate && uvicorn main:app --port 8910",
-      "isBackground": true,
-      "problemMatcher": []
-    },
-    {
-      "label": "Avvia naive_rag",
-      "type": "shell",
-      "command": "cd rag_providers/naive_rag && source .venv/bin/activate && uvicorn main:app --port 8907",
+      "command": "cd rag_providers/pipeline_rag && ../old-provider/agent_rag/.venv/bin/python -m uvicorn main:app --port 8906",
       "isBackground": true,
       "problemMatcher": []
     },
@@ -68,12 +26,7 @@
       "label": "Avvia Tutti i Backend",
       "dependsOn": [
         "Avvia Backend",
-        "Avvia chroma_ollama RAG",
-        "Avvia rag_anything",
-        "Avvia docling_rag",
-        "Avvia allinone_rag",
-        "Avvia agent_rag",
-        "Avvia naive_rag"
+        "Avvia Pipeline RAG"
       ],
       "dependsOrder": "parallel"
     }

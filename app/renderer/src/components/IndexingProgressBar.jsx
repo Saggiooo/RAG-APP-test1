@@ -1,19 +1,20 @@
 import React from 'react';
-import { useAppStore } from '../store/useAppStore'; // ⬅️ AGGIUNGI LE GRAFFE { }
+import { useAppStore } from '../store/useAppStore';
+import UIIcon from './UIIcon.jsx';
 
 const IndexingProgressBar = () => {
-  const { isIndexing, indexingProvider } = useAppStore();
+  const { isIndexing, indexingPipeline } = useAppStore();
 
   if (!isIndexing) return null;
 
   return (
-    <div className="fixed top-0 left-0 w-full z-50 flex flex-col pointer-events-none">
-      <div className="h-1 w-full bg-gray-200 dark:bg-gray-800 overflow-hidden">
-        <div className="h-full bg-gradient-to-r from-blue-500 via-indigo-500 to-purple-500 animate-progress-indeterminate origin-left"></div>
+    <div className="pointer-events-none">
+      <div className="progress-track">
+        <div className="progress-fill" />
       </div>
-      
-      <div className="mx-auto mt-2 px-4 py-1 bg-blue-600 text-white text-xs rounded-full shadow-lg opacity-90 animate-bounce">
-        Indicizzazione in corso con <strong>{indexingProvider || 'RAG'}</strong>...
+      <div className="progress-label">
+        <UIIcon name="layers" size={12} />
+        Preparazione artifact · <strong>{indexingPipeline || 'RAG'}</strong>
       </div>
     </div>
   );

@@ -1,0 +1,21 @@
+# --- Web framework ---
+fastapi==0.115.0
+uvicorn[standard]==0.30.6
+requests==2.32.3
+python-dotenv==1.0.1
+psutil==6.0.0
+
+# --- Embedding ---
+sentence-transformers==3.1.1
+numpy<2.0.0
+
+# --- Parsing documenti (identico ad agent_rag per equità di ingestion) ---
+docling
+langchain-text-splitters
+python-docx
+pytesseract
+Pillow==10.4.0
+
+# --- Vision fallback (BLIP) ---
+# Pin <4.50: sentence-transformers 3.1.1 rompe con transformers 4.50+ (CodeCarbonCallback)
+transformers>=4.42.0,<4.50

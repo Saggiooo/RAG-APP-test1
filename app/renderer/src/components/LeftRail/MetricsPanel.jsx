@@ -1,179 +1,131 @@
 import React, { useMemo } from 'react'
 import { useAppStore } from '../../store/useAppStore'
+import UIIcon from '../UIIcon.jsx'
+
+function MetricBar({ icon, label, value, percent, variant = 'blue' }) {
+  return (
+    <div className="metric-bar-row">
+      <div className="metric-bar-meta">
+        <span><UIIcon name={icon} size={11} />{label}</span>
+        <span className={`font-mono metric-time is-${variant}`}>{value.toFixed(3)}s</span>
+      </div>
+      <div className="metric-bar-track">
+        <div className={`metric-bar-fill is-${variant}`} style={{ width: `${Math.max(Math.min(percent, 100), 5)}%` }} />
+      </div>
+    </div>
+  )
+}
 
 export default function MetricsPanel() {
-  const { closeMetrics, ragProvider, metricsMode, selectedMetrics, messages } = useAppStore()
+  const { closeMetrics, ragPipeline, metricsMode, selectedMetrics, messages } = useAppStore()
 
-  // Calcolo Logica Dati
   const displayData = useMemo(() => {
     if (metricsMode === 'single') return selectedMetrics
+    if (metricsMode !== 'global') return null
 
-    if (metricsMode === 'global') {
-      const validMsgs = messages.filter(m => m.role === 'assistant' && m.metrics)
-      const count = validMsgs.length
-      if (count === 0) return null
+    const validMessages = messages.filter((message) => message.role === 'assistant' && message.metrics)
+    if (!validMessages.length) return null
 
-      const totals = validMsgs.reduce((acc, curr) => {
-        const m = curr.metrics
-        return {
-          total_latency_sec: acc.total_latency_sec + (m.total_latency_sec || 0),
-          routing_latency_sec: acc.routing_latency_sec + (m.routing_latency_sec || 0),
-          retrieval_latency_sec: acc.retrieval_latency_sec + (m.retrieval_latency_sec || 0),
-          generation_latency_sec: acc.generation_latency_sec + (m.generation_latency_sec || 0),
-          ram_usage_mb: acc.ram_usage_mb + (m.ram_usage_mb || 0),
-          cpu_percent: acc.cpu_percent + (m.cpu_percent || 0),
-          // 👇 Accumulo Token
-          input_tokens: acc.input_tokens + (m.input_tokens || 0),
-          output_tokens: acc.output_tokens + (m.output_tokens || 0)
-        }
-      }, { total_latency_sec: 0, routing_latency_sec: 0, retrieval_latency_sec: 0, generation_latency_sec: 0, ram_usage_mb: 0, cpu_percent: 0, input_tokens: 0, output_tokens: 0 })
-
-      return {
-        total_latency_sec: totals.total_latency_sec / count,
-        routing_latency_sec: totals.routing_latency_sec / count,
-        retrieval_latency_sec: totals.retrieval_latency_sec / count,
-        generation_latency_sec: totals.generation_latency_sec / count,
-        ram_usage_mb: totals.ram_usage_mb / count,
-        cpu_percent: totals.cpu_percent / count,
-        // 👇 Media Token
-        input_tokens: Math.round(totals.input_tokens / count),
-        output_tokens: Math.round(totals.output_tokens / count),
-        query_count: count
-      }
+    const fields = [
+      'total_latency_sec', 'routing_latency_sec', 'retrieval_latency_sec',
+      'reranking_latency_sec', 'visual_latency_sec', 'generation_latency_sec',
+      'time_to_first_token_sec', 'ram_usage_mb', 'rag_engine_cpu_percent',
+      'input_tokens', 'output_tokens',
+    ]
+    const totals = validMessages.reduce((result, message) => {
+      fields.forEach((field) => { result[field] = (result[field] || 0) + (message.metrics[field] || 0) })
+      return result
+    }, {})
+    const averaged = Object.fromEntries(fields.map((field) => [field, totals[field] / validMessages.length]))
+    return {
+      ...averaged,
+      input_tokens: Math.round(averaged.input_tokens),
+      output_tokens: Math.round(averaged.output_tokens),
+      query_count: validMessages.length,
     }
-    return null
   }, [metricsMode, selectedMetrics, messages])
+
+  const header = (
+    <div className="metrics-header">
+      <div>
+        <h2 className="metrics-heading">{metricsMode === 'global' ? 'Sessione' : 'Dettaglio query'}</h2>
+        <div className="metrics-subheading">
+          {ragPipeline || 'RAG'} · {metricsMode === 'global' ? (displayData?.query_count ? `${displayData.query_count} risposte` : 'media sessione') : 'singolo evento'}
+        </div>
+      </div>
+      <button onClick={closeMetrics} className="quiet-icon-btn" title="Chiudi metriche" aria-label="Chiudi metriche"><UIIcon name="close" size={14} /></button>
+    </div>
+  )
 
   if (!displayData) {
     return (
-      <div className="flex flex-col h-full animate-fadeIn">
-        <div className="flex justify-between items-center mb-6">
-          <h2 className="text-xl font-bold">Metriche</h2>
-          <button onClick={closeMetrics} className="hover:bg-white/10 rounded p-1">❌</button>
-        </div>
-        <div className="text-center text-muted mt-10">
-          <div className="text-4xl mb-2">📉</div>
-          <p>Nessun dato disponibile.</p>
+      <div className="metrics-panel">
+        {header}
+        <div className="metric-empty">
+          <UIIcon name="chart" size={28} />
+          <div>
+            <div className="text-sm text-text">Nessun dato disponibile</div>
+            <div className="mt-1 text-[10px]">Le metriche appariranno dopo la prima risposta.</div>
+          </div>
         </div>
       </div>
     )
   }
 
-  const { 
-    total_latency_sec, 
-    routing_latency_sec = 0,
-    retrieval_latency_sec, 
-    generation_latency_sec,
-    ram_usage_mb,
-    cpu_percent,
-    input_tokens = 0,
-    output_tokens = 0,
-    query_count 
+  const {
+    total_latency_sec = 0, routing_latency_sec = 0, retrieval_latency_sec = 0,
+    reranking_latency_sec = 0, visual_latency_sec = 0, generation_latency_sec = 0,
+    time_to_first_token_sec = 0, ram_usage_mb = 0, rag_engine_cpu_percent = 0,
+    input_tokens = 0, output_tokens = 0,
   } = displayData
-
-  // Calcolo percentuali
-  const routePct = (routing_latency_sec / total_latency_sec) * 100
-  const retrievalPct = (retrieval_latency_sec / total_latency_sec) * 100
-  const genPct = (generation_latency_sec / total_latency_sec) * 100
+  const safeTotal = Math.max(total_latency_sec, .000001)
 
   return (
-    <div className="flex flex-col h-full animate-fadeIn">
-      {/* Header */}
-      <div className="flex justify-between items-center mb-6 border-b border-gray-700 pb-4">
-        <div>
-          <h2 className="text-xl font-bold flex items-center gap-2">
-            {metricsMode === 'global' ? '📊 Media Sessione' : '⚡ Dettaglio Query'}
-          </h2>
-          <div className="text-xs text-blue-400 font-mono mt-1">
-            {ragProvider || 'RAG'} • {metricsMode === 'global' ? `${query_count} messaggi` : 'Singolo Evento'}
-          </div>
-        </div>
-        <button onClick={closeMetrics} className="text-gray-400 hover:text-white transition-colors p-2 rounded-full hover:bg-white/10">✕</button>
-      </div>
-
-      {/* Body */}
-      <div className="space-y-6 overflow-y-auto pr-2 custom-scrollbar">
-        
-        {/* Main KPI */}
-        <div className="bg-soft p-4 rounded-xl border border-gray-700 shadow-sm">
-          <div className="text-sm text-muted mb-1">
-            {metricsMode === 'global' ? 'Tempo Medio Risposta' : 'Tempo Risposta'}
-          </div>
-          <div className="text-4xl font-mono font-bold text-green-400">
-            {total_latency_sec.toFixed(2)}s
-          </div>
+    <div className="metrics-panel">
+      {header}
+      <div className="metrics-scroll custom-scrollbar">
+        <div className="metric-hero">
+          <div className="metric-label"><UIIcon name="clock" size={12} />{metricsMode === 'global' ? 'Tempo medio risposta' : 'Tempo risposta'}</div>
+          <div className="metric-value">{total_latency_sec.toFixed(2)}s</div>
+          {time_to_first_token_sec > 0 && <div className="mt-1 font-mono text-[8px] text-muted">TTFT {time_to_first_token_sec.toFixed(3)}s</div>}
         </div>
 
-        {/* 🔢 TOKENS ECONOMY (NUOVA SEZIONE) */}
-        <div>
-          <h3 className="text-sm font-semibold mb-3 text-gray-300">Token Economy {metricsMode === 'global' && '(Media)'}</h3>
-          <div className="grid grid-cols-2 gap-3">
-            <div className="bg-gray-800/50 p-3 rounded-lg border border-gray-600">
-              <div className="text-xs text-gray-400 mb-1">📥 Input (Context)</div>
-              <div className="text-xl font-mono font-bold text-white">
-                {input_tokens} <span className="text-xs font-normal text-muted">tok</span>
-              </div>
+        <section className="metric-section">
+          <h3 className="metric-section-title">Token economy {metricsMode === 'global' && '· media'}</h3>
+          <div className="metric-grid">
+            <div className="metric-card">
+              <div className="metric-label"><UIIcon name="arrowUp" size={11} className="rotate-180" />Contesto</div>
+              <div className="metric-card-value">{input_tokens} <span className="text-[8px] text-muted">tok</span></div>
             </div>
-            <div className="bg-gray-800/50 p-3 rounded-lg border border-gray-600">
-              <div className="text-xs text-gray-400 mb-1">📤 Output (Gen)</div>
-              <div className="text-xl font-mono font-bold text-blue-300">
-                {output_tokens} <span className="text-xs font-normal text-muted">tok</span>
-              </div>
+            <div className="metric-card is-output">
+              <div className="metric-label"><UIIcon name="arrowUp" size={11} />Output</div>
+              <div className="metric-card-value">{output_tokens} <span className="text-[8px] text-muted">tok</span></div>
             </div>
           </div>
-        </div>
+        </section>
 
-        <div className="border-t border-gray-700 my-2"></div>
+        <section className="metric-section">
+          <h3 className="metric-section-title">Pipeline breakdown</h3>
+          <MetricBar icon="spark" label="Reasoning" value={routing_latency_sec} percent={(routing_latency_sec / safeTotal) * 100} variant="orange" />
+          {reranking_latency_sec > 0 && <MetricBar icon="rerank" label="Reranking" value={reranking_latency_sec} percent={(reranking_latency_sec / safeTotal) * 100} variant="cyan" />}
+          {visual_latency_sec > 0 && <MetricBar icon="image" label="Visual escalation" value={visual_latency_sec} percent={(visual_latency_sec / safeTotal) * 100} variant="pink" />}
+          <MetricBar icon="search" label="Retrieval" value={retrieval_latency_sec} percent={(retrieval_latency_sec / safeTotal) * 100} variant="blue" />
+          <MetricBar icon="model" label="Generation" value={generation_latency_sec} percent={(generation_latency_sec / safeTotal) * 100} variant="purple" />
+        </section>
 
-        {/* Breakdown Tempi */}
-        <div>
-          <h3 className="text-sm font-semibold mb-3 text-gray-300">Pipeline Breakdown</h3>
-          
-          <div className="mb-4">
-            <div className="flex justify-between text-xs mb-1">
-              <span className="flex items-center gap-1">🧠 Reasoning</span>
-              <span className="font-mono text-orange-400">{routing_latency_sec.toFixed(2)}s</span>
+        <section className="metric-section">
+          <h3 className="metric-section-title">Risorse server</h3>
+          <div className="metric-grid">
+            <div className="metric-card is-memory">
+              <div className="metric-label"><UIIcon name="database" size={11} />RAM snapshot</div>
+              <div className="metric-card-value">{ram_usage_mb.toFixed(0)} <span className="text-[8px] text-muted">MB</span></div>
             </div>
-            <div className="h-2 w-full bg-gray-700 rounded-full overflow-hidden">
-              <div className="h-full bg-orange-500 transition-all duration-500" style={{ width: `${Math.max(routePct, 5)}%` }}></div>
-            </div>
-          </div>
-
-          <div className="mb-4">
-            <div className="flex justify-between text-xs mb-1">
-              <span>🔎 Retrieval</span>
-              <span className="font-mono text-blue-400">{retrieval_latency_sec.toFixed(3)}s</span>
-            </div>
-            <div className="h-2 w-full bg-gray-700 rounded-full overflow-hidden">
-              <div className="h-full bg-blue-500 transition-all duration-500" style={{ width: `${Math.max(retrievalPct, 5)}%` }}></div>
+            <div className="metric-card is-cpu">
+              <div className="metric-label"><UIIcon name="cpu" size={11} />CPU motore</div>
+              <div className="metric-card-value">{rag_engine_cpu_percent.toFixed(1)}%</div>
             </div>
           </div>
-
-          <div>
-            <div className="flex justify-between text-xs mb-1">
-              <span>🤖 Generation</span>
-              <span className="font-mono text-purple-400">{generation_latency_sec.toFixed(2)}s</span>
-            </div>
-            <div className="h-2 w-full bg-gray-700 rounded-full overflow-hidden">
-              <div className="h-full bg-purple-500 transition-all duration-500" style={{ width: `${Math.max(genPct, 5)}%` }}></div>
-            </div>
-          </div>
-        </div>
-
-        <div className="border-t border-gray-700 my-2"></div>
-
-        {/* Hardware Stats */}
-        <h3 className="text-sm font-semibold mb-3 text-gray-300">Risorse Server</h3>
-        <div className="grid grid-cols-2 gap-3">
-          <div className="bg-soft p-3 rounded-lg border border-gray-700">
-            <div className="text-xs text-muted mb-1">🧠 RAM</div>
-            <div className="text-lg font-mono font-bold text-yellow-400">{ram_usage_mb.toFixed(0)} MB</div>
-          </div>
-          <div className="bg-soft p-3 rounded-lg border border-gray-700">
-            <div className="text-xs text-muted mb-1">⚡ CPU</div>
-            <div className="text-lg font-mono font-bold text-red-400">{cpu_percent.toFixed(1)}%</div>
-          </div>
-        </div>
+        </section>
       </div>
     </div>
   )

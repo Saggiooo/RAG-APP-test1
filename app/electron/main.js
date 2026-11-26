@@ -1,5 +1,6 @@
-import { app, BrowserWindow, ipcMain, dialog, shell } from 'electron'
+import { app, BrowserWindow, ipcMain, dialog, shell, safeStorage } from 'electron'
 import path from 'node:path'
+import fs from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { spawnPython, killPython, getBackendUrl } from './python-runner.js'
 
@@ -67,3 +68,31 @@ ipcMain.handle('dialog:chooseFolder', async () => {
 
 ipcMain.handle('os:openPath', async (_e, p) => shell.openPath(p))
 ipcMain.handle('backend:getBaseUrl', async () => getBackendUrl())
+
+function openAICredentialPath() {
+  return path.join(app.getPath('userData'), 'openai-api-key.bin')
+}
+
+ipcMain.handle('credentials:getOpenAIKey', async () => {
+  const credentialPath = openAICredentialPath()
+  if (!safeStorage.isEncryptionAvailable() || !fs.existsSync(credentialPath)) return ''
+  try {
+    return safeStorage.decryptString(fs.readFileSync(credentialPath))
+  } catch (error) {
+    console.error('[credentials] OpenAI key read failed:', error)
+    return ''
+  }
+})
+
+ipcMain.handle('credentials:setOpenAIKey', async (_event, value) => {
+  const credentialPath = openAICredentialPath()
+  const key = String(value || '').trim()
+  if (!key) {
+    if (fs.existsSync(credentialPath)) fs.unlinkSync(credentialPath)
+    return { configured: false }
+  }
+  if (!safeStorage.isEncryptionAvailable()) throw new Error('Cifratura credenziali non disponibile')
+  fs.mkdirSync(path.dirname(credentialPath), { recursive: true })
+  fs.writeFileSync(credentialPath, safeStorage.encryptString(key), { mode: 0o600 })
+  return { configured: true }
+})

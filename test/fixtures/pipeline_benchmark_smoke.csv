@@ -1,0 +1,2 @@
+question_id,category,question,ground_truth,gold_sources,gold_pages,gold_chunk_ids,answerable,requires_visual
+qsmoke1,fact,Quali metriche misura il protocollo?,La latenza con mediana e percentile 95 e la qualità del retrieval con Recall@k e nDCG.,metriche.txt,,d7361adfe2e68a4bbe1c8971d90f67175893e2ef839b739043240c89ac84e7d3,true,false

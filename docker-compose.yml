@@ -1,0 +1,102 @@
+# ============================================================
+# RAG Studio — stack completo
+#
+#   docker compose up --build          -> app (Ollama sul host, consigliato su Mac)
+#   docker compose --profile ollama up -> include anche Ollama containerizzato
+#
+# Documenti: metti le cartelle dei progetti dentro ${DOCUMENTS_DIR}
+# (default ./data/documents). Nell'app crea i progetti con path
+# /documents/<nome-cartella>.
+# ============================================================
+
+name: rag-studio
+
+services:
+
+  # ---------- Orchestratore (API gateway) ----------
+  backend:
+    build: ./backend
+    container_name: rag-backend
+    ports:
+      - "8765:8765"
+    environment:
+      DATA_DIR: /data
+      DOCUMENTS_ROOT: /documents
+      DOCUMENTS_DISPLAY_ROOT: ${DOCUMENTS_DIR:-./data/documents}
+      OLLAMA_BASE_URL: ${OLLAMA_BASE_URL:-http://host.docker.internal:11434}
+      RAG_ENGINE_URL: http://rag-engine:8906
+      ALLOWED_ORIGINS: ${ALLOWED_ORIGINS:-http://localhost:${FRONTEND_PORT:-8081},http://127.0.0.1:${FRONTEND_PORT:-8081},http://localhost:8080,http://127.0.0.1:8080,http://localhost:5173,http://127.0.0.1:5173,null}
+    volumes:
+      - backend-data:/data
+      - ${DOCUMENTS_DIR:-./data/documents}:/documents
+    extra_hosts:
+      - "host.docker.internal:host-gateway"   # per raggiungere Ollama sul host (Linux)
+    depends_on:
+      rag-engine:
+        condition: service_healthy
+    restart: unless-stopped
+
+  # ---------- Motore unico con pipeline dichiarative ----------
+  rag-engine:
+    build: ./rag_providers/pipeline_rag
+    container_name: rag-pipeline-engine
+    ports:
+      - "127.0.0.1:8906:8906"
+    environment:
+      DATA_DIR: /data
+      OLLAMA_BASE_URL: ${OLLAMA_BASE_URL:-http://host.docker.internal:11434}
+      DEFAULT_LLM: ${DEFAULT_LLM:-qwen2.5:7b}
+      EMBED_MODEL: ${EMBED_MODEL:-intfloat/multilingual-e5-small}
+      EMBED_MODEL_REVISION: ${EMBED_MODEL_REVISION:-default}
+      RERANKER_MODEL: ${RERANKER_MODEL:-cross-encoder/mmarco-mMiniLMv2-L12-H384-v1}
+      VISUAL_EMBED_MODEL: ${VISUAL_EMBED_MODEL:-sentence-transformers/clip-ViT-B-32}
+      VISUAL_MODEL_REVISION: ${VISUAL_MODEL_REVISION:-default}
+      VISION_PROVIDER: ${VISION_PROVIDER:-openai}
+      VISION_MODEL: ${VISION_MODEL:-gpt-5.6-luna}
+      VISION_IMAGE_DETAIL: ${VISION_IMAGE_DETAIL:-high}
+      VISION_MAX_OUTPUT_TOKENS: ${VISION_MAX_OUTPUT_TOKENS:-900}
+      PDF_PARSER: ${PDF_PARSER:-docling}
+      DOCLING_VERSION: ${DOCLING_VERSION:-2.125.0}
+      DOCLING_FALLBACK_TO_PDFIUM: ${DOCLING_FALLBACK_TO_PDFIUM:-true}
+      HF_HOME: /models
+    volumes:
+      - hf-models:/models
+      - rag-data:/data
+      - ${DOCUMENTS_DIR:-./data/documents}:/documents
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    restart: unless-stopped
+
+  # ---------- Frontend (React servito da nginx) ----------
+  frontend:
+    build:
+      context: .
+      dockerfile: app/renderer/Dockerfile
+      args:
+        VITE_BACKEND_URL: ${VITE_BACKEND_URL:-http://localhost:8765}
+    container_name: rag-frontend
+    ports:
+      - "${FRONTEND_PORT:-8081}:80"
+    depends_on:
+      - backend
+    restart: unless-stopped
+
+  # ---------- Ollama containerizzato (OPZIONALE, profilo "ollama") ----------
+  # Su Mac conviene Ollama nativo sul host (usa la GPU Metal); nel container è CPU-only.
+  # Per usarlo: docker compose --profile ollama up
+  # e nel .env: OLLAMA_BASE_URL=http://ollama:11434
+  ollama:
+    image: ollama/ollama:latest
+    container_name: rag-ollama
+    profiles: ["ollama"]
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama-models:/root/.ollama
+    restart: unless-stopped
+
+volumes:
+  backend-data:     # projects.json, chat, index_state
+  rag-data:         # catalogo SQLite e indici condivisi/versionati
+  hf-models:        # cache HuggingFace condivisa (embedder, reranker, CLIP)
+  ollama-models:    # modelli Ollama (solo profilo "ollama")

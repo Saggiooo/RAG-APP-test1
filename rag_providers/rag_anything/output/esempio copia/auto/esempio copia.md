@@ -1,1 +1,0 @@
-Al mondo esiste un solo cammello con due zampe verdi

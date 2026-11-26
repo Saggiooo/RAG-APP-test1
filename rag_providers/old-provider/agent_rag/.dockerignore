@@ -1,0 +1,5 @@
+__pycache__
+.DS_Store
+.env
+_debug_report*.json
+projects_registry.json

@@ -1,131 +1,150 @@
-import React, { useState, useRef, useEffect } from 'react'
+import React, { useEffect, useRef, useState } from 'react'
 import { useAppStore } from '../../store/useAppStore.js'
 import { api } from '../../lib/api.js'
 import MarkdownRenderer from '../MarkdownRenderer.jsx'
+import UIIcon, { BrandMark } from '../UIIcon.jsx'
+
+const suggestions = [
+  { icon: 'search', text: 'Trova le evidenze più rilevanti nei documenti' },
+  { icon: 'book', text: 'Riassumi i concetti principali con le fonti' },
+  { icon: 'rerank', text: 'Confronta le posizioni espresse nei file' },
+  { icon: 'spark', text: 'Evidenzia lacune o informazioni discordanti' },
+]
 
 export default function ChatView() {
-  const { selectedProject, model, messages, pushMessage, ragProvider, openSingleMetrics } = useAppStore()
+  const { selectedProject, model, openAIKey, messages, pushMessage, appendToLastMessage, patchLastMessage, ragPipeline, openSingleMetrics, openFile } = useAppStore()
   const [input, setInput] = useState('')
   const [loading, setLoading] = useState(false)
   const endRef = useRef(null)
 
-  // Scroll automatico
   useEffect(() => {
     endRef.current?.scrollIntoView({ behavior: 'smooth' })
   }, [messages, loading])
 
   const send = async () => {
-    if (!input.trim()) return
+    if (!input.trim() || loading) return
     const msg = input.trim()
+
+    if (!ragPipeline || !selectedProject) {
+      pushMessage({ role: 'user', content: msg })
+      pushMessage({ role: 'assistant', content: 'Seleziona un progetto e una pipeline RAG per iniziare.' })
+      setInput('')
+      return
+    }
+
+    const history = messages
     pushMessage({ role: 'user', content: msg })
     setInput('')
     setLoading(true)
+    pushMessage({ role: 'assistant', content: '', citations: [], metrics: null })
 
-    try {
-      let res, queryMetrics = null
-      if (ragProvider && selectedProject) {
-        res = await api.ragQuery(ragProvider, selectedProject.id, msg, 4, model, messages)
-        if (res.benchmark) queryMetrics = res.benchmark
-      } else {
-        res = await api.sendChat({ project_id: selectedProject?.id, model, prompt: msg })
-      }
-      pushMessage({
-        role: 'assistant',
-        content: res.answer || '...',
-        citations: res.sources || [],
-        metrics: queryMetrics 
-      })
-    } catch (err) {
-      pushMessage({ role: 'assistant', content: `[Errore] ${err.message}` })
-    } finally {
-      setLoading(false)
-    }
+    await api.ragQueryStream(ragPipeline, selectedProject.id, msg, model, history, openAIKey, {
+      onMeta: (meta) => patchLastMessage({ citations: meta.citations || meta.sources || [], pipeline: meta.pipeline, route: meta.route }),
+      onDelta: (text) => appendToLastMessage(text),
+      onDone: (benchmark) => patchLastMessage({ metrics: benchmark || null }),
+      onError: (err) => appendToLastMessage(`\n[Errore] ${err.message}`),
+    })
+
+    setLoading(false)
   }
 
   return (
-    // STRUTTURA FLEXBOX (Layout Fisso)
-    <div className="flex flex-col h-full w-full bg-transparent overflow-hidden">
-      
-      {/* 1. AREA MESSAGGI SCROLLABILE */}
-      <div className="flex-1 overflow-y-auto p-4 space-y-6 custom-scrollbar scroll-smooth">
-        {messages.map((m, i) => (
-          <div key={i} className={`flex flex-col max-w-[85%] ${m.role === 'user' ? 'ml-auto items-end' : 'items-start'}`}>
-            
-            {/* Bubble Messaggio */}
-            <div className={`rounded-2xl px-5 py-3 shadow-sm text-left ${
-              m.role === 'user' 
-                ? 'bg-blue-600 text-white' 
-                : 'bg-white dark:bg-gray-800 text-gray-800 dark:text-gray-100 border border-gray-200 dark:border-gray-700'
-            }`}>
-              <div className={m.role === 'user' ? 'whitespace-pre-wrap' : ''}>
-                {m.role === 'user' ? m.content : <MarkdownRenderer content={m.content} />}
-              </div>
-              
-              {/* Fonti */}
-              {m.role === 'assistant' && m.citations?.length > 0 && (
-                <div className="mt-4 pt-3 border-t border-gray-200 dark:border-gray-700">
-                  <p className="text-[10px] font-bold text-gray-400 mb-2 uppercase tracking-wider">📚 Fonti</p>
-                  <div className="flex flex-wrap gap-2">
-                    {m.citations.map((src, idx) => (
-                      <span key={idx} className="badge flex items-center gap-1 bg-gray-100 dark:bg-gray-900/50 border border-gray-200 dark:border-gray-700 text-xs px-2 py-1 rounded">
-                        {src.includes('http') ? '🌍' : '📄'} 
-                        <span className="truncate max-w-[150px]">{src}</span>
-                      </span>
-                    ))}
-                  </div>
-                </div>
-              )}
+    <div className="chat-view">
+      <div className="message-scroll custom-scrollbar">
+        {messages.length === 0 ? (
+          <div className="welcome-state">
+            <div className="welcome-mark"><BrandMark className="h-9 w-9" /></div>
+            <p className="welcome-eyebrow">Research console</p>
+            <h2 className="welcome-title">Interroga la tua conoscenza, con prove.</h2>
+            <p className="welcome-copy">
+              Esplora i documenti del workspace, confronta le fonti e ottieni risposte tracciabili attraverso la pipeline RAG selezionata.
+            </p>
+            <div className="suggestion-grid">
+              {suggestions.map((item) => (
+                <button key={item.text} className="suggestion-card" onClick={() => setInput(item.text)}>
+                  <UIIcon name={item.icon} size={15} />
+                  <span>{item.text}</span>
+                </button>
+              ))}
             </div>
-            
-            {/* Metriche */}
-            {m.metrics && m.role === 'assistant' && (
-              <div onClick={() => openSingleMetrics(m.metrics)} className="text-[10px] text-gray-400 mt-1 mr-1 cursor-pointer hover:text-blue-400 select-none">
-                ⏱️ {m.metrics.total_latency_sec}s
-              </div>
-            )}
           </div>
-        ))}
-        <div ref={endRef} />
+        ) : (
+          <div className="message-stack">
+            {messages.map((message, index) => {
+              const isUser = message.role === 'user'
+              return (
+                <div key={index} className={`message-row ${isUser ? 'is-user' : 'is-assistant'}`}>
+                  <div className="message-role">
+                    <UIIcon name={isUser ? 'arrowUp' : 'spark'} size={10} />
+                    {isUser ? 'Tu' : 'Studio'}
+                  </div>
+                  <div className="message-bubble">
+                    <div className={isUser ? 'whitespace-pre-wrap' : ''}>
+                      {isUser
+                        ? message.content
+                        : <MarkdownRenderer content={message.content || (loading && index === messages.length - 1 ? '▍' : '…')} />}
+                    </div>
+
+                    {!isUser && message.citations?.length > 0 && (
+                      <div className="sources-block">
+                        <div className="sources-label"><UIIcon name="book" size={11} />Fonti</div>
+                        <div className="source-list">
+                          {message.citations.map((source, sourceIndex) => {
+                            const citation = typeof source === 'string' ? { source } : source
+                            const label = `${citation.citation_id ? `[${citation.citation_id}] ` : ''}${citation.source || 'Fonte'}${citation.page ? ` · p. ${citation.page}` : ''}`
+                            const icon = String(citation.source || '').includes('http') ? 'globe' : citation.modality === 'visual_page' ? 'image' : 'document'
+                            return (
+                              <button
+                                key={citation.chunk_id || sourceIndex}
+                                type="button"
+                                onClick={() => citation.path && openFile(citation.path)}
+                                disabled={!citation.path}
+                                title={citation.section || citation.source}
+                                className="source-chip"
+                              >
+                                <UIIcon name={icon} size={11} />
+                                <span className="truncate">{label}</span>
+                              </button>
+                            )
+                          })}
+                        </div>
+                      </div>
+                    )}
+                  </div>
+
+                  {message.metrics && !isUser && (
+                    <button onClick={() => openSingleMetrics(message.metrics)} className="message-metric">
+                      <UIIcon name="clock" size={10} />{message.metrics.total_latency_sec}s
+                    </button>
+                  )}
+                </div>
+              )
+            })}
+            <div ref={endRef} />
+          </div>
+        )}
       </div>
 
-      {/* 2. AREA INPUT FISSA (Aggiornata con Tema) */}
-      <div className="flex-none p-4 bg-panel border-t border-white/10 z-10 shadow-[0_-5px_15px_rgba(0,0,0,0.2)]">
-        <div className="flex flex-col items-center gap-2 max-w-4xl mx-auto w-full">
-          
-          <div className="flex items-center gap-2 w-full relative">
+      <div className="composer-shell">
+        <div className="composer">
+          <div className="composer-box">
+            <UIIcon name="spark" size={15} className="text-muted" />
             <input
               value={input}
-              onChange={(e) => setInput(e.target.value)}
-              placeholder={ragProvider ? "Fai una domanda (es. 'Analizza il bilancio', 'Cerca sul web...')" : "Chat Mock"}
-              // USARE bg-soft e text-text
-              className="flex-1 pl-5 pr-12 py-4 rounded-full bg-soft border border-transparent focus:border-blue-500 focus:bg-panel outline-none transition-all shadow-inner text-sm text-text placeholder-muted"
-              onKeyDown={(e) => e.key === 'Enter' && send()}
+              onChange={(event) => setInput(event.target.value)}
+              placeholder={ragPipeline ? 'Chiedi qualcosa ai tuoi documenti…' : 'Seleziona una pipeline per iniziare'}
+              className="composer-input"
+              onKeyDown={(event) => event.key === 'Enter' && send()}
             />
-            
-            <button 
-              className={`absolute right-2 p-2 rounded-full transition-all duration-200 ${
-                loading || !input.trim() 
-                  ? 'bg-transparent text-muted cursor-not-allowed' 
-                  : 'bg-userchat text-white hover:scale-105 active:scale-95 shadow-md'
-              }`}
-              onClick={send} 
-              disabled={loading}
-            >
-              {/* ... icone SVG rimangono uguali ... */}
-              {loading ? (
-                <svg className="animate-spin h-5 w-5" viewBox="0 0 24 24"><circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle><path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg>
-              ) : (
-                <svg className="w-5 h-5 transform rotate-90" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"></path></svg>
-              )}
+            <button className="send-btn" onClick={send} disabled={loading || !input.trim()} aria-label="Invia messaggio">
+              <UIIcon name={loading ? 'refresh' : 'arrowUp'} size={16} className={loading ? 'animate-spin' : ''} strokeWidth={2} />
             </button>
           </div>
-
-          <div className="h-4 w-full text-center">
-             {loading && (
-              <div className="text-xs text-blue-400 font-medium animate-pulse flex items-center justify-center gap-2">
-                <span>🧠</span>
-                {model?.includes('cloud') ? 'Il Cloud sta elaborando...' : 'L\'Agente sta ragionando...'}
-              </div>
+          <div className="composer-footer">
+            {loading ? (
+              <span className="thinking-indicator"><span className="thinking-dot" />{model?.includes('cloud') ? 'Elaborazione cloud' : 'Analisi delle evidenze'}</span>
+            ) : (
+              <span>Le risposte possono contenere errori. Verifica sempre le fonti.</span>
             )}
           </div>
         </div>

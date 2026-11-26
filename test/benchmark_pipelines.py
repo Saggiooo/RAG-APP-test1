@@ -1,0 +1,400 @@
+"""Paired benchmark for the shared-index multi-pipeline RAG engine.
+
+This runner preserves full answers, exact evidence, routes and component timings.
+It intentionally does not call a hidden LLM judge: answer-quality scores must come
+from an explicit evaluator or human rubric and can be joined by request_id.
+
+Example:
+    python test/benchmark_pipelines.py \
+      --dataset test/dataset_pipelines.csv \
+      --project-id 1 \
+      --folder /absolute/path/to/documents \
+      --prepare-all \
+      --model qwen2.5:7b
+"""
+
+from __future__ import annotations
+
+import argparse
+import csv
+import hashlib
+import json
+import math
+import os
+import re
+import statistics
+import time
+import unicodedata
+from collections import Counter
+from collections import defaultdict
+from datetime import datetime
+from pathlib import Path
+from typing import Any
+
+import requests
+
+
+DEFAULT_PIPELINES = [
+    "bm25_only",
+    "dense_naive",
+    "hybrid_rrf",
+    "hybrid_reranked",
+    "agentic_iterative",
+    "adaptive_selective",
+    "selective_multimodal",
+]
+
+
+def parse_list(value: str) -> list[str]:
+    return [item.strip() for item in value.split(";") if item.strip()]
+
+
+def load_dataset(path: Path) -> list[dict[str, str]]:
+    if not path.exists():
+        raise SystemExit(
+            f"Dataset non trovato: {path}. Copia dataset_pipelines_template.csv e compila i gold."
+        )
+    with path.open(newline="", encoding="utf-8") as stream:
+        rows = [row for row in csv.DictReader(stream) if row.get("question", "").strip()]
+    if not rows:
+        raise SystemExit("Il dataset non contiene domande")
+    return rows
+
+
+def source_recall(citations: list[dict], gold_sources: list[str]) -> float | None:
+    if not gold_sources:
+        return None
+    retrieved = {str(item.get("source", "")).casefold() for item in citations}
+    hits = sum(
+        1
+        for gold in gold_sources
+        if any(gold.casefold() == source or gold.casefold() in source for source in retrieved)
+    )
+    return hits / len(gold_sources)
+
+
+def page_recall(citations: list[dict], gold_pages: list[str]) -> float | None:
+    if not gold_pages:
+        return None
+    retrieved = {
+        f"{item.get('source', '')}#{item.get('page')}".casefold()
+        for item in citations
+        if item.get("page") is not None
+    }
+    hits = sum(1 for gold in gold_pages if gold.casefold() in retrieved)
+    return hits / len(gold_pages)
+
+
+def chunk_recall(citations: list[dict], gold_chunk_ids: list[str]) -> float | None:
+    if not gold_chunk_ids:
+        return None
+    retrieved = {str(item.get("chunk_id", "")) for item in citations}
+    return sum(1 for chunk_id in gold_chunk_ids if chunk_id in retrieved) / len(gold_chunk_ids)
+
+
+def chunk_ndcg(citations: list[dict], gold_chunk_ids: list[str]) -> float | None:
+    """Binary nDCG on the stable shared chunk IDs, in returned rank order."""
+    if not gold_chunk_ids:
+        return None
+    relevant = set(gold_chunk_ids)
+    ranked = [str(item.get("chunk_id", "")) for item in citations]
+    dcg = sum(
+        (1.0 if chunk_id in relevant else 0.0) / math.log2(rank + 2)
+        for rank, chunk_id in enumerate(ranked)
+    )
+    ideal_hits = min(len(relevant), len(ranked))
+    ideal = sum(1.0 / math.log2(rank + 2) for rank in range(ideal_hits))
+    return dcg / ideal if ideal else 0.0
+
+
+def normalized_tokens(text: str) -> list[str]:
+    normalized = unicodedata.normalize("NFKD", text.casefold())
+    without_marks = "".join(char for char in normalized if not unicodedata.combining(char))
+    return re.findall(r"\w+", without_marks, flags=re.UNICODE)
+
+
+def answer_token_f1(answer: str, ground_truth: str) -> float | None:
+    gold = normalized_tokens(ground_truth)
+    if not gold:
+        return None
+    predicted = normalized_tokens(answer)
+    if not predicted:
+        return 0.0
+    overlap = sum((Counter(predicted) & Counter(gold)).values())
+    if overlap == 0:
+        return 0.0
+    precision = overlap / len(predicted)
+    recall = overlap / len(gold)
+    return 2 * precision * recall / (precision + recall)
+
+
+def parse_bool(value: str | None, default: bool = True) -> bool:
+    normalized = (value or "").strip().casefold()
+    if normalized in {"false", "0", "no", "n"}:
+        return False
+    if normalized in {"true", "1", "yes", "y", "si", "sì"}:
+        return True
+    return default
+
+
+def detected_abstention(answer: str) -> bool:
+    normalized = " ".join(normalized_tokens(answer))
+    markers = (
+        "non posso rispondere",
+        "evidenza insufficiente",
+        "informazioni insufficienti",
+        "non e possibile determinare",
+        "non e presente nell evidenza",
+        "non emerge dall evidenza",
+    )
+    return any(marker in normalized for marker in markers)
+
+
+def percentile(values: list[float], quantile: float) -> float | None:
+    if not values:
+        return None
+    ordered = sorted(values)
+    position = (len(ordered) - 1) * quantile
+    lower = math.floor(position)
+    upper = math.ceil(position)
+    if lower == upper:
+        return ordered[lower]
+    weight = position - lower
+    return ordered[lower] * (1 - weight) + ordered[upper] * weight
+
+
+def prepare_all(engine_url: str, project_id: int, folder: str, pipeline_id: str) -> dict:
+    response = requests.post(
+        f"{engine_url}/prepare",
+        json={
+            "project_id": project_id,
+            "folder_path": folder,
+            "pipeline_id": pipeline_id,
+            "prepare_all": True,
+        },
+        timeout=3600,
+    )
+    response.raise_for_status()
+    return response.json()
+
+
+def query(
+    engine_url: str,
+    project_id: int,
+    pipeline_id: str,
+    question: str,
+    model: str,
+    top_k: int,
+    openai_api_key: str = "",
+) -> dict:
+    response = requests.post(
+        f"{engine_url}/query",
+        json={
+            "project_id": project_id,
+            "pipeline_id": pipeline_id,
+            "question": question,
+            "model": model,
+            "top_k": top_k,
+            "history": [],
+            "openai_api_key": openai_api_key or None,
+        },
+        timeout=1200,
+    )
+    response.raise_for_status()
+    return response.json()
+
+
+def engine_snapshot(engine_url: str, project_id: int) -> tuple[dict, dict]:
+    status_response = requests.get(f"{engine_url}/status", timeout=30)
+    status_response.raise_for_status()
+    artifacts_response = requests.get(
+        f"{engine_url}/projects/{project_id}/artifacts", timeout=30
+    )
+    artifacts_response.raise_for_status()
+    return status_response.json(), artifacts_response.json()
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description="Maxi confronto paired delle pipeline RAG")
+    parser.add_argument("--dataset", default="test/dataset_pipelines.csv")
+    parser.add_argument("--engine-url", default="http://127.0.0.1:8906")
+    parser.add_argument("--project-id", type=int, default=1)
+    parser.add_argument("--folder", help="Root documenti; obbligatoria con --prepare-all")
+    parser.add_argument("--prepare-all", action="store_true")
+    parser.add_argument("--pipelines", default=",".join(DEFAULT_PIPELINES))
+    parser.add_argument("--model", default="qwen2.5:7b")
+    parser.add_argument("--top-k", type=int, default=4)
+    parser.add_argument("--repetitions", type=int, default=1)
+    parser.add_argument("--results-dir", default="test/results")
+    parser.add_argument(
+        "--openai-api-key-env",
+        default="OPENAI_API_KEY",
+        help="Nome della variabile d'ambiente con la chiave per vision OpenAI; il valore non viene salvato.",
+    )
+    args = parser.parse_args()
+    openai_api_key = os.getenv(args.openai_api_key_env, "").strip()
+
+    pipelines = [value.strip() for value in args.pipelines.split(",") if value.strip()]
+    dataset_path = Path(args.dataset)
+    dataset = load_dataset(dataset_path)
+    dataset_sha256 = hashlib.sha256(dataset_path.read_bytes()).hexdigest()
+    engine_url = args.engine_url.rstrip("/")
+    if args.prepare_all:
+        if not args.folder:
+            raise SystemExit("--folder è obbligatoria con --prepare-all")
+        print("Preparazione condivisa di tutti gli artifact...")
+        prepared = prepare_all(engine_url, args.project_id, args.folder, pipelines[0])
+        print(json.dumps(prepared.get("benchmark", {}), ensure_ascii=False, indent=2))
+
+    timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
+    output_dir = Path(args.results_dir) / f"pipelines_{timestamp}"
+    output_dir.mkdir(parents=True, exist_ok=False)
+    engine_status, artifact_status = engine_snapshot(engine_url, args.project_id)
+    corpus_version = artifact_status.get("corpus_version", "")
+    manifest = {
+        "created_at": datetime.now().astimezone().isoformat(),
+        "dataset": str(dataset_path.resolve()),
+        "dataset_sha256": dataset_sha256,
+        "engine_url": engine_url,
+        "project_id": args.project_id,
+        "corpus_version": corpus_version,
+        "pipelines": pipelines,
+        "model": args.model,
+        "top_k": args.top_k,
+        "repetitions": args.repetitions,
+        "vision_credentials_available": bool(openai_api_key),
+        "engine_status": engine_status,
+        "artifact_status": artifact_status,
+    }
+    (output_dir / "manifest.json").write_text(
+        json.dumps(manifest, ensure_ascii=False, indent=2), encoding="utf-8"
+    )
+    rows: list[dict[str, Any]] = []
+
+    for repetition in range(1, args.repetitions + 1):
+        for item_index, item in enumerate(dataset, start=1):
+            question = item["question"].strip()
+            gold_sources = parse_list(item.get("gold_sources", ""))
+            gold_pages = parse_list(item.get("gold_pages", ""))
+            gold_chunk_ids = parse_list(item.get("gold_chunk_ids", ""))
+            ground_truth = item.get("ground_truth", "").strip()
+            answerable = parse_bool(item.get("answerable", "true"))
+            for pipeline_id in pipelines:
+                print(
+                    f"[{repetition}/{args.repetitions}] "
+                    f"Q{item_index}/{len(dataset)} {pipeline_id}: {question[:65]}"
+                )
+                started = time.perf_counter()
+                row: dict[str, Any] = {
+                    "repetition": repetition,
+                    "question_id": item.get("question_id") or f"q{item_index:04d}",
+                    "category": item.get("category", ""),
+                    "question": question,
+                    "ground_truth": ground_truth,
+                    "gold_sources": ";".join(gold_sources),
+                    "gold_pages": ";".join(gold_pages),
+                    "gold_chunk_ids": ";".join(gold_chunk_ids),
+                    "answerable": answerable,
+                    "pipeline_requested": pipeline_id,
+                    "dataset_sha256": dataset_sha256,
+                    "corpus_version": corpus_version,
+                    "model": args.model,
+                    "top_k": args.top_k,
+                    "error": "",
+                }
+                try:
+                    result = query(
+                        engine_url,
+                        args.project_id,
+                        pipeline_id,
+                        question,
+                        args.model,
+                        args.top_k,
+                        openai_api_key,
+                    )
+                    citations = result.get("citations", [])
+                    metrics = result.get("benchmark", {})
+                    trace_path = output_dir / (
+                        f"{row['question_id']}-{pipeline_id}-r{repetition}.json"
+                    )
+                    trace_path.write_text(
+                        json.dumps(result, ensure_ascii=False, indent=2), encoding="utf-8"
+                    )
+                    row.update(
+                        {
+                            "request_id": result.get("request_id", ""),
+                            "pipeline_executed": result.get("pipeline", ""),
+                            "route": json.dumps(result.get("route", {}), ensure_ascii=False),
+                            "answer": result.get("answer", ""),
+                            "n_citations": len(citations),
+                            "citation_syntax_valid": result.get("citation_audit", {}).get("valid"),
+                            "source_recall": source_recall(citations, gold_sources),
+                            "page_recall": page_recall(citations, gold_pages),
+                            "chunk_recall": chunk_recall(citations, gold_chunk_ids),
+                            "chunk_ndcg": chunk_ndcg(citations, gold_chunk_ids),
+                            "answer_token_f1": answer_token_f1(result.get("answer", ""), ground_truth),
+                            "abstained": detected_abstention(result.get("answer", "")),
+                            "answerability_correct": (
+                                detected_abstention(result.get("answer", "")) != answerable
+                            ),
+                            "requires_visual": parse_bool(item.get("requires_visual", "false"), False),
+                            "total_latency_sec": metrics.get("total_latency_sec"),
+                            "rag_latency_sec": metrics.get("rag_latency_sec"),
+                            "retrieval_latency_sec": metrics.get("retrieval_latency_sec"),
+                            "reranking_latency_sec": metrics.get("reranking_latency_sec"),
+                            "visual_latency_sec": metrics.get("visual_latency_sec"),
+                            "generation_latency_sec": metrics.get("generation_latency_sec"),
+                            "input_tokens": metrics.get("input_tokens"),
+                            "output_tokens": metrics.get("output_tokens"),
+                            "ram_usage_mb": metrics.get("ram_usage_mb"),
+                            "rag_engine_cpu_percent": metrics.get("rag_engine_cpu_percent"),
+                            "trace_file": str(trace_path),
+                        }
+                    )
+                except Exception as exc:
+                    row["error"] = str(exc)
+                    row["client_elapsed_sec"] = round(time.perf_counter() - started, 6)
+                rows.append(row)
+
+    fieldnames = sorted({key for row in rows for key in row})
+    csv_path = output_dir / "results.csv"
+    with csv_path.open("w", newline="", encoding="utf-8") as stream:
+        writer = csv.DictWriter(stream, fieldnames=fieldnames)
+        writer.writeheader()
+        writer.writerows(rows)
+
+    summary: dict[str, dict[str, Any]] = {}
+    grouped: dict[str, list[dict[str, Any]]] = defaultdict(list)
+    for row in rows:
+        grouped[row["pipeline_requested"]].append(row)
+    for pipeline_id, items in grouped.items():
+        successful = [row for row in items if not row.get("error")]
+        latencies = [float(row["total_latency_sec"]) for row in successful if row.get("total_latency_sec") is not None]
+        source_recalls = [float(row["source_recall"]) for row in successful if row.get("source_recall") is not None]
+        page_recalls = [float(row["page_recall"]) for row in successful if row.get("page_recall") is not None]
+        chunk_recalls = [float(row["chunk_recall"]) for row in successful if row.get("chunk_recall") is not None]
+        chunk_ndcgs = [float(row["chunk_ndcg"]) for row in successful if row.get("chunk_ndcg") is not None]
+        answer_f1s = [float(row["answer_token_f1"]) for row in successful if row.get("answer_token_f1") is not None]
+        answerability = [bool(row["answerability_correct"]) for row in successful if row.get("answerability_correct") is not None]
+        summary[pipeline_id] = {
+            "runs": len(items),
+            "successes": len(successful),
+            "success_rate": len(successful) / len(items) if items else 0,
+            "latency_mean_sec": statistics.fmean(latencies) if latencies else None,
+            "latency_p50_sec": percentile(latencies, 0.50),
+            "latency_p95_sec": percentile(latencies, 0.95),
+            "source_recall_mean": statistics.fmean(source_recalls) if source_recalls else None,
+            "page_recall_mean": statistics.fmean(page_recalls) if page_recalls else None,
+            "chunk_recall_mean": statistics.fmean(chunk_recalls) if chunk_recalls else None,
+            "chunk_ndcg_mean": statistics.fmean(chunk_ndcgs) if chunk_ndcgs else None,
+            "answer_token_f1_mean": statistics.fmean(answer_f1s) if answer_f1s else None,
+            "answerability_accuracy": statistics.fmean(answerability) if answerability else None,
+        }
+    summary_path = output_dir / "summary.json"
+    summary_path.write_text(json.dumps(summary, ensure_ascii=False, indent=2), encoding="utf-8")
+    print(f"Risultati: {csv_path}")
+    print(f"Riepilogo: {summary_path}")
+
+
+if __name__ == "__main__":
+    main()

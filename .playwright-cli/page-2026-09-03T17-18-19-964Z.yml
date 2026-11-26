@@ -1,0 +1,113 @@
+- generic [ref=e3]:
+  - generic [ref=e357]:
+    - generic [ref=e358]:
+      - generic [ref=e359]: Indice locale già aggiornato
+      - button "Chiudi notifica" [ref=e364] [cursor=pointer]
+    - generic [ref=e367]:
+      - generic [ref=e368]:
+        - generic [ref=e369]: Ingestion OCR
+        - generic [ref=e373]: 0.011813s
+      - generic [ref=e374]:
+        - generic [ref=e375]: Indexing vector
+        - generic [ref=e379]: s
+      - generic [ref=e380]:
+        - generic [ref=e381]: CPU load
+        - generic [ref=e385]: "%"
+      - generic [ref=e386]:
+        - generic [ref=e387]: RAM peak
+        - generic [ref=e391]: MB
+  - generic [ref=e4]:
+    - complementary [ref=e5]:
+      - generic [ref=e6]:
+        - generic [ref=e14]:
+          - heading "RAG Studio" [level=1] [ref=e15]
+          - paragraph [ref=e16]: Di Simone Saggese
+        - generic [ref=e17]:
+          - generic [ref=e18]:
+            - generic [ref=e19]: Workspace
+            - button "Nuovo progetto" [ref=e20] [cursor=pointer]
+          - button "PRIMO" [ref=e24] [cursor=pointer]
+        - generic [ref=e30]:
+          - generic [ref=e31]:
+            - heading "Documenti" [level=2] [ref=e36]
+            - generic [ref=e37]:
+              - generic "/Users/simone/Documents/Vario/PROGETTI RAG TESI/PRIMO" [ref=e128]
+              - generic [ref=e133]:
+                - generic [ref=e134]:
+                  - generic [ref=e135]: Indice locale
+                  - button "Aggiorna indice locale" [active] [ref=e136] [cursor=pointer]
+                - generic [ref=e393]:
+                  - generic [ref=e394] [cursor=pointer]:
+                    - generic [ref=e395]: PRIMO
+                    - generic [ref=e403]:
+                      - button "Apri nel sistema" [ref=e404]
+                      - button "Elimina" [ref=e408]
+                  - generic [ref=e411]:
+                    - generic [ref=e413] [cursor=pointer]:
+                      - generic [ref=e414]: biglietto.pdf
+                      - generic [ref=e419]:
+                        - button "Apri nel sistema" [ref=e420]
+                        - button "Elimina" [ref=e424]
+                    - generic [ref=e428] [cursor=pointer]:
+                      - generic [ref=e429]: Screenshot 2025-12-08 alle 13.26.15.png
+                      - generic [ref=e435]:
+                        - button "Apri nel sistema" [ref=e436]
+                        - button "Elimina" [ref=e440]
+                    - generic [ref=e444] [cursor=pointer]:
+                      - generic [ref=e445]: uni document.pdf
+                      - generic [ref=e450]:
+                        - button "Apri nel sistema" [ref=e451]
+                        - button "Elimina" [ref=e455]
+              - button "Aggiungi file" [ref=e206] [cursor=pointer]
+          - generic [ref=e38]:
+            - generic [ref=e39]:
+              - heading "Conversazioni" [level=2] [ref=e44]
+              - button "Nuova chat" [ref=e45] [cursor=pointer]
+            - button "Chat (selective_multimodal) 4 messaggi 2026-09-03T16:35:54 selective_multimodal qwen2.5:7b" [ref=e210] [cursor=pointer]:
+              - generic [ref=e211]: Chat (selective_multimodal)
+              - generic [ref=e212]:
+                - text: 4 messaggi
+                - generic [ref=e213]: 2026-09-03T16:35:54
+              - generic [ref=e214]:
+                - generic [ref=e215]: selective_multimodal
+                - generic [ref=e219]: qwen2.5:7b
+    - main [ref=e54]:
+      - generic [ref=e55]:
+        - generic [ref=e56]:
+          - generic [ref=e57]:
+            - generic [ref=e58]: Pipeline
+            - combobox "Pipeline" [ref=e60]:
+              - option "Seleziona pipeline"
+              - option "BM25 Only · baseline"
+              - option "Dense Naive" [selected]
+              - option "Hybrid RRF"
+              - option "Hybrid + Reranker"
+              - option "Agentic Iterative"
+              - option "Adaptive Selective"
+              - option "Selective Multimodal Adaptive-k"
+          - button "Prepara confronto" [ref=e356] [cursor=pointer]
+          - generic [ref=e66]:
+            - generic [ref=e67]: Modello
+            - combobox "Modello" [ref=e69]:
+              - option "qwen2.5:7b" [selected]
+              - option "gpt-oss:120b-cloud"
+              - option "gpt-oss:20b-cloud"
+        - generic [ref=e71]:
+          - button "Metriche sessione" [ref=e72] [cursor=pointer]
+          - button "Salva chat" [ref=e75] [cursor=pointer]
+          - button "Impostazioni" [ref=e79] [cursor=pointer]
+      - generic [ref=e84]:
+        - generic [ref=e86]:
+          - paragraph [ref=e92]: Research console
+          - heading "Interroga la tua conoscenza, con prove." [level=2] [ref=e93]
+          - paragraph [ref=e94]: Esplora i documenti del workspace, confronta le fonti e ottieni risposte tracciabili attraverso la pipeline RAG selezionata.
+          - generic [ref=e95]:
+            - button "Trova le evidenze più rilevanti nei documenti" [ref=e96] [cursor=pointer]
+            - button "Riassumi i concetti principali con le fonti" [ref=e101] [cursor=pointer]
+            - button "Confronta le posizioni espresse nei file" [ref=e106] [cursor=pointer]
+            - button "Evidenzia lacune o informazioni discordanti" [ref=e111] [cursor=pointer]
+        - generic [ref=e117]:
+          - generic [ref=e118]:
+            - textbox "Chiedi qualcosa ai tuoi documenti…" [ref=e290]
+            - button "Invia messaggio" [disabled] [ref=e123]
+          - generic [ref=e126]: Le risposte possono contenere errori. Verifica sempre le fonti.
