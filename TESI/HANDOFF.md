@@ -34,14 +34,14 @@ Il giudice LLM va spiegato in **5.4** (con brevi estratti di codice; codice comp
 ## 4. Corpus
 - `~/Documents/Vario/PROGETTI RAG TESI/CORPUS_TESI/` (resta fuori dal repo; in Docker è `/documents/CORPUS_TESI`; progetto app id 2 "Corpus Tesi").
   - `esterni/`: 13 PDF pubblici, 2.098 pagine (ISTAT, Banca d'Italia, Costituzione, AI Act, Gazzetta 1945 scansionata, AgID, CREA, UniBS, LazioDisco, INPS, Piacenza, LibreOffice, UE in 12 lezioni 2017).
-  - `sintetici/`: 7 documenti inventati scritti da Simone con un LLM (4 erano in `~/Desktop/documenti-prova/` da spostare). Riportare i risultati anche separati esterni/sintetici.
+  - `sintetici/`: 7 documenti inventati scritti da Simone con un LLM (tutti e 7 presenti dal 02/12). Riportare i risultati anche separati esterni/sintetici.
 - Ingestion Docling ≈ 5,5 s/pagina → preparazione corpus completo ≈ 3 ore.
 - `PROGETTI RAG TESI/_PROVA_SCRIPT/` = copie di prova, eliminabile.
 
 ## 5. Da fare (in ordine)
-1. ⚠️ **Commit**: la cascata (`cascade.py`, modifiche a pipelines/config/registry/engine), `test/eval/`, `test/test_cascade.py`, `TESI/` e il riordino in `_old/` **non sono ancora committati**.
-2. ⚠️ **Ricostruire il motore Docker** (`docker compose up -d --build`): il container è precedente alla modifica che espone `retrieval_input_tokens`/`retrieval_output_tokens` (serve alla simulazione dei costi).
-3. 👤 Simone: completa i 7 sintetici in `sintetici/` e scrive **~80–100 domande** in `test/dataset_tesi.csv` (categorie e regole nel piano di lavoro; parafrasare, unanswerable plausibili).
+1. ✅ Commit `dd08829` (cascata, `test/eval/`, test, `TESI/`, riordino `_old/`).
+2. ✅ Motore Docker ricostruito il 02/12 (espone `retrieval_input_tokens`/`retrieval_output_tokens`).
+3. Ingestion corpus completo nel progetto 2 (≈3 h). 👤 Simone intanto scrive **~80–100 domande** in `test/dataset_tesi.csv` (categorie e regole nel piano di lavoro; parafrasare, unanswerable plausibili).
 4. Claude: `annotate_golds.py suggest` → 👤 Simone segna `x` → `apply` → `split_dataset.py`.
 5. Benchmark completo (3 ripetizioni per la latenza) → giudice (Simone lancia con la chiave) → `sample` 60 → 👤 Simone annota → `agreement`.
 6. `calibrate_gate.py` (validation) → `simulate_cascade.py` (test) → `analyze_results.py` → scrivere Cap. 4 e 5.

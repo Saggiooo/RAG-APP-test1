@@ -31,7 +31,7 @@ Ultimo aggiornamento: 1 dicembre 2026 (sera).
 |---|---|---|---|
 | 0 | Pipeline `escalation_cascade` | Claude | ✅ fatto (26/11) |
 | 1a | Scaricare 13 PDF pubblici in `CORPUS_TESI/esterni/` | Claude | ✅ fatto (1–2/12) — 2.098 pagine |
-| 1b | Scrivere 7 PDF sintetici in `CORPUS_TESI/sintetici/` (totale corpus: 20 documenti) | 👤 Simone | ⏳ in corso |
+| 1b | Scrivere 7 PDF sintetici in `CORPUS_TESI/sintetici/` (totale corpus: 20 documenti) | 👤 Simone | ✅ 7/7 presenti (05–07 spostati da `~/Desktop/documenti-prova/` il 02/12) |
 | 2 | Scrivere ~120 domande nel CSV | 👤 Simone | da fare |
 | 3 | Script che propone i chunk corretti (`annotate_golds.py`) | Claude | ✅ scritto e provato |
 | 3b | Confermare i chunk proposti | 👤 Simone | da fare |
@@ -158,3 +158,4 @@ test/eval/run.sh test/eval/analyze_results.py --run <RUN> --sim <RUN>/simulation
 - **02/12/2026** — Corpus chiuso a **20 documenti**: 13 esterni + 7 sintetici. Aggiunto il 13° esterno: *L'Europa in 12 lezioni* (Commissione europea, ed. 2017, 116 pagine, "riutilizzo autorizzato con citazione della fonte").
 - **02/12/2026** — Riordinata la cartella del progetto: materiale superato spostato in `_old/` (report di settembre, `infopertesi.md`, `gemini/`, screenshot, vecchi benchmark e risultati di gennaio, `TESI v1.md`, proposta capitoli 3–5, vecchie copie in `data/documents`); ricerca della letteratura spostata in `TESI/ricerca/`. `rag_providers/old-provider` resta al suo posto perché l'avvio locale (Electron/VS Code) usa il suo ambiente Python.
 - **02/12/2026** — Deciso: il corpus resta in `~/Documents/Vario/PROGETTI RAG TESI/CORPUS_TESI/` (fuori dal repository, già visibile a Docker come `/documents/CORPUS_TESI`).
+- **02/12/2026 (pomeriggio)** — Spostati i sintetici 05–07 in `CORPUS_TESI/sintetici/` (ora 7/7). Commit `dd08829` di cascata, script `test/eval/`, test, `TESI/` e riordino `_old/` (`_old/data_documents/` escluso da git: contiene un biglietto, uno screenshot e vecchi indici). 20 test passano. Ricostruito il motore Docker (ora espone i token del solo recupero).
