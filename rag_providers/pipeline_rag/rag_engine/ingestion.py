@@ -546,8 +546,15 @@ def sync_corpus(store: ProjectStore, root: Path, log: IngestionLog | None = None
             and previous
             and "docling-fallback" in str(previous.get("parser", ""))
         )
-        if (
+        # Il profilo globale si aggiorna solo a fine run: il profilo per
+        # documento permette di riprendere una run interrotta (crash, OOM)
+        # senza rielaborare i documenti già completati col profilo corrente.
+        same_profile = (
             not profile_changed
+            or store.get_meta(f"doc_profile:{relative}") == INGESTION_PROFILE
+        )
+        if (
+            same_profile
             and not requires_docling_retry
             and previous
             and previous["content_hash"] == digest
@@ -580,6 +587,7 @@ def sync_corpus(store: ProjectStore, root: Path, log: IngestionLog | None = None
                 path, root, digest, artifact_dir, details=details, progress=progress
             )
             store.replace_document(document, chunks)
+            store.set_meta(f"doc_profile:{relative}", INGESTION_PROFILE)
             processed += 1
             chunk_delta += len(chunks)
             if log is not None:

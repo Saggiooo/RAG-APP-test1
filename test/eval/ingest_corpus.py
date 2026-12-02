@@ -17,6 +17,11 @@ Cosa fa:
    ``events.jsonl`` (log grezzo), ``summary.json``, ``per_document.csv`` e
    ``report.md`` (tabelle pronte per la tesi).
 
+Seguire l'avanzamento da un altro terminale (o dopo aver chiuso quello di lancio;
+Ctrl+C esce dal monitoraggio, l'ingestion nel motore continua):
+
+    test/eval/run.sh test/eval/ingest_corpus.py --watch --project-id 2
+
 Solo resoconto di un log esistente:
 
     test/eval/run.sh test/eval/ingest_corpus.py --report-only \
@@ -143,17 +148,80 @@ def preflight(project_id: int, folder: Path, sec_per_page: float) -> dict[str, A
 
 
 # ---------------------------------------------------------------- avanzamento
-def follow(log_dir: Path, started_after: float, stop: threading.Event) -> None:
-    """Stampa l'avanzamento leggendo il log JSONL più recente del motore."""
-    path: Path | None = None
+def corpus_pages(folder: Path) -> dict[str, int]:
+    """Pagine per documento (path relativo), per percentuale e tempo residuo."""
+    pages: dict[str, int] = {}
+    if folder.is_dir():
+        for path in folder.rglob("*.pdf"):
+            relative = path.relative_to(folder)
+            if not any(part.startswith(".") for part in relative.parts):
+                pages[relative.as_posix()] = pdf_pages(path) or 0
+    return pages
+
+
+class Progress:
+    """Pagine fatte sul totale e stima del tempo residuo (solo pagine elaborate)."""
+
+    def __init__(self, pages_by_doc: dict[str, int] | None = None):
+        self.pages_by_doc = dict(pages_by_doc or {})
+        self.total = sum(self.pages_by_doc.values())
+        self.done = 0
+        self.current = 0
+        self.work_seconds = 0.0
+        self.doc_started_at = 0.0
+
+    def line(self, elapsed: float) -> str:
+        if not self.total:
+            return ""
+        done = self.done + self.current
+        pct = done / self.total * 100
+        rate = self.work_seconds / self.done if self.done else None
+        if rate is None and self.current and elapsed > self.doc_started_at:
+            rate = (elapsed - self.doc_started_at) / self.current
+        eta = f"  residuo ~{fmt_sec((self.total - done) * rate)}" if rate else ""
+        return f"  | totale {done}/{self.total} pag ({pct:.0f}%){eta}"
+
+    def handle(self, event: dict[str, Any]) -> None:
+        kind = event.get("event")
+        if kind == "run_start" and not self.pages_by_doc:
+            self.pages_by_doc = corpus_pages(Path(str(event.get("folder", ""))))
+            self.total = sum(self.pages_by_doc.values())
+        elif kind == "doc_skipped":
+            # Documenti già pronti: escono dal totale da elaborare.
+            self.total -= self.pages_by_doc.get(str(event.get("document")), 0)
+        elif kind == "doc_start":
+            self.current = 0
+            self.doc_started_at = float(event.get("elapsed_sec") or 0)
+        elif kind == "docling_window":
+            self.current = int((event.get("pages") or [0, 0])[1] or 0)
+        elif kind == "doc_end":
+            pages = event.get("pages") or self.pages_by_doc.get(str(event.get("document")), 0)
+            self.done += int(pages or 0)
+            self.current = 0
+            self.work_seconds += float(event.get("seconds") or 0)
+
+
+def latest_log(log_dir: Path, started_after: float = 0.0) -> Path | None:
+    if not log_dir.exists():
+        return None
+    candidates = [p for p in log_dir.glob("*.jsonl") if p.stat().st_mtime >= started_after - 1]
+    return max(candidates, key=lambda p: p.stat().st_mtime) if candidates else None
+
+
+def follow(
+    log_dir: Path,
+    started_after: float,
+    stop: threading.Event,
+    progress: Progress | None = None,
+    path: Path | None = None,
+) -> None:
+    """Stampa l'avanzamento leggendo il log JSONL del motore (si ferma a run_end)."""
+    progress = progress or Progress()
     position = 0
     while not stop.is_set():
         if path is None:
-            candidates = [
-                p for p in log_dir.glob("*.jsonl") if p.stat().st_mtime >= started_after - 1
-            ] if log_dir.exists() else []
-            if candidates:
-                path = max(candidates, key=lambda p: p.stat().st_mtime)
+            path = latest_log(log_dir, started_after)
+            if path is not None:
                 print(f"Log del motore: {path}", flush=True)
         if path is not None and path.exists():
             with path.open(encoding="utf-8") as stream:
@@ -162,20 +230,28 @@ def follow(log_dir: Path, started_after: float, stop: threading.Event) -> None:
                     if not line.endswith("\n"):
                         break
                     position += len(line.encode("utf-8"))
-                    print_event(json.loads(line))
+                    event = json.loads(line)
+                    progress.handle(event)
+                    print_event(event, progress)
+                    if event.get("event") in {"run_end", "run_error"}:
+                        stop.set()
         stop.wait(2)
 
 
-def print_event(event: dict[str, Any]) -> None:
+def print_event(event: dict[str, Any], progress: Progress | None = None) -> None:
     kind = event.get("event")
-    clock = fmt_sec(event.get("elapsed_sec"))
-    if kind == "doc_start":
+    elapsed = float(event.get("elapsed_sec") or 0)
+    clock = fmt_sec(elapsed)
+    tail = progress.line(elapsed) if progress else ""
+    if kind == "run_start":
+        print(f"[{clock}] avvio preparazione: {event.get('folder')}  profilo={event.get('config', {}).get('ingestion_profile')}", flush=True)
+    elif kind == "doc_start":
         print(f"[{clock}] ({event.get('index')}/{event.get('total_documents')}) {event.get('document')}", flush=True)
     elif kind == "docling_window":
         first, last = event.get("pages", [None, None])
         print(
             f"[{clock}]     pagine {first}-{last}/{event.get('total_pages')}  "
-            f"{event.get('seconds')} s  stato={event.get('status')}  RAM={event.get('rss_mb')} MB",
+            f"{event.get('seconds')} s  stato={event.get('status')}  RAM={event.get('rss_mb')} MB{tail}",
             flush=True,
         )
     elif kind == "doc_end":
@@ -184,7 +260,8 @@ def print_event(event: dict[str, Any]) -> None:
             f"[{clock}]   -> {event.get('status')} in {fmt_sec(event.get('seconds'))}  "
             f"{event.get('sec_per_page') or '-'} s/pag  chunk={chunks}  picco RAM={event.get('peak_rss_mb')} MB"
             + (f"  ERRORE: {event.get('error')}" if event.get("error") else "")
-            + (f"  FALLBACK: {event.get('docling_error')}" if event.get("docling_error") else ""),
+            + (f"  FALLBACK: {event.get('docling_error')}" if event.get("docling_error") else "")
+            + tail,
             flush=True,
         )
     elif kind == "doc_skipped":
@@ -195,6 +272,19 @@ def print_event(event: dict[str, Any]) -> None:
         print(f"[{clock}] fine preparazione", flush=True)
     elif kind == "run_error":
         print(f"[{clock}] ERRORE: {event.get('error')}", flush=True)
+
+
+def watch(project_id: int) -> None:
+    """Si riaggancia all'ultima preparazione del progetto (anche già finita)."""
+    log_dir = DATA_DIR / "projects" / str(project_id) / "ingestion_logs"
+    path = latest_log(log_dir)
+    if path is None:
+        raise SystemExit(f"Nessun log in {log_dir}")
+    stop = threading.Event()
+    try:
+        follow(log_dir, 0.0, stop, Progress(), path)
+    except KeyboardInterrupt:
+        print("\nUscito dal monitoraggio (l'ingestion nel motore continua).")
 
 
 # ---------------------------------------------------------------- resoconto
@@ -395,10 +485,16 @@ def main() -> None:
     parser.add_argument("--preflight-only", action="store_true")
     parser.add_argument("--yes", action="store_true", help="non chiedere conferma dopo i controlli")
     parser.add_argument("--report-only", type=Path, help="genera solo il resoconto da un log JSONL")
+    parser.add_argument("--watch", action="store_true", help="segue l'ultima preparazione del progetto")
     args = parser.parse_args()
 
     if args.report_only:
         write_report(args.report_only, args.out)
+        return
+    if args.watch:
+        if args.project_id is None:
+            parser.error("--watch richiede --project-id")
+        watch(args.project_id)
         return
     if args.project_id is None or args.folder is None:
         parser.error("servono --project-id e --folder (oppure --report-only)")
@@ -413,7 +509,10 @@ def main() -> None:
     log_dir = DATA_DIR / "projects" / str(args.project_id) / "ingestion_logs"
     started = time.time()
     stop = threading.Event()
-    watcher = threading.Thread(target=follow, args=(log_dir, started, stop), daemon=True)
+    pages_by_doc = {name: pages or 0 for name, pages, _size in info["files"]}
+    watcher = threading.Thread(
+        target=follow, args=(log_dir, started, stop, Progress(pages_by_doc)), daemon=True
+    )
     watcher.start()
     try:
         response = requests.post(

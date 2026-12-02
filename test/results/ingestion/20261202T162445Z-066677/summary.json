@@ -1,0 +1,90 @@
+{
+  "run_id": "20261202T162445Z-066677",
+  "corpus_version": "bf72e0b91f4a1d0df6f2b217a6fcd875584161c56cefd3f045e87cb3ff79ba84",
+  "processed": 9,
+  "failed": 0,
+  "removed": 0,
+  "documents": 20,
+  "total_chunks": 10319,
+  "parsers": {
+    "docling-2.125.0": 20
+  },
+  "modalities": {
+    "figure": 922,
+    "text": 7847,
+    "table": 1178,
+    "footnote": 280,
+    "ocr": 92
+  },
+  "timings": {
+    "ingestion_sec": 2111.788663,
+    "dense_indexing_sec": 669.165958,
+    "visual_indexing_sec": 232.397796,
+    "indexing_sec": 901.563754,
+    "total_sec": 3013.364007,
+    "rag_engine_cpu_percent": 364.13,
+    "ram_peak_mb": 7154.87
+  },
+  "run_peak_rss_mb_sampled": 7686.6,
+  "artifacts": {
+    "text": {
+      "corpus_version": "bf72e0b91f4a1d0df6f2b217a6fcd875584161c56cefd3f045e87cb3ff79ba84",
+      "documents": 20,
+      "processed": 9,
+      "removed": 0,
+      "failed": 0,
+      "new_chunks": 3138,
+      "total_chunks": 10319,
+      "profile_changed": true,
+      "parsers": {
+        "docling-2.125.0": 20
+      },
+      "modalities": {
+        "figure": 922,
+        "text": 7847,
+        "table": 1178,
+        "footnote": 280,
+        "ocr": 92
+      }
+    },
+    "sparse": {
+      "rebuilt": true,
+      "backend": "sqlite-fts5",
+      "chunks": 10319
+    },
+    "dense": {
+      "rebuilt": true,
+      "model": "intfloat/multilingual-e5-small",
+      "model_revision": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+      "vectors": 10319,
+      "dimensions": 384,
+      "reused": 0,
+      "embedded": 10319,
+      "memory_mapped": true,
+      "dtype": "float32",
+      "built_at": 1796231466.5405087
+    },
+    "visual_pages": {
+      "rebuilt": true,
+      "pages": 2213,
+      "regions": 2356,
+      "elements": 4569,
+      "snapshot": "bf72e0b91f4a1d0df6f2b217a6fcd875584161c56cefd3f045e87cb3ff79ba84",
+      "render_scale": 1.5,
+      "backend": "docling-regions+pdfium-pages",
+      "built_at": 1796231466.7537792
+    },
+    "visual": {
+      "rebuilt": true,
+      "model": "sentence-transformers/clip-ViT-B-32",
+      "model_revision": "327ab6726d33c0e22f920c83f2ff9e4bd38ca37f",
+      "elements": 4569,
+      "pages": 2213,
+      "regions": 2356,
+      "dimensions": 512,
+      "backend": "clip-single-vector",
+      "late_interaction": false,
+      "built_at": 1796231698.9343355
+    }
+  }
+}

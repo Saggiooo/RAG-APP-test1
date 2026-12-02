@@ -44,6 +44,8 @@ services:
       - "127.0.0.1:8906:8906"
     environment:
       DATA_DIR: /data
+      # Limita la frammentazione glibc durante l'ingestion di PDF lunghi (OOM 2 dic 2026).
+      MALLOC_ARENA_MAX: ${MALLOC_ARENA_MAX:-2}
       OLLAMA_BASE_URL: ${OLLAMA_BASE_URL:-http://host.docker.internal:11434}
       DEFAULT_LLM: ${DEFAULT_LLM:-qwen2.5:7b}
       EMBED_MODEL: ${EMBED_MODEL:-intfloat/multilingual-e5-small}

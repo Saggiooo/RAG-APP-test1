@@ -1,55 +1,96 @@
-# Handoff — tesi RAG adattivo (stato al 2 dicembre 2026)
+# Handoff — tesi RAG adattivo (stato al 2 dicembre 2026, sera)
 
-> Da incollare (o far leggere) all'inizio di una nuova chat: «Leggi `TESI/HANDOFF.md`, poi `TESI/piano-lavoro.md` e `TESI/tesi-evidenze-v3.md`, e riprendiamo».
+> Da incollare all'inizio di una nuova chat: «Leggi `TESI/HANDOFF.md`, poi `TESI/piano-lavoro.md` e `TESI/tesi-evidenze-v3.md`, e riprendiamo».
 
 ## 1. Chi e cosa
-- **Simone Saggese**, laurea **triennale**, sessione invernale 2026/27. Lingua: italiano. Preferisce risposte **brevi e azionabili** (niente report lunghi).
+- **Simone Saggese**, laurea **triennale**, sessione invernale 2026/27. Lingua: italiano. Vuole risposte **brevi e azionabili**, ma con il *perché* delle scelte; ogni passo va **segnato nel piano di lavoro** (`TESI/piano-lavoro.md`, sezione "Registro attività").
 - **Tesi in una frase:** un sistema RAG local-first che parte dal metodo di recupero più economico e sale (reranker → agente → visione cloud) **solo quando l'evidenza trovata è insufficiente**; si dimostra su domande italiane che la qualità resta vicina a quella delle pipeline avanzate sempre attive, con molto meno costo (latenza, token, chiamate, cloud).
-- Il relatore ha chiesto di **non allargare lo scope**: gran parte del lavoro è già fatta.
-- **Lunghezza obiettivo: 40–45 pagine** (+ appendice).
+- Il relatore ha chiesto di **non allargare lo scope**. Lunghezza obiettivo **40–45 pagine**, **senza appendice** (decisione di Simone, 2/12).
 
 ## 2. Documenti della tesi
 | Cosa | Dove |
 |---|---|
-| Tesi di lavoro (testo che Simone scrive) | Google Docs, **TESI v3** (giallo = da togliere, blu = da aggiungere). Esiste anche TESI v2. |
-| Versione rivista completa Cap. 1–3 (riferimento) | `~/Desktop/TESI v4 - Versione rivista (Cap 1-3).pdf` |
-| **Versione compatta triennale (indice attuale)** | `~/Desktop/TESI v5 - Versione compatta (triennale).pdf` — testo v4 solo tagliato/accorpato, note blu dove servono raccordi |
-| Piano di lavoro (stato, compiti 👤 di Simone, comandi, registro attività) | `TESI/piano-lavoro.md` — **tenerlo aggiornato a ogni passo** |
-| Registro evidenze per la tesi (E1–E6, correzioni, fatti dal codice, letteratura, ipotesi) | `TESI/tesi-evidenze-v3.md` |
-| Ricerca letteratura 2025–2026 (report + note) | `TESI/ricerca/` |
+| Tesi di lavoro (testo che Simone scrive) | Google Docs, **TESI v3** (giallo = da togliere, blu = da aggiungere) |
+| Versione rivista Cap. 1–3 (riferimento) | `TESI/Versioni tesi offline (ufficiali su google)/TESI v4 - Versione rivista (Cap 1-3).pdf` |
+| **Versione compatta triennale (indice attuale)** | `TESI/Versioni tesi offline (ufficiali su google)/TESI v5 - Versione compatta (triennale).pdf` |
+| Piano di lavoro + registro attività | `TESI/piano-lavoro.md` |
+| Registro evidenze (E1–E8, letteratura, ipotesi) | `TESI/tesi-evidenze-v3.md` |
+| Ricerca letteratura 2025–2026 | `TESI/ricerca/` |
 | Materiale superato | `_old/` (non estendere) |
 
-**Indice attuale (v5):** Intro · 1 Stato dell'arte (1.1 Transformer→modelli locali, 1.2 RAG, 1.3 limiti Naive, 1.4 costo complessità) · 2 Tecnologie (2.1 OCR→Docling, 2.2 VLM, 2.3 Recupero: E5/BM25+RRF/reranker, 2.4 Da RAG statico ad adattivo, 2.5 Routing e cascate) · 3 Architettura (3.1 servizi, 3.2 archivio condiviso versionato, 3.3 ingestion e chunking, 3.4 pipeline come livelli di costo, 3.5 provenienza/citazioni/telemetria) · **4 La cascata** (4.1 livelli e costo, 4.2 sufficienza, 4.3 regola di arresto e calibrazione, 4.4 escalation visuale) · **5 Valutazione** (5.1 domande, 5.2 corpus/dataset, 5.3 sistemi confrontati, 5.4 metriche e giudice, 5.5 risultati, 5.6 errori e limiti) · Conclusioni · Bibliografia · Appendice A.
-Il giudice LLM va spiegato in **5.4** (con brevi estratti di codice; codice completo in appendice).
+**Indice (v5):** Intro · 1 Stato dell'arte · 2 Tecnologie (OCR→Docling, VLM, recupero E5/BM25+RRF/reranker, RAG adattivo, routing e cascate) · 3 Architettura (servizi, archivio condiviso versionato, **ingestion e chunking**, pipeline come livelli di costo, provenienza/telemetria) · **4 La cascata** (livelli e costo, sufficienza, regola di arresto e calibrazione, escalation visuale) · **5 Valutazione** (domande, corpus/dataset, sistemi confrontati, metriche e giudice, risultati, errori e limiti) · Conclusioni · Bibliografia. **Nessuna appendice**: i pochi dettagli utili dell'ex Appendice A della v5 vanno in una riga nei capitoli (3.2, 3.3, 3.5), il resto si toglie con i rimandi. Il giudice LLM si spiega a parole in 5.4. Il 3.4 diventa "Le otto pipeline". Indice pulito in `TESI/Versioni tesi offline (ufficiali su google)/indice tesi saggese.pdf`.
 
 ## 3. Software (repo `my-rag-app`)
 - Prodotto: `backend/` (FastAPI :8765), `app/` (React/Electron), `rag_providers/pipeline_rag/` (motore :8906), Ollama sull'host (:11434). Docker Compose con 3 container. Leggere `AGENTS.md`.
-- **8 pipeline** sullo stesso archivio: bm25_only, dense_naive, hybrid_rrf, hybrid_reranked, agentic_iterative, adaptive_selective, **escalation_cascade** (nuova, contributo della tesi), selective_multimodal.
-- **Cascata:** `rag_engine/cascade.py` (feature + regola di arresto `SufficiencyGate`: `heuristic_v1` o logistica da JSON via `CASCADE_GATE_MODEL`) e `_run_cascade` in `pipelines.py`. Config env: `CASCADE_LEVELS`, `CASCADE_THRESHOLDS`, `CASCADE_VISUAL` (off/intent/intent_or_failure), `CASCADE_GATE_MODEL`. Test: `test/test_cascade.py` (+ `test/test_pipeline_core.py`, 20 test in tutto, passano).
-- **Script di valutazione** in `test/eval/`, si lanciano con `test/eval/run.sh <script> ...` (gira nel container del motore):
-  `annotate_golds.py` (proposta/conferma chunk gold) · `split_dataset.py` (validation/test per documento) · `benchmark_pipelines.py` (in `test/`) · `judge_answers.py` (judge / sample / agreement) + `judge_anthropic.py` · `calibrate_gate.py` · `simulate_cascade.py` (politiche, router solo-domanda, casuale, oracolo, curve, APGR/CPT) · `analyze_results.py` (IC bootstrap, McNemar, Wilcoxon, Holm, report.md + SVG).
-  Catena provata end-to-end su mini-dataset: `test/fixtures/eval_mini/` (progetto motore id 900).
-- **Giudice:** Claude Opus 5.5 (`claude-opus-5-5`, effort medium, output strutturato, fallback registrato) per la run finale; Claude Haiku 5.5 per le prove. Chiave: **Simone la esporta nel proprio terminale** (`export ANTHROPIC_API_KEY=...`) e lancia lui il comando; non passa in chat né in file (la lettura da `.env` è stata bloccata dai permessi: non riproporla).
+- **8 pipeline, tutte sullo stesso archivio**: l'ingestion è una sola e comune, le pipeline differiscono solo al momento della domanda (confronto equo: cambia solo la strategia di ricerca).
+
+| Pipeline | Cosa fa | Ruolo nella tesi |
+|---|---|---|
+| `bm25_only` | ricerca per parole | riferimento minimo |
+| `dense_naive` | ricerca semantica E5, top-k fisso | "Naive RAG" |
+| `hybrid_rrf` | BM25 + E5 fusi con RRF | **livello 1** della cascata |
+| `hybrid_reranked` | + cross-encoder sui 16 candidati | **livello 2** |
+| `agentic_iterative` | LLM scompone, cerca più volte, si corregge | **livello 3** (avanzata, costosa) |
+| `adaptive_selective` | sceglie la strada *prima* di cercare, dalla domanda | alternativa adattiva da battere |
+| **`escalation_cascade`** | parte dal livello 1 e sale solo se l'evidenza è insufficiente | **contributo della tesi** |
+| `selective_multimodal` | testo, poi pagine-immagine (CLIP) → visione cloud OpenAI | riferimento per le domande visuali |
+
+- **Cosa si dimostra:** qualità della cascata vicina a 4/5/8 sempre attive, a costo molto minore; controlli con router casuale e router "solo domanda" (la regola di arresto serve davvero) e oracolo (tetto massimo); regola di arresto calibrata su validation e misurata su test.
+- **Cascata:** `rag_engine/cascade.py` (`SufficiencyGate`: `heuristic_v1` o logistica da JSON via `CASCADE_GATE_MODEL`) + `_run_cascade` in `pipelines.py`. Env: `CASCADE_LEVELS`, `CASCADE_THRESHOLDS`, `CASCADE_VISUAL`, `CASCADE_GATE_MODEL`.
+- **CLIP resta.** Non è mai stato deciso di toglierlo (è stato tolto BLIP, il vecchio captioning). La ricerca dice che CLIP è debole sulle pagine di documento, quindi lo si usa solo come **preselezione locale** delle immagini da mandare alla visione cloud, nel solo livello visuale. Costa ~3–4 min di indicizzazione sul corpus.
+- **Script di valutazione** in `test/eval/`, lanciati con `test/eval/run.sh <script> ...` (girano in un container del motore): `ingest_corpus.py` (nuovo, vedi §5) · `annotate_golds.py` · `split_dataset.py` · `benchmark_pipelines.py` (in `test/`) · `judge_answers.py` + `judge_anthropic.py` · `calibrate_gate.py` · `simulate_cascade.py` · `analyze_results.py`. Catena provata end-to-end su `test/fixtures/eval_mini/` (progetto motore 900: **non toccarlo**, i suoi chunk gold sono del vecchio profilo).
+- **Giudice:** Claude Opus 5.5 (`claude-opus-5-5`) per la run finale, Claude Haiku 5.5 per le prove. **Simone esporta la chiave nel proprio terminale** (`export ANTHROPIC_API_KEY=...`) e lancia lui; la chiave non passa in chat né in file (non proporre di leggerla da `.env`).
+- **Test:** `test/test_pipeline_core.py` (12), `test/test_cascade.py` (8), `test/test_chunking.py` (15; uno gira solo nel container perché serve Docling). Si lanciano come file: `rag_providers/old-provider/agent_rag/.venv/bin/python test/test_chunking.py` (non `-m unittest`: il nome `test` collide con la libreria standard). Nel container: `docker compose run --rm --no-deps -T -v "$PWD:/repo" -w /repo -e DATA_DIR=/tmp/t rag-engine python test/test_chunking.py`.
 
 ## 4. Corpus
-- `~/Documents/Vario/PROGETTI RAG TESI/CORPUS_TESI/` (resta fuori dal repo; in Docker è `/documents/CORPUS_TESI`; progetto app id 2 "Corpus Tesi").
-  - `esterni/`: 13 PDF pubblici, 2.098 pagine (ISTAT, Banca d'Italia, Costituzione, AI Act, Gazzetta 1945 scansionata, AgID, CREA, UniBS, LazioDisco, INPS, Piacenza, LibreOffice, UE in 12 lezioni 2017).
-  - `sintetici/`: 7 documenti inventati scritti da Simone con un LLM (tutti e 7 presenti dal 02/12). Riportare i risultati anche separati esterni/sintetici.
-- Ingestion Docling ≈ 5,5 s/pagina → preparazione corpus completo ≈ 3 ore.
-- `PROGETTI RAG TESI/_PROVA_SCRIPT/` = copie di prova, eliminabile.
+- `~/Documents/Vario/PROGETTI RAG TESI/CORPUS_TESI/` (fuori dal repo; in Docker è `/documents/CORPUS_TESI`; progetto app id **2** "Corpus Tesi").
+  - `esterni/`: 13 PDF pubblici, 2.098 pagine (ISTAT, Banca d'Italia, Costituzione, AI Act, Gazzetta 1945 scansionata, AgID, CREA, UniBS, LazioDisco, INPS, Piacenza, LibreOffice 515 pag., UE in 12 lezioni).
+  - `sintetici/`: **7/7 presenti** (01–07, ~115 pagine), scritti da Simone con un LLM. Risultati da riportare anche separati esterni/sintetici.
+- **Dopo l'ingestion completa il corpus va congelato** fino alla fine degli esperimenti: aggiungere o modificare un PDF cambia la versione del corpus e obbliga a rifare i benchmark (gli ID dei chunk dei documenti invariati restano invece stabili).
+- L'app **non** rifà l'ingestion a ogni apertura: è incrementale per hash SHA-256 del file. Si rielabora solo un file nuovo/modificato/rinominato; tutto il corpus solo se cambia il profilo di ingestion.
 
-## 5. Da fare (in ordine)
-1. ✅ Commit `dd08829` (cascata, `test/eval/`, test, `TESI/`, riordino `_old/`).
-2. ✅ Motore Docker ricostruito il 02/12 (espone `retrieval_input_tokens`/`retrieval_output_tokens`).
-3. Ingestion corpus completo nel progetto 2 (≈3 h). 👤 Simone intanto scrive **~80–100 domande** in `test/dataset_tesi.csv` (categorie e regole nel piano di lavoro; parafrasare, unanswerable plausibili).
-4. Claude: `annotate_golds.py suggest` → 👤 Simone segna `x` → `apply` → `split_dataset.py`.
-5. Benchmark completo (3 ripetizioni per la latenza) → giudice (Simone lancia con la chiave) → `sample` 60 → 👤 Simone annota → `agreement`.
+## 5. Cosa è stato fatto il 2 dicembre (questa sessione)
+1. Commit `dd08829` (cascata, script di valutazione, `TESI/`, riordino `_old/`; `_old/data_documents/` escluso da git: contiene un biglietto, uno screenshot e vecchi indici) e `7cac2dc`. Sintetici 05–07 spostati da `~/Desktop/documenti-prova/` in `sintetici/`.
+2. **Revisioni dei modelli fissate davvero**: prima `EMBED_MODEL_REVISION=default` era solo un'etichetta e i modelli si caricavano nell'ultima versione. Ora E5 `614241f6…`, reranker `1427fd65…` (nuova `RERANKER_MODEL_REVISION`), CLIP `327ab672…` sono caricati per commit Hugging Face e registrati nello stato del motore.
+3. **Audit dell'ingestion e correzioni** (evidenze E7, E8). Nuovo profilo **`docling-structure-v5-merged-osdguard-adaptive-ocr-c1000-o200-docling2.125.0`**:
+   - *Memoria*: Docling tiene in RAM ~250 MB per pagina; 30 pagine facevano terminare il processo (exit 137), i PDF da 242–515 pagine sarebbero falliti. Ora converte a **finestre di 8 pagine** (`DOCLING_PAGE_WINDOW`), picco ~4,5 GB stabile.
+   - *Chunking*: prima chunk medi di 156 caratteri e titoli come chunk isolati (185 su 1.292). Ora paragrafi della stessa pagina e sezione **fusi fino a 1000 caratteri con il titolo della sezione in testa a ogni chunk**; la sezione prosegue oltre il cambio pagina; tabelle spezzate **per righe con intestazione ripetuta**.
+   - *OCR capovolto*: Docling ruotava i ritagli OCR secondo la stima di Tesseract anche con confidenza bassa → testo senza senso nella Gazzetta. Ora rotazione solo con confidenza ≥ 5 (`OCR_OSD_MIN_CONFIDENCE`; patch documentata in `docling_parser._install_osd_guard`).
+   - Indici `document_index` prima scartati in silenzio → ora tabelle; loghi ripetuti su ≥ 3 pagine scartati; didascalie non più duplicate; pagine con sola tabella non mandate all'OCR.
+   - L'avvio dall'app ha un timeout di 30 min nel backend: la run lunga si lancia con lo script dedicato.
+4. **Log di ingestion per la tesi**: il motore scrive `/data/projects/<id>/ingestion_logs/<run>.jsonl` (+ `.summary.json`): configurazione e macchina, ogni finestra di 8 pagine, ogni documento (tempi per fase Docling, pagine OCR, tabelle, figure, chunk con statistiche, elementi scartati, chunk "sospetti", picco RAM campionato), fasi E5 e CLIP (modulo `rag_engine/ingestion_log.py`). Lo script `test/eval/ingest_corpus.py` fa controlli preliminari, mostra l'avanzamento con **percentuale e tempo residuo**, ha `--watch` per riagganciarsi, e alla fine scrive `test/results/ingestion/<run>/report.md`, `per_document.csv`, `events.jsonl`, `summary.json`.
+5. **Prove**: progetto 901 (2 PDF) e **campione 902** (10 pagine centrali di ognuno dei 20 PDF): 20/20 ok, 0 finestre fallite, **3,09 s/pagina** (da 0,92 AI Act a 6,86 Gazzetta scansionata), OCR 45 % / tabelle 29,5 % / layout 22 % del tempo Docling, picco RAM 4,35 GB, 980 chunk (da 2,3 a 11,4 per pagina). Report in `test/results/ingestion_prove/` (campione: `20261202T131753Z-b19106`). **Stima corpus completo: ~2 ore, ~1 GB su disco** (80 % immagini di pagina; gli indici veri < 100 MB).
+6. Lettura del campione: il costo di ingestion dipende dal **tipo** di documento (tabelle, scansioni) più che dalle pagine; il costo offline è una tantum e separato dal costo per domanda (Cap. 4.1); i documenti con molti chunk per pagina occupano più candidati → riportare risultati anche per documento/tipo.
+7. Documentazione aggiornata: `PIPELINE_ARCHITECTURE.md`, `README.md`, `.env.example`, `docker-compose.yml`; evidenze E5 corretta (i vecchi 5,5 s/pag erano dovuti alla scansione), nuove E7–E8; piano di lavoro aggiornato.
+
+## 6. Da fare (in ordine)
+1. ⚠️ **Commit** dei punti 5.2–5.7: **non ancora committati** (config, docling_parser, engine, indexes, ingestion, nuovo `ingestion_log.py`, `test/eval/ingest_corpus.py`, `test/test_chunking.py`, docs, `TESI/`, `test/results/ingestion_prove/`). Prima rilanciare i test (§3).
+2. **Ingestion completa** del corpus (progetto 2, ~2 ore). Lanciarla nel terminale dell'app:
+   ```bash
+   caffeinate -i test/eval/run.sh test/eval/ingest_corpus.py --project-id 2 --folder /documents/CORPUS_TESI --yes
+   ```
+   Monitoraggio da un altro terminale (Ctrl+C esce solo dalla vista, l'ingestion continua): `test/eval/run.sh test/eval/ingest_corpus.py --watch --project-id 2`.
+   Accorgimenti: Mac collegato all'alimentazione; **non aprire "Corpus Tesi" nell'app durante la run** (timeout 30 min innocuo ma fuorviante); se si interrompe, rilanciare lo stesso comando (i documenti completati vengono saltati); se il terminale di lancio si chiude il motore finisce comunque, il report si rigenera con `--report-only /data/projects/2/ingestion_logs/<run>.jsonl`.
+   Poi: leggere il report (problemi, chunk sospetti, documenti lenti), copiare i numeri in E5/E7, segnare nel piano, **congelare il corpus**.
+3. **Domande del dataset** (`test/dataset_tesi.csv`, obiettivo **~120**: la validation deve bastare a calibrare). Metodo proposto:
+   - Claude legge **direttamente i PDF** (testo, tabelle, pagine con grafici come immagini), **non** tramite le pipeline (le domande non devono dipendere da ciò che il sistema trova), e propone ~150 candidate con risposta, file e pagina, secondo la distribuzione del piano (fact 30, exact 15, multihop 15, compare 15, table 15, visual 15, unanswerable 15);
+   - Simone le rivede: tiene, scarta, corregge e soprattutto **riformula con parole sue** (le domande scritte da un LLM ricopiano il testo e favoriscono BM25);
+   - colonna `origin` (`llm_draft` / `human_edited`) per dichiarare il metodo (Cap. 5.1, 5.6); il giudice è anch'esso Claude → citarlo tra i limiti (la validazione umana su 60 risposte serve a questo).
+   - Si può fare anche mentre gira l'ingestion.
+4. `annotate_golds.py suggest` (servono i chunk della run completa) → Simone segna `x` → `apply` → `split_dataset.py`.
+5. Benchmark completo (3 ripetizioni per la latenza) → giudice (Simone lancia con la chiave) → `sample` 60 → Simone annota → `agreement`.
 6. `calibrate_gate.py` (validation) → `simulate_cascade.py` (test) → `analyze_results.py` → scrivere Cap. 4 e 5.
 7. Opzionale (deciso "A sì, B dopo"): run con generatore cloud come tetto di riferimento, risultati separati.
+8. Pulizia (solo su conferma di Simone): dati dei progetti di prova 901 e 902 nel motore (107 MB); `_PROVA_SCRIPT/` nella cartella corpus.
 
-## 6. Avvertenze
-- `rag_providers/old-provider/` **non va spostato**: l'avvio locale Electron/VS Code usa `old-provider/agent_rag/.venv` per far girare `pipeline_rag`.
-- Locale, web e cloud: risultati sempre separati; RSS è un'istantanea, non il picco; token-F1 non è RAGAS.
-- Evidenza chiave E1: la regola `heuristic_v1` dice "sufficiente" anche su domande fuori corpus (E5 dà similarità alte a tutto) → motivazione della calibrazione (Cap. 4).
-- Citazioni arXiv 2026 nella ricerca sono quasi tutte preprint: verificarle prima della bibliografia.
-- Simone vuole che ogni passo venga **segnato nel piano di lavoro**.
+## 7. Questioni aperte (da decidere prima della run completa, se si vuole)
+- **OCR dei grafici**: legge solo i numeri degli assi (rumore); l'informazione utile è nella didascalia. Si potrebbero scartare le righe fatte solo di numeri. Cambia il parser → farlo *prima* della run o mai.
+- **OCR su PDF digitali con tabelle** (es. manuale Ardesia: 29 s di OCR senza immagini): tempo sprecato, testo corretto. Non toccare ora.
+- Docling non distingue grafici da figure (classificazione immagini non attiva): le domande `visual` sui grafici dipenderanno dal livello visuale.
+
+## 8. Avvertenze
+- `rag_providers/old-provider/` **non va spostato** (l'avvio locale usa `old-provider/agent_rag/.venv`).
+- Locale, web e cloud: risultati sempre separati; RSS è un'istantanea, il "picco" nei log è *campionato*; token-F1 non è RAGAS.
+- Evidenza chiave E1: `heuristic_v1` dice "sufficiente" anche su domande fuori corpus → motivazione della calibrazione (Cap. 4).
+- Citazioni arXiv 2026 della ricerca: quasi tutte preprint, verificarle prima della bibliografia.
+- Cambiare parser, chunking, Docling o modelli di embedding = nuovo profilo = **ingestion da rifare** e chunk gold da riannotare: dopo la run completa non toccarli.

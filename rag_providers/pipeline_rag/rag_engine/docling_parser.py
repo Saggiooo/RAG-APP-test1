@@ -288,6 +288,21 @@ def _drop_repeated_figures(
     return kept_units, kept_visual, len(units) - len(kept_units)
 
 
+def _release_freed_memory() -> None:
+    """Restituisce al sistema la memoria liberata (glibc ``malloc_trim``).
+
+    Senza questa chiamata l'RSS cresceva di ~10 MB per pagina dentro un PDF
+    lungo (frammentazione delle arene glibc con immagini PIL/torch) fino
+    all'OOM del container a ~5,9 GB sulla guida LibreOffice (515 pagine).
+    """
+    try:
+        import ctypes
+
+        ctypes.CDLL("libc.so.6").malloc_trim(0)
+    except Exception:
+        pass
+
+
 def _pdf_page_count(path: Path) -> int:
     import pypdfium2 as pdfium
 
@@ -577,8 +592,15 @@ def parse_pdf_with_docling(
             "docling_stage_seconds": window_stages,
         }
         windows.append(window_info)
-        del result, document
+        backend = getattr(getattr(result, "input", None), "_backend", None)
+        if backend is not None and hasattr(backend, "unload"):
+            try:
+                backend.unload()
+            except Exception:
+                pass
+        del result, document, backend
         gc.collect()
+        _release_freed_memory()
         if progress is not None:
             progress({**window_info, "total_pages": total_pages})
 
