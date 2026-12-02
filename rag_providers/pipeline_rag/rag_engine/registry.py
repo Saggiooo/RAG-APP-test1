@@ -49,6 +49,19 @@ PIPELINES: dict[str, PipelineDefinition] = {
         stages=("probe", "route", "escalate", "generate"),
         experimental=True,
     ),
+    "escalation_cascade": PipelineDefinition(
+        id="escalation_cascade",
+        label="Escalation Cascade",
+        description=(
+            "Parte dal livello piu' economico e sale (reranker, agente, visuale) "
+            "solo se l'evidenza recuperata e' insufficiente."
+        ),
+        # Il livello visuale e' opportunistico: se l'indice visuale manca la cascata
+        # resta testuale, quindi non e' un artifact obbligatorio.
+        artifacts=("text", "dense", "sparse"),
+        stages=("level_retrieve", "sufficiency_gate", "escalate", "generate"),
+        experimental=True,
+    ),
     "selective_multimodal": PipelineDefinition(
         id="selective_multimodal",
         label="Selective Multimodal Adaptive-k",

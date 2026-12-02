@@ -1,0 +1,173 @@
+{
+  "request_id": "3e1cdf89-aa45-492c-807c-1a48594a12f0",
+  "answer": "Con le informazioni fornite, non è possibile specificare con certezza cosa sopprime il decreto luogotenenziale del 18 settembre 1944 n. 509. L'evidenza disponibile contiene solo i nomi dei decreti luogotenenziali del 18 settembre 1944 n. 509 e n. 510, ma non fornisce dettagli sull'argomento o l'effetto di tali decreti.\n\nPer poter rispondere correttamente, sarebbe necessario accesso a ulteriori parti del testo o a documenti che descrivano l'effetto o il contenuto del decreto n. 509.\n\nSe si tratta di un decreto relativo a una legge o misure temporanee durante la seconda guerra mondiale in Italia, potrebbe essere necessario una ricerca più approfondita nel contesto storico e legale dell'epoca. Tuttavia, con la sola informazione fornita, non è possibile fornire una risposta precisa su quanto o che cosa sopprime il decreto n. 509.",
+  "pipeline": "agentic_iterative",
+  "pipeline_requested": "agentic_iterative",
+  "route": {
+    "router": "llm_planner",
+    "selected": "agentic_iterative",
+    "plan": {
+      "complex": true,
+      "queries": [
+        "Che cosa sopprime il decreto luogotenenziale del 18 settembre 1944 n. 509?",
+        "Quali leggi o decreti sono stati emanati dopo il 18 settembre 1944 per sopprimere il decreto luogotenenziale n. 509?",
+        "Che effetti ha avuto il decreto luogotenenziale n. 509 sullo stato italiano?"
+      ],
+      "reason": "Si richiede una verifica multipla per comprendere il contesto e le conseguenze del decreto in questione.",
+      "input_tokens": 155,
+      "output_tokens": 155
+    },
+    "sufficiency": {
+      "sufficient": true,
+      "confidence": 0.8463,
+      "reason": "heuristic_v1",
+      "best_dense": 0.8702,
+      "dense_margin": 0.0131,
+      "best_reranker": 2.441,
+      "source_count": 1
+    },
+    "read_gate": {
+      "passed": true,
+      "evidence_count": 4
+    }
+  },
+  "citations": [
+    {
+      "chunk_id": "f94863aa148d9e5ed64204997428250c49f9847269870f7ccea74a2fe9131aba",
+      "document_id": "9781a6a645b35630dcf001190d1ec9611b310901aed8342fb6c126405b2b87f5",
+      "source": "05_Gazzetta_Ufficiale_1945_06_19_n73_scansione.pdf",
+      "text": "DECRETO LUOGOTENENZIALE. 18 settembre n. 509, 1944,",
+      "page": 2,
+      "section": "LEGGI E DECRETI",
+      "modality": "text",
+      "path": "/documents/_PROVA_SCRIPT/05_Gazzetta_Ufficiale_1945_06_19_n73_scansione.pdf",
+      "bbox": [
+        0.137143,
+        0.377924,
+        0.495714,
+        0.395833
+      ],
+      "scores": {
+        "dense": 0.8702102899551392,
+        "bm25": 35.964021263900584,
+        "rrf": 0.0967989820200952,
+        "reranker": 2.4410393238067627
+      },
+      "citation_id": "C1"
+    },
+    {
+      "chunk_id": "df09ffecbc622fb54cb900be94901f4703e0bc656d36a16532e32b2a35ee0f1b",
+      "document_id": "9781a6a645b35630dcf001190d1ec9611b310901aed8342fb6c126405b2b87f5",
+      "source": "05_Gazzetta_Ufficiale_1945_06_19_n73_scansione.pdf",
+      "text": "DECRETO LUOGOTENENZIALE n. 510. 18 settembre 1944,",
+      "page": 2,
+      "section": "UMBERTO DI SAVOIA",
+      "modality": "text",
+      "path": "/documents/_PROVA_SCRIPT/05_Gazzetta_Ufficiale_1945_06_19_n73_scansione.pdf",
+      "bbox": [
+        0.509524,
+        0.115132,
+        0.867143,
+        0.133041
+      ],
+      "scores": {
+        "dense": 0.8518728017807007,
+        "bm25": 27.387214412555856,
+        "rrf": 0.0753525641025641,
+        "reranker": 1.3978614807128906
+      },
+      "citation_id": "C2"
+    },
+    {
+      "chunk_id": "f9c573a2f70c00d0c617cd329114dcb80ff7333cc1afefcaa56ca3cbe71e71d8",
+      "document_id": "9781a6a645b35630dcf001190d1ec9611b310901aed8342fb6c126405b2b87f5",
+      "source": "05_Gazzetta_Ufficiale_1945_06_19_n73_scansione.pdf",
+      "text": "DECRETO settembre n. 510. LUOGOTENENZIALE 18 1944,",
+      "page": 1,
+      "section": "1944",
+      "modality": "text",
+      "path": "/documents/_PROVA_SCRIPT/05_Gazzetta_Ufficiale_1945_06_19_n73_scansione.pdf",
+      "bbox": [
+        0.13619,
+        0.538377,
+        0.495714,
+        0.556287
+      ],
+      "scores": {
+        "dense": 0.8536686897277832,
+        "bm25": 27.387214412555856,
+        "rrf": 0.07719069362904979,
+        "reranker": 1.059945821762085
+      },
+      "citation_id": "C3"
+    },
+    {
+      "chunk_id": "1fd5a64d577058f43d7cfacf95e5a9427ece568c178e1646d3a5b6f11962fd90",
+      "document_id": "9781a6a645b35630dcf001190d1ec9611b310901aed8342fb6c126405b2b87f5",
+      "source": "05_Gazzetta_Ufficiale_1945_06_19_n73_scansione.pdf",
+      "text": "LUOGOTENENZIALE 18 1944, DECRETO settembre n. 509.",
+      "page": 1,
+      "section": "1944",
+      "modality": "text",
+      "path": "/documents/_PROVA_SCRIPT/05_Gazzetta_Ufficiale_1945_06_19_n73_scansione.pdf",
+      "bbox": [
+        0.13619,
+        0.47807,
+        0.49619,
+        0.496345
+      ],
+      "scores": {
+        "dense": 0.8571387529373169,
+        "bm25": 35.964021263900584,
+        "rrf": 0.0814383923849815,
+        "reranker": 0.5352858901023865
+      },
+      "citation_id": "C4"
+    }
+  ],
+  "sources": [
+    "05_Gazzetta_Ufficiale_1945_06_19_n73_scansione.pdf"
+  ],
+  "contexts": [
+    "DECRETO LUOGOTENENZIALE. 18 settembre n. 509, 1944,",
+    "DECRETO LUOGOTENENZIALE n. 510. 18 settembre 1944,",
+    "DECRETO settembre n. 510. LUOGOTENENZIALE 18 1944,",
+    "LUOGOTENENZIALE 18 1944, DECRETO settembre n. 509."
+  ],
+  "citation_audit": {
+    "allowed": [
+      "C1",
+      "C2",
+      "C3",
+      "C4"
+    ],
+    "used": [],
+    "invalid": [],
+    "unused": [
+      "C1",
+      "C2",
+      "C3",
+      "C4"
+    ],
+    "valid": true
+  },
+  "warnings": [],
+  "benchmark": {
+    "request_id": "3e1cdf89-aa45-492c-807c-1a48594a12f0",
+    "pipeline_requested": "agentic_iterative",
+    "pipeline_executed": "agentic_iterative",
+    "routing_latency_sec": 6.451234,
+    "rag_latency_sec": 7.797603,
+    "retrieval_latency_sec": 0.361952,
+    "reranking_latency_sec": 0.984417,
+    "visual_latency_sec": 0.0,
+    "generation_latency_sec": 10.017433,
+    "total_latency_sec": 17.818455,
+    "time_to_first_token_sec": null,
+    "input_tokens": 724,
+    "output_tokens": 417,
+    "retrieved_chunks": 4,
+    "rag_engine_cpu_percent": 42.82,
+    "ram_usage_mb": 4197.45
+  }
+}

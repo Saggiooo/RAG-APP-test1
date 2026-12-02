@@ -1,0 +1,170 @@
+{
+  "request_id": "456f9f11-a99c-43b0-bb6b-3ab115d75b22",
+  "answer": "Con le informazioni fornite, non è possibile specificare esattamente ciò che sopprime il decreto luogotenenziale del 18 settembre 1944 n. 509. Le fonti disponibili [C1], [C2], [C3] e [C4] identificano due decreti luogotenenziali del 18 settembre 1944 con numeri diversi (509 e 510), ma non forniscono dettagli specifici su eventuali soppressioni.\n\nPer una risposta accurata, sarebbe necessario avere ulteriori dettagli o contesto su quale decreto specifico si intenda consultare e su quali parti potrebbero essere state soppresse. Senza queste informazioni, non posso fare affermazioni sull'argomento richiesto.",
+  "pipeline": "hybrid_reranked",
+  "pipeline_requested": "selective_multimodal",
+  "route": {
+    "router": "selective_multimodal_rules_v1",
+    "selected": "hybrid_reranked",
+    "features": {
+      "token_count": 12,
+      "complex_marker": false,
+      "visual_marker": false,
+      "quoted_or_code": true,
+      "multi_clause": false
+    },
+    "text_sufficiency": {
+      "sufficient": true,
+      "confidence": 0.8409,
+      "reason": "heuristic_v1",
+      "best_dense": 0.8648,
+      "dense_margin": 0.0087,
+      "best_reranker": 2.441,
+      "source_count": 1
+    },
+    "visual_escalation": false,
+    "read_gate": {
+      "passed": true,
+      "evidence_count": 4
+    }
+  },
+  "citations": [
+    {
+      "chunk_id": "f94863aa148d9e5ed64204997428250c49f9847269870f7ccea74a2fe9131aba",
+      "document_id": "9781a6a645b35630dcf001190d1ec9611b310901aed8342fb6c126405b2b87f5",
+      "source": "05_Gazzetta_Ufficiale_1945_06_19_n73_scansione.pdf",
+      "text": "DECRETO LUOGOTENENZIALE. 18 settembre n. 509, 1944,",
+      "page": 2,
+      "section": "LEGGI E DECRETI",
+      "modality": "text",
+      "path": "/documents/_PROVA_SCRIPT/05_Gazzetta_Ufficiale_1945_06_19_n73_scansione.pdf",
+      "bbox": [
+        0.137143,
+        0.377924,
+        0.495714,
+        0.395833
+      ],
+      "scores": {
+        "dense": 0.8647551536560059,
+        "bm25": 35.964021263900584,
+        "rrf": 0.03252247488101534,
+        "reranker": 2.4410393238067627
+      },
+      "citation_id": "C1"
+    },
+    {
+      "chunk_id": "df09ffecbc622fb54cb900be94901f4703e0bc656d36a16532e32b2a35ee0f1b",
+      "document_id": "9781a6a645b35630dcf001190d1ec9611b310901aed8342fb6c126405b2b87f5",
+      "source": "05_Gazzetta_Ufficiale_1945_06_19_n73_scansione.pdf",
+      "text": "DECRETO LUOGOTENENZIALE n. 510. 18 settembre 1944,",
+      "page": 2,
+      "section": "UMBERTO DI SAVOIA",
+      "modality": "text",
+      "path": "/documents/_PROVA_SCRIPT/05_Gazzetta_Ufficiale_1945_06_19_n73_scansione.pdf",
+      "bbox": [
+        0.509524,
+        0.115132,
+        0.867143,
+        0.133041
+      ],
+      "scores": {
+        "dense": 0.8489561676979065,
+        "bm25": 27.387214412555856,
+        "rrf": 0.031009615384615385,
+        "reranker": 1.3978614807128906
+      },
+      "citation_id": "C2"
+    },
+    {
+      "chunk_id": "f9c573a2f70c00d0c617cd329114dcb80ff7333cc1afefcaa56ca3cbe71e71d8",
+      "document_id": "9781a6a645b35630dcf001190d1ec9611b310901aed8342fb6c126405b2b87f5",
+      "source": "05_Gazzetta_Ufficiale_1945_06_19_n73_scansione.pdf",
+      "text": "DECRETO settembre n. 510. LUOGOTENENZIALE 18 1944,",
+      "page": 1,
+      "section": "1944",
+      "modality": "text",
+      "path": "/documents/_PROVA_SCRIPT/05_Gazzetta_Ufficiale_1945_06_19_n73_scansione.pdf",
+      "bbox": [
+        0.13619,
+        0.538377,
+        0.495714,
+        0.556287
+      ],
+      "scores": {
+        "dense": 0.8505914807319641,
+        "bm25": 27.387214412555856,
+        "rrf": 0.031746031746031744,
+        "reranker": 1.059945821762085
+      },
+      "citation_id": "C3"
+    },
+    {
+      "chunk_id": "1fd5a64d577058f43d7cfacf95e5a9427ece568c178e1646d3a5b6f11962fd90",
+      "document_id": "9781a6a645b35630dcf001190d1ec9611b310901aed8342fb6c126405b2b87f5",
+      "source": "05_Gazzetta_Ufficiale_1945_06_19_n73_scansione.pdf",
+      "text": "LUOGOTENENZIALE 18 1944, DECRETO settembre n. 509.",
+      "page": 1,
+      "section": "1944",
+      "modality": "text",
+      "path": "/documents/_PROVA_SCRIPT/05_Gazzetta_Ufficiale_1945_06_19_n73_scansione.pdf",
+      "bbox": [
+        0.13619,
+        0.47807,
+        0.49619,
+        0.496345
+      ],
+      "scores": {
+        "dense": 0.8560068607330322,
+        "bm25": 35.964021263900584,
+        "rrf": 0.03252247488101534,
+        "reranker": 0.5352858901023865
+      },
+      "citation_id": "C4"
+    }
+  ],
+  "sources": [
+    "05_Gazzetta_Ufficiale_1945_06_19_n73_scansione.pdf"
+  ],
+  "contexts": [
+    "DECRETO LUOGOTENENZIALE. 18 settembre n. 509, 1944,",
+    "DECRETO LUOGOTENENZIALE n. 510. 18 settembre 1944,",
+    "DECRETO settembre n. 510. LUOGOTENENZIALE 18 1944,",
+    "LUOGOTENENZIALE 18 1944, DECRETO settembre n. 509."
+  ],
+  "citation_audit": {
+    "allowed": [
+      "C1",
+      "C2",
+      "C3",
+      "C4"
+    ],
+    "used": [
+      "C1",
+      "C2",
+      "C3",
+      "C4"
+    ],
+    "invalid": [],
+    "unused": [],
+    "valid": true
+  },
+  "warnings": [],
+  "benchmark": {
+    "request_id": "456f9f11-a99c-43b0-bb6b-3ab115d75b22",
+    "pipeline_requested": "selective_multimodal",
+    "pipeline_executed": "hybrid_reranked",
+    "routing_latency_sec": 0.0,
+    "rag_latency_sec": 1.027884,
+    "retrieval_latency_sec": 0.073379,
+    "reranking_latency_sec": 0.954505,
+    "visual_latency_sec": 0.0,
+    "generation_latency_sec": 7.42511,
+    "total_latency_sec": 8.457388,
+    "time_to_first_token_sec": null,
+    "input_tokens": 569,
+    "output_tokens": 195,
+    "retrieved_chunks": 4,
+    "rag_engine_cpu_percent": 60.66,
+    "ram_usage_mb": 4177.57
+  }
+}

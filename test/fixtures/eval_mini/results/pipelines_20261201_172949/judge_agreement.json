@@ -1,0 +1,17 @@
+{
+  "n": 10,
+  "raw_agreement_5class": 0.7,
+  "kappa_5class": 0.44444444444444453,
+  "raw_agreement_binary": 0.7,
+  "kappa_binary": 0.44444444444444453,
+  "kappa_binary_ci95": [
+    0.0,
+    1.0
+  ],
+  "confusion": {
+    "corretta -> corretta": 4,
+    "corretta -> errata": 3,
+    "errata -> errata": 3
+  },
+  "interpretation": "kappa >= 0.6 sostanziale, >= 0.8 quasi perfetto (Landis & Koch, 1977)"
+}

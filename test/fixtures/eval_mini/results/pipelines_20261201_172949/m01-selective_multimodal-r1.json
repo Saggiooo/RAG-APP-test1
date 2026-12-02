@@ -1,0 +1,171 @@
+{
+  "request_id": "c8698b35-9bed-4297-b11c-e67caa53fffc",
+  "answer": "Secondo il regolamento didattico fornito, la durata normale di un corso di laurea triennale è di tre anni [C1].",
+  "pipeline": "hybrid_reranked",
+  "pipeline_requested": "selective_multimodal",
+  "route": {
+    "router": "selective_multimodal_rules_v1",
+    "selected": "hybrid_reranked",
+    "features": {
+      "token_count": 14,
+      "complex_marker": false,
+      "visual_marker": false,
+      "quoted_or_code": false,
+      "multi_clause": false
+    },
+    "text_sufficiency": {
+      "sufficient": true,
+      "confidence": 0.717,
+      "reason": "heuristic_v1",
+      "best_dense": 0.889,
+      "dense_margin": 0.001,
+      "best_reranker": -0.148,
+      "source_count": 1
+    },
+    "visual_escalation": false,
+    "read_gate": {
+      "passed": true,
+      "evidence_count": 4
+    }
+  },
+  "citations": [
+    {
+      "chunk_id": "c05426c0bf3d77f75332c02aa89a73e9b5e564e4c9963bd7c93471c801c222fe",
+      "document_id": "b7ffedc1a9af7885ef84ee0c4119a81d67ddbc64c50dcc1df92f81a93e7f6b52",
+      "source": "08_UniBS_Regolamento_didattico_2026.pdf",
+      "text": "L'acquisizione delle conoscenze e competenze professionali, di cui al comma 1, è preordinata all'inserimento di coloro che conseguono la laurea nel mondo del lavoro anche ai fini dell'esercizio di attività professionali regolamentate nell'osservanza delle disposizioni nazionali e dell'Unione Europea. La durata normale dei corsi di laurea è di tre anni.",
+      "page": 5,
+      "section": "Art. 4 - Corsi di laurea",
+      "modality": "text",
+      "path": "/documents/_PROVA_SCRIPT/08_UniBS_Regolamento_didattico_2026.pdf",
+      "bbox": [
+        0.059373,
+        0.273479,
+        0.916879,
+        0.330791
+      ],
+      "scores": {
+        "dense": 0.878775954246521,
+        "bm25": 11.398854665138543,
+        "rrf": 0.030117753623188408,
+        "reranker": -0.14804475009441376
+      },
+      "citation_id": "C1"
+    },
+    {
+      "chunk_id": "f83bfa716a1ff3553171006b5d667747151cfddf47c1cfc143878447f7b0343b",
+      "document_id": "b7ffedc1a9af7885ef84ee0c4119a81d67ddbc64c50dcc1df92f81a93e7f6b52",
+      "source": "08_UniBS_Regolamento_didattico_2026.pdf",
+      "text": "I corsi di laurea magistrale hanno una durata normale di due anni e per il conseguimento del titolo è necessario avere acquisito 120 CFU come da ordinamento e regolamento didattico del corso di studio, indipendentemente dal numero di anni di iscrizione all'università.",
+      "page": 6,
+      "section": "",
+      "modality": "text",
+      "path": "/documents/_PROVA_SCRIPT/08_UniBS_Regolamento_didattico_2026.pdf",
+      "bbox": [
+        0.059522,
+        0.234881,
+        0.916589,
+        0.277097
+      ],
+      "scores": {
+        "dense": 0.888979434967041,
+        "bm25": 15.095014608247151,
+        "rrf": 0.032266458495966696,
+        "reranker": -1.381129503250122
+      },
+      "citation_id": "C2"
+    },
+    {
+      "chunk_id": "4dbed251fbb0bfd9691a8cf8ae214b2e10c6ca50ce3b27f02293a30b8f9d0ea9",
+      "document_id": "b7ffedc1a9af7885ef84ee0c4119a81d67ddbc64c50dcc1df92f81a93e7f6b52",
+      "source": "08_UniBS_Regolamento_didattico_2026.pdf",
+      "text": "I corsi di laurea magistrale a ciclo unico hanno una durata normale di 5 o 6 anni e per il conseguimento del titolo è necessario avere acquisito 300 CFU nel caso di durata normale di cinque anni o 360 CFU se la durata normale è di sei anni indipendentemente dal numero di anni di iscrizione all'università.",
+      "page": 6,
+      "section": "",
+      "modality": "text",
+      "path": "/documents/_PROVA_SCRIPT/08_UniBS_Regolamento_didattico_2026.pdf",
+      "bbox": [
+        0.059448,
+        0.286862,
+        0.916683,
+        0.329223
+      ],
+      "scores": {
+        "dense": 0.8837813138961792,
+        "bm25": 16.27309184630526,
+        "rrf": 0.032266458495966696,
+        "reranker": -2.222687005996704
+      },
+      "citation_id": "C3"
+    },
+    {
+      "chunk_id": "a6dd49256e4db0f11102ff7eb233a62471ca4416f6de2da0fbc77b544fbd32d4",
+      "document_id": "b7ffedc1a9af7885ef84ee0c4119a81d67ddbc64c50dcc1df92f81a93e7f6b52",
+      "source": "08_UniBS_Regolamento_didattico_2026.pdf",
+      "text": "per corso di laurea: corso di studio di durata triennale, che ha l'obiettivo di assicurare allo studente un'adeguata padronanza di metodi e contenuti scientifici generali, anche nel caso in cui sia orientato all'acquisizione di specifiche conoscenze professionali;",
+      "page": 2,
+      "section": "Art.1 - Definizioni",
+      "modality": "text",
+      "path": "/documents/_PROVA_SCRIPT/08_UniBS_Regolamento_didattico_2026.pdf",
+      "bbox": [
+        0.059541,
+        0.60287,
+        0.916839,
+        0.645086
+      ],
+      "scores": {
+        "dense": 0.88796466588974,
+        "bm25": 15.296125195585798,
+        "rrf": 0.03225806451612903,
+        "reranker": -2.6502513885498047
+      },
+      "citation_id": "C4"
+    }
+  ],
+  "sources": [
+    "08_UniBS_Regolamento_didattico_2026.pdf"
+  ],
+  "contexts": [
+    "L'acquisizione delle conoscenze e competenze professionali, di cui al comma 1, è preordinata all'inserimento di coloro che conseguono la laurea nel mondo del lavoro anche ai fini dell'esercizio di attività professionali regolamentate nell'osservanza delle disposizioni nazionali e dell'Unione Europea. La durata normale dei corsi di laurea è di tre anni.",
+    "I corsi di laurea magistrale hanno una durata normale di due anni e per il conseguimento del titolo è necessario avere acquisito 120 CFU come da ordinamento e regolamento didattico del corso di studio, indipendentemente dal numero di anni di iscrizione all'università.",
+    "I corsi di laurea magistrale a ciclo unico hanno una durata normale di 5 o 6 anni e per il conseguimento del titolo è necessario avere acquisito 300 CFU nel caso di durata normale di cinque anni o 360 CFU se la durata normale è di sei anni indipendentemente dal numero di anni di iscrizione all'università.",
+    "per corso di laurea: corso di studio di durata triennale, che ha l'obiettivo di assicurare allo studente un'adeguata padronanza di metodi e contenuti scientifici generali, anche nel caso in cui sia orientato all'acquisizione di specifiche conoscenze professionali;"
+  ],
+  "citation_audit": {
+    "allowed": [
+      "C1",
+      "C2",
+      "C3",
+      "C4"
+    ],
+    "used": [
+      "C1"
+    ],
+    "invalid": [],
+    "unused": [
+      "C2",
+      "C3",
+      "C4"
+    ],
+    "valid": true
+  },
+  "warnings": [],
+  "benchmark": {
+    "request_id": "c8698b35-9bed-4297-b11c-e67caa53fffc",
+    "pipeline_requested": "selective_multimodal",
+    "pipeline_executed": "hybrid_reranked",
+    "routing_latency_sec": 0.0,
+    "rag_latency_sec": 1.089966,
+    "retrieval_latency_sec": 0.148057,
+    "reranking_latency_sec": 0.941909,
+    "visual_latency_sec": 0.0,
+    "generation_latency_sec": 1.615246,
+    "total_latency_sec": 2.711483,
+    "time_to_first_token_sec": null,
+    "input_tokens": 727,
+    "output_tokens": 36,
+    "retrieved_chunks": 4,
+    "rag_engine_cpu_percent": 199.89,
+    "ram_usage_mb": 4148.6
+  }
+}

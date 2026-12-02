@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="480" font-family="Helvetica" font-size="11">
+<rect width="760" height="480" fill="white"/>
+<line x1="60" y1="420" x2="700" y2="420" stroke="#333"/>
+<line x1="60" y1="60" x2="60" y2="420" stroke="#333"/>
+<text x="380.0" y="462" text-anchor="middle">Latenza media per domanda (s)</text>
+<text x="18" y="240.0" transform="rotate(-90 18 240.0)" text-anchor="middle">Accuratezza</text>
+<text x="52" y="424.0" text-anchor="end">0.0</text>
+<line x1="60" y1="420.0" x2="700" y2="420.0" stroke="#eee"/>
+<text x="52" y="352.0" text-anchor="end">0.2</text>
+<line x1="60" y1="348.0" x2="700" y2="348.0" stroke="#eee"/>
+<text x="52" y="280.0" text-anchor="end">0.4</text>
+<line x1="60" y1="276.0" x2="700" y2="276.0" stroke="#eee"/>
+<text x="52" y="208.0" text-anchor="end">0.6</text>
+<line x1="60" y1="204.0" x2="700" y2="204.0" stroke="#eee"/>
+<text x="52" y="136.0" text-anchor="end">0.8</text>
+<line x1="60" y1="132.0" x2="700" y2="132.0" stroke="#eee"/>
+<text x="52" y="64.0" text-anchor="end">1.0</text>
+<line x1="60" y1="60.0" x2="700" y2="60.0" stroke="#eee"/>
+<text x="60.0" y="436" text-anchor="middle">0.0</text>
+<text x="188.0" y="436" text-anchor="middle">3.6</text>
+<text x="316.0" y="436" text-anchor="middle">7.1</text>
+<text x="444.0" y="436" text-anchor="middle">10.7</text>
+<text x="572.0" y="436" text-anchor="middle">14.2</text>
+<text x="700.0" y="436" text-anchor="middle">17.8</text>
+<polyline points="439.7,256.4 439.7,256.4 439.7,256.4 439.7,256.4 439.7,256.4 439.7,256.4 439.7,256.4 439.7,256.4 439.7,256.4 439.7,256.4 439.7,256.4 439.7,256.4 439.7,256.4 439.7,256.4 439.7,256.4 439.7,256.4 439.7,256.4 439.7,256.4 439.7,256.4 439.7,256.4 439.7,256.4 439.7,256.4 439.7,256.4 439.7,256.4 439.7,256.4 439.7,256.4 439.7,256.4 439.7,256.4 439.7,256.4 439.7,256.4 509.7,158.2 503.0,158.2 503.0,158.2 513.4,158.2 540.9,190.9 586.1,223.6 641.8,223.6 641.8,223.6 641.8,223.6 641.8,223.6 641.8,223.6" fill="none" stroke="#e0a800" stroke-width="1.5" stroke-dasharray="4 3"/>
+<polyline points="439.7,256.4 439.5,256.4 439.5,256.4 439.5,256.4 439.5,256.4 439.5,256.4 439.5,256.4 448.5,223.6 452.2,223.6 437.0,190.9 437.0,190.9 437.0,190.9 437.0,190.9 437.0,190.9 419.8,158.2 430.2,158.2 430.2,158.2 429.4,158.2 429.4,158.2 429.4,158.2 429.4,158.2 452.5,158.2 452.5,158.2 452.5,158.2 452.5,158.2 452.5,158.2 436.4,158.2 436.4,158.2 436.4,158.2 436.9,158.2 429.7,158.2 429.7,158.2 429.7,158.2 462.3,158.2 462.3,158.2 462.3,158.2 480.4,158.2 531.7,158.2 599.6,158.2 641.8,223.6 641.8,223.6" fill="none" stroke="#2f6fd6" stroke-width="1.5" stroke-dasharray="4 3"/>
+<circle cx="416.0" cy="256.4" r="4.5" fill="#444"/>
+<text x="423.0" y="250.4" fill="#444">hybrid_rrf</text>
+<circle cx="389.5" cy="158.2" r="4.5" fill="#444"/>
+<text x="396.5" y="152.2" fill="#444">hybrid_reranked</text>
+<circle cx="609.0" cy="223.6" r="4.5" fill="#444"/>
+<text x="616.0" y="217.6" fill="#444">agentic_iterative</text>
+<circle cx="369.3" cy="190.9" r="4.5" fill="#444"/>
+<text x="376.3" y="184.9" fill="#444">selective_multimodal</text>
+<circle cx="439.7" cy="256.4" r="4.5" fill="#444"/>
+<text x="446.7" y="250.4" fill="#444">cascade_heuristic</text>
+<circle cx="462.3" cy="158.2" r="4.5" fill="#2f6fd6"/>
+<text x="469.3" y="152.2" fill="#2f6fd6">cascade_logistic</text>
+<circle cx="429.7" cy="158.2" r="4.5" fill="#444"/>
+<text x="436.7" y="152.2" fill="#444">router_query_only</text>
+<circle cx="453.2" cy="170.9" r="4.5" fill="#444"/>
+<text x="460.2" y="164.9" fill="#444">router_random</text>
+<circle cx="392.4" cy="158.2" r="4.5" fill="#c0392b"/>
+<text x="399.4" y="152.2" fill="#c0392b">oracle</text>
+<text x="700" y="40" text-anchor="end" fill="#2f6fd6">--- curva gate calibrato</text>
+<text x="700" y="54" text-anchor="end" fill="#e0a800">--- curva gate euristico</text>
+</svg>

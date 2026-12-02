@@ -58,6 +58,10 @@ services:
       PDF_PARSER: ${PDF_PARSER:-docling}
       DOCLING_VERSION: ${DOCLING_VERSION:-2.125.0}
       DOCLING_FALLBACK_TO_PDFIUM: ${DOCLING_FALLBACK_TO_PDFIUM:-true}
+      CASCADE_LEVELS: ${CASCADE_LEVELS:-hybrid_rrf,hybrid_reranked,agentic_iterative}
+      CASCADE_THRESHOLDS: ${CASCADE_THRESHOLDS:-bm25_only:0.62,dense_naive:0.62,hybrid_rrf:0.62,hybrid_reranked:0.52,agentic_iterative:0.52}
+      CASCADE_VISUAL: ${CASCADE_VISUAL:-intent_or_failure}
+      CASCADE_GATE_MODEL: ${CASCADE_GATE_MODEL:-}
       HF_HOME: /models
     volumes:
       - hf-models:/models

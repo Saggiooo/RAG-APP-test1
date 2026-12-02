@@ -9,8 +9,9 @@ Il solo provider attivo è `rag_providers/pipeline_rag`. Le vecchie implementazi
 Documenti principali:
 
 - [Architettura delle pipeline](PIPELINE_ARCHITECTURE.md)
-- [Report tecnico e scientifico](REPORT_ANALISI_PROGETTO_TESI_RAG_2026.md)
-- [Proposta sostitutiva per i Capitoli 3–5](TESI/CAPITOLI_3_4_5_PROPOSTA.md)
+- [Piano di lavoro della tesi](TESI/piano-lavoro.md)
+- [Registro delle evidenze](TESI/tesi-evidenze-v3.md)
+- Materiale superato (report di settembre, proposta capitoli 3–5, benchmark di gennaio): cartella [`_old/`](_old)
 - [Documentazione v4 e storico](DOCUMENTAZIONE.md)
 
 ## Pipeline disponibili
@@ -23,9 +24,12 @@ Documenti principali:
 | `hybrid_reranked` | Hybrid + Reranker | stessi indici; cross-encoder query-time |
 | `agentic_iterative` | Agentic Iterative | stessi indici; planner e correzione query-time |
 | `adaptive_selective` | Adaptive Selective | router query/evidence-aware sugli indici testuali |
+| `escalation_cascade` | Escalation Cascade | indici testuali; livello visuale opzionale se l'indice CLIP esiste |
 | `selective_multimodal` | Selective Multimodal Adaptive-k | indici testuali + indice CLIP di pagine, tabelle e figure |
 
-Tutte e sette le pipeline consumano la stessa ingestion PDF strutturata di Docling: ordine di lettura, titoli, testo, OCR, tabelle ricostruite, didascalie e coordinate normalizzate. Un quality gate per pagina riconosce text layer mancanti o corrotti e li sostituisce con OCR completo `ita+eng` soltanto quando produce testo sensibilmente migliore; la decisione resta auditabile in `ocr_quality.json`. Le tabelle diventano chunk Markdown interrogabili anche da BM25 e Dense; pagine e crop di tabelle/figure sono inoltre artifact visuali. Solo `selective_multimodal` costruisce e interroga l'indice CLIP e passa gli elementi recuperati al modello vision cloud OpenAI. Retrieval CLIP, OCR e preselezione restano locali; vengono trasmesse soltanto le immagini top-k selezionate. La pipeline multimodale usa una baseline locale **CLIP single-vector** con adaptive-k euristico e un VLM cloud, non una riproduzione di ColPali o ViSAR.
+Tutte e otto le pipeline consumano la stessa ingestion PDF strutturata di Docling: ordine di lettura, titoli, testo, OCR, tabelle ricostruite, didascalie e coordinate normalizzate. Un quality gate per pagina riconosce text layer mancanti o corrotti e li sostituisce con OCR completo `ita+eng` soltanto quando produce testo sensibilmente migliore; la decisione resta auditabile in `ocr_quality.json`. Le tabelle diventano chunk Markdown interrogabili anche da BM25 e Dense; pagine e crop di tabelle/figure sono inoltre artifact visuali. Solo `selective_multimodal` costruisce l'indice CLIP; `selective_multimodal` ed `escalation_cascade` (come ultimo livello) lo interrogano e passa gli elementi recuperati al modello vision cloud OpenAI. Retrieval CLIP, OCR e preselezione restano locali; vengono trasmesse soltanto le immagini top-k selezionate.
+
+`escalation_cascade` esegue i livelli testuali in ordine di costo (`CASCADE_LEVELS`, default `hybrid_rrf,hybrid_reranked,agentic_iterative`) e si ferma al primo la cui evidenza supera la regola di arresto. La regola di default `heuristic_v1` usa soglie per livello (`CASCADE_THRESHOLDS`) **non calibrate**; `CASCADE_GATE_MODEL` permette di caricare una regressione logistica calibrata (JSON). Il livello visuale cloud è l'ultimo e dipende da `CASCADE_VISUAL` (`off`, `intent`, `intent_or_failure`). Ogni livello salva feature, punteggio e decisione nel trace, per la calibrazione offline. La pipeline multimodale usa una baseline locale **CLIP single-vector** con adaptive-k euristico e un VLM cloud, non una riproduzione di ColPali o ViSAR.
 
 ## Storage
 

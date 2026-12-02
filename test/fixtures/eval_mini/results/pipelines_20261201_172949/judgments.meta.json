@@ -1,0 +1,16 @@
+{
+  "judge_provider": "ollama",
+  "judge_model": "qwen2.5:7b",
+  "judge_resolved_models": [
+    "qwen2.5:7b"
+  ],
+  "judge_tokens": {
+    "input": 0,
+    "output": 0
+  },
+  "judge_prompt_version": "judge-it-rubric-v1",
+  "prompt": "Sei un valutatore rigoroso di risposte di un sistema di question answering su documenti.\nConfronta la RISPOSTA DEL SISTEMA con la RISPOSTA ATTESA e scegli un solo verdetto.\n\nRegole:\n- Se la domanda NON ha risposta nei documenti (risposta_presente_nei_documenti = no):\n  * \"rifiuto_corretto\" se il sistema dichiara che l'informazione non e' disponibile;\n  * \"errata\" se il sistema fornisce comunque una risposta specifica.\n- Se la domanda HA risposta nei documenti (risposta_presente_nei_documenti = si):\n  * \"corretta\" se la risposta contiene i fatti essenziali della risposta attesa, anche con parole diverse;\n  * \"parziale\" se contiene solo una parte dei fatti essenziali o un errore secondario;\n  * \"errata\" se i fatti essenziali mancano o sono sbagliati o contraddetti;\n  * \"rifiuto_errato\" se il sistema dichiara di non poter rispondere.\n- Ignora i riferimenti alle fonti come [C1], lo stile e la lunghezza.\n- Non usare conoscenze esterne: conta solo il confronto con la risposta attesa.\n\nRispondi SOLO con un oggetto JSON: {{\"verdetto\": \"<uno tra corretta|parziale|errata|rifiuto_corretto|rifiuto_errato>\", \"motivazione\": \"<una frase>\"}}\n\nDOMANDA: {question}\nrisposta_presente_nei_documenti: {answerable}\nRISPOSTA ATTESA: {ground_truth}\nRISPOSTA DEL SISTEMA: {answer}\n",
+  "generator_model": "qwen2.5:7b",
+  "seed": 7,
+  "created_at": "2026-12-01T17:42:43.958580+00:00"
+}

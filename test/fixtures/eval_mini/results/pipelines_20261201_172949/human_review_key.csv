@@ -1,0 +1,11 @@
+item_id,question_id,pipeline
+h001,m07,agentic_iterative
+h002,m02,hybrid_reranked
+h003,m09,agentic_iterative
+h004,m01,escalation_cascade
+h005,m09,escalation_cascade
+h006,m09,hybrid_rrf
+h007,m03,hybrid_reranked
+h008,m09,selective_multimodal
+h009,m07,selective_multimodal
+h010,m01,hybrid_rrf

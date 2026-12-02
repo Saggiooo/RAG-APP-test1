@@ -1,0 +1,173 @@
+{
+  "request_id": "99e5c57b-5dff-42e1-b49a-e182585d3a57",
+  "answer": "Non è possibile determinare con precisione il giorno specifico della pubblicazione del numero 73 della Gazzetta Ufficiale del Regno basandosi solo sull'evidenza fornita. L'evidenza solo menziona che il numero 73 contiene diverse disposizioni legali, ma non fornisce la data di pubblicazione.\n\nPer stabilire la data precisa, ci sarebbe stato il bisogno di trovare una specifica data di pubblicazione nel testo o in una nota del numero 73 della Gazzetta Ufficiale. Allo stato attuale, con le informazioni fornite, non è possibile fornire una risposta definitiva a questa domanda.\n\nPer ottenere la data precisa, ci sarebbe stato il bisogno di consultare direttamente la Gazzetta Ufficiale del Regno del 19 luglio 1945, dato che il numero 73 è menzionato come pubblicato tra il 19 e il 26 giugno 1945, come risulta dai riferimenti forniti.\n\nRaccomandazione: Per determinare la data esatta, è necessario consultare direttamente il numero 73 della Gazzetta Ufficiale del Regno del 1945.",
+  "pipeline": "agentic_iterative",
+  "pipeline_requested": "agentic_iterative",
+  "route": {
+    "router": "llm_planner",
+    "selected": "agentic_iterative",
+    "plan": {
+      "complex": true,
+      "queries": [
+        "Di che giorno è il numero 73 della Gazzetta Ufficiale del Regno?",
+        "Qual è la data di pubblicazione della Gazzetta Ufficiale del Regno per l'anno in questione?",
+        "Qual è il calendario degli anni in cui il Regno ha utilizzato la Gazzetta Ufficiale?"
+      ],
+      "reason": "La domanda richiede un confronto tra il numero di giorno e la data effettiva della pubblicazione della Gazzetta Ufficiale, il che potrebbe richiedere più passaggi e diverse evidenze.",
+      "input_tokens": 144,
+      "output_tokens": 137
+    },
+    "sufficiency": {
+      "sufficient": true,
+      "confidence": 0.7351,
+      "reason": "heuristic_v1",
+      "best_dense": 0.8847,
+      "dense_margin": 0.0,
+      "best_reranker": 0.1616,
+      "source_count": 1
+    },
+    "read_gate": {
+      "passed": true,
+      "evidence_count": 4
+    }
+  },
+  "citations": [
+    {
+      "chunk_id": "262cce376318452648f27dfa3e749d44a874da60fff1be7a40d5b33ee2def9b3",
+      "document_id": "9781a6a645b35630dcf001190d1ec9611b310901aed8342fb6c126405b2b87f5",
+      "source": "05_Gazzetta_Ufficiale_1945_06_19_n73_scansione.pdf",
+      "text": "[FIGURA]\nTesto OCR: Anro 86° — Numero 73\n\n| UFFICIALE\n\nD'ITALIA\nSezione: GAZZETTA PARTE PRIMA DEL REGNO",
+      "page": 1,
+      "section": "GAZZETTA PARTE PRIMA DEL REGNO",
+      "modality": "figure",
+      "path": "/documents/_PROVA_SCRIPT/05_Gazzetta_Ufficiale_1945_06_19_n73_scansione.pdf",
+      "bbox": [
+        0.455404,
+        0.08225,
+        0.863875,
+        0.178326
+      ],
+      "scores": {
+        "dense": 0.859758734703064,
+        "bm25": 25.11739366556536,
+        "rrf": 0.09110936324679984,
+        "reranker": 0.16156476736068726
+      },
+      "citation_id": "C1"
+    },
+    {
+      "chunk_id": "e8b2b05fc41468a8c906d4e1300b808b5c5263d8a78cabccf81497441dbe603d",
+      "document_id": "9781a6a645b35630dcf001190d1ec9611b310901aed8342fb6c126405b2b87f5",
+      "source": "05_Gazzetta_Ufficiale_1945_06_19_n73_scansione.pdf",
+      "text": "Il presente decreto entra in vigore il giorno successivo a quello della pubblicazione nella Gazzetta Ufficiale del Regno.",
+      "page": 14,
+      "section": "Art. 2.",
+      "modality": "text",
+      "path": "/documents/_PROVA_SCRIPT/05_Gazzetta_Ufficiale_1945_06_19_n73_scansione.pdf",
+      "bbox": [
+        0.505238,
+        0.491959,
+        0.863333,
+        0.525585
+      ],
+      "scores": {
+        "dense": 0.8846864700317383,
+        "bm25": 22.720863583519808,
+        "rrf": 0.09679098150806242,
+        "reranker": -3.645927667617798
+      },
+      "citation_id": "C2"
+    },
+    {
+      "chunk_id": "cc346b71dabf9a580f0533616af0c6ac2d4bba4796991c365385ef49c554a350",
+      "document_id": "9781a6a645b35630dcf001190d1ec9611b310901aed8342fb6c126405b2b87f5",
+      "source": "05_Gazzetta_Ufficiale_1945_06_19_n73_scansione.pdf",
+      "text": "Il presente decreto entra in vigore il giorno successivo a quello della pubblicazione nella Gazzetta Ufficiale del Regno.",
+      "page": 9,
+      "section": "Art. 48,",
+      "modality": "text",
+      "path": "/documents/_PROVA_SCRIPT/05_Gazzetta_Ufficiale_1945_06_19_n73_scansione.pdf",
+      "bbox": [
+        0.504286,
+        0.818348,
+        0.864762,
+        0.851608
+      ],
+      "scores": {
+        "dense": 0.8846864700317383,
+        "bm25": 22.720863583519808,
+        "rrf": 0.09678258752822476,
+        "reranker": -3.645927667617798
+      },
+      "citation_id": "C3"
+    },
+    {
+      "chunk_id": "aed34ac4a38f922ef41986c792569f61d1ff4f9e02558e8c7693842e8774c77e",
+      "document_id": "9781a6a645b35630dcf001190d1ec9611b310901aed8342fb6c126405b2b87f5",
+      "source": "05_Gazzetta_Ufficiale_1945_06_19_n73_scansione.pdf",
+      "text": "Ai termini degli articoli 4 del R. decreto 19 febbraio 1922, n. 366, @ 485 del regolamento per l'amministrazione del patrimonio e per la contabilità generale dello Stato, si fa noto che, trascorso un mese dalla data della pubblicazione del presente avviso nella Gazzetta Ufficiale del Regno senza che siano notificate opposizioni a questa Direzione generale, sarà provveduto al pagamento di detta semestralità a chi di ragione.",
+      "page": 15,
+      "section": "Diffide per smarrimento di tagliando di ricevuta del Prestito redimibile 3,50 % (1934)",
+      "modality": "text",
+      "path": "/documents/_PROVA_SCRIPT/05_Gazzetta_Ufficiale_1945_06_19_n73_scansione.pdf",
+      "bbox": [
+        0.129048,
+        0.585161,
+        0.491905,
+        0.660819
+      ],
+      "scores": {
+        "dense": 0.8723680973052979,
+        "bm25": 15.663027837513798,
+        "rrf": 0.07687946481671949,
+        "reranker": -4.304099082946777
+      },
+      "citation_id": "C4"
+    }
+  ],
+  "sources": [
+    "05_Gazzetta_Ufficiale_1945_06_19_n73_scansione.pdf"
+  ],
+  "contexts": [
+    "[FIGURA]\nTesto OCR: Anro 86° — Numero 73\n\n| UFFICIALE\n\nD'ITALIA\nSezione: GAZZETTA PARTE PRIMA DEL REGNO",
+    "Il presente decreto entra in vigore il giorno successivo a quello della pubblicazione nella Gazzetta Ufficiale del Regno.",
+    "Il presente decreto entra in vigore il giorno successivo a quello della pubblicazione nella Gazzetta Ufficiale del Regno.",
+    "Ai termini degli articoli 4 del R. decreto 19 febbraio 1922, n. 366, @ 485 del regolamento per l'amministrazione del patrimonio e per la contabilità generale dello Stato, si fa noto che, trascorso un mese dalla data della pubblicazione del presente avviso nella Gazzetta Ufficiale del Regno senza che siano notificate opposizioni a questa Direzione generale, sarà provveduto al pagamento di detta semestralità a chi di ragione."
+  ],
+  "citation_audit": {
+    "allowed": [
+      "C1",
+      "C2",
+      "C3",
+      "C4"
+    ],
+    "used": [],
+    "invalid": [],
+    "unused": [
+      "C1",
+      "C2",
+      "C3",
+      "C4"
+    ],
+    "valid": true
+  },
+  "warnings": [],
+  "benchmark": {
+    "request_id": "99e5c57b-5dff-42e1-b49a-e182585d3a57",
+    "pipeline_requested": "agentic_iterative",
+    "pipeline_executed": "agentic_iterative",
+    "routing_latency_sec": 5.684107,
+    "rag_latency_sec": 6.803846,
+    "retrieval_latency_sec": 0.396896,
+    "reranking_latency_sec": 0.722843,
+    "visual_latency_sec": 0.0,
+    "generation_latency_sec": 11.651099,
+    "total_latency_sec": 18.460093,
+    "time_to_first_token_sec": null,
+    "input_tokens": 849,
+    "output_tokens": 419,
+    "retrieved_chunks": 4,
+    "rag_engine_cpu_percent": 35.05,
+    "ram_usage_mb": 4134.98
+  }
+}

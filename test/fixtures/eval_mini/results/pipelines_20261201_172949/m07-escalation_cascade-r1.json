@@ -1,0 +1,205 @@
+{
+  "request_id": "2fb2398d-5607-4c44-b810-e67efa11ac44",
+  "answer": "L'evidenza fornita non contiene la data precisa del numero 73 della Gazzetta Ufficiale del Regno. Sono state fornite informazioni su come e quando il decreto sarà pubblicato, ma non si specifica il giorno della pubblicazione effettiva di tale numero.\n\nSecondo l'evidenza [C1] e [C4], il decreto entrerà in vigore il giorno successivo alla sua pubblicazione nella Gazzetta Ufficiale del Regno. Tuttavia, le date precise della pubblicazione non sono state fornite.\n\nL'evidenza [C2] fornisce informazioni sul numero e il tipo di pubblicazione (numero 86°, numero 73), ma non include la data. \n\nPer concludere, l'informazione sulla data esatta del numero 73 della Gazzetta Ufficiale del Regno non è contenuta nell'evidenza fornita.",
+  "pipeline": "hybrid_rrf",
+  "pipeline_requested": "escalation_cascade",
+  "route": {
+    "router": "escalation_cascade_v1",
+    "gate": "heuristic_v1",
+    "gate_source": null,
+    "visual_policy": "intent_or_failure",
+    "visual_intent": false,
+    "query_features": {
+      "token_count": 12,
+      "complex_marker": false,
+      "visual_marker": false,
+      "quoted_or_code": false,
+      "multi_clause": false
+    },
+    "levels": [
+      {
+        "level": "hybrid_rrf",
+        "level_sec": 0.08,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "evidence_ids": [
+          "e8b2b05fc41468a8c906d4e1300b808b5c5263d8a78cabccf81497441dbe603d",
+          "262cce376318452648f27dfa3e749d44a874da60fff1be7a40d5b33ee2def9b3",
+          "cc346b71dabf9a580f0533616af0c6ac2d4bba4796991c365385ef49c554a350",
+          "2d6fba16114f5ba52ab95e0f4387a2d45e41ad051a458669e1fc3f0fef7280e9"
+        ],
+        "features": {
+          "evidence_count": 4.0,
+          "source_count": 1.0,
+          "best_dense": 0.860941,
+          "dense_margin": 0.0,
+          "mean_dense": 0.855797,
+          "bm25_hits": 4.0,
+          "has_reranker": 0.0,
+          "best_reranker": 0.0,
+          "reranker_margin": 0.0,
+          "heuristic_confidence": 0.725,
+          "q_token_count": 12.0,
+          "q_complex_marker": 0.0,
+          "q_visual_marker": 0.0,
+          "q_quoted_or_code": 0.0,
+          "q_multi_clause": 0.0
+        },
+        "decision": {
+          "gate": "heuristic_v1",
+          "score": 0.725,
+          "threshold": 0.62,
+          "sufficient": true,
+          "reason": "score_above_threshold"
+        }
+      }
+    ],
+    "stop_reason": "sufficient_evidence",
+    "selected": "hybrid_rrf",
+    "stopped_at": "hybrid_rrf",
+    "levels_executed": [
+      "hybrid_rrf"
+    ],
+    "escalations": 0,
+    "read_gate": {
+      "passed": true,
+      "evidence_count": 4
+    }
+  },
+  "citations": [
+    {
+      "chunk_id": "e8b2b05fc41468a8c906d4e1300b808b5c5263d8a78cabccf81497441dbe603d",
+      "document_id": "9781a6a645b35630dcf001190d1ec9611b310901aed8342fb6c126405b2b87f5",
+      "source": "05_Gazzetta_Ufficiale_1945_06_19_n73_scansione.pdf",
+      "text": "Il presente decreto entra in vigore il giorno successivo a quello della pubblicazione nella Gazzetta Ufficiale del Regno.",
+      "page": 14,
+      "section": "Art. 2.",
+      "modality": "text",
+      "path": "/documents/_PROVA_SCRIPT/05_Gazzetta_Ufficiale_1945_06_19_n73_scansione.pdf",
+      "bbox": [
+        0.505238,
+        0.491959,
+        0.863333,
+        0.525585
+      ],
+      "scores": {
+        "dense": 0.8609412312507629,
+        "bm25": 22.720863583519808,
+        "rrf": 0.032266458495966696
+      },
+      "citation_id": "C1"
+    },
+    {
+      "chunk_id": "262cce376318452648f27dfa3e749d44a874da60fff1be7a40d5b33ee2def9b3",
+      "document_id": "9781a6a645b35630dcf001190d1ec9611b310901aed8342fb6c126405b2b87f5",
+      "source": "05_Gazzetta_Ufficiale_1945_06_19_n73_scansione.pdf",
+      "text": "[FIGURA]\nTesto OCR: Anro 86° — Numero 73\n\n| UFFICIALE\n\nD'ITALIA\nSezione: GAZZETTA PARTE PRIMA DEL REGNO",
+      "page": 1,
+      "section": "GAZZETTA PARTE PRIMA DEL REGNO",
+      "modality": "figure",
+      "path": "/documents/_PROVA_SCRIPT/05_Gazzetta_Ufficiale_1945_06_19_n73_scansione.pdf",
+      "bbox": [
+        0.455404,
+        0.08225,
+        0.863875,
+        0.178326
+      ],
+      "scores": {
+        "dense": 0.859758734703064,
+        "bm25": 25.11739366556536,
+        "rrf": 0.032266458495966696
+      },
+      "citation_id": "C2"
+    },
+    {
+      "chunk_id": "cc346b71dabf9a580f0533616af0c6ac2d4bba4796991c365385ef49c554a350",
+      "document_id": "9781a6a645b35630dcf001190d1ec9611b310901aed8342fb6c126405b2b87f5",
+      "source": "05_Gazzetta_Ufficiale_1945_06_19_n73_scansione.pdf",
+      "text": "Il presente decreto entra in vigore il giorno successivo a quello della pubblicazione nella Gazzetta Ufficiale del Regno.",
+      "page": 9,
+      "section": "Art. 48,",
+      "modality": "text",
+      "path": "/documents/_PROVA_SCRIPT/05_Gazzetta_Ufficiale_1945_06_19_n73_scansione.pdf",
+      "bbox": [
+        0.504286,
+        0.818348,
+        0.864762,
+        0.851608
+      ],
+      "scores": {
+        "dense": 0.8609412312507629,
+        "bm25": 22.720863583519808,
+        "rrf": 0.03225806451612903
+      },
+      "citation_id": "C3"
+    },
+    {
+      "chunk_id": "2d6fba16114f5ba52ab95e0f4387a2d45e41ad051a458669e1fc3f0fef7280e9",
+      "document_id": "9781a6a645b35630dcf001190d1ec9611b310901aed8342fb6c126405b2b87f5",
+      "source": "05_Gazzetta_Ufficiale_1945_06_19_n73_scansione.pdf",
+      "text": "Il presente decreto sarà pubblicato nella Gazzetta Ufficiale del Regno.",
+      "page": 14,
+      "section": "Art.",
+      "modality": "text",
+      "path": "/documents/_PROVA_SCRIPT/05_Gazzetta_Ufficiale_1945_06_19_n73_scansione.pdf",
+      "bbox": [
+        0.137143,
+        0.83114,
+        0.496667,
+        0.853801
+      ],
+      "scores": {
+        "dense": 0.8415457010269165,
+        "bm25": 17.839130487068754,
+        "rrf": 0.03125
+      },
+      "citation_id": "C4"
+    }
+  ],
+  "sources": [
+    "05_Gazzetta_Ufficiale_1945_06_19_n73_scansione.pdf"
+  ],
+  "contexts": [
+    "Il presente decreto entra in vigore il giorno successivo a quello della pubblicazione nella Gazzetta Ufficiale del Regno.",
+    "[FIGURA]\nTesto OCR: Anro 86° — Numero 73\n\n| UFFICIALE\n\nD'ITALIA\nSezione: GAZZETTA PARTE PRIMA DEL REGNO",
+    "Il presente decreto entra in vigore il giorno successivo a quello della pubblicazione nella Gazzetta Ufficiale del Regno.",
+    "Il presente decreto sarà pubblicato nella Gazzetta Ufficiale del Regno."
+  ],
+  "citation_audit": {
+    "allowed": [
+      "C1",
+      "C2",
+      "C3",
+      "C4"
+    ],
+    "used": [
+      "C1",
+      "C2",
+      "C4"
+    ],
+    "invalid": [],
+    "unused": [
+      "C3"
+    ],
+    "valid": true
+  },
+  "warnings": [],
+  "benchmark": {
+    "request_id": "2fb2398d-5607-4c44-b810-e67efa11ac44",
+    "pipeline_requested": "escalation_cascade",
+    "pipeline_executed": "hybrid_rrf",
+    "routing_latency_sec": 0.0,
+    "rag_latency_sec": 0.080357,
+    "retrieval_latency_sec": 0.080357,
+    "reranking_latency_sec": 0.0,
+    "visual_latency_sec": 0.0,
+    "generation_latency_sec": 7.917066,
+    "total_latency_sec": 8.004419,
+    "time_to_first_token_sec": null,
+    "input_tokens": 563,
+    "output_tokens": 205,
+    "retrieved_chunks": 4,
+    "rag_engine_cpu_percent": 14.37,
+    "ram_usage_mb": 4170.04
+  }
+}

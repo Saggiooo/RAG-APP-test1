@@ -1,0 +1,173 @@
+{
+  "request_id": "2bab5803-6b64-4757-a3c7-d953e73535ec",
+  "answer": "L'evidenza fornita non contiene informazioni specifiche sullo stipendio annuo del personale tecnico di gruppo B soppresso. Le fonti riportate menzionano la soppressione di un posto di ruolo, ma non forniscono dettagli sulle caratteristiche salariali del personale. Per fornire una risposta accurata, sarebbe necessario avere ulteriori dettagli finanziari o un elenco dei compensi relativi ai diversi gradi e funzioni nell'organico delle scuole in questione.",
+  "pipeline": "agentic_iterative",
+  "pipeline_requested": "agentic_iterative",
+  "route": {
+    "router": "llm_planner",
+    "selected": "agentic_iterative",
+    "plan": {
+      "complex": true,
+      "queries": [
+        "Quale stipendio annuo spettava al personale tecnico di gruppo B soppresso?",
+        "Quali erano i ruoli del personale tecnico di gruppo B prima della soppressione?",
+        "Quali erano i livelli di stipendio associati ai ruoli del personale tecnico di gruppo B?"
+      ],
+      "reason": "La domanda richiede una ricerca approfondita sui ruoli, i livelli di stipendio e le fonti documentali per determinare il stipendio annuo spettativo al personale tecnico di gruppo B.",
+      "input_tokens": 146,
+      "output_tokens": 153
+    },
+    "sufficiency": {
+      "sufficient": true,
+      "confidence": 0.6664,
+      "reason": "heuristic_v1",
+      "best_dense": 0.8951,
+      "dense_margin": 0.0008,
+      "best_reranker": -1.0377,
+      "source_count": 1
+    },
+    "read_gate": {
+      "passed": true,
+      "evidence_count": 4
+    }
+  },
+  "citations": [
+    {
+      "chunk_id": "e135e4f7e82fed9bb85653adbfc78212fa0ed163303aa7d5616c55ebe94bbeae",
+      "document_id": "9781a6a645b35630dcf001190d1ec9611b310901aed8342fb6c126405b2b87f5",
+      "source": "05_Gazzetta_Ufficiale_1945_06_19_n73_scansione.pdf",
+      "text": "Soppressione di un posto di ruolo di personale tecnico di gruppo B nell'organico della Regia scuola professionale femminile di Bari.",
+      "page": 2,
+      "section": "UMBERTO DI SAVOIA",
+      "modality": "text",
+      "path": "/documents/_PROVA_SCRIPT/05_Gazzetta_Ufficiale_1945_06_19_n73_scansione.pdf",
+      "bbox": [
+        0.50381,
+        0.698099,
+        0.862381,
+        0.725146
+      ],
+      "scores": {
+        "dense": 0.8943160772323608,
+        "bm25": 23.907068631666824,
+        "rrf": 0.09783183500793231,
+        "reranker": -1.0377211570739746
+      },
+      "citation_id": "C1"
+    },
+    {
+      "chunk_id": "29412e4089a696e4c7d08a777e415dad1f75498e0754f439cb044293268597d2",
+      "document_id": "9781a6a645b35630dcf001190d1ec9611b310901aed8342fb6c126405b2b87f5",
+      "source": "05_Gazzetta_Ufficiale_1945_06_19_n73_scansione.pdf",
+      "text": "Con decorrenza dal 16 ottobre 1940, è soppresso un posto di ruolo di personale tecnico di gruppo B previsto dalla tabella B (prospetto n. 6) dell'organico della Regia scuola professionale femminile « Vittorio Emanuele II » di Napoli, allegata al R. decreto 4 luglio 1941, n. 1073, concernente l'istituzione di nuove scuole medie e corsi di scuole medie.",
+      "page": 2,
+      "section": "UMBERTO DI SAVOIA",
+      "modality": "text",
+      "path": "/documents/_PROVA_SCRIPT/05_Gazzetta_Ufficiale_1945_06_19_n73_scansione.pdf",
+      "bbox": [
+        0.132857,
+        0.660088,
+        0.492857,
+        0.739766
+      ],
+      "scores": {
+        "dense": 0.8776540756225586,
+        "bm25": 16.3021781703037,
+        "rrf": 0.08993638432628615,
+        "reranker": -1.1413018703460693
+      },
+      "citation_id": "C2"
+    },
+    {
+      "chunk_id": "413b8fbcaf182763bce54a35fdef547e9ba653e89b86fc802654ca8250cbd58e",
+      "document_id": "9781a6a645b35630dcf001190d1ec9611b310901aed8342fb6c126405b2b87f5",
+      "source": "05_Gazzetta_Ufficiale_1945_06_19_n73_scansione.pdf",
+      "text": "Con decorrenza dal 16 ottobre 1940, è soppresso un posto di ruolo di personaie tecnico di gruppo B previsto dalla tabella B (prospetto n. 6) del'organico della Regia scuola professionale femminile di Bari allegata al R. decreto 4 luglio 1941, n. 1073, concernente l'istituzione di nuove scuole medie e corsi di scuole medie.",
+      "page": 3,
+      "section": "",
+      "modality": "text",
+      "path": "/documents/_PROVA_SCRIPT/05_Gazzetta_Ufficiale_1945_06_19_n73_scansione.pdf",
+      "bbox": [
+        0.132381,
+        0.183845,
+        0.49381,
+        0.252558
+      ],
+      "scores": {
+        "dense": 0.8843787908554077,
+        "bm25": 14.634537088363079,
+        "rrf": 0.08974750856126908,
+        "reranker": -1.1668469905853271
+      },
+      "citation_id": "C3"
+    },
+    {
+      "chunk_id": "9d241a97d7b9d09c8a39f2fe0b9b53442f9978dc9fa0ad2bad2ff754b5c85e8d",
+      "document_id": "9781a6a645b35630dcf001190d1ec9611b310901aed8342fb6c126405b2b87f5",
+      "source": "05_Gazzetta_Ufficiale_1945_06_19_n73_scansione.pdf",
+      "text": "Soppressione di un posto di ruolo di personale tecnico di gruppo B nell'organico della Regia scuola professionale femminile « Vittorio Emanuele II» di Napoli.",
+      "page": 2,
+      "section": "LEGGI E DECRETI",
+      "modality": "text",
+      "path": "/documents/_PROVA_SCRIPT/05_Gazzetta_Ufficiale_1945_06_19_n73_scansione.pdf",
+      "bbox": [
+        0.136667,
+        0.398757,
+        0.49619,
+        0.429825
+      ],
+      "scores": {
+        "dense": 0.895130455493927,
+        "bm25": 22.593056968919917,
+        "rrf": 0.09551850662704708,
+        "reranker": -1.2809114456176758
+      },
+      "citation_id": "C4"
+    }
+  ],
+  "sources": [
+    "05_Gazzetta_Ufficiale_1945_06_19_n73_scansione.pdf"
+  ],
+  "contexts": [
+    "Soppressione di un posto di ruolo di personale tecnico di gruppo B nell'organico della Regia scuola professionale femminile di Bari.",
+    "Con decorrenza dal 16 ottobre 1940, è soppresso un posto di ruolo di personale tecnico di gruppo B previsto dalla tabella B (prospetto n. 6) dell'organico della Regia scuola professionale femminile « Vittorio Emanuele II » di Napoli, allegata al R. decreto 4 luglio 1941, n. 1073, concernente l'istituzione di nuove scuole medie e corsi di scuole medie.",
+    "Con decorrenza dal 16 ottobre 1940, è soppresso un posto di ruolo di personaie tecnico di gruppo B previsto dalla tabella B (prospetto n. 6) del'organico della Regia scuola professionale femminile di Bari allegata al R. decreto 4 luglio 1941, n. 1073, concernente l'istituzione di nuove scuole medie e corsi di scuole medie.",
+    "Soppressione di un posto di ruolo di personale tecnico di gruppo B nell'organico della Regia scuola professionale femminile « Vittorio Emanuele II» di Napoli."
+  ],
+  "citation_audit": {
+    "allowed": [
+      "C1",
+      "C2",
+      "C3",
+      "C4"
+    ],
+    "used": [],
+    "invalid": [],
+    "unused": [
+      "C1",
+      "C2",
+      "C3",
+      "C4"
+    ],
+    "valid": true
+  },
+  "warnings": [],
+  "benchmark": {
+    "request_id": "2bab5803-6b64-4757-a3c7-d953e73535ec",
+    "pipeline_requested": "agentic_iterative",
+    "pipeline_executed": "agentic_iterative",
+    "routing_latency_sec": 6.246184,
+    "rag_latency_sec": 7.577433,
+    "retrieval_latency_sec": 0.410088,
+    "reranking_latency_sec": 0.921161,
+    "visual_latency_sec": 0.0,
+    "generation_latency_sec": 4.736023,
+    "total_latency_sec": 12.318798,
+    "time_to_first_token_sec": null,
+    "input_tokens": 906,
+    "output_tokens": 276,
+    "retrieved_chunks": 4,
+    "rag_engine_cpu_percent": 60.48,
+    "ram_usage_mb": 4207.76
+  }
+}

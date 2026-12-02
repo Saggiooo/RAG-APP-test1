@@ -1,0 +1,115 @@
+# Evidenze per la tesi — v3
+
+Registro delle osservazioni emerse durante lo sviluppo e le prove. Ogni voce indica **cosa** è stato osservato, **come** (fonte o prova) e **dove usarlo** nella tesi. Le prove qualitative non sono risultati sperimentali: servono come motivazione e come ipotesi da verificare nel Capitolo 5.
+
+Ultimo aggiornamento: 26 novembre 2026.
+
+---
+
+## 1. Escalation Cascade — prima prova reale
+
+**Setup:** Docker locale, progetto `PRIMO` (2 documenti: `biglietto.pdf` e uno screenshot PNG), generatore `qwen2.5:7b` via Ollama, `top_k=4`, regola di arresto `heuristic_v1` (soglie non calibrate: 0.62 per `hybrid_rrf`, 0.52 per `hybrid_reranked`), nessuna chiave OpenAI.
+
+| Domanda | Livelli eseguiti | Punteggio gate (soglia) | Stop | Esito risposta |
+|---|---|---|---|---|
+| "Qual è la data del viaggio indicata nel biglietto?" | hybrid_rrf | 0.7785 (0.62) | sufficient_evidence | il modello dice che la data non è presente |
+| "Quali sono le politiche aziendali sulla sostenibilità energetica?" (**fuori corpus**) | hybrid_rrf | 0.7313 (0.62) | sufficient_evidence | rifiuto corretto del generatore |
+| "Cosa si vede nello screenshot?" | hybrid_rrf, hybrid_reranked, selective_multimodal | 0.7392 / 0.6033 / — | visual_intent | descrizione corretta dello screenshot (via OCR) |
+
+**Evidenza E1 — la regola euristica non distingue l'evidenza utile da quella inutile.**
+Una domanda il cui argomento non esiste nel corpus ottiene 0.73, quasi quanto una domanda pertinente (0.78). Il gate dichiara "sufficiente" e la cascata si ferma al primo livello. Il rifiuto corretto arriva solo grazie al generatore.
+- *Causa probabile:* E5 produce similarità coseno elevate (circa 0.7–0.9) anche tra testi poco correlati, e la confidence `heuristic_v1` dà peso 0.45 alla similarità densa. Su un corpus di 2 documenti qualsiasi frammento è "il più vicino".
+- *Dove usarlo:* Capitolo 4.2–4.3, come motivazione della calibrazione; Capitolo 5 come baseline `heuristic_v1` da battere.
+- *Da verificare:* su dataset reale, misurare AUROC e calibrazione (ECE) di `heuristic_v1` sulle domande senza risposta.
+
+**Evidenza E2 — l'escalation visuale per intento funziona senza cloud.**
+Con intento visivo ("screenshot") la cascata salta l'agente e va al livello visuale. Senza chiave OpenAI il sistema degrada esplicitamente (warning) e usa l'OCR della pagina, e la risposta è comunque corretta per uno screenshot ricco di testo.
+- *Dove usarlo:* Capitolo 4.4 (uso controllato del cloud); Capitolo 5 come confronto "visuale locale (OCR)" vs "visuale cloud (VLM)".
+
+**Evidenza E3 — costo dei livelli (indicativo, una sola esecuzione).**
+`hybrid_rrf` impiega 0.04–0.16 s a caldo (3.1 s la prima volta, caricamento modelli); `hybrid_reranked` aggiunge circa 2.4 s su CPU; il livello visuale, solo OCR, circa 2.2 s. L'agente non è stato misurato in questa prova.
+- *Dove usarlo:* Capitolo 4.1 (modello di costo). Va rimisurato con ripetizioni, separando l'avvio a freddo da quello a caldo.
+
+---
+
+## 1b. Corpus e ingestion — osservazioni del 1/12/2026
+
+**Evidenza E4 — l'OCR "ufficiale" dei documenti storici è inaffidabile.**
+La Gazzetta Ufficiale n. 73 del 19/06/1945, scaricata dal sito ufficiale, ha già uno strato di testo OCR, ma è molto rumoroso ("Pistituzione", "ItEGNO", "CONB1¾10NI"). Nella prova dello strumento di annotazione, la domanda sul prezzo dell'abbonamento ("L. 600", in una tabella della pagina 1) **non ha nessun frammento che contenga la risposta**: il dato si è perso nell'estrazione.
+- *Dove usarlo:* Capitolo 2.1.1 (limiti dell'OCR) e 3.3.1 (controllo di qualità OCR); Capitolo 5.6 come classe di errore "OCR o parsing errato". È anche un caso naturale per il livello visuale (la risposta c'è nell'immagine della pagina, non nel testo).
+
+**Evidenza E5 — costo offline dell'ingestion con Docling.**
+Progetto di prova (2 PDF, 44 pagine): ingestion 240,5 s, embedding 21,3 s, indice visuale 4,8 s, totale 266,8 s; CPU del motore 328%, picco RAM 4,2 GB (Docker, Mac, CPU). Sono circa **5,5 s per pagina**: il corpus completo (1.982 pagine dei 12 PDF pubblici) richiederebbe circa 3 ore.
+- *Dove usarlo:* Capitolo 4.1 / 5 come "costo offline" separato dalla latenza online (va riportato, ma non entra nel costo per domanda).
+
+**Evidenza E6 — granularità dei frammenti.**
+Gli stessi 44 pagine producono 1.292 chunk (circa 29 per pagina): Docling divide in unità strutturali piccole (paragrafi, voci di elenco, celle) prima del chunking a 1.000 caratteri. Più frammenti significano più "distrattori" per il retrieval, ma anche evidenza più precisa.
+- *Da verificare:* distribuzione della lunghezza dei chunk sul corpus completo; eventuale effetto su Recall@k con top_k=4.
+
+**Corpus della tesi (scaricato il 1/12/2026):** 12 PDF pubblici in `CORPUS_TESI/esterni/`, 1.982 pagine in totale: ISTAT Rapporto annuale 2025 (242), Banca d'Italia Relazione annuale 2025 (228), Costituzione (72), AI Act IT (144), Gazzetta Ufficiale 1945 n. 73 (16), AgID Linee guida open data (148), CREA Linee guida alimentazione 2018 (231), UniBS Regolamento didattico 2026 (28), LazioDisco Bando DSU 2026/27 (72), INPS Libretto Giovani (49), Piano protezione civile Piacenza 2024 (237), LibreOffice Guida Writer 3.6 (515); il 2/12 aggiunto L'Europa in 12 lezioni, Commissione europea, ed. 2017 (116), totale 13 PDF e 2.098 pagine. Più 7 documenti sintetici scritti da Simone con un LLM in `CORPUS_TESI/sintetici/` → riportare i risultati anche separati per origine.
+
+---
+
+## 2. Correzioni emerse rileggendo la tesi (v1 → v3)
+
+| # | Affermazione originale | Problema | Correzione |
+|---|---|---|---|
+| T1 | La ricerca vettoriale "eccelle nel trovare parole chiave" (1.4) | È il contrario: il dense retrieval è debole su termini esatti | Motiva BM25 e il retrieval ibrido (2.3.2) |
+| T2 | Memory mapping "permette indici più grandi della RAM" (3.2.1) | La ricerca esatta legge comunque tutti i vettori | Dichiarare il limite; un indice ANN va trattato come lavoro futuro |
+| T3 | File `embeddings.npy`, `chunks.json`, manifest a timestamp | Appartengono al vecchio sistema | Ora `vectors.npy` + `row_ids.json` + catalogo SQLite; versionamento con SHA-256 |
+| T4 | Il "cuore" del sistema è un router agentico LLM (2.4) | In contraddizione con il nuovo contributo | L'agente è un livello della cascata |
+| T5 | "Totale riservatezza", "perdita trascurabile", "stato dell'arte", "fino a 10x" | Affermazioni assolute o non misurate | Riformulate in modo qualificato |
+| T6 | Formule e variabili come immagini | Perse nell'esportazione PDF | Riscritte come testo; in Docs usare l'editor di equazioni |
+| T7 | Frasi "nel sistema attuale / è stato riprogettato" | Tono da changelog | Descrivere il sistema proposto in modo diretto |
+
+---
+
+## 3. Fatti verificati nel codice (da citare con precisione)
+
+- **Chunking:** `RecursiveCharacterTextSplitter`, `chunk_size=1000`, `chunk_overlap=200`, separatori `\n\n`, `\n`, `. `, `; `, spazio. L'intestazione delle tabelle viene ripetuta in ogni frammento.
+- **Chunk ID:** SHA-256 di documento, profilo di ingestion, posizione, pagina, sezione, modalità, bbox e testo.
+- **Versione del corpus:** hash del profilo di ingestion e, per ogni documento, di percorso, SHA-256, parser e stato.
+- **Docling:** `do_ocr=True`, `do_table_structure=True`, `generate_picture_images=True`, `images_scale=2.0`; versione fissata (default 2.125.0); fallback su PDFium.
+- **Gate OCR per pagina:** si riprova con OCR se il testo ha meno di 40 caratteri, meno di 3 parole, meno del 28% di caratteri alfabetici o più del 50% di simboli. Il testo OCR viene adottato solo se il punteggio di qualità supera l'originale di almeno 0.12. Ogni decisione è salvata in `ocr_quality.json`.
+- **Retrieval:** pool di reranking di 16 candidati; RRF con k=60; contesto massimo 18.000 caratteri; da 2 a 6 pagine visive (adaptive-k sul distacco tra punteggi: gap ≥ 0.18 con punteggio normalizzato ≤ 0.55).
+- **Agente:** al massimo 3 sotto-domande e 1 solo ciclo correttivo.
+- **Telemetria:** la RAM registrata è un'istantanea RSS, **non il picco**; la CPU è quella del solo motore e **non include Ollama**.
+- **Citazioni:** la verifica automatica controlla solo che gli ID citati esistano, **non** che la frase sia supportata dal frammento.
+- **Docker:** la cartella dei documenti è montata in lettura e scrittura, non in sola lettura.
+
+---
+
+## 4. Evidenze dalla letteratura 2025–2026 (da verificare prima di citare)
+
+Fonte: ricerca del 26/11/2026, dettagli in `TESI/ricerca/reports/Novità RAG adattivo 2026.md`. Quasi tutti sono preprint.
+
+- **Segnali semplici bastano, se calibrati:** Moskvoretskii et al., ACL 2025 (arXiv 2501.12835). Su 35 metodi di adaptive retrieval, segnali di incertezza semplici eguagliano metodi complessi a costo inferiore. → Supporta E1: serve calibrazione, non un router complesso.
+- **Controllo obbligatorio:** "Beyond the Query" (arXiv 2609.12437): i segnali di retrieval non battono sempre un router che guarda solo la domanda. → Aggiungere un router solo-domanda tra le baseline (4.5).
+- **Precedenti diretti della cascata:** RASER (arXiv 2606.02488), che ottiene F1 pari al baseline con il 41–49% dei token; "The Coverage Illusion" (arXiv 2605.27220), dove solo il 27.8% delle query reali ha avuto bisogno di escalation.
+- **Gate logistico calibrato sulle feature di retrieval:** RegimeAbstain (arXiv 2609.22056); gating del reranker per singola query (arXiv 2609.22880): salta il 51% delle chiamate con −1.2 punti di qualità.
+- **Soglie per stadio con controllo d'errore:** BalanceRAG (arXiv 2605.20084).
+- **Metriche qualità/costo:** RouteLLM (PGR, APGR, CPT); cascade routing di Dekoninck et al. (arXiv 2410.10347).
+- **CLIP debole sulle pagine di documento:** su ViDoRe v1, Jina-CLIP ottiene 17.7 nDCG@5, contro 65.5 di BM25 sull'OCR e 81.3 di ColPali. → Giustifica "prima il testo" e CLIP solo come preselezione.
+- **Adaptive-k visuale:** ViSAR (arXiv 2609.02486). Citarlo come lavoro correlato; l'euristica del sistema non ne è una riproduzione.
+- **Modelli decisionali tipo Jev:** nessun paper; seguono il nome dell'opzione invece della definizione (arXiv 2609.26758: AUC da 93.8% a 23.2%). Usarli al più come condizione cloud separata.
+
+---
+
+## 5. Ipotesi da verificare nel Capitolo 5
+
+- **H1:** con la regola calibrata, la cascata raggiunge una qualità vicina ad Agentic sempre attivo con meno latenza e meno token.
+- **H2:** la regola basata sull'evidenza batte un router solo-domanda e un router casuale con lo stesso tasso di arresto.
+- **H3:** `heuristic_v1` è mal calibrata (vedi E1): AUROC basso sulle domande senza risposta.
+- **H4:** il livello visuale migliora le domande visive senza aumentare il costo di quelle testuali.
+
+---
+
+## 6. Cose ancora da fare (stato software)
+
+- [x] Pipeline `escalation_cascade` con traccia per livello (feature, punteggio, decisione)
+- [ ] Dataset di circa 120 domande italiane con chunk corretti, diviso in validation e test
+- [ ] Script di simulazione offline della cascata (curva qualità/costo, oracolo)
+- [ ] Gate logistico calibrato (`CASCADE_GATE_MODEL`)
+- [ ] Router di controllo: solo-domanda e casuale
+- [ ] Giudice LLM locale, validato su un campione annotato a mano
+- [ ] Analisi statistica: intervalli bootstrap, McNemar/Wilcoxon, correzione Holm

@@ -31,3 +31,6 @@ npm-debug.log*
 # OS
 .DS_Store
 Thumbs.db
+
+# Materiale superato con dati utente e store runtime
+_old/data_documents/

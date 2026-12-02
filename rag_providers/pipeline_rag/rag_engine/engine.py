@@ -387,6 +387,10 @@ DOMANDA:
             "time_to_first_token_sec": None,
             "input_tokens": generated["input_tokens"] + retrieval.input_tokens,
             "output_tokens": generated["output_tokens"] + retrieval.output_tokens,
+            # Token spesi dal solo recupero (planner, correzione, VLM): servono a stimare il
+            # costo cumulativo dei livelli della cascata separandolo dalla generazione finale.
+            "retrieval_input_tokens": retrieval.input_tokens,
+            "retrieval_output_tokens": retrieval.output_tokens,
             "retrieved_chunks": len(citations),
             "rag_engine_cpu_percent": round(
                 max(0.0, self._process_cpu_seconds() - cpu_started) / max(total_sec, 1e-9) * 100,
@@ -485,6 +489,8 @@ DOMANDA:
             ),
             "input_tokens": generation_input_tokens + retrieval.input_tokens,
             "output_tokens": generation_output_tokens + retrieval.output_tokens,
+            "retrieval_input_tokens": retrieval.input_tokens,
+            "retrieval_output_tokens": retrieval.output_tokens,
             "retrieved_chunks": len(citations),
             "rag_engine_cpu_percent": round(
                 max(0.0, self._process_cpu_seconds() - cpu_started)

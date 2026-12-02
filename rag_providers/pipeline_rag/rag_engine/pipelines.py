@@ -7,7 +7,10 @@ from dataclasses import dataclass, field
 from difflib import SequenceMatcher
 from typing import Any
 
+from .cascade import gate_features, load_gate
 from .config import (
+    CASCADE_LEVELS,
+    CASCADE_VISUAL,
     MAX_VISUAL_PAGES,
     RERANK_CANDIDATES,
     RRF_K,
@@ -427,106 +430,18 @@ class PipelineRunner:
             evidence = text_evidence
             executed = "hybrid_reranked"
             if should_escalate:
-                visual_started = time.perf_counter()
-                visual_candidates = visual_search(
-                    self.store,
-                    question,
-                    max(MAX_VISUAL_PAGES * 4, MAX_VISUAL_PAGES),
+                evidence, used_visual, visual_in, visual_out = self._visual_escalation(
+                    question, text_evidence, top_k, openai_api_key, route, warnings, timings
                 )
-                visual_candidates, focused_sources = focus_visual_candidates(
-                    question,
-                    visual_candidates,
-                )
-                visual_candidates = visual_candidates[:MAX_VISUAL_PAGES]
-                route["visual_source_filter"] = focused_sources
-                if focused_sources:
-                    previous_text_count = len(text_evidence)
-                    focused_set = set(focused_sources)
-                    text_evidence = [
-                        item for item in text_evidence if item.source in focused_set
-                    ]
-                    route["text_source_filter"] = focused_sources
-                    route["discarded_unrelated_text_evidence"] = (
-                        previous_text_count - len(text_evidence)
-                    )
-                selected_k = adaptive_k(
-                    [score for _, score in visual_candidates],
-                    minimum=1 if len(visual_candidates) == 1 else 2,
-                    maximum=MAX_VISUAL_PAGES,
-                )
-                selected_pages = [page for page, _ in visual_candidates[:selected_k]]
-                route["visual_adaptive_k"] = selected_k
-                route["visual_backend"] = "clip-single-vector"
-                try:
-                    visual_result = inspect_visual_pages(
-                        question,
-                        selected_pages,
-                        api_key=openai_api_key,
-                    )
-                except Exception as exc:
-                    visual_result = {
-                        "text": "",
-                        "input_tokens": 0,
-                        "output_tokens": 0,
-                        "model": VISION_MODEL or None,
-                        "provider": VISION_PROVIDER,
-                        "image_detail": VISION_IMAGE_DETAIL,
-                        "degraded": True,
-                    }
-                    warnings.append(
-                        f"Interpretazione vision cloud fallita; fallback a OCR/testo pagina: {exc}"
-                    )
-                input_tokens += visual_result["input_tokens"]
-                output_tokens += visual_result["output_tokens"]
-                if not selected_pages:
-                    warnings.append(
-                        "Nessuna pagina visuale disponibile: fallback alla pipeline testuale reranked."
-                    )
-                elif visual_result["degraded"] and not any(
-                    "vision cloud fallita" in item for item in warnings
-                ):
-                    warnings.append(
-                        "Vision cloud disabilitata: retrieval visuale attivo, interpretazione basata su OCR/testo pagina."
-                    )
-                visual_evidence: list[Evidence] = []
-                for index, (page, score) in enumerate(visual_candidates[:selected_k], start=1):
-                    element_type = str(page.get("element_type", "page"))
-                    page_text = str(page.get("text", "")).strip()
-                    if not page_text:
-                        page_text = self.store.page_text(page["document_id"], page["page"])
-                    if index == 1 and visual_result["text"]:
-                        page_text = f"Analisi VLM delle pagine selezionate:\n{visual_result['text']}\n\n{page_text}"
-                    visual_evidence.append(
-                        Evidence(
-                            chunk_id=stable_hash("visual", page["page_id"]),
-                            document_id=page["document_id"],
-                            source=page["relative_path"],
-                            text=page_text[:5000] or "Pagina recuperata visualmente.",
-                            page=page["page"],
-                            section=str(page.get("section", "")) or f"Elemento visuale: {element_type}",
-                            modality=f"visual_{element_type}",
-                            path=str((self.store.root_path / page["relative_path"]).resolve()),
-                            bbox=page.get("bbox"),
-                            scores={"visual": score},
-                        )
-                    )
-                # Visual evidence is primary for an explicitly visual question. Keeping it
-                # first also prevents generic text hits from distracting a small generator.
-                dedup = {item.chunk_id: item for item in visual_evidence + text_evidence}
-                evidence = list(dedup.values())[: max(top_k, top_k + selected_k)]
-                route["selected"] = "selective_multimodal"
-                route["vision_provider"] = visual_result["provider"]
-                route["vision_model"] = visual_result["model"]
-                route["vision_image_detail"] = visual_result["image_detail"]
-                route["vision_max_output_tokens"] = VISION_MAX_OUTPUT_TOKENS
-                route["visual_degraded"] = visual_result["degraded"]
-                timings["visual_sec"] = round(time.perf_counter() - visual_started, 6)
-                if selected_pages:
-                    executed = "selective_multimodal"
-                else:
-                    route["selected"] = "hybrid_reranked"
-                    route["fallback_reason"] = "no_visual_pages"
-                    executed = "hybrid_reranked"
+                input_tokens += visual_in
+                output_tokens += visual_out
+                executed = "selective_multimodal" if used_visual else "hybrid_reranked"
+        elif pipeline_id == "escalation_cascade":
+            evidence, executed, route, cascade_in, cascade_out = self._run_cascade(
+                question, model, top_k, openai_api_key, timings, warnings
+            )
+            input_tokens += cascade_in
+            output_tokens += cascade_out
         else:  # protected by get_pipeline
             raise ValueError(f"Pipeline non implementata: {pipeline_id}")
 
@@ -547,3 +462,243 @@ class PipelineRunner:
             output_tokens=output_tokens,
             warnings=warnings,
         )
+
+    def _visual_escalation(
+        self,
+        question: str,
+        text_evidence: list[Evidence],
+        top_k: int,
+        openai_api_key: str | None,
+        route: dict[str, Any],
+        warnings: list[str],
+        timings: dict[str, float],
+    ) -> tuple[list[Evidence], bool, int, int]:
+        """Livello visuale condiviso da selective_multimodal ed escalation_cascade.
+
+        CLIP preseleziona le pagine in locale, il filtro source-aware restringe ai file
+        nominati, adaptive-k sceglie quante pagine tenere e solo queste vengono inviate al
+        VLM cloud. Restituisce (evidenza, livello_visuale_usato, token_in, token_out).
+        """
+        visual_started = time.perf_counter()
+        try:
+            visual_candidates = visual_search(
+                self.store,
+                question,
+                max(MAX_VISUAL_PAGES * 4, MAX_VISUAL_PAGES),
+            )
+        except Exception as exc:  # indice visuale assente o modello non disponibile
+            visual_candidates = []
+            warnings.append(f"Retrieval visuale non disponibile: {exc}")
+        visual_candidates, focused_sources = focus_visual_candidates(question, visual_candidates)
+        visual_candidates = visual_candidates[:MAX_VISUAL_PAGES]
+        route["visual_source_filter"] = focused_sources
+        if focused_sources:
+            previous_text_count = len(text_evidence)
+            focused_set = set(focused_sources)
+            text_evidence = [item for item in text_evidence if item.source in focused_set]
+            route["text_source_filter"] = focused_sources
+            route["discarded_unrelated_text_evidence"] = previous_text_count - len(text_evidence)
+        selected_k = adaptive_k(
+            [score for _, score in visual_candidates],
+            minimum=1 if len(visual_candidates) == 1 else 2,
+            maximum=MAX_VISUAL_PAGES,
+        )
+        selected_pages = [page for page, _ in visual_candidates[:selected_k]]
+        route["visual_adaptive_k"] = selected_k
+        route["visual_backend"] = "clip-single-vector"
+        if not selected_pages:
+            warnings.append(
+                "Nessuna pagina visuale disponibile: fallback alla pipeline testuale reranked."
+            )
+            route["selected"] = "hybrid_reranked"
+            route["fallback_reason"] = "no_visual_pages"
+            timings["visual_sec"] = timings.get("visual_sec", 0.0) + round(
+                time.perf_counter() - visual_started, 6
+            )
+            return text_evidence, False, 0, 0
+        try:
+            visual_result = inspect_visual_pages(question, selected_pages, api_key=openai_api_key)
+        except Exception as exc:
+            visual_result = {
+                "text": "",
+                "input_tokens": 0,
+                "output_tokens": 0,
+                "model": VISION_MODEL or None,
+                "provider": VISION_PROVIDER,
+                "image_detail": VISION_IMAGE_DETAIL,
+                "degraded": True,
+            }
+            warnings.append(f"Interpretazione vision cloud fallita; fallback a OCR/testo pagina: {exc}")
+        if visual_result["degraded"] and not any("vision cloud fallita" in item for item in warnings):
+            warnings.append(
+                "Vision cloud disabilitata: retrieval visuale attivo, interpretazione basata su OCR/testo pagina."
+            )
+        visual_evidence: list[Evidence] = []
+        for index, (page, score) in enumerate(visual_candidates[:selected_k], start=1):
+            element_type = str(page.get("element_type", "page"))
+            page_text = str(page.get("text", "")).strip()
+            if not page_text:
+                page_text = self.store.page_text(page["document_id"], page["page"])
+            if index == 1 and visual_result["text"]:
+                page_text = f"Analisi VLM delle pagine selezionate:\n{visual_result['text']}\n\n{page_text}"
+            visual_evidence.append(
+                Evidence(
+                    chunk_id=stable_hash("visual", page["page_id"]),
+                    document_id=page["document_id"],
+                    source=page["relative_path"],
+                    text=page_text[:5000] or "Pagina recuperata visualmente.",
+                    page=page["page"],
+                    section=str(page.get("section", "")) or f"Elemento visuale: {element_type}",
+                    modality=f"visual_{element_type}",
+                    path=str((self.store.root_path / page["relative_path"]).resolve()),
+                    bbox=page.get("bbox"),
+                    scores={"visual": score},
+                )
+            )
+        # L'evidenza visuale e' primaria per una domanda esplicitamente visuale: tenerla
+        # in testa evita che frammenti testuali generici distraggano un generatore piccolo.
+        dedup = {item.chunk_id: item for item in visual_evidence + text_evidence}
+        evidence = list(dedup.values())[: max(top_k, top_k + selected_k)]
+        route["selected"] = "selective_multimodal"
+        route["vision_provider"] = visual_result["provider"]
+        route["vision_model"] = visual_result["model"]
+        route["vision_image_detail"] = visual_result["image_detail"]
+        route["vision_max_output_tokens"] = VISION_MAX_OUTPUT_TOKENS
+        route["visual_degraded"] = visual_result["degraded"]
+        route["vision_images_sent"] = 0 if visual_result["degraded"] else len(selected_pages)
+        timings["visual_sec"] = timings.get("visual_sec", 0.0) + round(
+            time.perf_counter() - visual_started, 6
+        )
+        return evidence, True, int(visual_result["input_tokens"]), int(visual_result["output_tokens"])
+
+
+    def _run_cascade(
+        self,
+        question: str,
+        model: str,
+        top_k: int,
+        openai_api_key: str | None,
+        timings: dict[str, float],
+        warnings: list[str],
+    ) -> tuple[list[Evidence], str, dict[str, Any], int, int]:
+        """Escalation progressiva: livelli testuali a costo crescente con regola di arresto.
+
+        Ogni livello produce evidenza; il gate decide se e' sufficiente. Se si', la
+        cascata si ferma; altrimenti sale al livello successivo. Il livello visuale (VLM
+        cloud) e' l'ultimo e viene raggiunto solo per intento visivo esplicito oppure, con
+        CASCADE_VISUAL=intent_or_failure, quando tutti i livelli testuali falliscono.
+        Il trace salva feature e decisione di ogni livello per la calibrazione offline.
+        """
+        unknown = [level for level in CASCADE_LEVELS if level not in _CASCADE_TEXT_LEVELS]
+        if unknown or not CASCADE_LEVELS:
+            raise ValueError(
+                "CASCADE_LEVELS non valido: "
+                f"{', '.join(unknown) or 'vuoto'}. Ammessi: {', '.join(_CASCADE_TEXT_LEVELS)}"
+            )
+        gate = load_gate()
+        q_features = query_features(question)
+        visual_intent = bool(q_features["visual_marker"]) and CASCADE_VISUAL != "off"
+        levels = list(CASCADE_LEVELS)
+        if visual_intent:
+            # Con intento visivo esplicito non serve l'agente testuale: si prepara solo
+            # l'evidenza testuale locale (fino al reranker) e si passa al livello visuale.
+            levels = [level for level in levels if level != "agentic_iterative"] or levels[:1]
+        trace: list[dict[str, Any]] = []
+        route: dict[str, Any] = {
+            "router": "escalation_cascade_v1",
+            "gate": gate.name,
+            "gate_source": gate.source or None,
+            "visual_policy": CASCADE_VISUAL,
+            "visual_intent": visual_intent,
+            "query_features": q_features,
+            "levels": trace,
+        }
+        input_tokens = output_tokens = 0
+        pool: list[Evidence] | None = None
+        evidence: list[Evidence] = []
+        executed = levels[0]
+        stopped = False
+        for level in levels:
+            level_started = time.perf_counter()
+            level_tokens = (input_tokens, output_tokens)
+            if level == "bm25_only":
+                evidence = sparse_retrieve(self.store, question, top_k)
+            elif level == "dense_naive":
+                evidence = dense_retrieve(self.store, question, top_k)
+            elif level == "hybrid_rrf":
+                pool = hybrid_retrieve(self.store, [question], top_k)
+                evidence = pool[:top_k]
+            elif level == "hybrid_reranked":
+                if pool is None:
+                    pool = hybrid_retrieve(self.store, [question], top_k)
+                rerank_started = time.perf_counter()
+                evidence = rerank_evidence(question, list(pool), top_k)
+                timings["reranking_sec"] = timings.get("reranking_sec", 0.0) + round(
+                    time.perf_counter() - rerank_started, 6
+                )
+            elif level == "agentic_iterative":
+                nested = self.run("agentic_iterative", question, model, top_k, openai_api_key)
+                evidence = nested.evidence
+                input_tokens += nested.input_tokens
+                output_tokens += nested.output_tokens
+                for timing_name in ("routing_sec", "reranking_sec"):
+                    timings[timing_name] = timings.get(timing_name, 0.0) + nested.timings.get(
+                        timing_name, 0.0
+                    )
+                route["agentic_route"] = nested.route
+            features = gate_features(q_features, evidence)
+            decision = gate.decide(level, features)
+            executed = level
+            trace.append(
+                {
+                    "level": level,
+                    "level_sec": round(time.perf_counter() - level_started, 6),
+                    "input_tokens": input_tokens - level_tokens[0],
+                    "output_tokens": output_tokens - level_tokens[1],
+                    "evidence_ids": [item.chunk_id for item in evidence],
+                    "features": features,
+                    "decision": decision,
+                }
+            )
+            if decision["sufficient"] and not visual_intent:
+                route["stop_reason"] = "sufficient_evidence"
+                stopped = True
+                break
+
+        if not stopped:
+            go_visual = visual_intent or CASCADE_VISUAL == "intent_or_failure"
+            if go_visual:
+                reason = "visual_intent" if visual_intent else "text_levels_insufficient"
+                visual_started = time.perf_counter()
+                visual_route: dict[str, Any] = {}
+                visual_evidence, used_visual, visual_in, visual_out = self._visual_escalation(
+                    question, evidence, top_k, openai_api_key, visual_route, warnings, timings
+                )
+                input_tokens += visual_in
+                output_tokens += visual_out
+                trace.append(
+                    {
+                        "level": "selective_multimodal",
+                        "level_sec": round(time.perf_counter() - visual_started, 6),
+                        "input_tokens": visual_in,
+                        "output_tokens": visual_out,
+                        "evidence_ids": [item.chunk_id for item in visual_evidence],
+                        "decision": {"gate": "visual_policy", "reason": reason, "used": used_visual},
+                    }
+                )
+                route["visual"] = visual_route
+                route["stop_reason"] = reason if used_visual else "no_visual_pages"
+                evidence = visual_evidence
+                if used_visual:
+                    executed = "selective_multimodal"
+            else:
+                route["stop_reason"] = "levels_exhausted"
+
+        route["selected"] = executed
+        route["stopped_at"] = executed
+        route["levels_executed"] = [item["level"] for item in trace]
+        route["escalations"] = max(0, len(trace) - 1)
+        return evidence, executed, route, input_tokens, output_tokens
+
+
+_CASCADE_TEXT_LEVELS = ("bm25_only", "dense_naive", "hybrid_rrf", "hybrid_reranked", "agentic_iterative")

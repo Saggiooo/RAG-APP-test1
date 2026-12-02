@@ -1,0 +1,146 @@
+{
+  "request_id": "4f4d7461-b89b-4d09-ad92-6fcfa111f958",
+  "answer": "Con l'evidenza fornita non è possibile rispondere con precisione alla domanda sui pagamenti delle tasse universitarie per gli studenti fuori corso. L'evidenza [C2] menziona l'importo delle tasse e le modalità per la determinazione dei contributi dovuti, ma non specifica quali studenti siano inclusi in questo riferimento né se la categoria \"fuori corso\" è inclusa. Per una risposta completa sarebbe necessaria ulteriore informazione sulle politiche di iscrizione e pagamento delle tasse per gli studenti in diversi stati di appartenenza ai corsi di studio.",
+  "pipeline": "hybrid_rrf",
+  "pipeline_requested": "hybrid_rrf",
+  "route": {
+    "router": "static",
+    "selected": "hybrid_rrf",
+    "read_gate": {
+      "passed": true,
+      "evidence_count": 4
+    }
+  },
+  "citations": [
+    {
+      "chunk_id": "ca6c6e2596deffce89b8920c2aff8f86f106f0f77f288e48217ff96b9392a8a4",
+      "document_id": "b7ffedc1a9af7885ef84ee0c4119a81d67ddbc64c50dcc1df92f81a93e7f6b52",
+      "source": "08_UniBS_Regolamento_didattico_2026.pdf",
+      "text": "In ciascun corso di laurea non possono essere previsti in totale più di 20 esami di profitto; in ciascun corso di laurea magistrale biennale non possono essere previsti in totale più di 12 esami di profitto; in ciascun corso di laurea magistrale a ciclo unico non possono essere previsti in totale più di 30 esami, nel caso di corsi della durata di cinque anni, più di 36 esami, nel caso di corsi della durata di sei anni. Nel conteggio degli esami o valutazioni finali di profitto devono essere considerate le attività formative di base, caratterizzanti, affini o integrative e autonomamente scelte. Gli esami di profitto relativi a queste ultime attività possono essere considerati nel conteggio come corrispondenti ad una unità. Le valutazioni relative",
+      "page": 20,
+      "section": "Art. 25 - Esami di profitto",
+      "modality": "text",
+      "path": "/documents/_PROVA_SCRIPT/08_UniBS_Regolamento_didattico_2026.pdf",
+      "bbox": [
+        0.059355,
+        0.800026,
+        0.916818,
+        0.902335
+      ],
+      "scores": {
+        "dense": 0.8435654640197754,
+        "rrf": 0.01639344262295082
+      },
+      "citation_id": "C1"
+    },
+    {
+      "chunk_id": "2c643b2bcd63c4b453e05594856c69b0f7dfe1d5fc212fd85f9dea3c139ce66d",
+      "document_id": "b7ffedc1a9af7885ef84ee0c4119a81d67ddbc64c50dcc1df92f81a93e7f6b52",
+      "source": "08_UniBS_Regolamento_didattico_2026.pdf",
+      "text": "gli adempimenti necessari per il rinnovo delle iscrizioni, ivi compresi l'importo delle tasse e le modalità per la determinazione della misura dei contributi dovuti;",
+      "page": 17,
+      "section": "Art. 20 - Pubblicazione dell'Offerta didattica",
+      "modality": "text",
+      "path": "/documents/_PROVA_SCRIPT/08_UniBS_Regolamento_didattico_2026.pdf",
+      "bbox": [
+        0.083249,
+        0.6317,
+        0.916368,
+        0.658966
+      ],
+      "scores": {
+        "bm25": 8.413083174240882,
+        "rrf": 0.01639344262295082
+      },
+      "citation_id": "C2"
+    },
+    {
+      "chunk_id": "3403d8ce2a8e54cba49fe0bd9ac3ad9e6c01d54696697b3f655a8961f099c343",
+      "document_id": "b7ffedc1a9af7885ef84ee0c4119a81d67ddbc64c50dcc1df92f81a93e7f6b52",
+      "source": "08_UniBS_Regolamento_didattico_2026.pdf",
+      "text": "L'Università potrà effettuare il riconoscimento di conoscenze e abilità professionali, attività formative e meriti sportivi, ai sensi di legge, secondo le modalità indicate nei regolamenti didattici dei corsi di studio, ai fini dell'attribuzione di CFU, nei limiti massimi di 48 CFU per i corsi di laurea e di laurea magistrale a ciclo unico e di 24 CFU per i corsi di laurea magistrale. Le attività formative già riconosciute come CFU nell'ambito di corsi di laurea non possono essere nuovamente riconosciute nell'ambito di corsi di laurea magistrale.",
+      "page": 22,
+      "section": "",
+      "modality": "text",
+      "path": "/documents/_PROVA_SCRIPT/08_UniBS_Regolamento_didattico_2026.pdf",
+      "bbox": [
+        0.059392,
+        0.25012,
+        0.917016,
+        0.337478
+      ],
+      "scores": {
+        "dense": 0.8364092111587524,
+        "rrf": 0.016129032258064516
+      },
+      "citation_id": "C3"
+    },
+    {
+      "chunk_id": "c25f983c0ce3279346104dffc765a63134ac79992fea395a77ffb0087691d807",
+      "document_id": "b7ffedc1a9af7885ef84ee0c4119a81d67ddbc64c50dcc1df92f81a93e7f6b52",
+      "source": "08_UniBS_Regolamento_didattico_2026.pdf",
+      "text": "Il regolamento didattico di un corso di studio specifica gli aspetti organizzativi del corso, secondo il relativo ordinamento, nel rispetto della libertà d'insegnamento nonché dei diritti-doveri di docenti e studenti.",
+      "page": 15,
+      "section": "",
+      "modality": "text",
+      "path": "/documents/_PROVA_SCRIPT/08_UniBS_Regolamento_didattico_2026.pdf",
+      "bbox": [
+        0.059392,
+        0.170228,
+        0.916903,
+        0.197493
+      ],
+      "scores": {
+        "bm25": 8.293684337813168,
+        "rrf": 0.016129032258064516
+      },
+      "citation_id": "C4"
+    }
+  ],
+  "sources": [
+    "08_UniBS_Regolamento_didattico_2026.pdf"
+  ],
+  "contexts": [
+    "In ciascun corso di laurea non possono essere previsti in totale più di 20 esami di profitto; in ciascun corso di laurea magistrale biennale non possono essere previsti in totale più di 12 esami di profitto; in ciascun corso di laurea magistrale a ciclo unico non possono essere previsti in totale più di 30 esami, nel caso di corsi della durata di cinque anni, più di 36 esami, nel caso di corsi della durata di sei anni. Nel conteggio degli esami o valutazioni finali di profitto devono essere considerate le attività formative di base, caratterizzanti, affini o integrative e autonomamente scelte. Gli esami di profitto relativi a queste ultime attività possono essere considerati nel conteggio come corrispondenti ad una unità. Le valutazioni relative",
+    "gli adempimenti necessari per il rinnovo delle iscrizioni, ivi compresi l'importo delle tasse e le modalità per la determinazione della misura dei contributi dovuti;",
+    "L'Università potrà effettuare il riconoscimento di conoscenze e abilità professionali, attività formative e meriti sportivi, ai sensi di legge, secondo le modalità indicate nei regolamenti didattici dei corsi di studio, ai fini dell'attribuzione di CFU, nei limiti massimi di 48 CFU per i corsi di laurea e di laurea magistrale a ciclo unico e di 24 CFU per i corsi di laurea magistrale. Le attività formative già riconosciute come CFU nell'ambito di corsi di laurea non possono essere nuovamente riconosciute nell'ambito di corsi di laurea magistrale.",
+    "Il regolamento didattico di un corso di studio specifica gli aspetti organizzativi del corso, secondo il relativo ordinamento, nel rispetto della libertà d'insegnamento nonché dei diritti-doveri di docenti e studenti."
+  ],
+  "citation_audit": {
+    "allowed": [
+      "C1",
+      "C2",
+      "C3",
+      "C4"
+    ],
+    "used": [
+      "C2"
+    ],
+    "invalid": [],
+    "unused": [
+      "C1",
+      "C3",
+      "C4"
+    ],
+    "valid": true
+  },
+  "warnings": [],
+  "benchmark": {
+    "request_id": "4f4d7461-b89b-4d09-ad92-6fcfa111f958",
+    "pipeline_requested": "hybrid_rrf",
+    "pipeline_executed": "hybrid_rrf",
+    "routing_latency_sec": 0.0,
+    "rag_latency_sec": 0.081702,
+    "retrieval_latency_sec": 0.081702,
+    "reranking_latency_sec": 0.0,
+    "visual_latency_sec": 0.0,
+    "generation_latency_sec": 8.113087,
+    "total_latency_sec": 8.200093,
+    "time_to_first_token_sec": null,
+    "input_tokens": 881,
+    "output_tokens": 144,
+    "retrieved_chunks": 4,
+    "rag_engine_cpu_percent": 13.9,
+    "ram_usage_mb": 4155.01
+  }
+}

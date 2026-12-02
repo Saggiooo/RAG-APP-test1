@@ -48,6 +48,44 @@ DOCLING_FALLBACK_TO_PDFIUM = os.getenv("DOCLING_FALLBACK_TO_PDFIUM", "true").cas
 }
 VISUAL_ARTIFACT_VERSION = "visual-elements-v2"
 
+# --- Escalation cascade -------------------------------------------------------------
+# Livelli testuali in ordine di costo crescente. Ogni livello deve essere una pipeline
+# statica del registry; il livello visuale e' gestito separatamente (CASCADE_VISUAL).
+CASCADE_LEVELS = tuple(
+    level.strip()
+    for level in os.getenv(
+        "CASCADE_LEVELS", "hybrid_rrf,hybrid_reranked,agentic_iterative"
+    ).split(",")
+    if level.strip()
+)
+
+
+def _parse_thresholds(raw: str) -> dict[str, float]:
+    thresholds: dict[str, float] = {}
+    for item in raw.split(","):
+        if ":" not in item:
+            continue
+        name, value = item.split(":", 1)
+        thresholds[name.strip()] = float(value)
+    return thresholds
+
+
+# Soglie della baseline euristica (heuristic_v1), NON calibrate: il livello senza
+# reranker usa una soglia piu' alta perche' la sua confidence e' meno informativa.
+CASCADE_THRESHOLDS = _parse_thresholds(
+    os.getenv(
+        "CASCADE_THRESHOLDS",
+        "bm25_only:0.62,dense_naive:0.62,hybrid_rrf:0.62,hybrid_reranked:0.52,agentic_iterative:0.52",
+    )
+)
+# off: mai visuale | intent: solo con intento visivo esplicito |
+# intent_or_failure: anche quando tutti i livelli testuali risultano insufficienti.
+CASCADE_VISUAL = os.getenv("CASCADE_VISUAL", "intent_or_failure").strip().casefold()
+if CASCADE_VISUAL not in {"off", "intent", "intent_or_failure"}:
+    raise ValueError("CASCADE_VISUAL deve essere 'off', 'intent' oppure 'intent_or_failure'")
+# Modello logistico calibrato opzionale (JSON). Se assente si usa heuristic_v1.
+CASCADE_GATE_MODEL = os.getenv("CASCADE_GATE_MODEL", "").strip()
+
 SCHEMA_VERSION = 2
 INGESTION_PROFILE = (
     f"{PDF_PARSER}-structure-v3-adaptive-ocr-c{CHUNK_SIZE}-o{CHUNK_OVERLAP}"

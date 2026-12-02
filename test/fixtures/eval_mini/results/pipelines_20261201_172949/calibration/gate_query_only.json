@@ -1,0 +1,52 @@
+{
+  "name": "query_only_v1",
+  "features": [
+    "q_token_count",
+    "q_complex_marker",
+    "q_quoted_or_code",
+    "q_multi_clause"
+  ],
+  "levels": {
+    "hybrid_rrf": {
+      "intercept": 0.6873869227699921,
+      "weights": {
+        "q_token_count": -0.05728224356416601,
+        "q_complex_marker": 0.0,
+        "q_quoted_or_code": 1.4183307726350686e-16,
+        "q_multi_clause": 0.0
+      },
+      "threshold": 1.01
+    },
+    "hybrid_reranked": {
+      "intercept": 3.6575871492585783,
+      "weights": {
+        "q_token_count": -0.17471688483277717,
+        "q_complex_marker": 0.0,
+        "q_quoted_or_code": 0.5094611792849496,
+        "q_multi_clause": 0.0
+      },
+      "threshold": 0.6654
+    },
+    "agentic_iterative": {
+      "intercept": 2.3692604669040715,
+      "weights": {
+        "q_token_count": -0.12378675801234386,
+        "q_complex_marker": 0.0,
+        "q_quoted_or_code": -0.46389632212183657,
+        "q_multi_clause": 0.0
+      },
+      "threshold": 1.01
+    }
+  },
+  "meta": {
+    "created_at": "2026-12-01T17:43:10.351444+00:00",
+    "run": "/repo/test/fixtures/eval_mini/results/pipelines_20261201_172949",
+    "corpus_version": "be18f7de5ccae1547fddd4557b977e5e3630873fe03cc8cabdb746a901528fdd",
+    "dataset_sha256": "d9b1e3e038734d5c4c3c838f8810a1a96f88eeaf5f9f01fb095e20e1985e8321",
+    "split": "validation",
+    "questions": 7,
+    "judgments": "test/fixtures/eval_mini/results/pipelines_20261201_172949/judgments.csv",
+    "target_precision": 0.85,
+    "c": 0.5
+  }
+}

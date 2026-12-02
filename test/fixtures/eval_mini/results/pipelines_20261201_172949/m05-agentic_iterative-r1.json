@@ -1,0 +1,174 @@
+{
+  "request_id": "92d05610-3309-484a-8f56-882272700739",
+  "answer": "Gli organi di un corso di laurea sono il Consiglio e il Presidente.\n\nIl Consiglio di corso di studio (Ccs) è l'organo collegiale previsto dallo Statuto e ha la responsabilità dell'organizzazione della didattica di un corso di studio [C2].\n\nIl Consiglio stesso, in particolare, non è ulteriormente specificato in termini del suo composto. Tuttavia, nella fase di attivazione di un nuovo corso di studio, fino al completamento del primo anno, può essere gestito da un Comitato ordinatore o da un Consiglio di corso di studio già esistente, che sovraintende alle attività per la progettazione, istituzione e funzionamento del nuovo corso di studio fino alla sua costituzione [C3].\n\nIn caso di attivazione di un nuovo corso di studio e fino al completamento del primo anno, l'organizzazione può essere gestita da un Comitato ordinatore, composto da:\n- Direttore o Direttrice dei dipartimenti coinvolti\n- Coordinatore o Coordinatrice della didattica dei dipartimenti coinvolti\n- Personale docente di prima e seconda fascia di riferimento già inserito in Scheda unica annuale\n- Una rappresentanza di studenti, composta da almeno uno o una studente, nominata dal Direttore o dalla Direttrice del dipartimento afferente su proposta della rappresentanza studentesca della Commissione paritetica del dipartimento stesso.\n\nPer ulteriori dettagli o specifiche sui membri del Consiglio di corso di studio, l'evidenza non fornisce ulteriori informazioni.",
+  "pipeline": "agentic_iterative",
+  "pipeline_requested": "agentic_iterative",
+  "route": {
+    "router": "llm_planner",
+    "selected": "agentic_iterative",
+    "plan": {
+      "complex": true,
+      "queries": [
+        "Quali sono gli organi di un corso di laurea e da chi è composto il suo Consiglio?",
+        "Quali sono gli organi tipici di un corso di laurea?",
+        "Chi compone generalmente il Consiglio di un corso di laurea?"
+      ],
+      "reason": "La domanda richiede informazioni su più organi e su diverse composizioni potenziali, necessitando di diverse evidenze per essere risolta.",
+      "input_tokens": 149,
+      "output_tokens": 113
+    },
+    "sufficiency": {
+      "sufficient": true,
+      "confidence": 0.8971,
+      "reason": "heuristic_v1",
+      "best_dense": 0.9262,
+      "dense_margin": 0.0383,
+      "best_reranker": 5.8137,
+      "source_count": 1
+    },
+    "read_gate": {
+      "passed": true,
+      "evidence_count": 4
+    }
+  },
+  "citations": [
+    {
+      "chunk_id": "c5e013ae1ad67dab4d5156db42a01ac818c66fac9449c205474bf9807e4c8089",
+      "document_id": "b7ffedc1a9af7885ef84ee0c4119a81d67ddbc64c50dcc1df92f81a93e7f6b52",
+      "source": "08_UniBS_Regolamento_didattico_2026.pdf",
+      "text": "Sono organi del corso di laurea e del corso di laurea magistrale il Consiglio e il o la Presidente.",
+      "page": 10,
+      "section": "Art. 13 - Organi e funzionamento dei corsi di studio",
+      "modality": "text",
+      "path": "/documents/_PROVA_SCRIPT/08_UniBS_Regolamento_didattico_2026.pdf",
+      "bbox": [
+        0.059392,
+        0.41805,
+        0.832914,
+        0.430364
+      ],
+      "scores": {
+        "dense": 0.9262361526489258,
+        "bm25": 22.345371843046625,
+        "rrf": 0.09836065573770493,
+        "reranker": 5.81365442276001
+      },
+      "citation_id": "C1"
+    },
+    {
+      "chunk_id": "a13369f12ef4685a9444e9e6e5b4a6c8ad1e4696d33b495d36a020bb66ff86df",
+      "document_id": "b7ffedc1a9af7885ef84ee0c4119a81d67ddbc64c50dcc1df92f81a93e7f6b52",
+      "source": "08_UniBS_Regolamento_didattico_2026.pdf",
+      "text": "per Consiglio di corso di studio (Ccs): l'organo collegiale previsto dallo Statuto a cui compete l'organizzazione della didattica di un corso di studio,",
+      "page": 2,
+      "section": "Art.1 - Definizioni",
+      "modality": "text",
+      "path": "/documents/_PROVA_SCRIPT/08_UniBS_Regolamento_didattico_2026.pdf",
+      "bbox": [
+        0.059411,
+        0.487375,
+        0.91673,
+        0.51464
+      ],
+      "scores": {
+        "dense": 0.8879636526107788,
+        "bm25": 8.868657092013223,
+        "rrf": 0.058544799498746865,
+        "reranker": 0.3901026248931885
+      },
+      "citation_id": "C2"
+    },
+    {
+      "chunk_id": "63ba50b49034be2e1beea43b19488aef01df042c2f626f78154370261d34def7",
+      "document_id": "b7ffedc1a9af7885ef84ee0c4119a81d67ddbc64c50dcc1df92f81a93e7f6b52",
+      "source": "08_UniBS_Regolamento_didattico_2026.pdf",
+      "text": "Nel caso di attivazione di un nuovo corso di studio, fino a completamento del primo anno, la gestione è attribuita a un Comitato ordinatore o ad un Consiglio di corso di studio già esistente che sovraintende a tutte le attività necessarie per la progettazione, istituzione e funzionamento del nuovo corso di studio fino alla costituzione del consiglio. La scelta tra le due opzioni compete al Consiglio di Dipartimento proponente. Qualora venga attivato il Comitato, esso è composto da: Direttore o Direttrice dei dipartimenti coinvolti, Coordinatore o Coordinatrice della didattica dei dipartimenti coinvolti, personale docente di prima e seconda fascia di riferimento già inserito in Scheda unica annuale, una rappresentanza di studenti. La rappresentanza studentesca, costituita da almeno uno o una studente, è nominata dal Direttore o dalla Direttrice del dipartimento afferente su proposta della rappresentanza studentesca della Commissione paritetica del dipartimento stesso",
+      "page": 10,
+      "section": "Art. 13 - Organi e funzionamento dei corsi di studio",
+      "modality": "text",
+      "path": "/documents/_PROVA_SCRIPT/08_UniBS_Regolamento_didattico_2026.pdf",
+      "bbox": [
+        0.059392,
+        0.719574,
+        0.917411,
+        0.912022
+      ],
+      "scores": {
+        "dense": 0.8653097748756409,
+        "bm25": 10.675475621225083,
+        "rrf": 0.04346788325578585,
+        "reranker": 0.25384217500686646
+      },
+      "citation_id": "C3"
+    },
+    {
+      "chunk_id": "f8d8adee5d2bbedfaddb11e2c2756457ab66114854155af637a34f925dba45aa",
+      "document_id": "b7ffedc1a9af7885ef84ee0c4119a81d67ddbc64c50dcc1df92f81a93e7f6b52",
+      "source": "08_UniBS_Regolamento_didattico_2026.pdf",
+      "text": "Le commissioni per gli esami di laurea e di laurea magistrale sono nominate dal Direttore o dalla Direttrice del Dipartimento di afferenza, nel rispetto della legge, dello Statuto e del Codice etico. Le commissioni per gli esami di laurea sono composte da non meno di tre membri; le commissioni per gli esami di laurea magistrale sono composte da non meno di cinque membri, fatte salve le disposizioni di legge previste per le lauree abilitanti. Sia per le lauree che per le lauree magistrali, la maggioranza dei membri componenti la commissione deve essere costituita da personale docente di prima e seconda fascia di ruolo e da personale ricercatore dell'Ateneo.",
+      "page": 22,
+      "section": "Art. 27 - Prova finale e conseguimento dei titoli di studio",
+      "modality": "text",
+      "path": "/documents/_PROVA_SCRIPT/08_UniBS_Regolamento_didattico_2026.pdf",
+      "bbox": [
+        0.059429,
+        0.748175,
+        0.917192,
+        0.850485
+      ],
+      "scores": {
+        "dense": 0.8588396310806274,
+        "bm25": 11.502665626283012,
+        "rrf": 0.04416308329351808,
+        "reranker": -0.09960246831178665
+      },
+      "citation_id": "C4"
+    }
+  ],
+  "sources": [
+    "08_UniBS_Regolamento_didattico_2026.pdf"
+  ],
+  "contexts": [
+    "Sono organi del corso di laurea e del corso di laurea magistrale il Consiglio e il o la Presidente.",
+    "per Consiglio di corso di studio (Ccs): l'organo collegiale previsto dallo Statuto a cui compete l'organizzazione della didattica di un corso di studio,",
+    "Nel caso di attivazione di un nuovo corso di studio, fino a completamento del primo anno, la gestione è attribuita a un Comitato ordinatore o ad un Consiglio di corso di studio già esistente che sovraintende a tutte le attività necessarie per la progettazione, istituzione e funzionamento del nuovo corso di studio fino alla costituzione del consiglio. La scelta tra le due opzioni compete al Consiglio di Dipartimento proponente. Qualora venga attivato il Comitato, esso è composto da: Direttore o Direttrice dei dipartimenti coinvolti, Coordinatore o Coordinatrice della didattica dei dipartimenti coinvolti, personale docente di prima e seconda fascia di riferimento già inserito in Scheda unica annuale, una rappresentanza di studenti. La rappresentanza studentesca, costituita da almeno uno o una studente, è nominata dal Direttore o dalla Direttrice del dipartimento afferente su proposta della rappresentanza studentesca della Commissione paritetica del dipartimento stesso",
+    "Le commissioni per gli esami di laurea e di laurea magistrale sono nominate dal Direttore o dalla Direttrice del Dipartimento di afferenza, nel rispetto della legge, dello Statuto e del Codice etico. Le commissioni per gli esami di laurea sono composte da non meno di tre membri; le commissioni per gli esami di laurea magistrale sono composte da non meno di cinque membri, fatte salve le disposizioni di legge previste per le lauree abilitanti. Sia per le lauree che per le lauree magistrali, la maggioranza dei membri componenti la commissione deve essere costituita da personale docente di prima e seconda fascia di ruolo e da personale ricercatore dell'Ateneo."
+  ],
+  "citation_audit": {
+    "allowed": [
+      "C1",
+      "C2",
+      "C3",
+      "C4"
+    ],
+    "used": [
+      "C2",
+      "C3"
+    ],
+    "invalid": [],
+    "unused": [
+      "C1",
+      "C4"
+    ],
+    "valid": true
+  },
+  "warnings": [],
+  "benchmark": {
+    "request_id": "92d05610-3309-484a-8f56-882272700739",
+    "pipeline_requested": "agentic_iterative",
+    "pipeline_executed": "agentic_iterative",
+    "routing_latency_sec": 4.914584,
+    "rag_latency_sec": 6.64183,
+    "retrieval_latency_sec": 0.404125,
+    "reranking_latency_sec": 1.323121,
+    "visual_latency_sec": 0.0,
+    "generation_latency_sec": 18.471502,
+    "total_latency_sec": 25.120949,
+    "time_to_first_token_sec": null,
+    "input_tokens": 1121,
+    "output_tokens": 507,
+    "retrieved_chunks": 4,
+    "rag_engine_cpu_percent": 36.66,
+    "ram_usage_mb": 4184.29
+  }
+}

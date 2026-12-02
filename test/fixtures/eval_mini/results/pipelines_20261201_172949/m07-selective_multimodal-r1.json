@@ -1,0 +1,170 @@
+{
+  "request_id": "ee6be885-74a3-44d6-9090-30a4b030eb8a",
+  "answer": "Basandomi solo sull'evidenza fornita, non è possibile determinare con precisione il giorno esatto in cui fu pubblicato il numero 73 della Gazzetta Ufficiale del Regno. L'evidenza [C1] fornisce solo il numero e il riferimento al volume, ma non include la data di pubblicazione. Le informazioni date in [C2] e [C3] riguardano invece l'entrata in vigore di certi decreti, ma non specificano la data di pubblicazione del numero 73 della Gazzetta Ufficiale.\n\nPer rispondere correttamente a questa domanda, sarebbe necessaria la data di pubblicazione del numero 73 specificamente, che non è contenuta nelle fonti fornite.",
+  "pipeline": "hybrid_reranked",
+  "pipeline_requested": "selective_multimodal",
+  "route": {
+    "router": "selective_multimodal_rules_v1",
+    "selected": "hybrid_reranked",
+    "features": {
+      "token_count": 12,
+      "complex_marker": false,
+      "visual_marker": false,
+      "quoted_or_code": false,
+      "multi_clause": false
+    },
+    "text_sufficiency": {
+      "sufficient": true,
+      "confidence": 0.7351,
+      "reason": "heuristic_v1",
+      "best_dense": 0.8609,
+      "dense_margin": 0.0,
+      "best_reranker": 0.1616,
+      "source_count": 1
+    },
+    "visual_escalation": false,
+    "read_gate": {
+      "passed": true,
+      "evidence_count": 4
+    }
+  },
+  "citations": [
+    {
+      "chunk_id": "262cce376318452648f27dfa3e749d44a874da60fff1be7a40d5b33ee2def9b3",
+      "document_id": "9781a6a645b35630dcf001190d1ec9611b310901aed8342fb6c126405b2b87f5",
+      "source": "05_Gazzetta_Ufficiale_1945_06_19_n73_scansione.pdf",
+      "text": "[FIGURA]\nTesto OCR: Anro 86° — Numero 73\n\n| UFFICIALE\n\nD'ITALIA\nSezione: GAZZETTA PARTE PRIMA DEL REGNO",
+      "page": 1,
+      "section": "GAZZETTA PARTE PRIMA DEL REGNO",
+      "modality": "figure",
+      "path": "/documents/_PROVA_SCRIPT/05_Gazzetta_Ufficiale_1945_06_19_n73_scansione.pdf",
+      "bbox": [
+        0.455404,
+        0.08225,
+        0.863875,
+        0.178326
+      ],
+      "scores": {
+        "dense": 0.859758734703064,
+        "bm25": 25.11739366556536,
+        "rrf": 0.032266458495966696,
+        "reranker": 0.16156476736068726
+      },
+      "citation_id": "C1"
+    },
+    {
+      "chunk_id": "e8b2b05fc41468a8c906d4e1300b808b5c5263d8a78cabccf81497441dbe603d",
+      "document_id": "9781a6a645b35630dcf001190d1ec9611b310901aed8342fb6c126405b2b87f5",
+      "source": "05_Gazzetta_Ufficiale_1945_06_19_n73_scansione.pdf",
+      "text": "Il presente decreto entra in vigore il giorno successivo a quello della pubblicazione nella Gazzetta Ufficiale del Regno.",
+      "page": 14,
+      "section": "Art. 2.",
+      "modality": "text",
+      "path": "/documents/_PROVA_SCRIPT/05_Gazzetta_Ufficiale_1945_06_19_n73_scansione.pdf",
+      "bbox": [
+        0.505238,
+        0.491959,
+        0.863333,
+        0.525585
+      ],
+      "scores": {
+        "dense": 0.8609412312507629,
+        "bm25": 22.720863583519808,
+        "rrf": 0.032266458495966696,
+        "reranker": -3.645927667617798
+      },
+      "citation_id": "C2"
+    },
+    {
+      "chunk_id": "cc346b71dabf9a580f0533616af0c6ac2d4bba4796991c365385ef49c554a350",
+      "document_id": "9781a6a645b35630dcf001190d1ec9611b310901aed8342fb6c126405b2b87f5",
+      "source": "05_Gazzetta_Ufficiale_1945_06_19_n73_scansione.pdf",
+      "text": "Il presente decreto entra in vigore il giorno successivo a quello della pubblicazione nella Gazzetta Ufficiale del Regno.",
+      "page": 9,
+      "section": "Art. 48,",
+      "modality": "text",
+      "path": "/documents/_PROVA_SCRIPT/05_Gazzetta_Ufficiale_1945_06_19_n73_scansione.pdf",
+      "bbox": [
+        0.504286,
+        0.818348,
+        0.864762,
+        0.851608
+      ],
+      "scores": {
+        "dense": 0.8609412312507629,
+        "bm25": 22.720863583519808,
+        "rrf": 0.03225806451612903,
+        "reranker": -3.645927667617798
+      },
+      "citation_id": "C3"
+    },
+    {
+      "chunk_id": "67e5d44d38dfba83d2c66dec35e764d4fba2f6d84d4dcfe375594a45300b6d0b",
+      "document_id": "9781a6a645b35630dcf001190d1ec9611b310901aed8342fb6c126405b2b87f5",
+      "source": "05_Gazzetta_Ufficiale_1945_06_19_n73_scansione.pdf",
+      "text": "Numero ordinale portato dalla ricevuta: 23354 — Data: 26 giugno 1943 — Ufficio che rilasciò la ricevuta: Regia tesoreria di Napoli — Intestazione: Palermo G, Battista fu Francesco — Titoli del Debito pubblico: quietanza esattoriale — Capitale: L. 700.",
+      "page": 15,
+      "section": "Diffida per smarrimento di ricevute di titoli del Debito pubblico",
+      "modality": "text",
+      "path": "/documents/_PROVA_SCRIPT/05_Gazzetta_Ufficiale_1945_06_19_n73_scansione.pdf",
+      "bbox": [
+        0.501905,
+        0.551901,
+        0.863333,
+        0.600146
+      ],
+      "scores": {
+        "dense": 0.8171474933624268,
+        "rrf": 0.014084507042253521,
+        "reranker": -4.29717493057251
+      },
+      "citation_id": "C4"
+    }
+  ],
+  "sources": [
+    "05_Gazzetta_Ufficiale_1945_06_19_n73_scansione.pdf"
+  ],
+  "contexts": [
+    "[FIGURA]\nTesto OCR: Anro 86° — Numero 73\n\n| UFFICIALE\n\nD'ITALIA\nSezione: GAZZETTA PARTE PRIMA DEL REGNO",
+    "Il presente decreto entra in vigore il giorno successivo a quello della pubblicazione nella Gazzetta Ufficiale del Regno.",
+    "Il presente decreto entra in vigore il giorno successivo a quello della pubblicazione nella Gazzetta Ufficiale del Regno.",
+    "Numero ordinale portato dalla ricevuta: 23354 — Data: 26 giugno 1943 — Ufficio che rilasciò la ricevuta: Regia tesoreria di Napoli — Intestazione: Palermo G, Battista fu Francesco — Titoli del Debito pubblico: quietanza esattoriale — Capitale: L. 700."
+  ],
+  "citation_audit": {
+    "allowed": [
+      "C1",
+      "C2",
+      "C3",
+      "C4"
+    ],
+    "used": [
+      "C1",
+      "C2",
+      "C3"
+    ],
+    "invalid": [],
+    "unused": [
+      "C4"
+    ],
+    "valid": true
+  },
+  "warnings": [],
+  "benchmark": {
+    "request_id": "ee6be885-74a3-44d6-9090-30a4b030eb8a",
+    "pipeline_requested": "selective_multimodal",
+    "pipeline_executed": "hybrid_reranked",
+    "routing_latency_sec": 0.0,
+    "rag_latency_sec": 0.743918,
+    "retrieval_latency_sec": 0.0666,
+    "reranking_latency_sec": 0.677318,
+    "visual_latency_sec": 0.0,
+    "generation_latency_sec": 7.317957,
+    "total_latency_sec": 8.065977,
+    "time_to_first_token_sec": null,
+    "input_tokens": 655,
+    "output_tokens": 175,
+    "retrieved_chunks": 4,
+    "rag_engine_cpu_percent": 50.33,
+    "ram_usage_mb": 4167.51
+  }
+}

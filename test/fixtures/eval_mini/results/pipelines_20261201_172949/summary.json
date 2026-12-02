@@ -1,0 +1,72 @@
+{
+  "hybrid_rrf": {
+    "runs": 11,
+    "successes": 11,
+    "success_rate": 1.0,
+    "latency_mean_sec": 9.906957909090908,
+    "latency_p50_sec": 8.200093,
+    "latency_p95_sec": 16.6332435,
+    "source_recall_mean": 1.0,
+    "page_recall_mean": 0.8888888888888888,
+    "chunk_recall_mean": 0.5,
+    "chunk_ndcg_mean": 0.3726658875991298,
+    "answer_token_f1_mean": 0.05612456207702274,
+    "answerability_accuracy": 0.6363636363636364
+  },
+  "hybrid_reranked": {
+    "runs": 11,
+    "successes": 11,
+    "success_rate": 1.0,
+    "latency_mean_sec": 9.167186818181818,
+    "latency_p50_sec": 7.582732,
+    "latency_p95_sec": 15.5931485,
+    "source_recall_mean": 1.0,
+    "page_recall_mean": 1.0,
+    "chunk_recall_mean": 0.875,
+    "chunk_ndcg_mean": 0.8288662191964322,
+    "answer_token_f1_mean": 0.09019330806451244,
+    "answerability_accuracy": 0.8181818181818182
+  },
+  "agentic_iterative": {
+    "runs": 11,
+    "successes": 11,
+    "success_rate": 1.0,
+    "latency_mean_sec": 15.275892636363636,
+    "latency_p50_sec": 15.056238,
+    "latency_p95_sec": 21.790521,
+    "source_recall_mean": 1.0,
+    "page_recall_mean": 1.0,
+    "chunk_recall_mean": 0.75,
+    "chunk_ndcg_mean": 0.7399650986435234,
+    "answer_token_f1_mean": 0.07869924699750233,
+    "answerability_accuracy": 0.7272727272727273
+  },
+  "selective_multimodal": {
+    "runs": 11,
+    "successes": 11,
+    "success_rate": 1.0,
+    "latency_mean_sec": 8.605335727272728,
+    "latency_p50_sec": 8.065977,
+    "latency_p95_sec": 16.403029,
+    "source_recall_mean": 1.0,
+    "page_recall_mean": 1.0,
+    "chunk_recall_mean": 0.875,
+    "chunk_ndcg_mean": 0.8288662191964322,
+    "answer_token_f1_mean": 0.09450706432407102,
+    "answerability_accuracy": 0.8181818181818182
+  },
+  "escalation_cascade": {
+    "runs": 11,
+    "successes": 11,
+    "success_rate": 1.0,
+    "latency_mean_sec": 8.961905545454545,
+    "latency_p50_sec": 8.018396,
+    "latency_p95_sec": 14.7647315,
+    "source_recall_mean": 1.0,
+    "page_recall_mean": 0.8888888888888888,
+    "chunk_recall_mean": 0.5,
+    "chunk_ndcg_mean": 0.3726658875991298,
+    "answer_token_f1_mean": 0.05936639980279687,
+    "answerability_accuracy": 0.9090909090909091
+  }
+}

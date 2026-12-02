@@ -1,0 +1,150 @@
+{
+  "request_id": "d3a7807c-2ab6-48e7-aa51-25e3001881ff",
+  "answer": "L'evidenza fornita non contiene informazioni specifiche circa il costo dell'abbonamento annuale alla parte prima della Gazzetta Ufficiale. La pagina 1 dell'evidenza [C2] menziona l'abbondamento in Italia Abb., ma non fornisce dettagli sul costo. \n\nPer fornire una risposta accurata, sarebbe necessario consultare una sezione o una pagina specifica che elenchi i prezzi degli abbonamenti. Attualmente, le informazioni disponibili non sono sufficienti per rispondere alla domanda.",
+  "pipeline": "hybrid_reranked",
+  "pipeline_requested": "hybrid_reranked",
+  "route": {
+    "router": "static",
+    "selected": "hybrid_reranked",
+    "read_gate": {
+      "passed": true,
+      "evidence_count": 4
+    }
+  },
+  "citations": [
+    {
+      "chunk_id": "87192b02294eed777d8c968a79846ccf8cefa30725df59481f00d9b37db73c6f",
+      "document_id": "9781a6a645b35630dcf001190d1ec9611b310901aed8342fb6c126405b2b87f5",
+      "source": "05_Gazzetta_Ufficiale_1945_06_19_n73_scansione.pdf",
+      "text": "Lo stanziamento del capitolo n. 13 « Spese per l'asistenza ai patrioti dell'Italia occupata ed alle popoinzioni » dello staio di previsione della spesa del Mini stero dell'Ita.ia cecupata per l'esercizio finanziarie 1944-45 è anmentaio di L. 100.000.000, II",
+      "page": 5,
+      "section": "Art. 1.",
+      "modality": "text",
+      "path": "/documents/_PROVA_SCRIPT/05_Gazzetta_Ufficiale_1945_06_19_n73_scansione.pdf",
+      "bbox": [
+        0.503333,
+        0.241594,
+        0.863333,
+        0.298246
+      ],
+      "scores": {
+        "dense": 0.8114824295043945,
+        "rrf": 0.014925373134328358,
+        "reranker": -3.7030060291290283
+      },
+      "citation_id": "C1"
+    },
+    {
+      "chunk_id": "43219d0bbb08294a1f08383cec10b7fdbb4a30276d6a5589227c2fbe61b47229",
+      "document_id": "9781a6a645b35630dcf001190d1ec9611b310901aed8342fb6c126405b2b87f5",
+      "source": "05_Gazzetta_Ufficiale_1945_06_19_n73_scansione.pdf",
+      "text": "In Italia Abb.",
+      "page": 1,
+      "section": "CONDIZIONI DI ABBONAMENTO",
+      "modality": "text",
+      "path": "/documents/_PROVA_SCRIPT/05_Gazzetta_Ufficiale_1945_06_19_n73_scansione.pdf",
+      "bbox": [
+        0.512857,
+        0.26462,
+        0.52381,
+        0.270102
+      ],
+      "scores": {
+        "bm25": 9.435394658943531,
+        "rrf": 0.014705882352941176,
+        "reranker": -4.694642543792725
+      },
+      "citation_id": "C2"
+    },
+    {
+      "chunk_id": "d703a5ceab18950b58f55240554eb341c92af12ca89ad73780a35bc22ddd495e",
+      "document_id": "9781a6a645b35630dcf001190d1ec9611b310901aed8342fb6c126405b2b87f5",
+      "source": "05_Gazzetta_Ufficiale_1945_06_19_n73_scansione.pdf",
+      "text": "Ai termini degli articoli 4 del R. decreto 19 febbraio 1922, n. 366, e 485 del regolamento per l'amministrazione del pari monio e per la contabilità generale dello Stato, si fa noto che, trascorso un mese dalla data della pubblicazione del presente avviso nella Gazzetta Ufficiale del Regno senza che siano notificate opposizioni a questa Direzione generale, sarà provveduto al pagamento di «hetta semestralità a chi di ragione",
+      "page": 15,
+      "section": "Diffide per smarrimento di tagliando di ricevuta del Prestito redimibile 3,50 % (1934)",
+      "modality": "text",
+      "path": "/documents/_PROVA_SCRIPT/05_Gazzetta_Ufficiale_1945_06_19_n73_scansione.pdf",
+      "bbox": [
+        0.129524,
+        0.792763,
+        0.490952,
+        0.866959
+      ],
+      "scores": {
+        "dense": 0.8334250450134277,
+        "rrf": 0.01639344262295082,
+        "reranker": -6.097543716430664
+      },
+      "citation_id": "C3"
+    },
+    {
+      "chunk_id": "c2c75572c84ce431fcefd2cd2c020cd3f8ae49589fd6184ba1a795364df93906",
+      "document_id": "9781a6a645b35630dcf001190d1ec9611b310901aed8342fb6c126405b2b87f5",
+      "source": "05_Gazzetta_Ufficiale_1945_06_19_n73_scansione.pdf",
+      "text": "een Le relative cedole saranno ricevute in pagamento delle imposte dirette dovute allo Stato, in qualsiasi periodo del semestre precedente la loro scadenza.",
+      "page": 10,
+      "section": "Art. 4.",
+      "modality": "text",
+      "path": "/documents/_PROVA_SCRIPT/05_Gazzetta_Ufficiale_1945_06_19_n73_scansione.pdf",
+      "bbox": [
+        0.807143,
+        0.098319,
+        0.860476,
+        0.100877
+      ],
+      "scores": {
+        "dense": 0.8039368391036987,
+        "rrf": 0.014492753623188406,
+        "reranker": -6.126651287078857
+      },
+      "citation_id": "C4"
+    }
+  ],
+  "sources": [
+    "05_Gazzetta_Ufficiale_1945_06_19_n73_scansione.pdf"
+  ],
+  "contexts": [
+    "Lo stanziamento del capitolo n. 13 « Spese per l'asistenza ai patrioti dell'Italia occupata ed alle popoinzioni » dello staio di previsione della spesa del Mini stero dell'Ita.ia cecupata per l'esercizio finanziarie 1944-45 è anmentaio di L. 100.000.000, II",
+    "In Italia Abb.",
+    "Ai termini degli articoli 4 del R. decreto 19 febbraio 1922, n. 366, e 485 del regolamento per l'amministrazione del pari monio e per la contabilità generale dello Stato, si fa noto che, trascorso un mese dalla data della pubblicazione del presente avviso nella Gazzetta Ufficiale del Regno senza che siano notificate opposizioni a questa Direzione generale, sarà provveduto al pagamento di «hetta semestralità a chi di ragione",
+    "een Le relative cedole saranno ricevute in pagamento delle imposte dirette dovute allo Stato, in qualsiasi periodo del semestre precedente la loro scadenza."
+  ],
+  "citation_audit": {
+    "allowed": [
+      "C1",
+      "C2",
+      "C3",
+      "C4"
+    ],
+    "used": [
+      "C2"
+    ],
+    "invalid": [],
+    "unused": [
+      "C1",
+      "C3",
+      "C4"
+    ],
+    "valid": true
+  },
+  "warnings": [],
+  "benchmark": {
+    "request_id": "d3a7807c-2ab6-48e7-aa51-25e3001881ff",
+    "pipeline_requested": "hybrid_reranked",
+    "pipeline_executed": "hybrid_reranked",
+    "routing_latency_sec": 0.0,
+    "rag_latency_sec": 0.661499,
+    "retrieval_latency_sec": 0.074901,
+    "reranking_latency_sec": 0.586598,
+    "visual_latency_sec": 0.0,
+    "generation_latency_sec": 6.914847,
+    "total_latency_sec": 7.582732,
+    "time_to_first_token_sec": null,
+    "input_tokens": 738,
+    "output_tokens": 126,
+    "retrieved_chunks": 4,
+    "rag_engine_cpu_percent": 45.89,
+    "ram_usage_mb": 4161.68
+  }
+}

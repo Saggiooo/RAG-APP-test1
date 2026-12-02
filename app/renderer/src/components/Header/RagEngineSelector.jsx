@@ -9,6 +9,7 @@ const FALLBACK_PIPELINES = [
   { id: 'hybrid_reranked', label: 'Hybrid + Reranker', description: 'Hybrid con cross-encoder' },
   { id: 'agentic_iterative', label: 'Agentic Iterative', description: 'Decomposizione e ciclo correttivo' },
   { id: 'adaptive_selective', label: 'Adaptive Selective', description: 'Router query/evidence-aware' },
+  { id: 'escalation_cascade', label: 'Escalation Cascade', description: 'Sale di livello solo se l\'evidenza è insufficiente' },
   { id: 'selective_multimodal', label: 'Selective Multimodal Adaptive-k', description: 'Escalation visuale selettiva' },
 ]
 

@@ -1,0 +1,169 @@
+{
+  "request_id": "ce04c2f3-d212-4759-833b-f692540a8644",
+  "answer": "Per una magistrale a ciclo unico con una durata normale di sei anni, è necessario aver acquisito 360 CFU [C1].",
+  "pipeline": "hybrid_reranked",
+  "pipeline_requested": "selective_multimodal",
+  "route": {
+    "router": "selective_multimodal_rules_v1",
+    "selected": "hybrid_reranked",
+    "features": {
+      "token_count": 13,
+      "complex_marker": false,
+      "visual_marker": false,
+      "quoted_or_code": true,
+      "multi_clause": false
+    },
+    "text_sufficiency": {
+      "sufficient": true,
+      "confidence": 0.8804,
+      "reason": "heuristic_v1",
+      "best_dense": 0.9312,
+      "dense_margin": 0.0244,
+      "best_reranker": 10.3791,
+      "source_count": 1
+    },
+    "visual_escalation": false,
+    "read_gate": {
+      "passed": true,
+      "evidence_count": 4
+    }
+  },
+  "citations": [
+    {
+      "chunk_id": "4dbed251fbb0bfd9691a8cf8ae214b2e10c6ca50ce3b27f02293a30b8f9d0ea9",
+      "document_id": "b7ffedc1a9af7885ef84ee0c4119a81d67ddbc64c50dcc1df92f81a93e7f6b52",
+      "source": "08_UniBS_Regolamento_didattico_2026.pdf",
+      "text": "I corsi di laurea magistrale a ciclo unico hanno una durata normale di 5 o 6 anni e per il conseguimento del titolo è necessario avere acquisito 300 CFU nel caso di durata normale di cinque anni o 360 CFU se la durata normale è di sei anni indipendentemente dal numero di anni di iscrizione all'università.",
+      "page": 6,
+      "section": "",
+      "modality": "text",
+      "path": "/documents/_PROVA_SCRIPT/08_UniBS_Regolamento_didattico_2026.pdf",
+      "bbox": [
+        0.059448,
+        0.286862,
+        0.916683,
+        0.329223
+      ],
+      "scores": {
+        "dense": 0.9312252402305603,
+        "bm25": 23.654867954876277,
+        "rrf": 0.03278688524590164,
+        "reranker": 10.379055976867676
+      },
+      "citation_id": "C1"
+    },
+    {
+      "chunk_id": "3403d8ce2a8e54cba49fe0bd9ac3ad9e6c01d54696697b3f655a8961f099c343",
+      "document_id": "b7ffedc1a9af7885ef84ee0c4119a81d67ddbc64c50dcc1df92f81a93e7f6b52",
+      "source": "08_UniBS_Regolamento_didattico_2026.pdf",
+      "text": "L'Università potrà effettuare il riconoscimento di conoscenze e abilità professionali, attività formative e meriti sportivi, ai sensi di legge, secondo le modalità indicate nei regolamenti didattici dei corsi di studio, ai fini dell'attribuzione di CFU, nei limiti massimi di 48 CFU per i corsi di laurea e di laurea magistrale a ciclo unico e di 24 CFU per i corsi di laurea magistrale. Le attività formative già riconosciute come CFU nell'ambito di corsi di laurea non possono essere nuovamente riconosciute nell'ambito di corsi di laurea magistrale.",
+      "page": 22,
+      "section": "",
+      "modality": "text",
+      "path": "/documents/_PROVA_SCRIPT/08_UniBS_Regolamento_didattico_2026.pdf",
+      "bbox": [
+        0.059392,
+        0.25012,
+        0.917016,
+        0.337478
+      ],
+      "scores": {
+        "dense": 0.8737653493881226,
+        "rrf": 0.014492753623188406,
+        "reranker": 2.2667453289031982
+      },
+      "citation_id": "C2"
+    },
+    {
+      "chunk_id": "f83bfa716a1ff3553171006b5d667747151cfddf47c1cfc143878447f7b0343b",
+      "document_id": "b7ffedc1a9af7885ef84ee0c4119a81d67ddbc64c50dcc1df92f81a93e7f6b52",
+      "source": "08_UniBS_Regolamento_didattico_2026.pdf",
+      "text": "I corsi di laurea magistrale hanno una durata normale di due anni e per il conseguimento del titolo è necessario avere acquisito 120 CFU come da ordinamento e regolamento didattico del corso di studio, indipendentemente dal numero di anni di iscrizione all'università.",
+      "page": 6,
+      "section": "",
+      "modality": "text",
+      "path": "/documents/_PROVA_SCRIPT/08_UniBS_Regolamento_didattico_2026.pdf",
+      "bbox": [
+        0.059522,
+        0.234881,
+        0.916589,
+        0.277097
+      ],
+      "scores": {
+        "dense": 0.9068670272827148,
+        "bm25": 13.58254185645506,
+        "rrf": 0.03021353930031804,
+        "reranker": 1.9391570091247559
+      },
+      "citation_id": "C3"
+    },
+    {
+      "chunk_id": "ca6c6e2596deffce89b8920c2aff8f86f106f0f77f288e48217ff96b9392a8a4",
+      "document_id": "b7ffedc1a9af7885ef84ee0c4119a81d67ddbc64c50dcc1df92f81a93e7f6b52",
+      "source": "08_UniBS_Regolamento_didattico_2026.pdf",
+      "text": "In ciascun corso di laurea non possono essere previsti in totale più di 20 esami di profitto; in ciascun corso di laurea magistrale biennale non possono essere previsti in totale più di 12 esami di profitto; in ciascun corso di laurea magistrale a ciclo unico non possono essere previsti in totale più di 30 esami, nel caso di corsi della durata di cinque anni, più di 36 esami, nel caso di corsi della durata di sei anni. Nel conteggio degli esami o valutazioni finali di profitto devono essere considerate le attività formative di base, caratterizzanti, affini o integrative e autonomamente scelte. Gli esami di profitto relativi a queste ultime attività possono essere considerati nel conteggio come corrispondenti ad una unità. Le valutazioni relative",
+      "page": 20,
+      "section": "Art. 25 - Esami di profitto",
+      "modality": "text",
+      "path": "/documents/_PROVA_SCRIPT/08_UniBS_Regolamento_didattico_2026.pdf",
+      "bbox": [
+        0.059355,
+        0.800026,
+        0.916818,
+        0.902335
+      ],
+      "scores": {
+        "dense": 0.8745853900909424,
+        "rrf": 0.014705882352941176,
+        "reranker": 1.8336591720581055
+      },
+      "citation_id": "C4"
+    }
+  ],
+  "sources": [
+    "08_UniBS_Regolamento_didattico_2026.pdf"
+  ],
+  "contexts": [
+    "I corsi di laurea magistrale a ciclo unico hanno una durata normale di 5 o 6 anni e per il conseguimento del titolo è necessario avere acquisito 300 CFU nel caso di durata normale di cinque anni o 360 CFU se la durata normale è di sei anni indipendentemente dal numero di anni di iscrizione all'università.",
+    "L'Università potrà effettuare il riconoscimento di conoscenze e abilità professionali, attività formative e meriti sportivi, ai sensi di legge, secondo le modalità indicate nei regolamenti didattici dei corsi di studio, ai fini dell'attribuzione di CFU, nei limiti massimi di 48 CFU per i corsi di laurea e di laurea magistrale a ciclo unico e di 24 CFU per i corsi di laurea magistrale. Le attività formative già riconosciute come CFU nell'ambito di corsi di laurea non possono essere nuovamente riconosciute nell'ambito di corsi di laurea magistrale.",
+    "I corsi di laurea magistrale hanno una durata normale di due anni e per il conseguimento del titolo è necessario avere acquisito 120 CFU come da ordinamento e regolamento didattico del corso di studio, indipendentemente dal numero di anni di iscrizione all'università.",
+    "In ciascun corso di laurea non possono essere previsti in totale più di 20 esami di profitto; in ciascun corso di laurea magistrale biennale non possono essere previsti in totale più di 12 esami di profitto; in ciascun corso di laurea magistrale a ciclo unico non possono essere previsti in totale più di 30 esami, nel caso di corsi della durata di cinque anni, più di 36 esami, nel caso di corsi della durata di sei anni. Nel conteggio degli esami o valutazioni finali di profitto devono essere considerate le attività formative di base, caratterizzanti, affini o integrative e autonomamente scelte. Gli esami di profitto relativi a queste ultime attività possono essere considerati nel conteggio come corrispondenti ad una unità. Le valutazioni relative"
+  ],
+  "citation_audit": {
+    "allowed": [
+      "C1",
+      "C2",
+      "C3",
+      "C4"
+    ],
+    "used": [
+      "C1"
+    ],
+    "invalid": [],
+    "unused": [
+      "C2",
+      "C3",
+      "C4"
+    ],
+    "valid": true
+  },
+  "warnings": [],
+  "benchmark": {
+    "request_id": "ce04c2f3-d212-4759-833b-f692540a8644",
+    "pipeline_requested": "selective_multimodal",
+    "pipeline_executed": "hybrid_reranked",
+    "routing_latency_sec": 0.0,
+    "rag_latency_sec": 1.474488,
+    "retrieval_latency_sec": 0.157805,
+    "reranking_latency_sec": 1.316683,
+    "visual_latency_sec": 0.0,
+    "generation_latency_sec": 1.546801,
+    "total_latency_sec": 3.028508,
+    "time_to_first_token_sec": null,
+    "input_tokens": 923,
+    "output_tokens": 37,
+    "retrieved_chunks": 4,
+    "rag_engine_cpu_percent": 215.29,
+    "ram_usage_mb": 4164.78
+  }
+}

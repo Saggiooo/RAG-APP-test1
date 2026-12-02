@@ -1,0 +1,315 @@
+{
+  "request_id": "7a77543d-4750-4d3f-86c9-e8e06e41d059",
+  "answer": "L'evidenza fornita non contiene informazioni specifiche sulle tasse universitarie da pagare dagli studenti fuori corso. Il documento tratta principalmente di regolamenti didattici, crediti formativi, commissioni di valutazione e criteri per la mobilità internazionale. Non è presente alcuna sezione o specifiche relative alle tasse universitarie.\n\nPer rispondere con precisione a questa domanda, sarebbe necessario consultare documenti specifici riguardanti le tariffe e le politiche di tassazione dell'Università degli Studi di Brescia, nonché eventuali leggi o regolamenti nazionali in materia.",
+  "pipeline": "selective_multimodal",
+  "pipeline_requested": "selective_multimodal",
+  "route": {
+    "router": "selective_multimodal_rules_v1",
+    "selected": "selective_multimodal",
+    "features": {
+      "token_count": 9,
+      "complex_marker": false,
+      "visual_marker": true,
+      "quoted_or_code": false,
+      "multi_clause": false
+    },
+    "text_sufficiency": {
+      "sufficient": true,
+      "confidence": 0.6448,
+      "reason": "heuristic_v1",
+      "best_dense": 0.8336,
+      "dense_margin": 0.0046,
+      "best_reranker": -1.6888,
+      "source_count": 1
+    },
+    "visual_escalation": true,
+    "visual_source_filter": [],
+    "visual_adaptive_k": 6,
+    "visual_backend": "clip-single-vector",
+    "vision_provider": "openai",
+    "vision_model": "gpt-5.6-luna",
+    "vision_image_detail": "high",
+    "vision_max_output_tokens": 900,
+    "visual_degraded": true,
+    "vision_images_sent": 0,
+    "read_gate": {
+      "passed": true,
+      "evidence_count": 10
+    }
+  },
+  "citations": [
+    {
+      "chunk_id": "eaf29f3c9ea061b059abf62b0e69fecfffcd29862ac9d4a19f92f02fad79242a",
+      "document_id": "b7ffedc1a9af7885ef84ee0c4119a81d67ddbc64c50dcc1df92f81a93e7f6b52",
+      "source": "08_UniBS_Regolamento_didattico_2026.pdf",
+      "text": "In deroga a quanto sopra, per i corsi di laurea abilitanti, in conformità alle norme specifiche a livello nazionale, le commissioni sono nominate dal Rettore o dalla Rettrice su proposta del Consiglio di corso di studio.\n\nIl voto finale è espresso in centodecimi a prescindere dal numero di componenti facenti parte delle commissioni e la lode è attribuita all'unanimità. L'esame è superato con il conseguimento di almeno sessantasei centodecimi. I regolamenti didattici dei corsi di studio stabiliscono le modalità di assegnazione della votazione finale in base all'intero curriculum di studi nonché alla valutazione espressa dalla commissione sulla prova finale.\n\nPuò essere relatore il personale docente titolare di insegnamento del corso di studio, nonché il personale docente di ruolo e il personale ricercatore dell'Ateneo. Sono fatte salve eventuali restrizioni deliberate dal Consiglio di corso di studio.\n\nPuò essere correlatore e controrelatore il personale docente del corso di studio, di altri corsi di studio e personale docente di ruolo in altre università italiane o estere nonché qualificati esperti esterni o qualificate esperte esterne, fatte salve eventuali restrizioni deliberate dal Consiglio di corso di studio. L'accertamento della qualificazione per lo svolgimento del compito di correlatore o correlatrice è a cura del relatore o della relatrice. La procedura di nomina dei controrelatori o delle controrelatrici e l'accertamento della loro qualificazione, ove necessario, sono disciplinati con delibere o appositi regolamenti dal Consiglio di corso di studio competente.\n\nIl o la presidente della commissione è un membro del personale docente di prima e seconda fascia. Spetta al o alla presidente della commissione garantire la piena regolarità dello svolgimento dei lavori nonché l'aderenza delle valutazioni conclusive ai criteri generali stabiliti dal Consiglio di corso di studio, ivi compresi il controllo sulla omogeneità dei giudizi e la verbalizzazione.\n\nLo svolgimento degli esami finali di laurea, di laurea magistrale è pubblico e pubblico è l'atto della proclamazione del risultato finale, secondo le formule di prassi pronunciate in virtù dei poteri delegati dal Rettore o dalla Rettrice. La decisione di voto avviene senza la presenza di studenti o di persone estranee alla commissione.\n\nIl Regolamento Studenti definisce le specifiche modalità operative delle prove finali.\n\nProva finale e conseguimento dei titoli di studio di dottorato di ricerca e di specializzazione sono disciplinati nei rispettivi regolamenti.\n\nArt. 28 - Mobilità internazionale e riconoscimento dei periodi di studio effettuati all'estero\n\nL'Università promuove azioni specifiche volte a migliorare il livello di internazionalizzazione dei percorsi formativi, anche attraverso l'inserimento, nei corsi di laurea e di laurea magistrale, di periodi di studio all'estero, sulla base di rapporti convenzionali di scambio con università presso le quali esista un sistema di crediti riconducibile al sistema European credit transfer and accumulation system (ECTS). L'Università assiste gli o le studenti per facilitarne il periodo di studi all'estero.\n\nI periodi di studio all'estero hanno di norma una durata compresa tra 2 e 12 mesi. Il piano di studio da svolgere presso l'università di accoglienza, valido ai fini della carriera, e il numero di crediti acquisibili devono essere congrui alla durata della permanenza. I Consigli di corso di studio possono raccomandare durate ottimali in relazione all'organizzazione del corso stesso.\n\nLe opportunità di studio all'estero sono rese note attraverso appositi bandi recanti, tra l'altro, i requisiti di partecipazione e i criteri di selezione. A coloro che risultano vincitori o vincitrici potranno essere concessi contributi finanziari o altre agevolazioni previste dagli accordi di scambio. Una borsa di mobilità è in genere assegnata nel caso di scambi realizzati nel quadro del programma comunitario Erasmus.\n\n[FIGURA]\nTesto OCR: UNIVERSITÀ\nDEGLI STUDI\nDI BRESCIA",
+      "page": 23,
+      "section": "Elemento visuale: page",
+      "modality": "visual_page",
+      "path": "/documents/_PROVA_SCRIPT/08_UniBS_Regolamento_didattico_2026.pdf",
+      "bbox": [
+        0.0,
+        0.0,
+        1.0,
+        1.0
+      ],
+      "scores": {
+        "visual": 0.29456421732902527
+      },
+      "citation_id": "C1"
+    },
+    {
+      "chunk_id": "3cccf441516546834d9d44b1a07602b385cccc71b11bde9c2b06b9de3e405c54",
+      "document_id": "b7ffedc1a9af7885ef84ee0c4119a81d67ddbc64c50dcc1df92f81a93e7f6b52",
+      "source": "08_UniBS_Regolamento_didattico_2026.pdf",
+      "text": "[FIGURA]\nTesto OCR: UNIVERSITÀ\nDEGLI STUDI\nDI BRESCIA",
+      "page": 28,
+      "section": "Elemento visuale: figure",
+      "modality": "visual_figure",
+      "path": "/documents/_PROVA_SCRIPT/08_UniBS_Regolamento_didattico_2026.pdf",
+      "bbox": [
+        0.351663,
+        0.041926,
+        0.635335,
+        0.125723
+      ],
+      "scores": {
+        "visual": 0.2945563793182373
+      },
+      "citation_id": "C2"
+    },
+    {
+      "chunk_id": "275c37e88a4ce504aa407728a57a289d44d69e49de48b259c9ac32f384a3d63c",
+      "document_id": "b7ffedc1a9af7885ef84ee0c4119a81d67ddbc64c50dcc1df92f81a93e7f6b52",
+      "source": "08_UniBS_Regolamento_didattico_2026.pdf",
+      "text": "[FIGURA]\nTesto OCR: UNIVERSITÀ\nDEGLI STUDI\nDI BRESCIA",
+      "page": 12,
+      "section": "Elemento visuale: figure",
+      "modality": "visual_figure",
+      "path": "/documents/_PROVA_SCRIPT/08_UniBS_Regolamento_didattico_2026.pdf",
+      "bbox": [
+        0.351411,
+        0.041962,
+        0.635299,
+        0.125734
+      ],
+      "scores": {
+        "visual": 0.2945563793182373
+      },
+      "citation_id": "C3"
+    },
+    {
+      "chunk_id": "39e10e64045e4a5a6f31ec0eb51bddeb55d37a17c277d0a4a9bcdef900eafaab",
+      "document_id": "b7ffedc1a9af7885ef84ee0c4119a81d67ddbc64c50dcc1df92f81a93e7f6b52",
+      "source": "08_UniBS_Regolamento_didattico_2026.pdf",
+      "text": "[FIGURA]\nTesto OCR: UNIVERSITÀ\nDEGLI STUDI\nDI BRESCIA",
+      "page": 13,
+      "section": "Elemento visuale: figure",
+      "modality": "visual_figure",
+      "path": "/documents/_PROVA_SCRIPT/08_UniBS_Regolamento_didattico_2026.pdf",
+      "bbox": [
+        0.351571,
+        0.042027,
+        0.635302,
+        0.125603
+      ],
+      "scores": {
+        "visual": 0.2945563793182373
+      },
+      "citation_id": "C4"
+    },
+    {
+      "chunk_id": "3d2f6894c1fce96ae2d246c7393801b015bad658337ef84b8b105a6d63a11ac6",
+      "document_id": "b7ffedc1a9af7885ef84ee0c4119a81d67ddbc64c50dcc1df92f81a93e7f6b52",
+      "source": "08_UniBS_Regolamento_didattico_2026.pdf",
+      "text": "[FIGURA]\nTesto OCR: UNIVERSITÀ\nDEGLI STUDI\nDI BRESCIA",
+      "page": 16,
+      "section": "Elemento visuale: figure",
+      "modality": "visual_figure",
+      "path": "/documents/_PROVA_SCRIPT/08_UniBS_Regolamento_didattico_2026.pdf",
+      "bbox": [
+        0.351534,
+        0.042076,
+        0.635384,
+        0.125552
+      ],
+      "scores": {
+        "visual": 0.2945563793182373
+      },
+      "citation_id": "C5"
+    },
+    {
+      "chunk_id": "2f24eb51ba6a2aa312194a448e6a775def980152e5fed78845e8b9f1b0f43c8b",
+      "document_id": "b7ffedc1a9af7885ef84ee0c4119a81d67ddbc64c50dcc1df92f81a93e7f6b52",
+      "source": "08_UniBS_Regolamento_didattico_2026.pdf",
+      "text": "[FIGURA]\nTesto OCR: UNIVERSITÀ\nDEGLI STUDI\nDI BRESCIA",
+      "page": 19,
+      "section": "Elemento visuale: figure",
+      "modality": "visual_figure",
+      "path": "/documents/_PROVA_SCRIPT/08_UniBS_Regolamento_didattico_2026.pdf",
+      "bbox": [
+        0.351527,
+        0.042012,
+        0.635321,
+        0.125713
+      ],
+      "scores": {
+        "visual": 0.2945563793182373
+      },
+      "citation_id": "C6"
+    },
+    {
+      "chunk_id": "c3291acefe1db6555dc4dec59e93e0c0fae05394924e475664ec447c3ed478b9",
+      "document_id": "b7ffedc1a9af7885ef84ee0c4119a81d67ddbc64c50dcc1df92f81a93e7f6b52",
+      "source": "08_UniBS_Regolamento_didattico_2026.pdf",
+      "text": "A ciascun credito formativo universitario corrispondono 25 ore di impegno complessivo; un diverso numero di ore, in aumento o in diminuzione, entro il limite del 20%, è possibile solo se consentito dalla normativa vigente.",
+      "page": 8,
+      "section": "Art. 10 - Crediti formativi",
+      "modality": "text",
+      "path": "/documents/_PROVA_SCRIPT/08_UniBS_Regolamento_didattico_2026.pdf",
+      "bbox": [
+        0.059392,
+        0.227192,
+        0.916731,
+        0.269408
+      ],
+      "scores": {
+        "dense": 0.8290114998817444,
+        "rrf": 0.014492753623188406,
+        "reranker": -1.6888492107391357
+      },
+      "citation_id": "C7"
+    },
+    {
+      "chunk_id": "4765b43a88e4007ae53b4b647702c71c10771685f8dd332ceab5e67b33e88fa3",
+      "document_id": "b7ffedc1a9af7885ef84ee0c4119a81d67ddbc64c50dcc1df92f81a93e7f6b52",
+      "source": "08_UniBS_Regolamento_didattico_2026.pdf",
+      "text": "Per le attività di cui alla lettera d) del comma 1, il numero minimo di crediti attribuibili è pari a 12. Agli o alle studenti deve essere garantita, secondo quanto previsto alla lettera d) del comma 1, la libertà di scelta tra tutti gli insegnamenti attivati nell'Ateneo o in altre istituzioni universitarie, sulla base di apposite convenzioni, consentendo anche l'acquisizione di ulteriori crediti formativi nelle discipline di base e caratterizzanti.",
+      "page": 13,
+      "section": "",
+      "modality": "text",
+      "path": "/documents/_PROVA_SCRIPT/08_UniBS_Regolamento_didattico_2026.pdf",
+      "bbox": [
+        0.059392,
+        0.655623,
+        0.916794,
+        0.727886
+      ],
+      "scores": {
+        "bm25": 8.026003925112176,
+        "rrf": 0.015625,
+        "reranker": -2.0743091106414795
+      },
+      "citation_id": "C8"
+    },
+    {
+      "chunk_id": "3a997be64a1462cbaa47d00f6c2559bb928f625fd28855536f50895659d4d68b",
+      "document_id": "b7ffedc1a9af7885ef84ee0c4119a81d67ddbc64c50dcc1df92f81a93e7f6b52",
+      "source": "08_UniBS_Regolamento_didattico_2026.pdf",
+      "text": "Per le attività di cui alla lettera d) del comma 1, il numero minimo di crediti attribuibili è pari a 8. Agli e alle studenti deve essere garantita, secondo quanto previsto alla lettera d) del comma 1, la libertà di scelta tra tutti gli insegnamenti attivati nell'Ateneo o in altre istituzioni universitarie, sulla base di apposite convenzioni, consentendo anche l'acquisizione di ulteriori crediti formativi nelle discipline di base e caratterizzanti.",
+      "page": 14,
+      "section": "",
+      "modality": "text",
+      "path": "/documents/_PROVA_SCRIPT/08_UniBS_Regolamento_didattico_2026.pdf",
+      "bbox": [
+        0.059429,
+        0.77211,
+        0.90484,
+        0.844372
+      ],
+      "scores": {
+        "bm25": 8.026003925112176,
+        "rrf": 0.015384615384615385,
+        "reranker": -2.1864185333251953
+      },
+      "citation_id": "C9"
+    },
+    {
+      "chunk_id": "4da5de10abdd03d86e89c2ec333f569d860bcc216097ed7eaf29e9e23ae7ef86",
+      "document_id": "b7ffedc1a9af7885ef84ee0c4119a81d67ddbc64c50dcc1df92f81a93e7f6b52",
+      "source": "08_UniBS_Regolamento_didattico_2026.pdf",
+      "text": "L'impegno medio complessivo per l'apprendimento svolto in un anno da uno o una studente a tempo pieno negli studi universitari è fissato convenzionalmente in 60 CFU.",
+      "page": 8,
+      "section": "Art. 10 - Crediti formativi",
+      "modality": "text",
+      "path": "/documents/_PROVA_SCRIPT/08_UniBS_Regolamento_didattico_2026.pdf",
+      "bbox": [
+        0.059373,
+        0.279318,
+        0.916468,
+        0.306583
+      ],
+      "scores": {
+        "dense": 0.8336352109909058,
+        "rrf": 0.015625,
+        "reranker": -3.788648843765259
+      },
+      "citation_id": "C10"
+    }
+  ],
+  "sources": [
+    "08_UniBS_Regolamento_didattico_2026.pdf"
+  ],
+  "contexts": [
+    "In deroga a quanto sopra, per i corsi di laurea abilitanti, in conformità alle norme specifiche a livello nazionale, le commissioni sono nominate dal Rettore o dalla Rettrice su proposta del Consiglio di corso di studio.\n\nIl voto finale è espresso in centodecimi a prescindere dal numero di componenti facenti parte delle commissioni e la lode è attribuita all'unanimità. L'esame è superato con il conseguimento di almeno sessantasei centodecimi. I regolamenti didattici dei corsi di studio stabiliscono le modalità di assegnazione della votazione finale in base all'intero curriculum di studi nonché alla valutazione espressa dalla commissione sulla prova finale.\n\nPuò essere relatore il personale docente titolare di insegnamento del corso di studio, nonché il personale docente di ruolo e il personale ricercatore dell'Ateneo. Sono fatte salve eventuali restrizioni deliberate dal Consiglio di corso di studio.\n\nPuò essere correlatore e controrelatore il personale docente del corso di studio, di altri corsi di studio e personale docente di ruolo in altre università italiane o estere nonché qualificati esperti esterni o qualificate esperte esterne, fatte salve eventuali restrizioni deliberate dal Consiglio di corso di studio. L'accertamento della qualificazione per lo svolgimento del compito di correlatore o correlatrice è a cura del relatore o della relatrice. La procedura di nomina dei controrelatori o delle controrelatrici e l'accertamento della loro qualificazione, ove necessario, sono disciplinati con delibere o appositi regolamenti dal Consiglio di corso di studio competente.\n\nIl o la presidente della commissione è un membro del personale docente di prima e seconda fascia. Spetta al o alla presidente della commissione garantire la piena regolarità dello svolgimento dei lavori nonché l'aderenza delle valutazioni conclusive ai criteri generali stabiliti dal Consiglio di corso di studio, ivi compresi il controllo sulla omogeneità dei giudizi e la verbalizzazione.\n\nLo svolgimento degli esami finali di laurea, di laurea magistrale è pubblico e pubblico è l'atto della proclamazione del risultato finale, secondo le formule di prassi pronunciate in virtù dei poteri delegati dal Rettore o dalla Rettrice. La decisione di voto avviene senza la presenza di studenti o di persone estranee alla commissione.\n\nIl Regolamento Studenti definisce le specifiche modalità operative delle prove finali.\n\nProva finale e conseguimento dei titoli di studio di dottorato di ricerca e di specializzazione sono disciplinati nei rispettivi regolamenti.\n\nArt. 28 - Mobilità internazionale e riconoscimento dei periodi di studio effettuati all'estero\n\nL'Università promuove azioni specifiche volte a migliorare il livello di internazionalizzazione dei percorsi formativi, anche attraverso l'inserimento, nei corsi di laurea e di laurea magistrale, di periodi di studio all'estero, sulla base di rapporti convenzionali di scambio con università presso le quali esista un sistema di crediti riconducibile al sistema European credit transfer and accumulation system (ECTS). L'Università assiste gli o le studenti per facilitarne il periodo di studi all'estero.\n\nI periodi di studio all'estero hanno di norma una durata compresa tra 2 e 12 mesi. Il piano di studio da svolgere presso l'università di accoglienza, valido ai fini della carriera, e il numero di crediti acquisibili devono essere congrui alla durata della permanenza. I Consigli di corso di studio possono raccomandare durate ottimali in relazione all'organizzazione del corso stesso.\n\nLe opportunità di studio all'estero sono rese note attraverso appositi bandi recanti, tra l'altro, i requisiti di partecipazione e i criteri di selezione. A coloro che risultano vincitori o vincitrici potranno essere concessi contributi finanziari o altre agevolazioni previste dagli accordi di scambio. Una borsa di mobilità è in genere assegnata nel caso di scambi realizzati nel quadro del programma comunitario Erasmus.\n\n[FIGURA]\nTesto OCR: UNIVERSITÀ\nDEGLI STUDI\nDI BRESCIA",
+    "[FIGURA]\nTesto OCR: UNIVERSITÀ\nDEGLI STUDI\nDI BRESCIA",
+    "[FIGURA]\nTesto OCR: UNIVERSITÀ\nDEGLI STUDI\nDI BRESCIA",
+    "[FIGURA]\nTesto OCR: UNIVERSITÀ\nDEGLI STUDI\nDI BRESCIA",
+    "[FIGURA]\nTesto OCR: UNIVERSITÀ\nDEGLI STUDI\nDI BRESCIA",
+    "[FIGURA]\nTesto OCR: UNIVERSITÀ\nDEGLI STUDI\nDI BRESCIA",
+    "A ciascun credito formativo universitario corrispondono 25 ore di impegno complessivo; un diverso numero di ore, in aumento o in diminuzione, entro il limite del 20%, è possibile solo se consentito dalla normativa vigente.",
+    "Per le attività di cui alla lettera d) del comma 1, il numero minimo di crediti attribuibili è pari a 12. Agli o alle studenti deve essere garantita, secondo quanto previsto alla lettera d) del comma 1, la libertà di scelta tra tutti gli insegnamenti attivati nell'Ateneo o in altre istituzioni universitarie, sulla base di apposite convenzioni, consentendo anche l'acquisizione di ulteriori crediti formativi nelle discipline di base e caratterizzanti.",
+    "Per le attività di cui alla lettera d) del comma 1, il numero minimo di crediti attribuibili è pari a 8. Agli e alle studenti deve essere garantita, secondo quanto previsto alla lettera d) del comma 1, la libertà di scelta tra tutti gli insegnamenti attivati nell'Ateneo o in altre istituzioni universitarie, sulla base di apposite convenzioni, consentendo anche l'acquisizione di ulteriori crediti formativi nelle discipline di base e caratterizzanti.",
+    "L'impegno medio complessivo per l'apprendimento svolto in un anno da uno o una studente a tempo pieno negli studi universitari è fissato convenzionalmente in 60 CFU."
+  ],
+  "citation_audit": {
+    "allowed": [
+      "C1",
+      "C10",
+      "C2",
+      "C3",
+      "C4",
+      "C5",
+      "C6",
+      "C7",
+      "C8",
+      "C9"
+    ],
+    "used": [],
+    "invalid": [],
+    "unused": [
+      "C1",
+      "C10",
+      "C2",
+      "C3",
+      "C4",
+      "C5",
+      "C6",
+      "C7",
+      "C8",
+      "C9"
+    ],
+    "valid": true
+  },
+  "warnings": [
+    "Interpretazione vision cloud fallita; fallback a OCR/testo pagina: Chiave API OpenAI mancante. Configurala nelle impostazioni."
+  ],
+  "benchmark": {
+    "request_id": "7a77543d-4750-4d3f-86c9-e8e06e41d059",
+    "pipeline_requested": "selective_multimodal",
+    "pipeline_executed": "selective_multimodal",
+    "routing_latency_sec": 0.0,
+    "rag_latency_sec": 1.806576,
+    "retrieval_latency_sec": 0.072804,
+    "reranking_latency_sec": 1.154121,
+    "visual_latency_sec": 0.579651,
+    "generation_latency_sec": 13.899326,
+    "total_latency_sec": 15.712367,
+    "time_to_first_token_sec": null,
+    "input_tokens": 2198,
+    "output_tokens": 148,
+    "retrieved_chunks": 10,
+    "rag_engine_cpu_percent": 53.08,
+    "ram_usage_mb": 4191.3
+  }
+}

@@ -1,0 +1,150 @@
+{
+  "request_id": "75bc3808-2836-4cf0-9e08-c344dfb91ed8",
+  "answer": "Chi si laurea ottiene la qualifica accademica di dottore o dottoressa [C1]. Questa qualifica è conseguita al termine di un corso di laurea, come specificato nel Regolamento didattico dell'Università di Bologna del 2026, sezione Art. 4 - Corsi di laurea.\n\nPer chi ha completato un corso di laurea magistrale o un corso di laurea magistrale a ciclo unico, inoltre, la qualifica sarà quella di dottore o dottoressa magistrale [C3].\n\nLe prove finali per il conseguimento del titolo di laurea e di laurea magistrale devono svolgersi entro i termini stabiliti dal Senato accademico ed essere tutte accessibili al corpo studentesco senza necessità di reiscrizione ad un nuovo anno [C4].",
+  "pipeline": "hybrid_rrf",
+  "pipeline_requested": "hybrid_rrf",
+  "route": {
+    "router": "static",
+    "selected": "hybrid_rrf",
+    "read_gate": {
+      "passed": true,
+      "evidence_count": 4
+    }
+  },
+  "citations": [
+    {
+      "chunk_id": "a28d4c6d4c7cd1f46d8e698e1af4acb302d2971287db9695802f68c1d5a50ed3",
+      "document_id": "b7ffedc1a9af7885ef84ee0c4119a81d67ddbc64c50dcc1df92f81a93e7f6b52",
+      "source": "08_UniBS_Regolamento_didattico_2026.pdf",
+      "text": "Il titolo di laurea è conseguito al termine di un corso di laurea. A coloro che conseguono la laurea compete la qualifica accademica di dottore o dottoressa.",
+      "page": 5,
+      "section": "Art. 4 - Corsi di laurea",
+      "modality": "text",
+      "path": "/documents/_PROVA_SCRIPT/08_UniBS_Regolamento_didattico_2026.pdf",
+      "bbox": [
+        0.059355,
+        0.236448,
+        0.916127,
+        0.263714
+      ],
+      "scores": {
+        "dense": 0.9166828989982605,
+        "bm25": 9.065491974984552,
+        "rrf": 0.03278688524590164
+      },
+      "citation_id": "C1"
+    },
+    {
+      "chunk_id": "2f5f63df69b9bd9540e35e5dcb10393d9f573d8966aca80cce54013b8883819f",
+      "document_id": "b7ffedc1a9af7885ef84ee0c4119a81d67ddbc64c50dcc1df92f81a93e7f6b52",
+      "source": "08_UniBS_Regolamento_didattico_2026.pdf",
+      "text": "Titolo di ammissione al master di primo livello è la laurea o titolo equivalente; titolo di ammissione al master di secondo livello è la laurea magistrale o equivalente.",
+      "page": 7,
+      "section": "Art. 8 - Master universitari",
+      "modality": "text",
+      "path": "/documents/_PROVA_SCRIPT/08_UniBS_Regolamento_didattico_2026.pdf",
+      "bbox": [
+        0.059355,
+        0.457071,
+        0.916083,
+        0.484336
+      ],
+      "scores": {
+        "dense": 0.8774006366729736,
+        "bm25": 8.151112366176324,
+        "rrf": 0.031746031746031744
+      },
+      "citation_id": "C2"
+    },
+    {
+      "chunk_id": "9d8d9cce552f728b5714e77ba1b5c3876fd172e8c23c75712aa009d26529b58e",
+      "document_id": "b7ffedc1a9af7885ef84ee0c4119a81d67ddbc64c50dcc1df92f81a93e7f6b52",
+      "source": "08_UniBS_Regolamento_didattico_2026.pdf",
+      "text": "Il titolo di laurea magistrale e di laurea magistrale a ciclo unico sono conseguiti rispettivamente al termine di un corso di laurea magistrale e di laurea magistrale a ciclo unico. A coloro che conseguono la laurea magistrale e la laurea magistrale a ciclo unico compete la qualifica accademica di dottore o dottoressa magistrale.",
+      "page": 5,
+      "section": "Art. 5 - Corsi di laurea magistrale e corsi di laurea magistrale a ciclo unico",
+      "modality": "text",
+      "path": "/documents/_PROVA_SCRIPT/08_UniBS_Regolamento_didattico_2026.pdf",
+      "bbox": [
+        0.059392,
+        0.699917,
+        0.916635,
+        0.757228
+      ],
+      "scores": {
+        "dense": 0.8933959007263184,
+        "bm25": 7.603423125801514,
+        "rrf": 0.03128054740957967
+      },
+      "citation_id": "C3"
+    },
+    {
+      "chunk_id": "a1de92cee42bb5f16f6676525d2da3ac39456171b277f40c35b3ebcd6f881805",
+      "document_id": "b7ffedc1a9af7885ef84ee0c4119a81d67ddbc64c50dcc1df92f81a93e7f6b52",
+      "source": "08_UniBS_Regolamento_didattico_2026.pdf",
+      "text": "Le prove finali per il conseguimento del titolo di laurea e di laurea magistrale relative a ciascun anno accademico devono svolgersi entro i termini stabiliti dal Senato accademico ed essere tutte accessibili al corpo studentesco senza necessità di reiscrizione ad un nuovo anno.",
+      "page": 20,
+      "section": "",
+      "modality": "text",
+      "path": "/documents/_PROVA_SCRIPT/08_UniBS_Regolamento_didattico_2026.pdf",
+      "bbox": [
+        0.059392,
+        0.145724,
+        0.916214,
+        0.18794
+      ],
+      "scores": {
+        "dense": 0.859061598777771,
+        "bm25": 9.038179440711291,
+        "rrf": 0.03021353930031804
+      },
+      "citation_id": "C4"
+    }
+  ],
+  "sources": [
+    "08_UniBS_Regolamento_didattico_2026.pdf"
+  ],
+  "contexts": [
+    "Il titolo di laurea è conseguito al termine di un corso di laurea. A coloro che conseguono la laurea compete la qualifica accademica di dottore o dottoressa.",
+    "Titolo di ammissione al master di primo livello è la laurea o titolo equivalente; titolo di ammissione al master di secondo livello è la laurea magistrale o equivalente.",
+    "Il titolo di laurea magistrale e di laurea magistrale a ciclo unico sono conseguiti rispettivamente al termine di un corso di laurea magistrale e di laurea magistrale a ciclo unico. A coloro che conseguono la laurea magistrale e la laurea magistrale a ciclo unico compete la qualifica accademica di dottore o dottoressa magistrale.",
+    "Le prove finali per il conseguimento del titolo di laurea e di laurea magistrale relative a ciascun anno accademico devono svolgersi entro i termini stabiliti dal Senato accademico ed essere tutte accessibili al corpo studentesco senza necessità di reiscrizione ad un nuovo anno."
+  ],
+  "citation_audit": {
+    "allowed": [
+      "C1",
+      "C2",
+      "C3",
+      "C4"
+    ],
+    "used": [
+      "C1",
+      "C3",
+      "C4"
+    ],
+    "invalid": [],
+    "unused": [
+      "C2"
+    ],
+    "valid": true
+  },
+  "warnings": [],
+  "benchmark": {
+    "request_id": "75bc3808-2836-4cf0-9e08-c344dfb91ed8",
+    "pipeline_requested": "hybrid_rrf",
+    "pipeline_executed": "hybrid_rrf",
+    "routing_latency_sec": 0.0,
+    "rag_latency_sec": 0.125337,
+    "retrieval_latency_sec": 0.125337,
+    "reranking_latency_sec": 0.0,
+    "visual_latency_sec": 0.0,
+    "generation_latency_sec": 9.612178,
+    "total_latency_sec": 9.746943,
+    "time_to_first_token_sec": null,
+    "input_tokens": 675,
+    "output_tokens": 200,
+    "retrieved_chunks": 4,
+    "rag_engine_cpu_percent": 12.62,
+    "ram_usage_mb": 4172.11
+  }
+}

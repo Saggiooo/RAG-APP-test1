@@ -1,0 +1,174 @@
+{
+  "request_id": "b420c726-4240-4605-a66f-3b6a0cabab73",
+  "answer": "Chi si laurea all'Università, al termine di un corso di laurea, compete la qualifica accademica di dottore o dottoressa [C1].\n\nInoltre, è importante notare che sono rilasciati anche titoli di master universitario di primo e secondo livello [C2]. Tuttavia, la domanda specifica il titolo di laurea, quindi siamo concentrati sullo scenario fornito.\n\nNon sono presenti informazioni specifiche sul dottorato di ricerca o altre qualifiche più avanzate relative a chi si laurea, quindi non possiamo includefarlo nel contesto fornito [C4] riguarda diversi titoli di studio, ma non è necessario per rispondere alla domanda specifica.\n\nConclusivamente, chi consegna la laurea all'Università riceve la qualifica accademica di dottore o dottoressa.",
+  "pipeline": "agentic_iterative",
+  "pipeline_requested": "agentic_iterative",
+  "route": {
+    "router": "llm_planner",
+    "selected": "agentic_iterative",
+    "plan": {
+      "complex": true,
+      "queries": [
+        "Che titolo accademico ottiene chi si laurea?",
+        "Quali sono i titoli accademici più comuni ricevuti dai laureati?",
+        "Come vengono denominati i diversi titoli accademici nel sistema universitario locale?"
+      ],
+      "reason": "La domanda richiede una verifica multipla di fonti e definizioni per determinare con precisione quale titolo accademico viene assegnato a chi si laurea.",
+      "input_tokens": 137,
+      "output_tokens": 128
+    },
+    "sufficiency": {
+      "sufficient": true,
+      "confidence": 0.8628,
+      "reason": "heuristic_v1",
+      "best_dense": 0.9167,
+      "dense_margin": 0.0233,
+      "best_reranker": 2.6601,
+      "source_count": 1
+    },
+    "read_gate": {
+      "passed": true,
+      "evidence_count": 4
+    }
+  },
+  "citations": [
+    {
+      "chunk_id": "a28d4c6d4c7cd1f46d8e698e1af4acb302d2971287db9695802f68c1d5a50ed3",
+      "document_id": "b7ffedc1a9af7885ef84ee0c4119a81d67ddbc64c50dcc1df92f81a93e7f6b52",
+      "source": "08_UniBS_Regolamento_didattico_2026.pdf",
+      "text": "Il titolo di laurea è conseguito al termine di un corso di laurea. A coloro che conseguono la laurea compete la qualifica accademica di dottore o dottoressa.",
+      "page": 5,
+      "section": "Art. 4 - Corsi di laurea",
+      "modality": "text",
+      "path": "/documents/_PROVA_SCRIPT/08_UniBS_Regolamento_didattico_2026.pdf",
+      "bbox": [
+        0.059355,
+        0.236448,
+        0.916127,
+        0.263714
+      ],
+      "scores": {
+        "dense": 0.9166828989982605,
+        "bm25": 9.065491974984552,
+        "rrf": 0.06557377049180328,
+        "reranker": 2.660123348236084
+      },
+      "citation_id": "C1"
+    },
+    {
+      "chunk_id": "af1c8e286433b0c4dbe9160483165923e7baee857766b00710b333b46f6a5fbf",
+      "document_id": "b7ffedc1a9af7885ef84ee0c4119a81d67ddbc64c50dcc1df92f81a93e7f6b52",
+      "source": "08_UniBS_Regolamento_didattico_2026.pdf",
+      "text": "L'Università rilascia, altresì, i titoli di master universitario di primo e di secondo livello.",
+      "page": 4,
+      "section": "Art. 3 - Titoli di studio",
+      "modality": "text",
+      "path": "/documents/_PROVA_SCRIPT/08_UniBS_Regolamento_didattico_2026.pdf",
+      "bbox": [
+        0.059336,
+        0.735395,
+        0.786424,
+        0.747709
+      ],
+      "scores": {
+        "dense": 0.8524868488311768,
+        "bm25": 10.574927177057747,
+        "rrf": 0.04614695340501792,
+        "reranker": 0.448201060295105
+      },
+      "citation_id": "C2"
+    },
+    {
+      "chunk_id": "9d8d9cce552f728b5714e77ba1b5c3876fd172e8c23c75712aa009d26529b58e",
+      "document_id": "b7ffedc1a9af7885ef84ee0c4119a81d67ddbc64c50dcc1df92f81a93e7f6b52",
+      "source": "08_UniBS_Regolamento_didattico_2026.pdf",
+      "text": "Il titolo di laurea magistrale e di laurea magistrale a ciclo unico sono conseguiti rispettivamente al termine di un corso di laurea magistrale e di laurea magistrale a ciclo unico. A coloro che conseguono la laurea magistrale e la laurea magistrale a ciclo unico compete la qualifica accademica di dottore o dottoressa magistrale.",
+      "page": 5,
+      "section": "Art. 5 - Corsi di laurea magistrale e corsi di laurea magistrale a ciclo unico",
+      "modality": "text",
+      "path": "/documents/_PROVA_SCRIPT/08_UniBS_Regolamento_didattico_2026.pdf",
+      "bbox": [
+        0.059392,
+        0.699917,
+        0.916635,
+        0.757228
+      ],
+      "scores": {
+        "dense": 0.8933959007263184,
+        "bm25": 7.603423125801514,
+        "rrf": 0.06328259554066006,
+        "reranker": -0.1136787012219429
+      },
+      "citation_id": "C3"
+    },
+    {
+      "chunk_id": "64db7d8f37a8f75f8a6fcc2ed59caf4f40fded69d6f0cff14d6e92ba230a8d63",
+      "document_id": "b7ffedc1a9af7885ef84ee0c4119a81d67ddbc64c50dcc1df92f81a93e7f6b52",
+      "source": "08_UniBS_Regolamento_didattico_2026.pdf",
+      "text": "per titolo di studio: la laurea, la laurea magistrale, il diploma di specializzazione e il dottorato di ricerca, rilasciati al termine dei corrispondenti corsi di studio, scuola di specializzazione e corsi di dottorato;",
+      "page": 3,
+      "section": "",
+      "modality": "text",
+      "path": "/documents/_PROVA_SCRIPT/08_UniBS_Regolamento_didattico_2026.pdf",
+      "bbox": [
+        0.059429,
+        0.6006,
+        0.895525,
+        0.627866
+      ],
+      "scores": {
+        "dense": 0.8700433969497681,
+        "bm25": 5.786224309197927,
+        "rrf": 0.05925407925407926,
+        "reranker": -0.8420943021774292
+      },
+      "citation_id": "C4"
+    }
+  ],
+  "sources": [
+    "08_UniBS_Regolamento_didattico_2026.pdf"
+  ],
+  "contexts": [
+    "Il titolo di laurea è conseguito al termine di un corso di laurea. A coloro che conseguono la laurea compete la qualifica accademica di dottore o dottoressa.",
+    "L'Università rilascia, altresì, i titoli di master universitario di primo e di secondo livello.",
+    "Il titolo di laurea magistrale e di laurea magistrale a ciclo unico sono conseguiti rispettivamente al termine di un corso di laurea magistrale e di laurea magistrale a ciclo unico. A coloro che conseguono la laurea magistrale e la laurea magistrale a ciclo unico compete la qualifica accademica di dottore o dottoressa magistrale.",
+    "per titolo di studio: la laurea, la laurea magistrale, il diploma di specializzazione e il dottorato di ricerca, rilasciati al termine dei corrispondenti corsi di studio, scuola di specializzazione e corsi di dottorato;"
+  ],
+  "citation_audit": {
+    "allowed": [
+      "C1",
+      "C2",
+      "C3",
+      "C4"
+    ],
+    "used": [
+      "C1",
+      "C2",
+      "C4"
+    ],
+    "invalid": [],
+    "unused": [
+      "C3"
+    ],
+    "valid": true
+  },
+  "warnings": [],
+  "benchmark": {
+    "request_id": "b420c726-4240-4605-a66f-3b6a0cabab73",
+    "pipeline_requested": "agentic_iterative",
+    "pipeline_executed": "agentic_iterative",
+    "routing_latency_sec": 5.688453,
+    "rag_latency_sec": 6.625051,
+    "retrieval_latency_sec": 0.431464,
+    "reranking_latency_sec": 0.505134,
+    "visual_latency_sec": 0.0,
+    "generation_latency_sec": 9.250983,
+    "total_latency_sec": 15.894599,
+    "time_to_first_token_sec": null,
+    "input_tokens": 786,
+    "output_tokens": 331,
+    "retrieved_chunks": 4,
+    "rag_engine_cpu_percent": 35.42,
+    "ram_usage_mb": 4152.3
+  }
+}

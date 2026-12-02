@@ -1,0 +1,153 @@
+{
+  "request_id": "e9a8391d-1a59-44cd-b6b3-50ae609f2e24",
+  "answer": "L'evidenza fornita non fornisce informazioni specifiche sullo stipendio annuo del personale tecnico di gruppo B soppresso. Le informazioni disponibili riguardano solo la soppressione di un posto di ruolo in diversi organici, ma non includono dettagli sull'ammontare dei stipendi. Pertanto, non è possibile rispondere alla domanda in base a quanto fornito.\n\n[C1] [C2] [C3] [C4]",
+  "pipeline": "hybrid_reranked",
+  "pipeline_requested": "hybrid_reranked",
+  "route": {
+    "router": "static",
+    "selected": "hybrid_reranked",
+    "read_gate": {
+      "passed": true,
+      "evidence_count": 4
+    }
+  },
+  "citations": [
+    {
+      "chunk_id": "e135e4f7e82fed9bb85653adbfc78212fa0ed163303aa7d5616c55ebe94bbeae",
+      "document_id": "9781a6a645b35630dcf001190d1ec9611b310901aed8342fb6c126405b2b87f5",
+      "source": "05_Gazzetta_Ufficiale_1945_06_19_n73_scansione.pdf",
+      "text": "Soppressione di un posto di ruolo di personale tecnico di gruppo B nell'organico della Regia scuola professionale femminile di Bari.",
+      "page": 2,
+      "section": "UMBERTO DI SAVOIA",
+      "modality": "text",
+      "path": "/documents/_PROVA_SCRIPT/05_Gazzetta_Ufficiale_1945_06_19_n73_scansione.pdf",
+      "bbox": [
+        0.50381,
+        0.698099,
+        0.862381,
+        0.725146
+      ],
+      "scores": {
+        "dense": 0.879502534866333,
+        "bm25": 17.21583383784556,
+        "rrf": 0.03278688524590164,
+        "reranker": -1.0377211570739746
+      },
+      "citation_id": "C1"
+    },
+    {
+      "chunk_id": "29412e4089a696e4c7d08a777e415dad1f75498e0754f439cb044293268597d2",
+      "document_id": "9781a6a645b35630dcf001190d1ec9611b310901aed8342fb6c126405b2b87f5",
+      "source": "05_Gazzetta_Ufficiale_1945_06_19_n73_scansione.pdf",
+      "text": "Con decorrenza dal 16 ottobre 1940, è soppresso un posto di ruolo di personale tecnico di gruppo B previsto dalla tabella B (prospetto n. 6) dell'organico della Regia scuola professionale femminile « Vittorio Emanuele II » di Napoli, allegata al R. decreto 4 luglio 1941, n. 1073, concernente l'istituzione di nuove scuole medie e corsi di scuole medie.",
+      "page": 2,
+      "section": "UMBERTO DI SAVOIA",
+      "modality": "text",
+      "path": "/documents/_PROVA_SCRIPT/05_Gazzetta_Ufficiale_1945_06_19_n73_scansione.pdf",
+      "bbox": [
+        0.132857,
+        0.660088,
+        0.492857,
+        0.739766
+      ],
+      "scores": {
+        "dense": 0.8625180721282959,
+        "bm25": 16.3021781703037,
+        "rrf": 0.03128054740957967,
+        "reranker": -1.1413018703460693
+      },
+      "citation_id": "C2"
+    },
+    {
+      "chunk_id": "413b8fbcaf182763bce54a35fdef547e9ba653e89b86fc802654ca8250cbd58e",
+      "document_id": "9781a6a645b35630dcf001190d1ec9611b310901aed8342fb6c126405b2b87f5",
+      "source": "05_Gazzetta_Ufficiale_1945_06_19_n73_scansione.pdf",
+      "text": "Con decorrenza dal 16 ottobre 1940, è soppresso un posto di ruolo di personaie tecnico di gruppo B previsto dalla tabella B (prospetto n. 6) del'organico della Regia scuola professionale femminile di Bari allegata al R. decreto 4 luglio 1941, n. 1073, concernente l'istituzione di nuove scuole medie e corsi di scuole medie.",
+      "page": 3,
+      "section": "",
+      "modality": "text",
+      "path": "/documents/_PROVA_SCRIPT/05_Gazzetta_Ufficiale_1945_06_19_n73_scansione.pdf",
+      "bbox": [
+        0.132381,
+        0.183845,
+        0.49381,
+        0.252558
+      ],
+      "scores": {
+        "dense": 0.8702484965324402,
+        "bm25": 14.634537088363079,
+        "rrf": 0.03057889822595705,
+        "reranker": -1.1668469905853271
+      },
+      "citation_id": "C3"
+    },
+    {
+      "chunk_id": "9d241a97d7b9d09c8a39f2fe0b9b53442f9978dc9fa0ad2bad2ff754b5c85e8d",
+      "document_id": "9781a6a645b35630dcf001190d1ec9611b310901aed8342fb6c126405b2b87f5",
+      "source": "05_Gazzetta_Ufficiale_1945_06_19_n73_scansione.pdf",
+      "text": "Soppressione di un posto di ruolo di personale tecnico di gruppo B nell'organico della Regia scuola professionale femminile « Vittorio Emanuele II» di Napoli.",
+      "page": 2,
+      "section": "LEGGI E DECRETI",
+      "modality": "text",
+      "path": "/documents/_PROVA_SCRIPT/05_Gazzetta_Ufficiale_1945_06_19_n73_scansione.pdf",
+      "bbox": [
+        0.136667,
+        0.398757,
+        0.49619,
+        0.429825
+      ],
+      "scores": {
+        "dense": 0.873464047908783,
+        "bm25": 16.27282655490004,
+        "rrf": 0.031754032258064516,
+        "reranker": -1.2809114456176758
+      },
+      "citation_id": "C4"
+    }
+  ],
+  "sources": [
+    "05_Gazzetta_Ufficiale_1945_06_19_n73_scansione.pdf"
+  ],
+  "contexts": [
+    "Soppressione di un posto di ruolo di personale tecnico di gruppo B nell'organico della Regia scuola professionale femminile di Bari.",
+    "Con decorrenza dal 16 ottobre 1940, è soppresso un posto di ruolo di personale tecnico di gruppo B previsto dalla tabella B (prospetto n. 6) dell'organico della Regia scuola professionale femminile « Vittorio Emanuele II » di Napoli, allegata al R. decreto 4 luglio 1941, n. 1073, concernente l'istituzione di nuove scuole medie e corsi di scuole medie.",
+    "Con decorrenza dal 16 ottobre 1940, è soppresso un posto di ruolo di personaie tecnico di gruppo B previsto dalla tabella B (prospetto n. 6) del'organico della Regia scuola professionale femminile di Bari allegata al R. decreto 4 luglio 1941, n. 1073, concernente l'istituzione di nuove scuole medie e corsi di scuole medie.",
+    "Soppressione di un posto di ruolo di personale tecnico di gruppo B nell'organico della Regia scuola professionale femminile « Vittorio Emanuele II» di Napoli."
+  ],
+  "citation_audit": {
+    "allowed": [
+      "C1",
+      "C2",
+      "C3",
+      "C4"
+    ],
+    "used": [
+      "C1",
+      "C2",
+      "C3",
+      "C4"
+    ],
+    "invalid": [],
+    "unused": [],
+    "valid": true
+  },
+  "warnings": [],
+  "benchmark": {
+    "request_id": "e9a8391d-1a59-44cd-b6b3-50ae609f2e24",
+    "pipeline_requested": "hybrid_reranked",
+    "pipeline_executed": "hybrid_reranked",
+    "routing_latency_sec": 0.0,
+    "rag_latency_sec": 0.843314,
+    "retrieval_latency_sec": 0.059532,
+    "reranking_latency_sec": 0.783782,
+    "visual_latency_sec": 0.0,
+    "generation_latency_sec": 5.972983,
+    "total_latency_sec": 6.821011,
+    "time_to_first_token_sec": null,
+    "input_tokens": 760,
+    "output_tokens": 110,
+    "retrieved_chunks": 4,
+    "rag_engine_cpu_percent": 66.27,
+    "ram_usage_mb": 4203.02
+  }
+}

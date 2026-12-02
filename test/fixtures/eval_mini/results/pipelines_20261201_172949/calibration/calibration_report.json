@@ -1,0 +1,129 @@
+{
+  "meta": {
+    "created_at": "2026-12-01T17:43:10.351444+00:00",
+    "run": "/repo/test/fixtures/eval_mini/results/pipelines_20261201_172949",
+    "corpus_version": "be18f7de5ccae1547fddd4557b977e5e3630873fe03cc8cabdb746a901528fdd",
+    "dataset_sha256": "d9b1e3e038734d5c4c3c838f8810a1a96f88eeaf5f9f01fb095e20e1985e8321",
+    "split": "validation",
+    "questions": 7,
+    "judgments": "test/fixtures/eval_mini/results/pipelines_20261201_172949/judgments.csv",
+    "target_precision": 0.85,
+    "c": 0.5
+  },
+  "logistic": {
+    "hybrid_rrf": {
+      "n": 6,
+      "heuristic_v1": {
+        "auroc": 0.5555555555555556,
+        "brier": 0.3186028602748333,
+        "ece": 0.2504815000000001,
+        "positive_rate": 0.5
+      },
+      "logistic_v1": {
+        "auroc": 0.6666666666666667,
+        "brier": 0.35921228407063377,
+        "ece": 0.43163147151874554,
+        "positive_rate": 0.5
+      },
+      "threshold": {
+        "threshold": 1.01,
+        "precision": null,
+        "coverage": 0.0,
+        "note": "target non raggiungibile: il livello non si ferma mai"
+      }
+    },
+    "hybrid_reranked": {
+      "n": 6,
+      "heuristic_v1": {
+        "auroc": 0.0,
+        "brier": 0.17095773826533334,
+        "ece": 0.18002899999999994,
+        "positive_rate": 0.8333333333333334
+      },
+      "threshold": {
+        "threshold": 0.8202,
+        "precision": 1.0,
+        "coverage": 0.6666666666666666
+      }
+    },
+    "agentic_iterative": {
+      "n": 6,
+      "heuristic_v1": {
+        "auroc": 0.25,
+        "brier": 0.2900760313678334,
+        "ece": 0.3468621666666667,
+        "positive_rate": 0.6666666666666666
+      },
+      "logistic_v1": {
+        "auroc": 0.125,
+        "brier": 0.40641046906790695,
+        "ece": 0.5970304331426945,
+        "positive_rate": 0.6666666666666666
+      },
+      "threshold": {
+        "threshold": 1.01,
+        "precision": null,
+        "coverage": 0.0,
+        "note": "target non raggiungibile: il livello non si ferma mai"
+      }
+    }
+  },
+  "query_only": {
+    "hybrid_rrf": {
+      "n": 6,
+      "heuristic_v1": {
+        "auroc": 0.5555555555555556,
+        "brier": 0.3186028602748333,
+        "ece": 0.2504815000000001,
+        "positive_rate": 0.5
+      },
+      "query_only_v1": {
+        "auroc": 0.33333333333333337,
+        "brier": 0.36317276025690143,
+        "ece": 0.3728484193470377,
+        "positive_rate": 0.5
+      },
+      "threshold": {
+        "threshold": 1.01,
+        "precision": null,
+        "coverage": 0.0,
+        "note": "target non raggiungibile: il livello non si ferma mai"
+      }
+    },
+    "hybrid_reranked": {
+      "n": 6,
+      "heuristic_v1": {
+        "auroc": 0.0,
+        "brier": 0.17095773826533334,
+        "ece": 0.18002899999999994,
+        "positive_rate": 0.8333333333333334
+      },
+      "threshold": {
+        "threshold": 0.6654,
+        "precision": 1.0,
+        "coverage": 0.8333333333333334
+      }
+    },
+    "agentic_iterative": {
+      "n": 6,
+      "heuristic_v1": {
+        "auroc": 0.25,
+        "brier": 0.2900760313678334,
+        "ece": 0.3468621666666667,
+        "positive_rate": 0.6666666666666666
+      },
+      "query_only_v1": {
+        "auroc": 0.0,
+        "brier": 0.4085076422546941,
+        "ece": 0.37809633564874967,
+        "positive_rate": 0.6666666666666666
+      },
+      "threshold": {
+        "threshold": 1.01,
+        "precision": null,
+        "coverage": 0.0,
+        "note": "target non raggiungibile: il livello non si ferma mai"
+      }
+    }
+  }
+}

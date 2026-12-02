@@ -1,0 +1,170 @@
+{
+  "request_id": "a440fe87-4099-453d-95f4-ff6627b43ebe",
+  "answer": "L'evidenza fornita non contiene informazioni riguardanti le tasse universitarie o i pagamenti di tasse da parte degli studenti fuori corso. Pertanto, non possiamo fare affermazioni su questo argomento basate sulle informazioni fornite.\n\nLe informazioni presenti nell'evidenza riguardano principalmente:\n- Il numero di CFU (Crediti Formativi Universitari) necessari per i corsi di laurea e master universitari.\n- Le modalità di riconoscimento di conoscenze e abilità professionali.\n- Le definizioni dei CFU.\n\nPer ottenere le informazioni richieste, sarebbe necessario consultare un'altra sezione del regolamento didattico o altre fonti ufficiali che trattano direttamente le tasse universitarie.",
+  "pipeline": "agentic_iterative",
+  "pipeline_requested": "agentic_iterative",
+  "route": {
+    "router": "llm_planner",
+    "selected": "agentic_iterative",
+    "plan": {
+      "complex": true,
+      "queries": [
+        "Quanto pagano di tasse universitarie gli studenti fuori corso?",
+        "Quali sono i tipi di tasse universitarie pagate dagli studenti fuori corso?",
+        "Qual è il montante medio delle tasse universitarie pagate dagli studenti fuori corso?"
+      ],
+      "reason": "La domanda richiede una valutazione di più evidenze per comprendere completamente la situazione.",
+      "input_tokens": 142,
+      "output_tokens": 123
+    },
+    "sufficiency": {
+      "sufficient": true,
+      "confidence": 0.6111,
+      "reason": "heuristic_v1",
+      "best_dense": 0.8505,
+      "dense_margin": 0.0045,
+      "best_reranker": -3.7886,
+      "source_count": 1
+    },
+    "read_gate": {
+      "passed": true,
+      "evidence_count": 4
+    }
+  },
+  "citations": [
+    {
+      "chunk_id": "4da5de10abdd03d86e89c2ec333f569d860bcc216097ed7eaf29e9e23ae7ef86",
+      "document_id": "b7ffedc1a9af7885ef84ee0c4119a81d67ddbc64c50dcc1df92f81a93e7f6b52",
+      "source": "08_UniBS_Regolamento_didattico_2026.pdf",
+      "text": "L'impegno medio complessivo per l'apprendimento svolto in un anno da uno o una studente a tempo pieno negli studi universitari è fissato convenzionalmente in 60 CFU.",
+      "page": 8,
+      "section": "Art. 10 - Crediti formativi",
+      "modality": "text",
+      "path": "/documents/_PROVA_SCRIPT/08_UniBS_Regolamento_didattico_2026.pdf",
+      "bbox": [
+        0.059373,
+        0.279318,
+        0.916468,
+        0.306583
+      ],
+      "scores": {
+        "dense": 0.8504539728164673,
+        "bm25": 6.409581731997036,
+        "rrf": 0.04630415690866511,
+        "reranker": -3.788648843765259
+      },
+      "citation_id": "C1"
+    },
+    {
+      "chunk_id": "3403d8ce2a8e54cba49fe0bd9ac3ad9e6c01d54696697b3f655a8961f099c343",
+      "document_id": "b7ffedc1a9af7885ef84ee0c4119a81d67ddbc64c50dcc1df92f81a93e7f6b52",
+      "source": "08_UniBS_Regolamento_didattico_2026.pdf",
+      "text": "L'Università potrà effettuare il riconoscimento di conoscenze e abilità professionali, attività formative e meriti sportivi, ai sensi di legge, secondo le modalità indicate nei regolamenti didattici dei corsi di studio, ai fini dell'attribuzione di CFU, nei limiti massimi di 48 CFU per i corsi di laurea e di laurea magistrale a ciclo unico e di 24 CFU per i corsi di laurea magistrale. Le attività formative già riconosciute come CFU nell'ambito di corsi di laurea non possono essere nuovamente riconosciute nell'ambito di corsi di laurea magistrale.",
+      "page": 22,
+      "section": "",
+      "modality": "text",
+      "path": "/documents/_PROVA_SCRIPT/08_UniBS_Regolamento_didattico_2026.pdf",
+      "bbox": [
+        0.059392,
+        0.25012,
+        0.917016,
+        0.337478
+      ],
+      "scores": {
+        "dense": 0.8389079570770264,
+        "rrf": 0.04621952999562108,
+        "reranker": -4.1340155601501465
+      },
+      "citation_id": "C2"
+    },
+    {
+      "chunk_id": "c71fdd9fc4fb023b551820fbcc8fdf625f861346e4c86a9785ef8707252600a5",
+      "document_id": "b7ffedc1a9af7885ef84ee0c4119a81d67ddbc64c50dcc1df92f81a93e7f6b52",
+      "source": "08_UniBS_Regolamento_didattico_2026.pdf",
+      "text": "Per conseguire il titolo di master universitario di cui all'articolo 3 comma 2, è necessario avere acquisito almeno 60 CFU oltre a quelli previsti per la laurea, o per la laurea magistrale. La durata minima dei corsi finalizzati al conseguimento del master è, di norma, di un anno.",
+      "page": 7,
+      "section": "Art. 8 - Master universitari",
+      "modality": "text",
+      "path": "/documents/_PROVA_SCRIPT/08_UniBS_Regolamento_didattico_2026.pdf",
+      "bbox": [
+        0.059355,
+        0.404945,
+        0.916646,
+        0.447161
+      ],
+      "scores": {
+        "dense": 0.8459841012954712,
+        "rrf": 0.03200204813108039,
+        "reranker": -5.2045512199401855
+      },
+      "citation_id": "C3"
+    },
+    {
+      "chunk_id": "11de57e241ca43fe0a0a7e2832d0139cefbdbc07a7f4a5b93aeae19d9a01cb1b",
+      "document_id": "b7ffedc1a9af7885ef84ee0c4119a81d67ddbc64c50dcc1df92f81a93e7f6b52",
+      "source": "08_UniBS_Regolamento_didattico_2026.pdf",
+      "text": "per credito formativo universitario (CFU): l'unità di misura dell'impegno complessivo compreso lo studio individuale, richiesto ad ogni studente così come definito dalla normativa vigente di norma corrispondente a 25 ore;",
+      "page": 2,
+      "section": "Art.1 - Definizioni",
+      "modality": "text",
+      "path": "/documents/_PROVA_SCRIPT/08_UniBS_Regolamento_didattico_2026.pdf",
+      "bbox": [
+        0.059615,
+        0.802817,
+        0.917095,
+        0.845033
+      ],
+      "scores": {
+        "dense": 0.8392938375473022,
+        "rrf": 0.029709507042253523,
+        "reranker": -5.558534145355225
+      },
+      "citation_id": "C4"
+    }
+  ],
+  "sources": [
+    "08_UniBS_Regolamento_didattico_2026.pdf"
+  ],
+  "contexts": [
+    "L'impegno medio complessivo per l'apprendimento svolto in un anno da uno o una studente a tempo pieno negli studi universitari è fissato convenzionalmente in 60 CFU.",
+    "L'Università potrà effettuare il riconoscimento di conoscenze e abilità professionali, attività formative e meriti sportivi, ai sensi di legge, secondo le modalità indicate nei regolamenti didattici dei corsi di studio, ai fini dell'attribuzione di CFU, nei limiti massimi di 48 CFU per i corsi di laurea e di laurea magistrale a ciclo unico e di 24 CFU per i corsi di laurea magistrale. Le attività formative già riconosciute come CFU nell'ambito di corsi di laurea non possono essere nuovamente riconosciute nell'ambito di corsi di laurea magistrale.",
+    "Per conseguire il titolo di master universitario di cui all'articolo 3 comma 2, è necessario avere acquisito almeno 60 CFU oltre a quelli previsti per la laurea, o per la laurea magistrale. La durata minima dei corsi finalizzati al conseguimento del master è, di norma, di un anno.",
+    "per credito formativo universitario (CFU): l'unità di misura dell'impegno complessivo compreso lo studio individuale, richiesto ad ogni studente così come definito dalla normativa vigente di norma corrispondente a 25 ore;"
+  ],
+  "citation_audit": {
+    "allowed": [
+      "C1",
+      "C2",
+      "C3",
+      "C4"
+    ],
+    "used": [],
+    "invalid": [],
+    "unused": [
+      "C1",
+      "C2",
+      "C3",
+      "C4"
+    ],
+    "valid": true
+  },
+  "warnings": [],
+  "benchmark": {
+    "request_id": "a440fe87-4099-453d-95f4-ff6627b43ebe",
+    "pipeline_requested": "agentic_iterative",
+    "pipeline_executed": "agentic_iterative",
+    "routing_latency_sec": 5.121415,
+    "rag_latency_sec": 6.57008,
+    "retrieval_latency_sec": 0.379546,
+    "reranking_latency_sec": 1.069119,
+    "visual_latency_sec": 0.0,
+    "generation_latency_sec": 9.399205,
+    "total_latency_sec": 15.974205,
+    "time_to_first_token_sec": null,
+    "input_tokens": 898,
+    "output_tokens": 305,
+    "retrieved_chunks": 4,
+    "rag_engine_cpu_percent": 49.52,
+    "ram_usage_mb": 4211.56
+  }
+}

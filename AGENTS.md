@@ -5,7 +5,9 @@
 - Treat `backend`, `app`, and `rag_providers/pipeline_rag` as the current product path.
 - Treat `rag_providers/old-provider/agent_rag` and `rag_providers/old-provider/naive_rag` as archived implementations. Do not extend them unless a historical reproduction explicitly requires it.
 - Removed experimental providers may be recovered from the macOS Trash snapshot documented in the latest task handoff; they are not part of the product path.
-- Keep implementation claims in `README.md`, `DOCUMENTAZIONE.md`, and `TESI/TESI v1.md` aligned with the current code. Qualify experimental or unverified claims.
+- Keep implementation claims in `README.md`, `DOCUMENTAZIONE.md`, and the thesis drafts (the working thesis is on Google Docs; reference PDFs and plans live in `TESI/`) aligned with the current code. Qualify experimental or unverified claims.
+- `_old/` holds superseded material (old reports, benchmarks, screenshots, thesis drafts). Do not extend it; `rag_providers/old-provider` stays in place because the local Electron/VS Code launch uses `old-provider/agent_rag/.venv` to run `pipeline_rag`.
+- Thesis work: `TESI/piano-lavoro.md` (plan and who does what), `TESI/tesi-evidenze-v3.md` (evidence log), `TESI/ricerca/` (literature research). Evaluation scripts are in `test/eval/` (run them with `test/eval/run.sh`).
 
 ## Scientific comparisons
 
@@ -20,7 +22,7 @@
 - Do not commit virtual environments, model weights, runtime vector stores, Docling/RAGAnything outputs, uploaded private documents, or benchmark secrets.
 - Use small, licensed fixtures for automated tests. Preserve user data and existing experiment outputs unless deletion is explicitly requested.
 - Use project-relative identifiers in stored metadata; validate resolved paths before filesystem access.
-- PDF ingestion is shared by all seven pipelines and uses Docling for layout, OCR, tables, reading order, figures, and coordinates. `PDF_PARSER=pdfium` is only the reproducible text/OCR baseline; query-time visual retrieval and VLM analysis remain specific to `selective_multimodal`.
+- PDF ingestion is shared by all eight pipelines and uses Docling for layout, OCR, tables, reading order, figures, and coordinates. `PDF_PARSER=pdfium` is only the reproducible text/OCR baseline; query-time visual retrieval and VLM analysis remain specific to `selective_multimodal` and the final visual level of `escalation_cascade`.
 - Docling ingestion applies a per-page text-quality gate: corrupted or missing PDF text layers are replaced by full-page `ita+eng` OCR only when the OCR quality score is materially better. Keep `ocr_quality.json` in the generated document artifacts for auditability.
 - Vision inference is cloud-only through OpenAI with a per-request API key. Keep OCR, parsing, crops, and CLIP preselection local; send only adaptive top-k images, never persist the credential, and log provider/model/detail for every visual route. Do not reintroduce an Ollama/local VLM in the active provider.
 - Treat screenshot/schermata wording (including close `screenshot` typos) as an explicit visual intent. When a meaningful query token matches a filename, focus visual candidates on that source before adaptive-k to avoid sending unrelated pages to the cloud.

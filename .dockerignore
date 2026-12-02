@@ -12,7 +12,7 @@ backend/chats
 backend/projects.json
 backend/index_state.json
 test
-gemini
+_old
 data
 *.md
 !README.md

@@ -1,0 +1,173 @@
+{
+  "request_id": "ecf57654-26ff-4a25-9dc8-c24ce07c6fb8",
+  "answer": "Secondo il Regolamento didattico della Università di Bologna del 2026 [C1], l'attivazione di un corso di studio, inclusi i corsi di area medica, è deliberata dal Consiglio di amministrazione. Questo processo include un parere obbligatorio del Senato accademico e del Consiglio di Facoltà, che si esprime su proposta di uno o più dipartimenti interessati. Inoltre, è necessario l'acquisizione del parere del Presidio di qualità di Ateneo e del Nucleo di valutazione.\n\nRiassumendo, il Consiglio di amministrazione è l'organo finale che prende la decisione sull'attivazione di un nuovo corso di studio, dopo aver ricevuto i pareri necessari da altri organi e dipartimenti.",
+  "pipeline": "agentic_iterative",
+  "pipeline_requested": "agentic_iterative",
+  "route": {
+    "router": "llm_planner",
+    "selected": "agentic_iterative",
+    "plan": {
+      "complex": true,
+      "queries": [
+        "Quale organo decide l'attivazione di un nuovo corso di studio?",
+        "Quali enti hanno il potere legislativo per l'istruzione nel tuo paese?",
+        "Quali sono i processi formalizzati per l'attivazione di un nuovo corso di studio?"
+      ],
+      "reason": "Per determinare l'organo decisore, si devono identificare i poteri legislativi, i processi formali e le aree di sovranità governativa.",
+      "input_tokens": 142,
+      "output_tokens": 136
+    },
+    "sufficiency": {
+      "sufficient": true,
+      "confidence": 0.8547,
+      "reason": "heuristic_v1",
+      "best_dense": 0.8819,
+      "dense_margin": 0.0038,
+      "best_reranker": 8.125,
+      "source_count": 1
+    },
+    "read_gate": {
+      "passed": true,
+      "evidence_count": 4
+    }
+  },
+  "citations": [
+    {
+      "chunk_id": "0b7fb0aa64106df36fecbb3919e80a992e8b3b5252573c9a70fde60733a3f08d",
+      "document_id": "b7ffedc1a9af7885ef84ee0c4119a81d67ddbc64c50dcc1df92f81a93e7f6b52",
+      "source": "08_UniBS_Regolamento_didattico_2026.pdf",
+      "text": "L' attivazione di un corso di studio è deliberata dal Consiglio di amministrazione, previo parere obbligatorio del Senato accademico e del Consiglio di Facoltà per i corsi di area medica, che si esprime su proposta di uno o più dipartimenti interessati, acquisito il parere del Presidio di qualità di Ateneo e del Nucleo di valutazione.",
+      "page": 9,
+      "section": "",
+      "modality": "text",
+      "path": "/documents/_PROVA_SCRIPT/08_UniBS_Regolamento_didattico_2026.pdf",
+      "bbox": [
+        0.059466,
+        0.249976,
+        0.916781,
+        0.307287
+      ],
+      "scores": {
+        "dense": 0.8780806064605713,
+        "bm25": 10.172417893132469,
+        "rrf": 0.06063970702820633,
+        "reranker": 8.125035285949707
+      },
+      "citation_id": "C1"
+    },
+    {
+      "chunk_id": "63ba50b49034be2e1beea43b19488aef01df042c2f626f78154370261d34def7",
+      "document_id": "b7ffedc1a9af7885ef84ee0c4119a81d67ddbc64c50dcc1df92f81a93e7f6b52",
+      "source": "08_UniBS_Regolamento_didattico_2026.pdf",
+      "text": "Nel caso di attivazione di un nuovo corso di studio, fino a completamento del primo anno, la gestione è attribuita a un Comitato ordinatore o ad un Consiglio di corso di studio già esistente che sovraintende a tutte le attività necessarie per la progettazione, istituzione e funzionamento del nuovo corso di studio fino alla costituzione del consiglio. La scelta tra le due opzioni compete al Consiglio di Dipartimento proponente. Qualora venga attivato il Comitato, esso è composto da: Direttore o Direttrice dei dipartimenti coinvolti, Coordinatore o Coordinatrice della didattica dei dipartimenti coinvolti, personale docente di prima e seconda fascia di riferimento già inserito in Scheda unica annuale, una rappresentanza di studenti. La rappresentanza studentesca, costituita da almeno uno o una studente, è nominata dal Direttore o dalla Direttrice del dipartimento afferente su proposta della rappresentanza studentesca della Commissione paritetica del dipartimento stesso",
+      "page": 10,
+      "section": "Art. 13 - Organi e funzionamento dei corsi di studio",
+      "modality": "text",
+      "path": "/documents/_PROVA_SCRIPT/08_UniBS_Regolamento_didattico_2026.pdf",
+      "bbox": [
+        0.059392,
+        0.719574,
+        0.917411,
+        0.912022
+      ],
+      "scores": {
+        "dense": 0.8818789124488831,
+        "bm25": 9.750557652626096,
+        "rrf": 0.0602629064924147,
+        "reranker": 3.3768885135650635
+      },
+      "citation_id": "C2"
+    },
+    {
+      "chunk_id": "d3fd5a0bad68eb9f1fa7c93336ada65f627812c37e93a025bada9dd36c6fa3f1",
+      "document_id": "b7ffedc1a9af7885ef84ee0c4119a81d67ddbc64c50dcc1df92f81a93e7f6b52",
+      "source": "08_UniBS_Regolamento_didattico_2026.pdf",
+      "text": "Art. 11 - Attivazione dei corsi di studio",
+      "page": 8,
+      "section": "Art. 11 - Attivazione dei corsi di studio",
+      "modality": "heading",
+      "path": "/documents/_PROVA_SCRIPT/08_UniBS_Regolamento_didattico_2026.pdf",
+      "bbox": [
+        0.309442,
+        0.852888,
+        0.649138,
+        0.865611
+      ],
+      "scores": {
+        "dense": 0.8488701581954956,
+        "bm25": 9.959839861413018,
+        "rrf": 0.042231462231462236,
+        "reranker": 0.59303218126297
+      },
+      "citation_id": "C3"
+    },
+    {
+      "chunk_id": "8437929607f696356d77e1916892df116e2deb8d7d1a2dcf5f3afe6f59abad64",
+      "document_id": "b7ffedc1a9af7885ef84ee0c4119a81d67ddbc64c50dcc1df92f81a93e7f6b52",
+      "source": "08_UniBS_Regolamento_didattico_2026.pdf",
+      "text": "Art. 11 Attivazione dei corsi di studio",
+      "page": 1,
+      "section": "INDICE",
+      "modality": "text",
+      "path": "/documents/_PROVA_SCRIPT/08_UniBS_Regolamento_didattico_2026.pdf",
+      "bbox": [
+        0.059392,
+        0.434537,
+        0.379718,
+        0.446851
+      ],
+      "scores": {
+        "bm25": 9.959839861413018,
+        "rrf": 0.0293236301369863,
+        "reranker": 0.20205801725387573
+      },
+      "citation_id": "C4"
+    }
+  ],
+  "sources": [
+    "08_UniBS_Regolamento_didattico_2026.pdf"
+  ],
+  "contexts": [
+    "L' attivazione di un corso di studio è deliberata dal Consiglio di amministrazione, previo parere obbligatorio del Senato accademico e del Consiglio di Facoltà per i corsi di area medica, che si esprime su proposta di uno o più dipartimenti interessati, acquisito il parere del Presidio di qualità di Ateneo e del Nucleo di valutazione.",
+    "Nel caso di attivazione di un nuovo corso di studio, fino a completamento del primo anno, la gestione è attribuita a un Comitato ordinatore o ad un Consiglio di corso di studio già esistente che sovraintende a tutte le attività necessarie per la progettazione, istituzione e funzionamento del nuovo corso di studio fino alla costituzione del consiglio. La scelta tra le due opzioni compete al Consiglio di Dipartimento proponente. Qualora venga attivato il Comitato, esso è composto da: Direttore o Direttrice dei dipartimenti coinvolti, Coordinatore o Coordinatrice della didattica dei dipartimenti coinvolti, personale docente di prima e seconda fascia di riferimento già inserito in Scheda unica annuale, una rappresentanza di studenti. La rappresentanza studentesca, costituita da almeno uno o una studente, è nominata dal Direttore o dalla Direttrice del dipartimento afferente su proposta della rappresentanza studentesca della Commissione paritetica del dipartimento stesso",
+    "Art. 11 - Attivazione dei corsi di studio",
+    "Art. 11 Attivazione dei corsi di studio"
+  ],
+  "citation_audit": {
+    "allowed": [
+      "C1",
+      "C2",
+      "C3",
+      "C4"
+    ],
+    "used": [
+      "C1"
+    ],
+    "invalid": [],
+    "unused": [
+      "C2",
+      "C3",
+      "C4"
+    ],
+    "valid": true
+  },
+  "warnings": [],
+  "benchmark": {
+    "request_id": "ecf57654-26ff-4a25-9dc8-c24ce07c6fb8",
+    "pipeline_requested": "agentic_iterative",
+    "pipeline_executed": "agentic_iterative",
+    "routing_latency_sec": 5.65481,
+    "rag_latency_sec": 7.317757,
+    "retrieval_latency_sec": 0.395165,
+    "reranking_latency_sec": 1.267782,
+    "visual_latency_sec": 0.0,
+    "generation_latency_sec": 7.728141,
+    "total_latency_sec": 15.056238,
+    "time_to_first_token_sec": null,
+    "input_tokens": 948,
+    "output_tokens": 336,
+    "retrieved_chunks": 4,
+    "rag_engine_cpu_percent": 59.98,
+    "ram_usage_mb": 4178.7
+  }
+}

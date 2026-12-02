@@ -343,7 +343,7 @@ snapshot RSS e non deve essere interpretata come picco.
 
 ### 9.2 Metriche di qualità (RAGAS-style, LLM-as-judge locale)
 
-`test/benchmark_ragas.py` implementa localmente le tre metriche del framework RAGAS (Es et al., 2023), usando un LLM giudice via Ollama con structured output JSON — nessuna API esterna, dunque valutazione anch'essa privacy-preserving e gratuita:
+`_old/test/benchmark_ragas.py` (storico, sostituito dagli script in `test/eval/`) implementa localmente le tre metriche del framework RAGAS (Es et al., 2023), usando un LLM giudice via Ollama con structured output JSON — nessuna API esterna, dunque valutazione anch'essa privacy-preserving e gratuita:
 
 **Faithfulness** — la risposta è fedele al contesto?
 Il giudice scompone la risposta in claim atomici e verifica ciascuno contro i chunk recuperati:
@@ -366,7 +366,7 @@ AP = (1/R) · Σ_k  precision@k · rel(k)
 
 premiando i sistemi che ordinano bene, non solo che "pescano" bene — esattamente ciò che il reranker dovrebbe migliorare.
 
-Il runner legge un dataset CSV (`question, ground_truth, keywords`), interroga entrambi i provider sulle stesse domande, valuta e produce un CSV + tabella riassuntiva per provider. Gli script storici (`benchmark_final*.py`, ROUGE-L + keyword + cosine) restano in `test/` per riproducibilità dei risultati di gennaio.
+Il runner legge un dataset CSV (`question, ground_truth, keywords`), interroga entrambi i provider sulle stesse domande, valuta e produce un CSV + tabella riassuntiva per provider. Gli script storici (`benchmark_final*.py`, ROUGE-L + keyword + cosine) sono archiviati in `_old/test/` per riproducibilità dei risultati di gennaio.
 
 ### 9.3 Nota metodologica su LLM-as-judge
 
@@ -515,9 +515,9 @@ docker compose up --build      # UI su http://localhost:8080
 
 ```bash
 cd test
-python benchmark_ragas.py                       # genera il template dataset_ragas.csv
+python _old/test/benchmark_ragas.py             # storico: genera il template dataset_ragas.csv
 # compila il CSV con domande e risposte ideali, poi:
-python benchmark_ragas.py --judge qwen2.5:7b --providers agent_rag,naive_rag --project-id 1
+python _old/test/benchmark_ragas.py --judge qwen2.5:7b --providers agent_rag,naive_rag --project-id 1
 ```
 
 ### Variabili d'ambiente principali

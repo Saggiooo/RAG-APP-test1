@@ -1,0 +1,205 @@
+{
+  "request_id": "a9403740-8db4-42b5-804f-eaa8ba363e66",
+  "answer": "Secondo il regolamento didattico fornito, l'attivazione di un nuovo corso di studio non è decisa direttamente da un solo organo, ma dipende da circostanze specifiche [C4].\n\nNel caso di attivazione di un nuovo corso di studio, fino a completamento del primo anno, la gestione è attribuita a un Comitato ordinatore o ad un Consiglio di corso di studio già esistente che sovraintende a tutte le attività necessarie per la progettazione, istituzione e funzionamento del nuovo corso di studio fino alla costituzione del consiglio [C3].\n\nIl Consiglio di Dipartimento proponente decide quale organo gestire la nuova attivazione, tra un Comitato ordinatore o un Consiglio di corso di studio esistente [C3].\n\nInoltre, è menzionato che l'attivazione di un corso di laurea o di laurea magistrale è subordinata all'accreditamento [C4], ma questo non determina direttamente l'organismo responsabile dell'attivazione.\n\nIn sintesi, non esiste un singolo organo decisorio, ma la decisione dipende dal tipo di organo selezionato dal Consiglio di Dipartimento proponente [C3].",
+  "pipeline": "hybrid_rrf",
+  "pipeline_requested": "escalation_cascade",
+  "route": {
+    "router": "escalation_cascade_v1",
+    "gate": "heuristic_v1",
+    "gate_source": null,
+    "visual_policy": "intent_or_failure",
+    "visual_intent": false,
+    "query_features": {
+      "token_count": 11,
+      "complex_marker": false,
+      "visual_marker": false,
+      "quoted_or_code": true,
+      "multi_clause": false
+    },
+    "levels": [
+      {
+        "level": "hybrid_rrf",
+        "level_sec": 0.154861,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "evidence_ids": [
+          "dde9396f647210fc698d589725513313a16ae880ebf045e5eb7ed55bf27537d8",
+          "a13369f12ef4685a9444e9e6e5b4a6c8ad1e4696d33b495d36a020bb66ff86df",
+          "63ba50b49034be2e1beea43b19488aef01df042c2f626f78154370261d34def7",
+          "a1aba271acdfe7c375f7094e503c852289510817fc2e5b51db334119486e2155"
+        ],
+        "features": {
+          "evidence_count": 4.0,
+          "source_count": 1.0,
+          "best_dense": 0.881879,
+          "dense_margin": 0.012701,
+          "mean_dense": 0.868946,
+          "bm25_hits": 4.0,
+          "has_reranker": 0.0,
+          "best_reranker": 0.0,
+          "reranker_margin": 0.0,
+          "heuristic_confidence": 0.740876,
+          "q_token_count": 11.0,
+          "q_complex_marker": 0.0,
+          "q_visual_marker": 0.0,
+          "q_quoted_or_code": 1.0,
+          "q_multi_clause": 0.0
+        },
+        "decision": {
+          "gate": "heuristic_v1",
+          "score": 0.7409,
+          "threshold": 0.62,
+          "sufficient": true,
+          "reason": "score_above_threshold"
+        }
+      }
+    ],
+    "stop_reason": "sufficient_evidence",
+    "selected": "hybrid_rrf",
+    "stopped_at": "hybrid_rrf",
+    "levels_executed": [
+      "hybrid_rrf"
+    ],
+    "escalations": 0,
+    "read_gate": {
+      "passed": true,
+      "evidence_count": 4
+    }
+  },
+  "citations": [
+    {
+      "chunk_id": "dde9396f647210fc698d589725513313a16ae880ebf045e5eb7ed55bf27537d8",
+      "document_id": "b7ffedc1a9af7885ef84ee0c4119a81d67ddbc64c50dcc1df92f81a93e7f6b52",
+      "source": "08_UniBS_Regolamento_didattico_2026.pdf",
+      "text": "L'attivazione di un corso di studio prevede:",
+      "page": 9,
+      "section": "",
+      "modality": "text",
+      "path": "/documents/_PROVA_SCRIPT/08_UniBS_Regolamento_didattico_2026.pdf",
+      "bbox": [
+        0.059466,
+        0.341556,
+        0.442682,
+        0.353871
+      ],
+      "scores": {
+        "dense": 0.8691781759262085,
+        "bm25": 17.936803859303655,
+        "rrf": 0.032266458495966696
+      },
+      "citation_id": "C1"
+    },
+    {
+      "chunk_id": "a13369f12ef4685a9444e9e6e5b4a6c8ad1e4696d33b495d36a020bb66ff86df",
+      "document_id": "b7ffedc1a9af7885ef84ee0c4119a81d67ddbc64c50dcc1df92f81a93e7f6b52",
+      "source": "08_UniBS_Regolamento_didattico_2026.pdf",
+      "text": "per Consiglio di corso di studio (Ccs): l'organo collegiale previsto dallo Statuto a cui compete l'organizzazione della didattica di un corso di studio,",
+      "page": 2,
+      "section": "Art.1 - Definizioni",
+      "modality": "text",
+      "path": "/documents/_PROVA_SCRIPT/08_UniBS_Regolamento_didattico_2026.pdf",
+      "bbox": [
+        0.059411,
+        0.487375,
+        0.91673,
+        0.51464
+      ],
+      "scores": {
+        "dense": 0.8690539598464966,
+        "bm25": 15.45320283196044,
+        "rrf": 0.031754032258064516
+      },
+      "citation_id": "C2"
+    },
+    {
+      "chunk_id": "63ba50b49034be2e1beea43b19488aef01df042c2f626f78154370261d34def7",
+      "document_id": "b7ffedc1a9af7885ef84ee0c4119a81d67ddbc64c50dcc1df92f81a93e7f6b52",
+      "source": "08_UniBS_Regolamento_didattico_2026.pdf",
+      "text": "Nel caso di attivazione di un nuovo corso di studio, fino a completamento del primo anno, la gestione è attribuita a un Comitato ordinatore o ad un Consiglio di corso di studio già esistente che sovraintende a tutte le attività necessarie per la progettazione, istituzione e funzionamento del nuovo corso di studio fino alla costituzione del consiglio. La scelta tra le due opzioni compete al Consiglio di Dipartimento proponente. Qualora venga attivato il Comitato, esso è composto da: Direttore o Direttrice dei dipartimenti coinvolti, Coordinatore o Coordinatrice della didattica dei dipartimenti coinvolti, personale docente di prima e seconda fascia di riferimento già inserito in Scheda unica annuale, una rappresentanza di studenti. La rappresentanza studentesca, costituita da almeno uno o una studente, è nominata dal Direttore o dalla Direttrice del dipartimento afferente su proposta della rappresentanza studentesca della Commissione paritetica del dipartimento stesso",
+      "page": 10,
+      "section": "Art. 13 - Organi e funzionamento dei corsi di studio",
+      "modality": "text",
+      "path": "/documents/_PROVA_SCRIPT/08_UniBS_Regolamento_didattico_2026.pdf",
+      "bbox": [
+        0.059392,
+        0.719574,
+        0.917411,
+        0.912022
+      ],
+      "scores": {
+        "dense": 0.8818789124488831,
+        "bm25": 9.349944615475959,
+        "rrf": 0.031544957774465976
+      },
+      "citation_id": "C3"
+    },
+    {
+      "chunk_id": "a1aba271acdfe7c375f7094e503c852289510817fc2e5b51db334119486e2155",
+      "document_id": "b7ffedc1a9af7885ef84ee0c4119a81d67ddbc64c50dcc1df92f81a93e7f6b52",
+      "source": "08_UniBS_Regolamento_didattico_2026.pdf",
+      "text": "L'attivazione di un corso di laurea o di laurea magistrale è subordinata all'accreditamento.",
+      "page": 9,
+      "section": "",
+      "modality": "text",
+      "path": "/documents/_PROVA_SCRIPT/08_UniBS_Regolamento_didattico_2026.pdf",
+      "bbox": [
+        0.059466,
+        0.319477,
+        0.790847,
+        0.331791
+      ],
+      "scores": {
+        "dense": 0.8556740283966064,
+        "bm25": 13.021233039910635,
+        "rrf": 0.031024531024531024
+      },
+      "citation_id": "C4"
+    }
+  ],
+  "sources": [
+    "08_UniBS_Regolamento_didattico_2026.pdf"
+  ],
+  "contexts": [
+    "L'attivazione di un corso di studio prevede:",
+    "per Consiglio di corso di studio (Ccs): l'organo collegiale previsto dallo Statuto a cui compete l'organizzazione della didattica di un corso di studio,",
+    "Nel caso di attivazione di un nuovo corso di studio, fino a completamento del primo anno, la gestione è attribuita a un Comitato ordinatore o ad un Consiglio di corso di studio già esistente che sovraintende a tutte le attività necessarie per la progettazione, istituzione e funzionamento del nuovo corso di studio fino alla costituzione del consiglio. La scelta tra le due opzioni compete al Consiglio di Dipartimento proponente. Qualora venga attivato il Comitato, esso è composto da: Direttore o Direttrice dei dipartimenti coinvolti, Coordinatore o Coordinatrice della didattica dei dipartimenti coinvolti, personale docente di prima e seconda fascia di riferimento già inserito in Scheda unica annuale, una rappresentanza di studenti. La rappresentanza studentesca, costituita da almeno uno o una studente, è nominata dal Direttore o dalla Direttrice del dipartimento afferente su proposta della rappresentanza studentesca della Commissione paritetica del dipartimento stesso",
+    "L'attivazione di un corso di laurea o di laurea magistrale è subordinata all'accreditamento."
+  ],
+  "citation_audit": {
+    "allowed": [
+      "C1",
+      "C2",
+      "C3",
+      "C4"
+    ],
+    "used": [
+      "C3",
+      "C4"
+    ],
+    "invalid": [],
+    "unused": [
+      "C1",
+      "C2"
+    ],
+    "valid": true
+  },
+  "warnings": [],
+  "benchmark": {
+    "request_id": "a9403740-8db4-42b5-804f-eaa8ba363e66",
+    "pipeline_requested": "escalation_cascade",
+    "pipeline_executed": "hybrid_rrf",
+    "routing_latency_sec": 0.0,
+    "rag_latency_sec": 0.155285,
+    "retrieval_latency_sec": 0.155285,
+    "reranking_latency_sec": 0.0,
+    "visual_latency_sec": 0.0,
+    "generation_latency_sec": 11.702387,
+    "total_latency_sec": 11.862927,
+    "time_to_first_token_sec": null,
+    "input_tokens": 752,
+    "output_tokens": 301,
+    "retrieved_chunks": 4,
+    "rag_engine_cpu_percent": 11.21,
+    "ram_usage_mb": 4127.5
+  }
+}

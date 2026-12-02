@@ -1,0 +1,12 @@
+question_id,category,question,ground_truth,gold_sources,gold_pages,gold_chunk_ids,answerable,requires_visual
+m01,fact,Qual è la durata normale di un corso di laurea triennale secondo il regolamento?,Tre anni,08_UniBS_Regolamento_didattico_2026.pdf,08_UniBS_Regolamento_didattico_2026.pdf#5,,true,false
+m02,fact,Quanti crediti bisogna ottenere per conseguire la laurea magistrale biennale?,120 CFU,08_UniBS_Regolamento_didattico_2026.pdf,08_UniBS_Regolamento_didattico_2026.pdf#6,,true,false
+m03,exact,Quanti CFU servono per una magistrale a ciclo unico che dura sei anni?,360 CFU,08_UniBS_Regolamento_didattico_2026.pdf,08_UniBS_Regolamento_didattico_2026.pdf#6,,true,false
+m04,fact,Quale organo decide l'attivazione di un nuovo corso di studio?,"Il Consiglio di amministrazione, previo parere obbligatorio del Senato accademico",08_UniBS_Regolamento_didattico_2026.pdf,08_UniBS_Regolamento_didattico_2026.pdf#9,,true,false
+m05,multihop,Quali sono gli organi di un corso di laurea e da chi è composto il suo Consiglio?,"Il Consiglio e il o la Presidente; il Consiglio è composto dal personale docente titolare di incarichi didattici negli insegnamenti del corso",08_UniBS_Regolamento_didattico_2026.pdf,08_UniBS_Regolamento_didattico_2026.pdf#10,,true,false
+m06,fact,Che titolo accademico ottiene chi si laurea?,Dottore o dottoressa,08_UniBS_Regolamento_didattico_2026.pdf,08_UniBS_Regolamento_didattico_2026.pdf#5,,true,false
+m07,fact,Di che giorno è il numero 73 della Gazzetta Ufficiale del Regno?,"Martedì 19 giugno 1945",05_Gazzetta_Ufficiale_1945_06_19_n73_scansione.pdf,05_Gazzetta_Ufficiale_1945_06_19_n73_scansione.pdf#1,,true,false
+m08,table,Quanto costava in Italia l'abbonamento annuale alla parte prima della Gazzetta?,600 lire,05_Gazzetta_Ufficiale_1945_06_19_n73_scansione.pdf,05_Gazzetta_Ufficiale_1945_06_19_n73_scansione.pdf#1,,true,false
+m09,exact,Che cosa sopprime il decreto luogotenenziale del 18 settembre 1944 n. 509?,"Un posto di ruolo di personale tecnico di gruppo B nella scuola professionale femminile Vittorio Emanuele II di Napoli",05_Gazzetta_Ufficiale_1945_06_19_n73_scansione.pdf,05_Gazzetta_Ufficiale_1945_06_19_n73_scansione.pdf#2,,true,false
+m10,unanswerable,Quanto pagano di tasse universitarie gli studenti fuori corso?,,,,,false,false
+m11,unanswerable,Quale stipendio annuo spettava al personale tecnico di gruppo B soppresso?,,,,,false,false

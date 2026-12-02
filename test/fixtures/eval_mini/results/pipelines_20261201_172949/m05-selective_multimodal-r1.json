@@ -1,0 +1,169 @@
+{
+  "request_id": "bd70009f-b023-48a2-bb0b-08e4fba5d55e",
+  "answer": "Gli organi principali di un corso di laurea sono il Consiglio e il Presidente o la Presidentessa.\n\nIl Consiglio di corso di studio [C2] è composto come segue:\n- Persone del personale docente titolari di incarichi didattici per la copertura degli insegnamenti afferenti ai corsi interessati, compresi i ricercatori e i docenti a contratto.\n- Ove previsti, i Direttori didattici o le Direttrici didattiche di sezione.\n- Una rappresentanza di studenti, con un minimo del 15% dei componenti del Consiglio, come specificato dallo Statuto dell'Ateneo [C3].\n- Per ciascun anno accademico, la componente docente del Consiglio è costituita alla data di avvio delle lezioni del I periodo dell'anno accademico [C2].\n\nQuesti dettagli sono forniti dal Regolamento Didattico dell'Università di Bologna del 2026, sezione Art. 13 - Organi e funzionamento dei corsi di studio.",
+  "pipeline": "hybrid_reranked",
+  "pipeline_requested": "selective_multimodal",
+  "route": {
+    "router": "selective_multimodal_rules_v1",
+    "selected": "hybrid_reranked",
+    "features": {
+      "token_count": 17,
+      "complex_marker": false,
+      "visual_marker": false,
+      "quoted_or_code": false,
+      "multi_clause": false
+    },
+    "text_sufficiency": {
+      "sufficient": true,
+      "confidence": 0.8931,
+      "reason": "heuristic_v1",
+      "best_dense": 0.9262,
+      "dense_margin": 0.0351,
+      "best_reranker": 5.8137,
+      "source_count": 1
+    },
+    "visual_escalation": false,
+    "read_gate": {
+      "passed": true,
+      "evidence_count": 4
+    }
+  },
+  "citations": [
+    {
+      "chunk_id": "c5e013ae1ad67dab4d5156db42a01ac818c66fac9449c205474bf9807e4c8089",
+      "document_id": "b7ffedc1a9af7885ef84ee0c4119a81d67ddbc64c50dcc1df92f81a93e7f6b52",
+      "source": "08_UniBS_Regolamento_didattico_2026.pdf",
+      "text": "Sono organi del corso di laurea e del corso di laurea magistrale il Consiglio e il o la Presidente.",
+      "page": 10,
+      "section": "Art. 13 - Organi e funzionamento dei corsi di studio",
+      "modality": "text",
+      "path": "/documents/_PROVA_SCRIPT/08_UniBS_Regolamento_didattico_2026.pdf",
+      "bbox": [
+        0.059392,
+        0.41805,
+        0.832914,
+        0.430364
+      ],
+      "scores": {
+        "dense": 0.9262361526489258,
+        "bm25": 22.345371843046625,
+        "rrf": 0.03278688524590164,
+        "reranker": 5.81365442276001
+      },
+      "citation_id": "C1"
+    },
+    {
+      "chunk_id": "ea5c529717939f6be09cae615f14ad994df0d9610528762ac0b83e48623bef08",
+      "document_id": "b7ffedc1a9af7885ef84ee0c4119a81d67ddbc64c50dcc1df92f81a93e7f6b52",
+      "source": "08_UniBS_Regolamento_didattico_2026.pdf",
+      "text": "Il Consiglio di corso di studio o Consiglio di corso di studio aggregato è composto dal personale docente titolare di incarichi didattici per la copertura degli insegnamenti afferenti ai corsi interessati - ivi compreso il personale ricercatore titolare di insegnamento per affidamento o supplenza e il personale docente a contratto e, ove previsti o previste, i Direttori didattici o le Direttrici didattiche di sezione. Vi si aggiunge una rappresentanza di studenti nella misura minima del 15% dei componenti del Consiglio stesso come previsto dallo Statuto di Ateneo. Per ciascun anno accademico, la componente docente del Consiglio è costituita alla data di avvio delle lezioni del I periodo dell'anno accademico.",
+      "page": 10,
+      "section": "Art. 13 - Organi e funzionamento dei corsi di studio",
+      "modality": "text",
+      "path": "/documents/_PROVA_SCRIPT/08_UniBS_Regolamento_didattico_2026.pdf",
+      "bbox": [
+        0.059373,
+        0.441413,
+        0.917231,
+        0.543723
+      ],
+      "scores": {
+        "dense": 0.8911423683166504,
+        "rrf": 0.016129032258064516,
+        "reranker": 3.137993097305298
+      },
+      "citation_id": "C2"
+    },
+    {
+      "chunk_id": "a13369f12ef4685a9444e9e6e5b4a6c8ad1e4696d33b495d36a020bb66ff86df",
+      "document_id": "b7ffedc1a9af7885ef84ee0c4119a81d67ddbc64c50dcc1df92f81a93e7f6b52",
+      "source": "08_UniBS_Regolamento_didattico_2026.pdf",
+      "text": "per Consiglio di corso di studio (Ccs): l'organo collegiale previsto dallo Statuto a cui compete l'organizzazione della didattica di un corso di studio,",
+      "page": 2,
+      "section": "Art.1 - Definizioni",
+      "modality": "text",
+      "path": "/documents/_PROVA_SCRIPT/08_UniBS_Regolamento_didattico_2026.pdf",
+      "bbox": [
+        0.059411,
+        0.487375,
+        0.91673,
+        0.51464
+      ],
+      "scores": {
+        "dense": 0.8879636526107788,
+        "rrf": 0.015873015873015872,
+        "reranker": 0.3901026248931885
+      },
+      "citation_id": "C3"
+    },
+    {
+      "chunk_id": "63ba50b49034be2e1beea43b19488aef01df042c2f626f78154370261d34def7",
+      "document_id": "b7ffedc1a9af7885ef84ee0c4119a81d67ddbc64c50dcc1df92f81a93e7f6b52",
+      "source": "08_UniBS_Regolamento_didattico_2026.pdf",
+      "text": "Nel caso di attivazione di un nuovo corso di studio, fino a completamento del primo anno, la gestione è attribuita a un Comitato ordinatore o ad un Consiglio di corso di studio già esistente che sovraintende a tutte le attività necessarie per la progettazione, istituzione e funzionamento del nuovo corso di studio fino alla costituzione del consiglio. La scelta tra le due opzioni compete al Consiglio di Dipartimento proponente. Qualora venga attivato il Comitato, esso è composto da: Direttore o Direttrice dei dipartimenti coinvolti, Coordinatore o Coordinatrice della didattica dei dipartimenti coinvolti, personale docente di prima e seconda fascia di riferimento già inserito in Scheda unica annuale, una rappresentanza di studenti. La rappresentanza studentesca, costituita da almeno uno o una studente, è nominata dal Direttore o dalla Direttrice del dipartimento afferente su proposta della rappresentanza studentesca della Commissione paritetica del dipartimento stesso",
+      "page": 10,
+      "section": "Art. 13 - Organi e funzionamento dei corsi di studio",
+      "modality": "text",
+      "path": "/documents/_PROVA_SCRIPT/08_UniBS_Regolamento_didattico_2026.pdf",
+      "bbox": [
+        0.059392,
+        0.719574,
+        0.917411,
+        0.912022
+      ],
+      "scores": {
+        "dense": 0.8653097748756409,
+        "bm25": 10.675475621225083,
+        "rrf": 0.02854251012145749,
+        "reranker": 0.25384217500686646
+      },
+      "citation_id": "C4"
+    }
+  ],
+  "sources": [
+    "08_UniBS_Regolamento_didattico_2026.pdf"
+  ],
+  "contexts": [
+    "Sono organi del corso di laurea e del corso di laurea magistrale il Consiglio e il o la Presidente.",
+    "Il Consiglio di corso di studio o Consiglio di corso di studio aggregato è composto dal personale docente titolare di incarichi didattici per la copertura degli insegnamenti afferenti ai corsi interessati - ivi compreso il personale ricercatore titolare di insegnamento per affidamento o supplenza e il personale docente a contratto e, ove previsti o previste, i Direttori didattici o le Direttrici didattiche di sezione. Vi si aggiunge una rappresentanza di studenti nella misura minima del 15% dei componenti del Consiglio stesso come previsto dallo Statuto di Ateneo. Per ciascun anno accademico, la componente docente del Consiglio è costituita alla data di avvio delle lezioni del I periodo dell'anno accademico.",
+    "per Consiglio di corso di studio (Ccs): l'organo collegiale previsto dallo Statuto a cui compete l'organizzazione della didattica di un corso di studio,",
+    "Nel caso di attivazione di un nuovo corso di studio, fino a completamento del primo anno, la gestione è attribuita a un Comitato ordinatore o ad un Consiglio di corso di studio già esistente che sovraintende a tutte le attività necessarie per la progettazione, istituzione e funzionamento del nuovo corso di studio fino alla costituzione del consiglio. La scelta tra le due opzioni compete al Consiglio di Dipartimento proponente. Qualora venga attivato il Comitato, esso è composto da: Direttore o Direttrice dei dipartimenti coinvolti, Coordinatore o Coordinatrice della didattica dei dipartimenti coinvolti, personale docente di prima e seconda fascia di riferimento già inserito in Scheda unica annuale, una rappresentanza di studenti. La rappresentanza studentesca, costituita da almeno uno o una studente, è nominata dal Direttore o dalla Direttrice del dipartimento afferente su proposta della rappresentanza studentesca della Commissione paritetica del dipartimento stesso"
+  ],
+  "citation_audit": {
+    "allowed": [
+      "C1",
+      "C2",
+      "C3",
+      "C4"
+    ],
+    "used": [
+      "C2",
+      "C3"
+    ],
+    "invalid": [],
+    "unused": [
+      "C1",
+      "C4"
+    ],
+    "valid": true
+  },
+  "warnings": [],
+  "benchmark": {
+    "request_id": "bd70009f-b023-48a2-bb0b-08e4fba5d55e",
+    "pipeline_requested": "selective_multimodal",
+    "pipeline_executed": "hybrid_reranked",
+    "routing_latency_sec": 0.0,
+    "rag_latency_sec": 1.350458,
+    "retrieval_latency_sec": 0.14113,
+    "reranking_latency_sec": 1.209328,
+    "visual_latency_sec": 0.0,
+    "generation_latency_sec": 10.216731,
+    "total_latency_sec": 11.573339,
+    "time_to_first_token_sec": null,
+    "input_tokens": 985,
+    "output_tokens": 258,
+    "retrieved_chunks": 4,
+    "rag_engine_cpu_percent": 57.55,
+    "ram_usage_mb": 4184.48
+  }
+}

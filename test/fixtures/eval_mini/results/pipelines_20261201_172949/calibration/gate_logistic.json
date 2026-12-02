@@ -1,0 +1,88 @@
+{
+  "name": "logistic_v1",
+  "features": [
+    "best_dense",
+    "dense_margin",
+    "mean_dense",
+    "bm25_hits",
+    "source_count",
+    "evidence_count",
+    "has_reranker",
+    "best_reranker",
+    "reranker_margin",
+    "q_token_count",
+    "q_complex_marker",
+    "q_quoted_or_code",
+    "q_multi_clause"
+  ],
+  "levels": {
+    "hybrid_rrf": {
+      "intercept": -63.054177490726374,
+      "weights": {
+        "best_dense": 11.699987314904421,
+        "dense_margin": -14.745145354423903,
+        "mean_dense": 61.08514091773346,
+        "bm25_hits": 0.0,
+        "source_count": 0.0,
+        "evidence_count": 0.0,
+        "has_reranker": 0.0,
+        "best_reranker": 0.0,
+        "reranker_margin": 0.0,
+        "q_token_count": -0.061187767814733236,
+        "q_complex_marker": 0.0,
+        "q_quoted_or_code": -0.12388851541006765,
+        "q_multi_clause": 0.0
+      },
+      "threshold": 1.01
+    },
+    "hybrid_reranked": {
+      "intercept": 17.212352408117173,
+      "weights": {
+        "best_dense": -7.990335913284537,
+        "dense_margin": -29.078874330632956,
+        "mean_dense": -7.601264089387019,
+        "bm25_hits": 0.14875710848072102,
+        "source_count": 0.0,
+        "evidence_count": 0.0,
+        "has_reranker": 0.0,
+        "best_reranker": -0.014534196187057572,
+        "reranker_margin": 0.05443436492641365,
+        "q_token_count": -0.13871493710341606,
+        "q_complex_marker": 0.0,
+        "q_quoted_or_code": 0.5039151266866783,
+        "q_multi_clause": 0.0
+      },
+      "threshold": 0.8202
+    },
+    "agentic_iterative": {
+      "intercept": -24.02562678351563,
+      "weights": {
+        "best_dense": 4.295210318232226,
+        "dense_margin": -12.795253334150129,
+        "mean_dense": 27.541220519801122,
+        "bm25_hits": -0.35873048977651795,
+        "source_count": 0.0,
+        "evidence_count": 0.0,
+        "has_reranker": 0.0,
+        "best_reranker": -0.07093768625298827,
+        "reranker_margin": -0.07153236918107134,
+        "q_token_count": -0.10759433182799877,
+        "q_complex_marker": 0.0,
+        "q_quoted_or_code": -0.27370010914805126,
+        "q_multi_clause": 0.0
+      },
+      "threshold": 1.01
+    }
+  },
+  "meta": {
+    "created_at": "2026-12-01T17:43:10.351444+00:00",
+    "run": "/repo/test/fixtures/eval_mini/results/pipelines_20261201_172949",
+    "corpus_version": "be18f7de5ccae1547fddd4557b977e5e3630873fe03cc8cabdb746a901528fdd",
+    "dataset_sha256": "d9b1e3e038734d5c4c3c838f8810a1a96f88eeaf5f9f01fb095e20e1985e8321",
+    "split": "validation",
+    "questions": 7,
+    "judgments": "test/fixtures/eval_mini/results/pipelines_20261201_172949/judgments.csv",
+    "target_precision": 0.85,
+    "c": 0.5
+  }
+}

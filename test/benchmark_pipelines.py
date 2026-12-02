@@ -41,6 +41,7 @@ DEFAULT_PIPELINES = [
     "hybrid_reranked",
     "agentic_iterative",
     "adaptive_selective",
+    "escalation_cascade",
     "selective_multimodal",
 ]
 
@@ -217,7 +218,7 @@ def engine_snapshot(engine_url: str, project_id: int) -> tuple[dict, dict]:
 def main() -> None:
     parser = argparse.ArgumentParser(description="Maxi confronto paired delle pipeline RAG")
     parser.add_argument("--dataset", default="test/dataset_pipelines.csv")
-    parser.add_argument("--engine-url", default="http://127.0.0.1:8906")
+    parser.add_argument("--engine-url", default=os.getenv("RAG_ENGINE_URL", "http://127.0.0.1:8906"))
     parser.add_argument("--project-id", type=int, default=1)
     parser.add_argument("--folder", help="Root documenti; obbligatoria con --prepare-all")
     parser.add_argument("--prepare-all", action="store_true")
@@ -346,6 +347,11 @@ def main() -> None:
                             "generation_latency_sec": metrics.get("generation_latency_sec"),
                             "input_tokens": metrics.get("input_tokens"),
                             "output_tokens": metrics.get("output_tokens"),
+                            "retrieval_input_tokens": metrics.get("retrieval_input_tokens"),
+                            "retrieval_output_tokens": metrics.get("retrieval_output_tokens"),
+                            "vision_images_sent": (result.get("route", {}) or {}).get("vision_images_sent")
+                            or ((result.get("route", {}) or {}).get("visual", {}) or {}).get("vision_images_sent")
+                            or 0,
                             "ram_usage_mb": metrics.get("ram_usage_mb"),
                             "rag_engine_cpu_percent": metrics.get("rag_engine_cpu_percent"),
                             "trace_file": str(trace_path),

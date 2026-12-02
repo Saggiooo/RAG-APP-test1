@@ -1,0 +1,148 @@
+{
+  "request_id": "baf463f7-d23f-45b2-8d5e-c526a389241d",
+  "answer": "Con le informazioni fornite nell'evidenza non è possibile determinare il costo dell'abbonamento annuale alla parte prima della Gazzetta Ufficiale. L'evidenza non contiene informazioni dettagliate sul prezzo degli abbonamenti alle differenti sezioni della Gazzetta Ufficiale, ma si limita a elencare alcune sezioni specifiche e notifiche relative a prestiti e assegnazioni di spese.\n\nPer fornire una risposta accurata, sarebbe necessario avere un'informazione più dettagliata o la presenza di un elenco dei prezzi degli abbonamenti, il quale, tuttavia, non è incluso nelle fonti fornite.",
+  "pipeline": "hybrid_rrf",
+  "pipeline_requested": "hybrid_rrf",
+  "route": {
+    "router": "static",
+    "selected": "hybrid_rrf",
+    "read_gate": {
+      "passed": true,
+      "evidence_count": 4
+    }
+  },
+  "citations": [
+    {
+      "chunk_id": "262cce376318452648f27dfa3e749d44a874da60fff1be7a40d5b33ee2def9b3",
+      "document_id": "9781a6a645b35630dcf001190d1ec9611b310901aed8342fb6c126405b2b87f5",
+      "source": "05_Gazzetta_Ufficiale_1945_06_19_n73_scansione.pdf",
+      "text": "[FIGURA]\nTesto OCR: Anro 86° — Numero 73\n\n| UFFICIALE\n\nD'ITALIA\nSezione: GAZZETTA PARTE PRIMA DEL REGNO",
+      "page": 1,
+      "section": "GAZZETTA PARTE PRIMA DEL REGNO",
+      "modality": "figure",
+      "path": "/documents/_PROVA_SCRIPT/05_Gazzetta_Ufficiale_1945_06_19_n73_scansione.pdf",
+      "bbox": [
+        0.455404,
+        0.08225,
+        0.863875,
+        0.178326
+      ],
+      "scores": {
+        "dense": 0.81319260597229,
+        "bm25": 18.788479497001394,
+        "rrf": 0.031544957774465976
+      },
+      "citation_id": "C1"
+    },
+    {
+      "chunk_id": "dbf337c9db7f50fe8d0ac19da8252a7e092f7c80e78acd81d2fd933bee985ac0",
+      "document_id": "9781a6a645b35630dcf001190d1ec9611b310901aed8342fb6c126405b2b87f5",
+      "source": "05_Gazzetta_Ufficiale_1945_06_19_n73_scansione.pdf",
+      "text": "Per gli annunzi da inserire nella \"Gazzetta Ufficiale, veggansi le norme riportate nella testata della parte seconda P_ n mmm",
+      "page": 1,
+      "section": "ALLA PARTE SECONDA",
+      "modality": "text",
+      "path": "/documents/_PROVA_SCRIPT/05_Gazzetta_Ufficiale_1945_06_19_n73_scansione.pdf",
+      "bbox": [
+        0.133333,
+        0.326023,
+        0.868571,
+        0.347222
+      ],
+      "scores": {
+        "dense": 0.8185980319976807,
+        "bm25": 10.335012440282561,
+        "rrf": 0.030798389007344232
+      },
+      "citation_id": "C2"
+    },
+    {
+      "chunk_id": "78108adaf335fc4b82845deef90091a504e56236087ac579e5644c054f638272",
+      "document_id": "9781a6a645b35630dcf001190d1ec9611b310901aed8342fb6c126405b2b87f5",
+      "source": "05_Gazzetta_Ufficiale_1945_06_19_n73_scansione.pdf",
+      "text": "Maggiore assegnazione allo stato di previsione della! spesa del Ministero dell'Italia occupata per l'esercizio! finanziario 1944-45.",
+      "page": 5,
+      "section": "UMBERTO DI SAVOLA",
+      "modality": "text",
+      "path": "/documents/_PROVA_SCRIPT/05_Gazzetta_Ufficiale_1945_06_19_n73_scansione.pdf",
+      "bbox": [
+        0.132857,
+        0.739035,
+        0.5,
+        0.766082
+      ],
+      "scores": {
+        "dense": 0.8168506026268005,
+        "bm25": 7.9201602818442165,
+        "rrf": 0.0293236301369863
+      },
+      "citation_id": "C3"
+    },
+    {
+      "chunk_id": "d703a5ceab18950b58f55240554eb341c92af12ca89ad73780a35bc22ddd495e",
+      "document_id": "9781a6a645b35630dcf001190d1ec9611b310901aed8342fb6c126405b2b87f5",
+      "source": "05_Gazzetta_Ufficiale_1945_06_19_n73_scansione.pdf",
+      "text": "Ai termini degli articoli 4 del R. decreto 19 febbraio 1922, n. 366, e 485 del regolamento per l'amministrazione del pari monio e per la contabilità generale dello Stato, si fa noto che, trascorso un mese dalla data della pubblicazione del presente avviso nella Gazzetta Ufficiale del Regno senza che siano notificate opposizioni a questa Direzione generale, sarà provveduto al pagamento di «hetta semestralità a chi di ragione",
+      "page": 15,
+      "section": "Diffide per smarrimento di tagliando di ricevuta del Prestito redimibile 3,50 % (1934)",
+      "modality": "text",
+      "path": "/documents/_PROVA_SCRIPT/05_Gazzetta_Ufficiale_1945_06_19_n73_scansione.pdf",
+      "bbox": [
+        0.129524,
+        0.792763,
+        0.490952,
+        0.866959
+      ],
+      "scores": {
+        "dense": 0.8334250450134277,
+        "rrf": 0.01639344262295082
+      },
+      "citation_id": "C4"
+    }
+  ],
+  "sources": [
+    "05_Gazzetta_Ufficiale_1945_06_19_n73_scansione.pdf"
+  ],
+  "contexts": [
+    "[FIGURA]\nTesto OCR: Anro 86° — Numero 73\n\n| UFFICIALE\n\nD'ITALIA\nSezione: GAZZETTA PARTE PRIMA DEL REGNO",
+    "Per gli annunzi da inserire nella \"Gazzetta Ufficiale, veggansi le norme riportate nella testata della parte seconda P_ n mmm",
+    "Maggiore assegnazione allo stato di previsione della! spesa del Ministero dell'Italia occupata per l'esercizio! finanziario 1944-45.",
+    "Ai termini degli articoli 4 del R. decreto 19 febbraio 1922, n. 366, e 485 del regolamento per l'amministrazione del pari monio e per la contabilità generale dello Stato, si fa noto che, trascorso un mese dalla data della pubblicazione del presente avviso nella Gazzetta Ufficiale del Regno senza che siano notificate opposizioni a questa Direzione generale, sarà provveduto al pagamento di «hetta semestralità a chi di ragione"
+  ],
+  "citation_audit": {
+    "allowed": [
+      "C1",
+      "C2",
+      "C3",
+      "C4"
+    ],
+    "used": [],
+    "invalid": [],
+    "unused": [
+      "C1",
+      "C2",
+      "C3",
+      "C4"
+    ],
+    "valid": true
+  },
+  "warnings": [],
+  "benchmark": {
+    "request_id": "baf463f7-d23f-45b2-8d5e-c526a389241d",
+    "pipeline_requested": "hybrid_rrf",
+    "pipeline_executed": "hybrid_rrf",
+    "routing_latency_sec": 0.0,
+    "rag_latency_sec": 0.095649,
+    "retrieval_latency_sec": 0.095649,
+    "reranking_latency_sec": 0.0,
+    "visual_latency_sec": 0.0,
+    "generation_latency_sec": 7.571098,
+    "total_latency_sec": 7.671489,
+    "time_to_first_token_sec": null,
+    "input_tokens": 735,
+    "output_tokens": 155,
+    "retrieved_chunks": 4,
+    "rag_engine_cpu_percent": 15.9,
+    "ram_usage_mb": 4170.11
+  }
+}
