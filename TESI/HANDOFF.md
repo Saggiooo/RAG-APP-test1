@@ -64,19 +64,13 @@
 7. Documentazione aggiornata: `PIPELINE_ARCHITECTURE.md`, `README.md`, `.env.example`, `docker-compose.yml`; evidenze E5 corretta (i vecchi 5,5 s/pag erano dovuti alla scansione), nuove E7–E8; piano di lavoro aggiornato.
 
 ## 6. Da fare (in ordine)
-1. ⚠️ **Commit** dei punti 5.2–5.7: **non ancora committati** (config, docling_parser, engine, indexes, ingestion, nuovo `ingestion_log.py`, `test/eval/ingest_corpus.py`, `test/test_chunking.py`, docs, `TESI/`, `test/results/ingestion_prove/`). Prima rilanciare i test (§3).
-2. **Ingestion completa** del corpus (progetto 2, ~2 ore). Lanciarla nel terminale dell'app:
-   ```bash
-   caffeinate -i test/eval/run.sh test/eval/ingest_corpus.py --project-id 2 --folder /documents/CORPUS_TESI --yes
-   ```
-   Monitoraggio da un altro terminale (Ctrl+C esce solo dalla vista, l'ingestion continua): `test/eval/run.sh test/eval/ingest_corpus.py --watch --project-id 2`.
-   Accorgimenti: Mac collegato all'alimentazione; **non aprire "Corpus Tesi" nell'app durante la run** (timeout 30 min innocuo ma fuorviante); se si interrompe, rilanciare lo stesso comando (i documenti completati vengono saltati); se il terminale di lancio si chiude il motore finisce comunque, il report si rigenera con `--report-only /data/projects/2/ingestion_logs/<run>.jsonl`.
-   Poi: leggere il report (problemi, chunk sospetti, documenti lenti), copiare i numeri in E5/E7, segnare nel piano, **congelare il corpus**.
+1. ✅ **Commit** fatto (`253a9e8`, 02/12 sera).
+2. ✅ **Ingestion completa** finita (02/12 sera), **corpus congelato**: 20/20 documenti, 2.213 pagine, 10.319 chunk, 0 errori; Docling 1 h 58 min (3,20 s/pag), E5 11 min, CLIP 4 min, 946 MB su disco (indice vero 54 MB, 71 % immagini di pagina → evidenza **E9** su scalabilità). Due run perché la prima è stata terminata per memoria esaurita a pagina 272 della guida LibreOffice (memoria non restituita al sistema: corretto con `malloc_trim` + `MALLOC_ARENA_MAX=2`; ora ogni documento salva il proprio profilo e la ripresa salta i completati, vedi E7). Report: `test/results/ingestion/20261202T141910Z-b63afc/` (documenti 1–11) e `20261202T162445Z-066677/` (12–20 e indici). **Non toccare parser, chunking o modelli da qui in avanti.**
 3. **Domande del dataset** (`test/dataset_tesi.csv`, obiettivo **~120**: la validation deve bastare a calibrare). Metodo proposto:
    - Claude legge **direttamente i PDF** (testo, tabelle, pagine con grafici come immagini), **non** tramite le pipeline (le domande non devono dipendere da ciò che il sistema trova), e propone ~150 candidate con risposta, file e pagina, secondo la distribuzione del piano (fact 30, exact 15, multihop 15, compare 15, table 15, visual 15, unanswerable 15);
    - Simone le rivede: tiene, scarta, corregge e soprattutto **riformula con parole sue** (le domande scritte da un LLM ricopiano il testo e favoriscono BM25);
    - colonna `origin` (`llm_draft` / `human_edited`) per dichiarare il metodo (Cap. 5.1, 5.6); il giudice è anch'esso Claude → citarlo tra i limiti (la validazione umana su 60 risposte serve a questo).
-   - Si può fare anche mentre gira l'ingestion.
+   - Prossimo passo: si parte su ok di Simone.
 4. `annotate_golds.py suggest` (servono i chunk della run completa) → Simone segna `x` → `apply` → `split_dataset.py`.
 5. Benchmark completo (3 ripetizioni per la latenza) → giudice (Simone lancia con la chiave) → `sample` 60 → Simone annota → `agreement`.
 6. `calibrate_gate.py` (validation) → `simulate_cascade.py` (test) → `analyze_results.py` → scrivere Cap. 4 e 5.
