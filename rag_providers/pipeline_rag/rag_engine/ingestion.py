@@ -7,7 +7,7 @@ import os
 import re
 import time
 from pathlib import Path
-from typing import Iterable
+from typing import Callable, Iterable
 
 import docx
 import pypdfium2 as pdfium
@@ -25,6 +25,7 @@ from .config import (
     VISUAL_ARTIFACT_VERSION,
     VISUAL_RENDER_SCALE,
 )
+from .ingestion_log import IngestionLog
 from .models import ChunkRecord, DocumentRecord, PageRecord
 from .store import ProjectStore, file_sha256, stable_hash
 
@@ -67,60 +68,210 @@ def _splitter() -> RecursiveCharacterTextSplitter:
     )
 
 
+# Unità di testo corrente che si possono fondere in un unico chunk: paragrafi,
+# voci di elenco, note, formule. Tabelle, figure e pagine OCR restano chunk
+# separati perché hanno una struttura propria (e un prefisso [TABELLA]/[FIGURA]).
+_MERGEABLE_MODALITIES = {"text", "footnote", "formula", "code", "handwritten_text"}
+# Sotto questa soglia un chunk e' quasi sempre un frammento senza contesto.
+_MIN_BODY_BUDGET = 400
+# Prefisso di titoli troppo lungo (es. indici marcati come titoli): si tronca.
+_MAX_PREFIX_CHARS = 300
+
+
+def _union_bbox(boxes: list) -> list[float] | None:
+    valid = [box for box in boxes if isinstance(box, (list, tuple)) and len(box) == 4]
+    if not valid:
+        return None
+    return [
+        round(min(box[0] for box in valid), 6),
+        round(min(box[1] for box in valid), 6),
+        round(max(box[2] for box in valid), 6),
+        round(max(box[3] for box in valid), 6),
+    ]
+
+
+_TABLE_SEPARATOR = re.compile(r"^\|?[\s\-:|]+\|?$")
+
+
+def _split_table(text: str) -> list[str]:
+    """Spezza una tabella Markdown per righe, ripetendo titolo e intestazione.
+
+    Ogni pezzo = prefisso ([TABELLA], titolo, sezione) + riga di intestazione +
+    separatore + quante più righe di dati stanno in ``CHUNK_SIZE``. I separatori
+    lunghi (Docling allinea le colonne con centinaia di trattini) vengono
+    accorciati. Una riga da sola più lunga del budget viene spezzata a sua volta.
+    """
+    lines = text.splitlines()
+    first_row = next((i for i, line in enumerate(lines) if line.lstrip().startswith("|")), None)
+    if first_row is None:
+        return [piece.strip() for piece in _splitter().split_text(text) if piece.strip()]
+    prefix = "\n".join(lines[:first_row]).strip()
+    rows = [re.sub(r"-{4,}", "---", line.strip()) for line in lines[first_row:] if line.strip()]
+    header: list[str] = [rows[0]]
+    body = rows[1:]
+    if body and _TABLE_SEPARATOR.match(body[0]):
+        header.append(body.pop(0))
+    head = "\n".join(part for part in [prefix, "\n".join(header)] if part)
+    if not body:
+        return [head]
+    budget = max(_MIN_BODY_BUDGET, CHUNK_SIZE - len(head) - 2)
+    pieces: list[str] = []
+    current: list[str] = []
+    size = 0
+    for row in body:
+        if len(row) > budget:
+            if current:
+                pieces.append(f"{head}\n" + "\n".join(current))
+                current, size = [], 0
+            for part in _splitter().split_text(row):
+                pieces.append(f"{head}\n{part.strip()}")
+            continue
+        if current and size + len(row) + 1 > budget:
+            pieces.append(f"{head}\n" + "\n".join(current))
+            current, size = [], 0
+        current.append(row)
+        size += len(row) + 1
+    if current:
+        pieces.append(f"{head}\n" + "\n".join(current))
+    return pieces
+
+
 def _make_chunks(
     document_id: str,
     units: Iterable[dict],
 ) -> list[ChunkRecord]:
+    """Trasforma le unità strutturali in chunk di circa ``CHUNK_SIZE`` caratteri.
+
+    Regole (profilo ``structure-v5``):
+
+    * i paragrafi consecutivi della stessa pagina e della stessa sezione vengono
+      fusi finché il chunk resta entro ``CHUNK_SIZE`` (prefisso compreso);
+    * i titoli (``modality == "heading"``) non diventano chunk autonomi: il
+      titolo della sezione corrente viene anteposto a ogni chunk della sezione,
+      così ogni chunk porta con sé il proprio contesto. Titoli consecutivi
+      (es. capitolo + paragrafo) si sommano. Un titolo mai seguito da contenuto
+      (es. frontespizio) diventa un chunk a sé, per non perderlo;
+    * un'unità più lunga del budget viene spezzata con sovrapposizione
+      ``CHUNK_OVERLAP``;
+    * tabelle, figure e pagine OCR restano chunk separati; le tabelle si
+      spezzano per righe e ripetono titolo e intestazione in ogni pezzo.
+    """
     chunks: list[ChunkRecord] = []
-    ordinal = 0
     splitter = _splitter()
-    for unit_ordinal, unit in enumerate(units):
-        text = str(unit.get("text", ""))
+    headings: list[str] = []
+    headings_used = True
+    heading_page = None
+    heading_section = ""
+    group: list[dict] = []
+
+    def emit(text: str, page, section: str, modality: str, bbox) -> None:
+        text = text.strip()
+        if not text:
+            return
+        ordinal = len(chunks)
+        chunk_id = stable_hash(
+            document_id,
+            INGESTION_PROFILE,
+            ordinal,
+            page if page is not None else "",
+            section,
+            modality,
+            bbox or "",
+            text,
+        )
+        chunks.append(
+            ChunkRecord(
+                chunk_id=chunk_id,
+                document_id=document_id,
+                ordinal=ordinal,
+                text=text,
+                page=page,
+                section=section,
+                modality=modality,
+                bbox=bbox,
+            )
+        )
+
+    def prefix() -> str:
+        # Se troppo lungo si tiene la parte finale: il titolo più specifico.
+        return "\n".join(headings)[-_MAX_PREFIX_CHARS:].strip()
+
+    def with_prefix(body: str) -> str:
+        head = prefix()
+        if head and not body.startswith(head):
+            return f"{head}\n\n{body}"
+        return body
+
+    def body_budget() -> int:
+        head = prefix()
+        return max(_MIN_BODY_BUDGET, CHUNK_SIZE - (len(head) + 2 if head else 0))
+
+    def flush_group() -> None:
+        nonlocal headings_used
+        if not group:
+            return
+        first = group[0]
+        body = "\n\n".join(unit["text"] for unit in group)
+        modalities = {unit["modality"] for unit in group}
+        modality = first["modality"] if len(modalities) == 1 else "text"
+        bbox = _union_bbox([unit.get("bbox") for unit in group])
+        pieces = [body] if len(body) <= body_budget() else splitter.split_text(body)
+        for piece in pieces:
+            emit(with_prefix(piece.strip()), first["page"], first["section"], modality, bbox)
+        headings_used = True
+        group.clear()
+
+    def flush_orphan_headings() -> None:
+        if headings and not headings_used:
+            emit("\n".join(headings), heading_page, heading_section, "heading", None)
+
+    for unit in units:
+        text = _normalise_text(str(unit.get("text", "")))
+        if not text:
+            continue
         page = unit.get("page")
         section = str(unit.get("section", ""))
         modality = str(unit.get("modality", "text"))
-        bbox = unit.get("bbox")
-        text = _normalise_text(text)
-        if not text:
+        current = {
+            "text": text,
+            "page": page,
+            "section": section,
+            "modality": modality,
+            "bbox": unit.get("bbox"),
+        }
+
+        if modality == "heading":
+            flush_group()
+            if headings_used:
+                headings = [text]
+            else:
+                # Titoli consecutivi (capitolo + paragrafo): si tengono gli ultimi tre.
+                headings = [*headings, text][-3:]
+            headings_used = False
+            heading_page = page
+            heading_section = section
             continue
-        table_prefix = ""
-        if modality == "table":
-            prefix_lines: list[str] = []
-            for line in text.splitlines():
-                if line.lstrip().startswith("|"):
-                    break
-                prefix_lines.append(line)
-            table_prefix = "\n".join(prefix_lines).strip()
-        for piece_ordinal, piece in enumerate(splitter.split_text(text)):
-            piece = piece.strip()
-            if not piece:
-                continue
-            if table_prefix and not piece.startswith(table_prefix):
-                piece = f"{table_prefix}\n\n{piece}"
-            chunk_id = stable_hash(
-                document_id,
-                INGESTION_PROFILE,
-                unit_ordinal,
-                piece_ordinal,
-                page if page is not None else "",
-                section,
-                modality,
-                bbox or "",
-                piece,
-            )
-            chunks.append(
-                ChunkRecord(
-                    chunk_id=chunk_id,
-                    document_id=document_id,
-                    ordinal=ordinal,
-                    text=piece,
-                    page=page,
-                    section=section,
-                    modality=modality,
-                    bbox=bbox,
-                )
-            )
-            ordinal += 1
+
+        if modality in _MERGEABLE_MODALITIES:
+            if group and (group[-1]["page"] != page or group[-1]["section"] != section):
+                flush_group()
+            group_len = sum(len(item["text"]) + 2 for item in group)
+            if group and group_len + len(text) > body_budget():
+                flush_group()
+            group.append(current)
+            if len(text) > body_budget():
+                flush_group()
+            continue
+
+        # Tabelle, figure, OCR di pagina: chunk propri (portano già "Sezione: ...").
+        flush_group()
+        headings_used = True
+        pieces = _split_table(text) if modality == "table" else splitter.split_text(text)
+        for piece in pieces:
+            emit(piece, page, section, modality, current["bbox"])
+
+    flush_group()
+    flush_orphan_headings()
     return chunks
 
 
@@ -165,21 +316,29 @@ def _extract_pdf(
     path: Path,
     document_id: str,
     artifact_dir: Path,
+    details: dict | None = None,
+    progress: Callable[[dict], None] | None = None,
 ) -> tuple[list[ChunkRecord], str]:
     if PDF_PARSER == "pdfium":
         return _extract_pdf_pdfium(path, document_id)
     try:
         from .docling_parser import parse_pdf_with_docling
 
-        units, parser, _stats = parse_pdf_with_docling(path, document_id, artifact_dir)
+        units, parser, stats = parse_pdf_with_docling(
+            path, document_id, artifact_dir, progress=progress
+        )
+        if details is not None:
+            details["parser_stats"] = stats
         return _make_chunks(document_id, units), parser
-    except Exception:
+    except Exception as exc:
         if not DOCLING_FALLBACK_TO_PDFIUM:
             raise
         LOGGER.exception(
             "Docling non ha elaborato %s; uso temporaneamente PDFium/OCR",
             path,
         )
+        if details is not None:
+            details["docling_error"] = f"{type(exc).__name__}: {exc}"[:1000]
         chunks, parser = _extract_pdf_pdfium(path, document_id)
         return chunks, f"{parser}-docling-fallback"
 
@@ -283,6 +442,8 @@ def extract_document(
     root: Path,
     content_hash: str,
     artifact_dir: Path | None = None,
+    details: dict | None = None,
+    progress: Callable[[dict], None] | None = None,
 ) -> tuple[DocumentRecord, list[ChunkRecord]]:
     relative = path.relative_to(root).as_posix()
     document_id = stable_hash(relative)
@@ -291,7 +452,7 @@ def extract_document(
     ext = path.suffix.casefold()
     if ext == ".pdf":
         target = artifact_dir or (root / ".rag-artifacts" / document_id / content_hash[:16])
-        chunks, parser = _extract_pdf(path, document_id, target)
+        chunks, parser = _extract_pdf(path, document_id, target, details, progress)
     elif ext == ".docx":
         chunks, parser = _extract_docx(path, document_id)
     elif ext == ".md":
@@ -320,7 +481,50 @@ def extract_document(
     return document, chunks
 
 
-def sync_corpus(store: ProjectStore, root: Path) -> dict:
+def _chunk_length_stats(chunks: list[ChunkRecord]) -> dict:
+    lengths = sorted(len(chunk.text) for chunk in chunks)
+    if not lengths:
+        return {"count": 0}
+    middle = len(lengths) // 2
+    median = lengths[middle] if len(lengths) % 2 else (lengths[middle - 1] + lengths[middle]) / 2
+    return {
+        "count": len(lengths),
+        "min": lengths[0],
+        "median": median,
+        "mean": round(sum(lengths) / len(lengths), 1),
+        "max": lengths[-1],
+        "under_200": sum(1 for value in lengths if value < 200),
+    }
+
+
+_FUNCTION_WORDS = {
+    "il", "lo", "la", "i", "gli", "le", "un", "una", "di", "del", "della", "dei", "delle",
+    "a", "al", "alla", "ai", "da", "dal", "in", "nel", "nella", "con", "su", "per", "tra",
+    "e", "o", "che", "non", "si", "è", "sono", "come", "anche", "più",
+    "the", "of", "and", "to", "in", "is", "for", "on", "with", "by", "as", "be", "are",
+}
+
+
+def _suspect_text_chunks(chunks: list[ChunkRecord]) -> list[dict]:
+    """Chunk testuali con molte parole ma quasi nessuna parola funzionale.
+
+    Indicatore (non una misura esatta) di testo illeggibile: OCR capovolto,
+    font corrotti, livelli di testo spazzatura. Le tabelle sono escluse.
+    """
+    suspects = []
+    for chunk in chunks:
+        if chunk.modality in {"table", "figure", "chart"}:
+            continue
+        words = re.findall(r"[^\W\d_]+", chunk.text.casefold())
+        if len(words) < 25:
+            continue
+        ratio = sum(word in _FUNCTION_WORDS for word in words) / len(words)
+        if ratio < 0.04:
+            suspects.append({"chunk_id": chunk.chunk_id, "page": chunk.page, "function_word_ratio": round(ratio, 3), "preview": chunk.text[:120]})
+    return suspects
+
+
+def sync_corpus(store: ProjectStore, root: Path, log: IngestionLog | None = None) -> dict:
     root = root.expanduser().resolve()
     if not root.exists() or not root.is_dir():
         raise ValueError(f"Cartella progetto non valida: {root}")
@@ -349,14 +553,66 @@ def sync_corpus(store: ProjectStore, root: Path) -> dict:
             and previous["content_hash"] == digest
             and previous["status"] == "ready"
         ):
+            if log is not None:
+                log.event("doc_skipped", document=relative, reason="unchanged")
             continue
+        details: dict = {}
+        doc_started = time.perf_counter()
+        if log is not None:
+            log.reset_peak()
+            log.event(
+                "doc_start",
+                document=relative,
+                size_bytes=path.stat().st_size,
+                sha256=digest,
+                index=files.index(path) + 1,
+                total_documents=len(files),
+            )
+
+        def progress(window: dict, _relative: str = relative) -> None:
+            if log is not None:
+                log.event("docling_window", document=_relative, **window)
+
         try:
             document_id = stable_hash(relative)
             artifact_dir = store.document_artifact_dir(document_id, digest)
-            document, chunks = extract_document(path, root, digest, artifact_dir)
+            document, chunks = extract_document(
+                path, root, digest, artifact_dir, details=details, progress=progress
+            )
             store.replace_document(document, chunks)
             processed += 1
             chunk_delta += len(chunks)
+            if log is not None:
+                seconds = time.perf_counter() - doc_started
+                stats = details.get("parser_stats") or {}
+                pages = stats.get("pages")
+                modalities: dict[str, int] = {}
+                for chunk in chunks:
+                    modalities[chunk.modality] = modalities.get(chunk.modality, 0) + 1
+                log.event(
+                    "doc_end",
+                    document=relative,
+                    status="ready",
+                    parser=document.parser,
+                    docling_error=details.get("docling_error"),
+                    seconds=round(seconds, 3),
+                    pages=pages,
+                    sec_per_page=round(seconds / pages, 3) if pages else None,
+                    chunks=_chunk_length_stats(chunks),
+                    suspect_text_chunks=_suspect_text_chunks(chunks),
+                    skipped_items=stats.get("skipped_items"),
+                    chunk_modalities=modalities,
+                    tables=stats.get("tables"),
+                    pictures=stats.get("pictures"),
+                    adaptive_ocr_pages=stats.get("adaptive_ocr_pages"),
+                    visual_elements=stats.get("visual_elements"),
+                    windows=stats.get("windows"),
+                    failed_windows=stats.get("failed_windows"),
+                    docling_seconds=stats.get("docling_seconds"),
+                    postprocess_seconds=stats.get("postprocess_seconds"),
+                    docling_stage_seconds=stats.get("docling_stage_seconds"),
+                    peak_rss_mb=log.peak_mb(),
+                )
         except Exception as exc:
             stat = path.stat()
             failed_doc = DocumentRecord(
@@ -372,6 +628,15 @@ def sync_corpus(store: ProjectStore, root: Path) -> dict:
             )
             store.replace_document(failed_doc, [])
             failed += 1
+            if log is not None:
+                log.event(
+                    "doc_end",
+                    document=relative,
+                    status="failed",
+                    error=f"{type(exc).__name__}: {exc}"[:1000],
+                    seconds=round(time.perf_counter() - doc_started, 3),
+                    peak_rss_mb=log.peak_mb(),
+                )
 
     relative_paths = {path.relative_to(root).as_posix() for path in files}
     removed = store.remove_documents_not_in(relative_paths)

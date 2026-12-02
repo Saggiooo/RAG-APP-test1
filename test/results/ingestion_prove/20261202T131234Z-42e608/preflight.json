@@ -1,0 +1,187 @@
+{
+  "documents": 2,
+  "pages": 44,
+  "files": [
+    [
+      "05_Gazzetta_Ufficiale_1945_06_19_n73_scansione.pdf",
+      16,
+      1626654
+    ],
+    [
+      "08_UniBS_Regolamento_didattico_2026.pdf",
+      28,
+      1168668
+    ]
+  ],
+  "engine_status": {
+    "status": "ok",
+    "engine": "pipeline_rag",
+    "pipelines": [
+      {
+        "id": "bm25_only",
+        "label": "BM25 Only",
+        "description": "Baseline lessicale persistente, senza embedding vettoriali.",
+        "artifacts": [
+          "text",
+          "sparse"
+        ],
+        "stages": [
+          "bm25",
+          "generate"
+        ],
+        "experimental": false,
+        "benchmark_only": true
+      },
+      {
+        "id": "dense_naive",
+        "label": "Dense Naive",
+        "description": "E5 cosine retrieval con top-k fisso e generazione.",
+        "artifacts": [
+          "text",
+          "dense"
+        ],
+        "stages": [
+          "dense",
+          "generate"
+        ],
+        "experimental": false,
+        "benchmark_only": false
+      },
+      {
+        "id": "hybrid_rrf",
+        "label": "Hybrid RRF",
+        "description": "Dense + BM25 con Reciprocal Rank Fusion.",
+        "artifacts": [
+          "text",
+          "dense",
+          "sparse"
+        ],
+        "stages": [
+          "dense",
+          "bm25",
+          "rrf",
+          "generate"
+        ],
+        "experimental": false,
+        "benchmark_only": false
+      },
+      {
+        "id": "hybrid_reranked",
+        "label": "Hybrid + Reranker",
+        "description": "Hybrid RRF seguito da cross-encoder multilingue.",
+        "artifacts": [
+          "text",
+          "dense",
+          "sparse"
+        ],
+        "stages": [
+          "dense",
+          "bm25",
+          "rrf",
+          "cross_encoder",
+          "generate"
+        ],
+        "experimental": false,
+        "benchmark_only": false
+      },
+      {
+        "id": "agentic_iterative",
+        "label": "Agentic Iterative",
+        "description": "Decomposizione, hybrid retrieval, reranking e ciclo correttivo.",
+        "artifacts": [
+          "text",
+          "dense",
+          "sparse"
+        ],
+        "stages": [
+          "plan",
+          "decompose",
+          "hybrid",
+          "cross_encoder",
+          "correct",
+          "generate"
+        ],
+        "experimental": true,
+        "benchmark_only": false
+      },
+      {
+        "id": "adaptive_selective",
+        "label": "Adaptive Selective",
+        "description": "Router query/evidence-aware tra pipeline testuali a costo crescente.",
+        "artifacts": [
+          "text",
+          "dense",
+          "sparse"
+        ],
+        "stages": [
+          "probe",
+          "route",
+          "escalate",
+          "generate"
+        ],
+        "experimental": true,
+        "benchmark_only": false
+      },
+      {
+        "id": "escalation_cascade",
+        "label": "Escalation Cascade",
+        "description": "Parte dal livello piu' economico e sale (reranker, agente, visuale) solo se l'evidenza recuperata e' insufficiente.",
+        "artifacts": [
+          "text",
+          "dense",
+          "sparse"
+        ],
+        "stages": [
+          "level_retrieve",
+          "sufficiency_gate",
+          "escalate",
+          "generate"
+        ],
+        "experimental": true,
+        "benchmark_only": false
+      },
+      {
+        "id": "selective_multimodal",
+        "label": "Selective Multimodal Adaptive-k",
+        "description": "Text-first con escalation visuale, retrieval pagina-immagine e top-k adattivo.",
+        "artifacts": [
+          "text",
+          "dense",
+          "sparse",
+          "visual_pages",
+          "visual"
+        ],
+        "stages": [
+          "text_probe",
+          "evidence_check",
+          "visual_route",
+          "adaptive_k",
+          "vlm",
+          "generate"
+        ],
+        "experimental": true,
+        "benchmark_only": false
+      }
+    ],
+    "indexed_projects": [
+      1,
+      2,
+      900,
+      901
+    ],
+    "embedding_model": "intfloat/multilingual-e5-small",
+    "embedding_model_revision": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+    "reranker_model": "cross-encoder/mmarco-mMiniLMv2-L12-H384-v1",
+    "reranker_model_revision": "1427fd652930e4ba29e8149678df786c240d8825",
+    "visual_embedding_model": "sentence-transformers/clip-ViT-B-32",
+    "visual_model_revision": "327ab6726d33c0e22f920c83f2ff9e4bd38ca37f",
+    "vision_provider": "openai",
+    "vision_model": "gpt-5.6-luna",
+    "vision_image_detail": "high",
+    "vision_max_output_tokens": 900,
+    "pdf_parser": "docling",
+    "ingestion_profile": "docling-structure-v5-merged-osdguard-adaptive-ocr-c1000-o200-docling2.125.0",
+    "answer_prompt_version": "grounded-citations-v1",
+    "rrf_k": 60
+  }
+}

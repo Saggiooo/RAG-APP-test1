@@ -13,6 +13,10 @@ import psutil
 
 from .config import (
     ANSWER_PROMPT_VERSION,
+    CHUNK_OVERLAP,
+    CHUNK_SIZE,
+    DOCLING_PAGE_WINDOW,
+    DOCLING_VERSION,
     DEFAULT_LLM,
     EMBED_MODEL,
     EMBED_MODEL_REVISION,
@@ -20,6 +24,7 @@ from .config import (
     MAX_CONTEXT_CHARS,
     PROJECTS_DIR,
     RERANKER_MODEL,
+    RERANKER_MODEL_REVISION,
     RRF_K,
     PDF_PARSER,
     VISUAL_ARTIFACT_VERSION,
@@ -33,6 +38,7 @@ from .config import (
 )
 from .indexes import ensure_dense_index, ensure_visual_index
 from .ingestion import build_visual_pages, sync_corpus
+from .ingestion_log import IngestionLog, host_info
 from .llm import generate, stream_generate
 from .pipelines import PipelineRunner
 from .registry import PIPELINES, get_pipeline
@@ -133,12 +139,39 @@ class RagEngine:
         resources = _ProcessResourceSampler()
         resources.start()
         timings: dict[str, float] = {}
+        log: IngestionLog | None = None
+        result: dict[str, Any] | None = None
         try:
             with self._lock(project_id):
                 store = self.store(project_id, folder_path)
+                log = IngestionLog(store.base_dir / "ingestion_logs")
+                log.event(
+                    "run_start",
+                    project_id=project_id,
+                    folder=str(folder_path),
+                    pipeline_id=pipeline_id,
+                    prepare_all=prepare_all,
+                    required_artifacts=sorted(required),
+                    config={
+                        "ingestion_profile": INGESTION_PROFILE,
+                        "pdf_parser": PDF_PARSER,
+                        "docling_version": DOCLING_VERSION if PDF_PARSER == "docling" else None,
+                        "docling_page_window": DOCLING_PAGE_WINDOW,
+                        "chunk_size": CHUNK_SIZE,
+                        "chunk_overlap": CHUNK_OVERLAP,
+                        "embedding_model": EMBED_MODEL,
+                        "embedding_model_revision": EMBED_MODEL_REVISION,
+                        "visual_embedding_model": VISUAL_EMBED_MODEL,
+                        "visual_model_revision": VISUAL_MODEL_REVISION,
+                        "visual_render_scale": VISUAL_RENDER_SCALE,
+                        "visual_artifact_version": VISUAL_ARTIFACT_VERSION,
+                    },
+                    host=host_info(),
+                )
                 ingest_started = time.perf_counter()
-                ingestion = sync_corpus(store, Path(folder_path))
+                ingestion = sync_corpus(store, Path(folder_path), log=log)
                 timings["ingestion_sec"] = round(time.perf_counter() - ingest_started, 6)
+                log.event("stage", stage="text", seconds=timings["ingestion_sec"], result=ingestion)
 
                 built: dict[str, Any] = {"text": ingestion}
                 corpus_version = store.get_meta("corpus_version")
@@ -155,20 +188,41 @@ class RagEngine:
                     }
                     store.set_artifact("sparse", sparse_fingerprint, "ready", sparse_meta)
                     built["sparse"] = {"rebuilt": sparse_rebuilt, **sparse_meta}
+                    # L'indice FTS5 (BM25) viene scritto insieme ai chunk in
+                    # store.replace_document: il suo costo è già dentro la fase "text".
+                    log.event("stage", stage="sparse", seconds=0.0, result=built["sparse"])
                 if "dense" in required:
+                    log.reset_peak()
                     dense_started = time.perf_counter()
                     built["dense"] = ensure_dense_index(store)
                     timings["dense_indexing_sec"] = round(
                         time.perf_counter() - dense_started,
                         6,
                     )
+                    log.event(
+                        "stage",
+                        stage="dense",
+                        seconds=timings["dense_indexing_sec"],
+                        peak_rss_mb=log.peak_mb(),
+                        result=built["dense"],
+                    )
                 if "visual" in required:
+                    log.reset_peak()
                     visual_started = time.perf_counter()
                     built["visual_pages"] = build_visual_pages(store)
+                    pages_sec = time.perf_counter() - visual_started
                     built["visual"] = ensure_visual_index(store)
                     timings["visual_indexing_sec"] = round(
                         time.perf_counter() - visual_started,
                         6,
+                    )
+                    log.event(
+                        "stage",
+                        stage="visual",
+                        seconds=timings["visual_indexing_sec"],
+                        visual_pages_seconds=round(pages_sec, 3),
+                        peak_rss_mb=log.peak_mb(),
+                        result={"visual_pages": built["visual_pages"], "visual": built["visual"]},
                     )
 
                 timings["indexing_sec"] = round(
@@ -179,7 +233,7 @@ class RagEngine:
                 total_sec = time.perf_counter() - started
                 timings["total_sec"] = round(total_sec, 6)
                 timings.update(resources.stop(total_sec))
-                return {
+                result = {
                     "ok": True,
                     "project_id": project_id,
                     "pipeline_id": pipeline_id,
@@ -190,10 +244,44 @@ class RagEngine:
                     "artifacts": built,
                     "pipeline_status": self.pipeline_status(project_id),
                     "benchmark": timings,
+                    "ingestion_log": str(log.path),
                 }
+                summary = {
+                    "run_id": log.run_id,
+                    "corpus_version": corpus_version,
+                    "processed": ingestion["processed"],
+                    "failed": ingestion.get("failed"),
+                    "removed": ingestion.get("removed"),
+                    "documents": ingestion.get("documents"),
+                    "total_chunks": ingestion["total_chunks"],
+                    "parsers": ingestion.get("parsers"),
+                    "modalities": ingestion.get("modalities"),
+                    "timings": timings,
+                    "run_peak_rss_mb_sampled": log.run_peak_mb(),
+                    "artifacts": built,
+                }
+                log.event("run_end", **summary)
+                log.write_summary(summary)
+                return result
+        except Exception as exc:
+            if log is not None:
+                log.event("run_error", error=f"{type(exc).__name__}: {exc}"[:2000])
+            raise
         finally:
             if resources._thread.is_alive():
                 resources.stop(time.perf_counter() - started)
+            if log is not None:
+                # Le preparazioni senza lavoro (chiamate di controllo dell'app)
+                # non lasciano file: si tengono solo quelle che elaborano qualcosa.
+                did_work = result is None or bool(
+                    result["processed"]
+                    or result["artifacts"]["text"].get("removed")
+                    or any(
+                        isinstance(meta, dict) and meta.get("rebuilt")
+                        for meta in result["artifacts"].values()
+                    )
+                )
+                log.close(keep=did_work)
 
     def pipeline_status(self, project_id: int) -> list[dict[str, Any]]:
         store = self.store(project_id)
@@ -526,6 +614,7 @@ DOMANDA:
             "embedding_model": EMBED_MODEL,
             "embedding_model_revision": EMBED_MODEL_REVISION,
             "reranker_model": RERANKER_MODEL,
+            "reranker_model_revision": RERANKER_MODEL_REVISION,
             "visual_embedding_model": VISUAL_EMBED_MODEL,
             "visual_model_revision": VISUAL_MODEL_REVISION,
             "vision_provider": VISION_PROVIDER,

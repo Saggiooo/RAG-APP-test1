@@ -19,9 +19,12 @@ Questa separazione rende concreto il concetto di **Decoupled Evidence Store** e 
 - scandisce ricorsivamente i formati supportati;
 - usa SHA-256 invece del solo `mtime`;
 - riprova i documenti falliti;
-- per i PDF usa Docling come parser canonico condiviso: layout, reading order, OCR, tabelle, figure e formule;
-- misura la qualità del testo per pagina e applica OCR completo adattivo quando il text layer è assente o corrotto;
-- produce chunk condivisi con path relativo, pagina, sezione, modalità e bounding box;
+- per i PDF usa Docling come parser canonico condiviso: layout, reading order, OCR, tabelle, figure e formule. La conversione avviene a finestre di `DOCLING_PAGE_WINDOW` pagine (default 8): Docling tiene in RAM le immagini di pagina della conversione corrente (circa 250 MB per pagina a `images_scale=2`), e un PDF di centinaia di pagine convertito in un colpo solo esaurisce la memoria del container. Titoli, sezione corrente e contatori proseguono tra finestre;
+- la rotazione OCR stimata da Tesseract (OSD) viene applicata a un ritaglio solo con confidenza ≥ `OCR_OSD_MIN_CONFIDENCE` (default 5): Docling 2.125 la applica sempre e su ritagli piccoli di pagine dritte produce testo capovolto;
+- misura la qualità del testo per pagina (tabelle comprese) e applica OCR completo adattivo quando il text layer è assente o corrotto;
+- tratta come tabelle anche gli indici che Docling etichetta `document_index`; scarta come decorative le figure identiche ripetute su almeno tre pagine (loghi di intestazione) e le didascalie già incluse in tabelle e figure;
+- produce chunk condivisi con path relativo, pagina, sezione, modalità e bounding box. Profilo `structure-v5`: paragrafi consecutivi della stessa pagina e sezione vengono fusi fino a `CHUNK_SIZE` caratteri (default 1000, titolo incluso); il titolo della sezione è anteposto a ogni chunk invece di diventare un chunk autonomo; solo le unità più lunghe del budget vengono spezzate con sovrapposizione `CHUNK_OVERLAP`; le tabelle si spezzano per righe ripetendo titolo e intestazione;
+- registra ogni preparazione che elabora qualcosa in `projects/<id>/ingestion_logs/<run_id>.jsonl` (eventi per documento e per finestra Docling: tempi per fase, pagine OCR, tabelle, figure, chunk, elementi scartati, chunk sospetti, RSS campionato) più un `summary.json`. `test/eval/ingest_corpus.py` lancia la preparazione con controlli preliminari e ne ricava `report.md` e `per_document.csv`;
 - serializza tabelle in Markdown/CSV/HTML/JSON e salva crop di tabelle, figure e pagine;
 - separa gli artifact visuali dall'indicizzazione testuale: le prime sei pipeline non pagano il costo di CLIP/VLM.
 

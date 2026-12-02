@@ -21,14 +21,23 @@ if VISION_IMAGE_DETAIL not in {"auto", "low", "high"}:
 VISION_MAX_OUTPUT_TOKENS = int(os.getenv("VISION_MAX_OUTPUT_TOKENS", "900"))
 
 EMBED_MODEL = os.getenv("EMBED_MODEL", "intfloat/multilingual-e5-small")
-EMBED_MODEL_REVISION = os.getenv("EMBED_MODEL_REVISION", "default")
+# Commit Hugging Face fissati: ogni benchmark usa esattamente gli stessi pesi.
+# "default" = ultima versione disponibile (sconsigliato per gli esperimenti).
+EMBED_MODEL_REVISION = os.getenv(
+    "EMBED_MODEL_REVISION", "614241f622f53c4eeff9890bdc4f31cfecc418b3"
+)
 RERANKER_MODEL = os.getenv(
     "RERANKER_MODEL", "cross-encoder/mmarco-mMiniLMv2-L12-H384-v1"
+)
+RERANKER_MODEL_REVISION = os.getenv(
+    "RERANKER_MODEL_REVISION", "1427fd652930e4ba29e8149678df786c240d8825"
 )
 VISUAL_EMBED_MODEL = os.getenv(
     "VISUAL_EMBED_MODEL", "sentence-transformers/clip-ViT-B-32"
 )
-VISUAL_MODEL_REVISION = os.getenv("VISUAL_MODEL_REVISION", "default")
+VISUAL_MODEL_REVISION = os.getenv(
+    "VISUAL_MODEL_REVISION", "327ab6726d33c0e22f920c83f2ff9e4bd38ca37f"
+)
 
 CHUNK_SIZE = int(os.getenv("CHUNK_SIZE", "1000"))
 CHUNK_OVERLAP = int(os.getenv("CHUNK_OVERLAP", "200"))
@@ -41,6 +50,8 @@ PDF_PARSER = os.getenv("PDF_PARSER", "docling").strip().casefold()
 if PDF_PARSER not in {"docling", "pdfium"}:
     raise ValueError("PDF_PARSER deve essere 'docling' oppure 'pdfium'")
 DOCLING_VERSION = os.getenv("DOCLING_VERSION", "2.125.0").strip()
+# Pagine convertite da Docling per volta: limita la RAM (vedi docling_parser).
+DOCLING_PAGE_WINDOW = int(os.getenv("DOCLING_PAGE_WINDOW", "8"))
 DOCLING_FALLBACK_TO_PDFIUM = os.getenv("DOCLING_FALLBACK_TO_PDFIUM", "true").casefold() in {
     "1",
     "true",
@@ -88,7 +99,7 @@ CASCADE_GATE_MODEL = os.getenv("CASCADE_GATE_MODEL", "").strip()
 
 SCHEMA_VERSION = 2
 INGESTION_PROFILE = (
-    f"{PDF_PARSER}-structure-v3-adaptive-ocr-c{CHUNK_SIZE}-o{CHUNK_OVERLAP}"
+    f"{PDF_PARSER}-structure-v5-merged-osdguard-adaptive-ocr-c{CHUNK_SIZE}-o{CHUNK_OVERLAP}"
     + (f"-docling{DOCLING_VERSION}" if PDF_PARSER == "docling" else "")
 )
 ANSWER_PROMPT_VERSION = "grounded-citations-v1"

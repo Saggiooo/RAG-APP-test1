@@ -14,10 +14,16 @@ from .config import (
     EMBED_MODEL,
     EMBED_MODEL_REVISION,
     RERANKER_MODEL,
+    RERANKER_MODEL_REVISION,
     VISUAL_EMBED_MODEL,
     VISUAL_MODEL_REVISION,
 )
 from .store import ProjectStore, atomic_save_numpy, atomic_write_json, stable_hash
+
+
+def _revision(value: str) -> str | None:
+    """"default" lascia scegliere a Hugging Face; altrimenti carica quel commit."""
+    return None if value in {"", "default"} else value
 
 
 class ModelRegistry:
@@ -32,23 +38,30 @@ class ModelRegistry:
     def embedder(self) -> SentenceTransformer:
         with self._lock:
             if self._embedder is None:
-                self._embedder = SentenceTransformer(EMBED_MODEL)
+                self._embedder = SentenceTransformer(
+                    EMBED_MODEL, revision=_revision(EMBED_MODEL_REVISION)
+                )
             return self._embedder
 
     def reranker(self) -> CrossEncoder:
         with self._lock:
             if self._reranker is None:
-                self._reranker = CrossEncoder(RERANKER_MODEL)
+                self._reranker = CrossEncoder(
+                    RERANKER_MODEL, revision=_revision(RERANKER_MODEL_REVISION)
+                )
             return self._reranker
 
     def visual_embedder(self) -> SentenceTransformer:
         with self._lock:
             if self._visual_embedder is None:
-                self._visual_embedder = SentenceTransformer(VISUAL_EMBED_MODEL)
+                self._visual_embedder = SentenceTransformer(
+                    VISUAL_EMBED_MODEL, revision=_revision(VISUAL_MODEL_REVISION)
+                )
             return self._visual_embedder
 
 
 MODELS = ModelRegistry()
+
 
 
 def _read_json(path: Path, default):

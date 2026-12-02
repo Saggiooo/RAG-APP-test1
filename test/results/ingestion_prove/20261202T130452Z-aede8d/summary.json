@@ -1,0 +1,84 @@
+{
+  "run_id": "20261202T130452Z-aede8d",
+  "corpus_version": "a594c5632f3427052f53cb0c9d09c26c42f3cd7e4f294faed04c6300d4f7a944",
+  "processed": 2,
+  "failed": 0,
+  "removed": 0,
+  "documents": 2,
+  "total_chunks": 348,
+  "parsers": {
+    "docling-2.125.0": 2
+  },
+  "modalities": {
+    "figure": 29,
+    "text": 319
+  },
+  "timings": {
+    "ingestion_sec": 218.710379,
+    "dense_indexing_sec": 28.279325,
+    "visual_indexing_sec": 5.11105,
+    "indexing_sec": 33.390375,
+    "total_sec": 252.123079,
+    "rag_engine_cpu_percent": 328.56,
+    "ram_peak_mb": 3171.71
+  },
+  "run_peak_rss_mb_sampled": 3171.6,
+  "artifacts": {
+    "text": {
+      "corpus_version": "a594c5632f3427052f53cb0c9d09c26c42f3cd7e4f294faed04c6300d4f7a944",
+      "documents": 2,
+      "processed": 2,
+      "removed": 0,
+      "failed": 0,
+      "new_chunks": 348,
+      "total_chunks": 348,
+      "profile_changed": true,
+      "parsers": {
+        "docling-2.125.0": 2
+      },
+      "modalities": {
+        "figure": 29,
+        "text": 319
+      }
+    },
+    "sparse": {
+      "rebuilt": true,
+      "backend": "sqlite-fts5",
+      "chunks": 348
+    },
+    "dense": {
+      "rebuilt": true,
+      "model": "intfloat/multilingual-e5-small",
+      "model_revision": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+      "vectors": 348,
+      "dimensions": 384,
+      "reused": 0,
+      "embedded": 348,
+      "memory_mapped": true,
+      "dtype": "float32",
+      "built_at": 1796216939.138129
+    },
+    "visual_pages": {
+      "rebuilt": true,
+      "pages": 44,
+      "regions": 29,
+      "elements": 73,
+      "snapshot": "a594c5632f3427052f53cb0c9d09c26c42f3cd7e4f294faed04c6300d4f7a944",
+      "render_scale": 1.5,
+      "backend": "docling-regions+pdfium-pages",
+      "built_at": 1796216939.161858
+    },
+    "visual": {
+      "rebuilt": true,
+      "model": "sentence-transformers/clip-ViT-B-32",
+      "model_revision": "327ab6726d33c0e22f920c83f2ff9e4bd38ca37f",
+      "elements": 73,
+      "pages": 44,
+      "regions": 29,
+      "dimensions": 512,
+      "backend": "clip-single-vector",
+      "late_interaction": false,
+      "built_at": 1796216944.25574
+    }
+  }
+}
