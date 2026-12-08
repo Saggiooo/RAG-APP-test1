@@ -1,4 +1,4 @@
-# Handoff — tesi RAG adattivo (stato al 2 dicembre 2026, sera)
+# Handoff — tesi RAG adattivo (stato all'8 dicembre 2026, sera)
 
 > Da incollare all'inizio di una nuova chat: «Leggi `TESI/HANDOFF.md`, poi `TESI/piano-lavoro.md` e `TESI/tesi-evidenze-v3.md`, e riprendiamo».
 
@@ -66,11 +66,12 @@
 ## 6. Da fare (in ordine)
 1. ✅ **Commit** fatto (`253a9e8`, 02/12 sera).
 2. ✅ **Ingestion completa** finita (02/12 sera), **corpus congelato**: 20/20 documenti, 2.213 pagine, 10.319 chunk, 0 errori; Docling 1 h 58 min (3,20 s/pag), E5 11 min, CLIP 4 min, 946 MB su disco (indice vero 54 MB, 71 % immagini di pagina → evidenza **E9** su scalabilità). Due run perché la prima è stata terminata per memoria esaurita a pagina 272 della guida LibreOffice (memoria non restituita al sistema: corretto con `malloc_trim` + `MALLOC_ARENA_MAX=2`; ora ogni documento salva il proprio profilo e la ripresa salta i completati, vedi E7). Report: `test/results/ingestion/20261202T141910Z-b63afc/` (documenti 1–11) e `20261202T162445Z-066677/` (12–20 e indici). **Non toccare parser, chunking o modelli da qui in avanti.**
-3. **Domande del dataset** (`test/dataset_tesi.csv`, obiettivo **~120**: la validation deve bastare a calibrare). Metodo proposto:
+3. **Domande del dataset** (`test/dataset_tesi.csv`, obiettivo **100**, deciso da Simone l'08/12: fact 24, exact 12, multihop 13, table 13, visual 14, compare 12, unanswerable 12). Metodo proposto:
    - Claude legge **direttamente i PDF** (testo, tabelle, pagine con grafici come immagini), **non** tramite le pipeline (le domande non devono dipendere da ciò che il sistema trova), e propone ~150 candidate con risposta, file e pagina, secondo la distribuzione del piano (fact 30, exact 15, multihop 15, compare 15, table 15, visual 15, unanswerable 15);
    - Simone le rivede: tiene, scarta, corregge e soprattutto **riformula con parole sue** (le domande scritte da un LLM ricopiano il testo e favoriscono BM25);
    - colonna `origin` (`llm_draft` / `human_edited`) per dichiarare il metodo (Cap. 5.1, 5.6); il giudice è anch'esso Claude → citarlo tra i limiti (la validazione umana su 60 risposte serve a questo).
-   - Prossimo passo: si parte su ok di Simone.
+   - Stato (08/12): 76 domande su un solo documento riviste e modificate da Simone (`human_edited`) in `test/dataset_tesi.csv` (fonte `test/dataset_bozze/domande.md`, conversione con `domande_to_csv.py`; 14 delle 90 iniziali tolte, motivi nel piano); pagine gold verificate sul catalogo. Aggiunte da Claude le 12 `compare` (C01–C12, 6 coppie di documenti disgiunte) e le 12 `unanswerable` (N01–N12): **100/100**, le 24 nuove da rivedere (`origin` = `llm_draft` finché Simone non le rivede). Divisione di prova: 49/51, nessun documento condiviso.
+3b. ✅ **Modello generatore: `qwen3:8b`** (deciso da Simone l'08/12 dopo la prova pilota, evidenza **E10**: 14/18 risposte corrette contro 10/18 di `qwen2.5:7b`, stessa latenza, 4,8 GB in memoria; `qwen3.5:9b` scartato e cancellato). Nel motore: `DEFAULT_LLM=qwen3:8b`, ragionamento spento con `OLLAMA_THINK=false` (passato a ogni chiamata Ollama in `rag_engine/llm.py`, visibile in `/status`), default di `benchmark_pipelines.py` aggiornato e digest del modello Ollama salvato nel manifest di ogni run. Motore ricostruito e provato. Durante il benchmark chiudere le altre app: lo swap del Mac parte già da 4–5 GB.
 4. `annotate_golds.py suggest` (servono i chunk della run completa) → Simone segna `x` → `apply` → `split_dataset.py`.
 5. Benchmark completo (3 ripetizioni per la latenza) → giudice (Simone lancia con la chiave) → `sample` 60 → Simone annota → `agreement`.
 6. `calibrate_gate.py` (validation) → `simulate_cascade.py` (test) → `analyze_results.py` → scrivere Cap. 4 e 5.

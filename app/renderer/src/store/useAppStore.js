@@ -1,7 +1,7 @@
 import { create } from 'zustand'
 import { api } from '../lib/api.js'
 
-const OPENAI_MODEL_IDS = new Set(['gpt-5.6-luna', 'gpt-5.6-terra', 'gpt-4o-mini'])
+const OPENAI_MODEL_IDS = new Set(['gpt-6-luna', 'gpt-5.6-terra', 'gpt-4o-mini'])
 
 const KEY_STORAGE = 'openai-api-key'
 

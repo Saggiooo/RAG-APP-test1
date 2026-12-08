@@ -10,11 +10,28 @@ PROJECTS_DIR = DATA_DIR / "projects"
 PROJECTS_DIR.mkdir(parents=True, exist_ok=True)
 
 OLLAMA_BASE_URL = os.getenv("OLLAMA_BASE_URL", "http://127.0.0.1:11434").rstrip("/")
-DEFAULT_LLM = os.getenv("DEFAULT_LLM", "qwen2.5:7b")
+DEFAULT_LLM = os.getenv("DEFAULT_LLM", "qwen3:8b")
+# Ragionamento ("thinking") dei modelli Ollama che lo supportano (Qwen3 & co.). Spento di
+# default: allunga latenza e token di ogni risposta e del pianificatore di Agentic, e
+# falserebbe il confronto di costo tra pipeline. Ollama ignora false sui modelli senza thinking.
+OLLAMA_THINK = os.getenv("OLLAMA_THINK", "false").strip().casefold() in {"1", "true", "yes"}
+# Opzioni di generazione inviate a OGNI chiamata Ollama (risposta, pianificatore, correzione).
+# - num_ctx: senza, Ollama usa ~2.048 token e taglia l'INIZIO del prompt (le regole) senza
+#   avvisare; 8.192 copre il contesto massimo (MAX_CONTEXT_CHARS) piu' la risposta.
+# - temperature 0 + seed fisso: la stessa domanda produce la stessa risposta (riproducibilita').
+# - num_predict: tetto alla lunghezza della risposta.
+# Devono essere identiche tra le chiamate: se cambiano, Ollama ricarica il modello e la
+# latenza misurata si gonfia.
+OLLAMA_OPTIONS = {
+    "num_ctx": int(os.getenv("OLLAMA_NUM_CTX", "8192")),
+    "temperature": float(os.getenv("OLLAMA_TEMPERATURE", "0")),
+    "seed": int(os.getenv("OLLAMA_SEED", "2026")),
+    "num_predict": int(os.getenv("OLLAMA_NUM_PREDICT", "1024")),
+}
 VISION_PROVIDER = os.getenv("VISION_PROVIDER", "openai").strip().casefold()
 if VISION_PROVIDER not in {"openai", "disabled"}:
     raise ValueError("VISION_PROVIDER deve essere 'openai' oppure 'disabled'")
-VISION_MODEL = os.getenv("VISION_MODEL", "gpt-5.6-luna").strip()
+VISION_MODEL = os.getenv("VISION_MODEL", "gpt-6-luna").strip()
 VISION_IMAGE_DETAIL = os.getenv("VISION_IMAGE_DETAIL", "high").strip().casefold()
 if VISION_IMAGE_DETAIL not in {"auto", "low", "high"}:
     raise ValueError("VISION_IMAGE_DETAIL deve essere 'auto', 'low' oppure 'high'")
@@ -102,7 +119,7 @@ INGESTION_PROFILE = (
     f"{PDF_PARSER}-structure-v5-merged-osdguard-adaptive-ocr-c{CHUNK_SIZE}-o{CHUNK_OVERLAP}"
     + (f"-docling{DOCLING_VERSION}" if PDF_PARSER == "docling" else "")
 )
-ANSWER_PROMPT_VERSION = "grounded-citations-v1"
+ANSWER_PROMPT_VERSION = "grounded-citations-v2"
 
 SUPPORTED_EXTENSIONS = {
     ".pdf",

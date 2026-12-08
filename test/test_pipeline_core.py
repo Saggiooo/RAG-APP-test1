@@ -16,7 +16,7 @@ os.environ["DATA_DIR"] = str(Path(TEMP_DATA.name) / "rag-data")
 # I test unitari usano la baseline veloce; Docling è coperto dal test di integrazione PDF.
 os.environ["PDF_PARSER"] = "pdfium"
 os.environ["VISION_PROVIDER"] = "openai"
-os.environ["VISION_MODEL"] = "gpt-5.6-luna"
+os.environ["VISION_MODEL"] = "gpt-6-luna"
 os.environ["VISION_IMAGE_DETAIL"] = "high"
 PIPELINE_PROVIDER = Path(__file__).resolve().parents[1] / "rag_providers" / "pipeline_rag"
 sys.path.insert(0, str(PIPELINE_PROVIDER))
@@ -25,7 +25,7 @@ from rag_engine.engine import RagEngine  # noqa: E402
 from rag_engine.docling_parser import _needs_adaptive_ocr, _quality_score, _text_quality  # noqa: E402
 from rag_engine.indexes import ensure_dense_index, ensure_visual_index, load_dense_index  # noqa: E402
 from rag_engine.ingestion import build_visual_pages, sync_corpus  # noqa: E402
-from rag_engine.llm import inspect_visual_pages  # noqa: E402
+from rag_engine.llm import generate, inspect_visual_pages, plan_queries  # noqa: E402
 from rag_engine.models import PageRecord  # noqa: E402
 from rag_engine.pipelines import (  # noqa: E402
     adaptive_k,
@@ -195,7 +195,7 @@ class PipelineCoreTest(unittest.TestCase):
         self.assertEqual(request.kwargs["headers"]["Authorization"], "Bearer test-key")
         payload = request.kwargs["json"]
         self.assertFalse(payload["store"])
-        self.assertEqual(payload["model"], "gpt-5.6-luna")
+        self.assertEqual(payload["model"], "gpt-6-luna")
         image_blocks = [
             item
             for item in payload["input"][0]["content"]
@@ -208,6 +208,41 @@ class PipelineCoreTest(unittest.TestCase):
         self.assertEqual(result["input_tokens"], 42)
         self.assertFalse(result["degraded"])
 
+    def test_every_ollama_call_sends_the_same_generation_options(self):
+        class FakeResponse:
+            def raise_for_status(self):
+                return None
+
+            def json(self):
+                return {"response": '{"queries": ["a"]}', "prompt_eval_count": 5, "eval_count": 2}
+
+        with patch("rag_engine.llm.requests.post", return_value=FakeResponse()) as post:
+            generate("Domanda?", "qwen3:8b")
+            plan_queries("Domanda?", "qwen3:8b")
+
+        payloads = [call.kwargs["json"] for call in post.call_args_list]
+        self.assertEqual(len(payloads), 2)
+        for payload in payloads:
+            self.assertFalse(payload["think"])
+            # Senza num_ctx Ollama taglia l'inizio dei prompt lunghi (le regole).
+            self.assertEqual(payload["options"]["num_ctx"], 8192)
+            self.assertEqual(payload["options"]["temperature"], 0.0)
+            self.assertEqual(payload["options"]["seed"], 2026)
+        # Opzioni identiche: se cambiano tra chiamate Ollama ricarica il modello.
+        self.assertEqual(payloads[0]["options"], payloads[1]["options"])
+
+    def test_answer_prompt_states_the_fixed_refusal_and_ends_with_the_question(self):
+        prompt = RagEngine._build_prompt(
+            "Quanto costa?",
+            [],
+            [{"citation_id": "C1", "source": "a.pdf", "page": 2, "modality": "text", "text": "Costa 5 euro."}],
+        )
+        self.assertIn("Non posso rispondere: l'evidenza non contiene questa informazione.", prompt)
+        self.assertIn("[C1] fonte=a.pdf, pagina 2", prompt)
+        self.assertIn('"Analisi VLM"', prompt)
+        self.assertTrue(prompt.rstrip().endswith("RISPOSTA:"))
+        self.assertLess(prompt.index("REGOLE:"), prompt.index("EVIDENZA:"))
+
     def test_adaptive_k_and_router_are_deterministic(self):
         self.assertEqual(adaptive_k([0.91, 0.89, 0.50, 0.49], 2, 4), 2)
         route = choose_adaptive_route("Confronta i due documenti e spiega le differenze", [])
@@ -217,6 +252,18 @@ class PipelineCoreTest(unittest.TestCase):
         )
         self.assertTrue(query_features("Cosa c'è nello screenshot?")["visual_marker"])
         self.assertTrue(query_features("Mostra lo screenhsot")["visual_marker"])
+        # I marcatori valgono come parole intere, non come pezzi di parola.
+        self.assertTrue(query_features("Cosa c'è sull'asse delle ordinate?")["visual_marker"])
+        self.assertFalse(
+            query_features("Posso rinunciare alle ore assegnate?")["visual_marker"]
+        )
+        self.assertFalse(query_features("Che tassi applica la classe A?")["visual_marker"])
+        # Le tabelle si leggono come testo: la parola "tabella" non attiva la visione.
+        self.assertFalse(
+            query_features("Se pubblico una tabella in .xlsx rispetto le linee guida?")["visual_marker"]
+        )
+        self.assertTrue(query_features("Quali sono le cause del calo?")["complex_marker"])
+        self.assertFalse(query_features("Il guasto causerà danni?")["complex_marker"])
 
     def test_visual_candidates_focus_on_an_explicit_filename(self):
         candidates = [

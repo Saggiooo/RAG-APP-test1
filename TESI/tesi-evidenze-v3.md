@@ -73,6 +73,20 @@ L'indice (≈ 0,7× il corpus) è nella norma dei motori di ricerca (0,5–1,5×
 - *Come scalerebbe un'azienda con GB di documenti:* (1) **disco**: immagini di pagina generate al volo dal PDF (PDFium ≈ 50 ms/pagina) solo per le poche pagine inviate al livello visuale, oppure a risoluzione ridotta e solo per pagine con figure/tabelle, o su storage a oggetti; JSON grezzo eliminato dopo il chunking. (2) **tempo, il vero collo di bottiglia**: a 3,2 s/pagina su CPU un milione di pagine richiede ≈ 37 giorni su un portatile → GPU per Docling, worker in parallelo, percorso veloce (PDFium) per i PDF digitali puliti e Docling/OCR solo per scansioni e pagine complesse (qui l'OCR pesa il 45 % del tempo anche su PDF digitali). (3) **vettori**: 10 mila chunk = 15 MB, 10 milioni = 15 GB → quantizzazione int8/binaria e un database vettoriale (pgvector, FAISS, Qdrant). (4) **ingestion incrementale** (già presente: si rielabora solo ciò che cambia).
 - *Dove usarlo:* Capitolo 5.6 (limiti) o conclusioni, paragrafo "scalabilità", con la tabella. Messaggio: la parte che serve al recupero è il 6 % del disco; il costo vero è il parsing/OCR su CPU, non lo spazio. Non si modifica ora: il corpus è congelato e cambiare le immagini cambierebbe l'indice visuale.
 
+**Evidenza E10 — scelta del modello generatore: prova pilota (08/12/2026).**
+Stesse 12 domande del dataset (fact, table, multihop, calcolo, perché, compare, unanswerable) su `hybrid_reranked` e `agentic_iterative`; un modello alla volta in Ollama, top_k 4, stesso prompt `grounded-citations-v1`, ragionamento spento per i Qwen3; Mac M-series 16 GB con la VM Docker (7,65 GB) accesa. Giudizio di Claude sulle 18 risposte confrontabili (escluse quelle uguali per tutti e N07, riformulata durante la prova).
+
+| Modello | Formato | Corrette | Mediana reranked | Mediana agentic | Picco | Memoria Ollama | Token in uscita (mediana reranked) |
+|---|---|---:|---:|---:|---:|---:|---:|
+| qwen2.5:7b | GGUF Q4_K_M, 4,7 GB | 10/18 | 13,7 s | 19,3 s | 31 s | 4,5 GB | 214 |
+| qwen3.5:9b | nvfp4 (MLX), 7,6 GB | 14/18 | 20,6 s | 23,7 s | 74 s | 8,2 GB | 372 |
+| qwen3:8b | GGUF Q4_K_M, 5,2 GB | 14/18 | 13,4 s | 17,5 s | 33 s | 4,8 GB | 165 |
+
+- Errori tipici di qwen2.5:7b: riga sbagliata in tabella (S01-2), maggiorazione inventata nel calcolo (E09-2), attribuzione sbagliata tra fonti (C01 con Agentic). qwen3.5:9b sbaglia la soglia "oltre 5 ettari" (S04-1) e satura la memoria (swap fino a 9,6 GB). qwen3:8b: qualità come il 9b, costo come il 7b; dimentica la maggiorazione STEM in E09-2.
+- Il pianificatore di Agentic produce JSON valido 12/12 con tutti e tre; con Agentic migliorano soprattutto le domande "perché" e le tabelle (E01-4, S01-2), a conferma del ruolo del livello 3.
+- *Limiti:* 12 domande, una ripetizione, giudizio non cieco di Claude; swap del Mac già alto all'avvio (4–5 GB). È un criterio di scelta, non un risultato.
+- *Dove usarlo:* Capitolo 5.3 (sistemi confrontati: perché quel generatore) e 5.6 (limiti hardware: con 16 GB il generatore locale deve stare sotto ~5 GB).
+
 **Corpus della tesi (scaricato il 1/12/2026):** 12 PDF pubblici in `CORPUS_TESI/esterni/`, 1.982 pagine in totale: ISTAT Rapporto annuale 2025 (242), Banca d'Italia Relazione annuale 2025 (228), Costituzione (72), AI Act IT (144), Gazzetta Ufficiale 1945 n. 73 (16), AgID Linee guida open data (148), CREA Linee guida alimentazione 2018 (231), UniBS Regolamento didattico 2026 (28), LazioDisco Bando DSU 2026/27 (72), INPS Libretto Giovani (49), Piano protezione civile Piacenza 2024 (237), LibreOffice Guida Writer 3.6 (515); il 2/12 aggiunto L'Europa in 12 lezioni, Commissione europea, ed. 2017 (116), totale 13 PDF e 2.098 pagine. Più 7 documenti sintetici scritti da Simone con un LLM in `CORPUS_TESI/sintetici/` → riportare i risultati anche separati per origine.
 
 ---
@@ -134,7 +148,7 @@ Fonte: ricerca del 26/11/2026, dettagli in `TESI/ricerca/reports/Novità RAG ada
 ## 6. Cose ancora da fare (stato software)
 
 - [x] Pipeline `escalation_cascade` con traccia per livello (feature, punteggio, decisione)
-- [ ] Dataset di circa 120 domande italiane con chunk corretti, diviso in validation e test
+- [ ] Dataset di 100 domande italiane (scritte, in `test/dataset_tesi.csv`) con chunk corretti, diviso in validation e test (mancano chunk gold e divisione)
 - [ ] Script di simulazione offline della cascata (curva qualità/costo, oracolo)
 - [ ] Gate logistico calibrato (`CASCADE_GATE_MODEL`)
 - [ ] Router di controllo: solo-domanda e casuale

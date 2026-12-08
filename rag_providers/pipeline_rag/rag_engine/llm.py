@@ -10,6 +10,8 @@ import requests
 
 from .config import (
     OLLAMA_BASE_URL,
+    OLLAMA_OPTIONS,
+    OLLAMA_THINK,
     VISION_IMAGE_DETAIL,
     VISION_MAX_OUTPUT_TOKENS,
     VISION_MODEL,
@@ -18,7 +20,7 @@ from .config import (
 
 
 OPENAI_RESPONSES_URL = os.getenv("OPENAI_RESPONSES_URL", "https://api.openai.com/v1/responses")
-OPENAI_MODELS = {"gpt-5.6-luna", "gpt-5.6-terra", "gpt-4o-mini"}
+OPENAI_MODELS = {"gpt-6-luna", "gpt-5.6-terra", "gpt-4o-mini"}
 
 
 def _uses_openai(model: str) -> bool:
@@ -69,7 +71,13 @@ def generate(
             "output_tokens": int(usage.get("output_tokens", 0) or 0),
         }
 
-    payload: dict = {"model": model, "prompt": prompt, "stream": False}
+    payload: dict = {
+        "model": model,
+        "prompt": prompt,
+        "stream": False,
+        "think": OLLAMA_THINK,
+        "options": dict(OLLAMA_OPTIONS),
+    }
     if json_mode:
         payload["format"] = "json"
     response = requests.post(f"{OLLAMA_BASE_URL}/api/generate", json=payload, timeout=timeout)
@@ -120,7 +128,13 @@ def stream_generate(
                     raise RuntimeError(detail.get("message") or "Richiesta OpenAI fallita")
         return
 
-    payload = {"model": model, "prompt": prompt, "stream": True}
+    payload = {
+        "model": model,
+        "prompt": prompt,
+        "stream": True,
+        "think": OLLAMA_THINK,
+        "options": dict(OLLAMA_OPTIONS),
+    }
     with requests.post(
         f"{OLLAMA_BASE_URL}/api/generate",
         json=payload,

@@ -84,7 +84,7 @@ La pipeline moderna esegue:
 
 Il backend visuale corrente è dichiarato `clip-single-vector`. Non è late interaction. Questo permette un baseline eseguibile ora e lascia un punto di estensione esplicito per ColPali/Qdrant multi-vector.
 
-OCR, parsing, crop e retrieval CLIP restano locali. Solo gli elementi top-k scelti dall'adaptive-k vengono inviati al VLM cloud; provider, modello e livello di dettaglio sono registrati nella route e nel manifest del benchmark attraverso lo snapshot del motore. Il default è OpenAI `gpt-5.6-luna` con dettaglio `high`; `gpt-5.6-terra` è la variante di qualità. La credenziale è per-request e non viene salvata nello store RAG.
+OCR, parsing, crop e retrieval CLIP restano locali. Solo gli elementi top-k scelti dall'adaptive-k vengono inviati al VLM cloud; provider, modello e livello di dettaglio sono registrati nella route e nel manifest del benchmark attraverso lo snapshot del motore. Il default è OpenAI `gpt-6-luna` con dettaglio `high`; `gpt-5.6-terra` è la variante di qualità. La credenziale è per-request e non viene salvata nello store RAG.
 
 ## API
 
@@ -107,7 +107,7 @@ Payload minimo:
   "project_id": 1,
   "pipeline_id": "adaptive_selective",
   "question": "Confronta i due documenti",
-  "model": "qwen2.5:7b",
+  "model": "qwen3:8b",
   "top_k": 4
 }
 ```

@@ -48,8 +48,8 @@ VISUAL_MARKERS = {
     "diagrammi",
     "immagine",
     "immagini",
-    "tabella",
-    "tabelle",
+    # "tabella"/"tabelle" esclusi: le tabelle sono estratte come testo (TableFormer), quindi
+    # la parola da sola non giustifica l'invio di pagine alla visione cloud.
     "layout",
     "asse",
     "curva",
@@ -119,6 +119,16 @@ def adaptive_k(scores: list[float], minimum: int = 2, maximum: int = 6) -> int:
     return maximum
 
 
+def _marker_pattern(markers: set[str]) -> re.Pattern[str]:
+    """Parole o frasi intere: "asse" non deve scattare dentro "assegnate"."""
+    alternatives = "|".join(re.escape(marker) for marker in sorted(markers, key=len, reverse=True))
+    return re.compile(rf"(?<!\w)(?:{alternatives})(?!\w)", flags=re.UNICODE)
+
+
+_COMPLEX_PATTERN = _marker_pattern(COMPLEX_MARKERS)
+_VISUAL_PATTERN = _marker_pattern(VISUAL_MARKERS)
+
+
 def query_features(question: str) -> dict[str, Any]:
     folded = question.casefold()
     tokens = re.findall(r"\w+", folded, flags=re.UNICODE)
@@ -128,8 +138,8 @@ def query_features(question: str) -> dict[str, Any]:
     )
     return {
         "token_count": len(tokens),
-        "complex_marker": any(marker in folded for marker in COMPLEX_MARKERS),
-        "visual_marker": any(marker in folded for marker in VISUAL_MARKERS) or fuzzy_screenshot,
+        "complex_marker": bool(_COMPLEX_PATTERN.search(folded)),
+        "visual_marker": bool(_VISUAL_PATTERN.search(folded)) or fuzzy_screenshot,
         "quoted_or_code": bool(re.search(r"[\"'`]|\b[A-Z]{2,}\b|\d{3,}", question)),
         "multi_clause": len(re.findall(r"\b(e|oppure|ma|mentre|rispetto a)\b", folded)) >= 2,
     }

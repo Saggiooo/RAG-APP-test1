@@ -413,7 +413,7 @@ Scelte di best practice adottate:
 ```bash
 cp .env.example .env          # personalizza se serve
 mkdir -p data/documents/mio-progetto   # metti qui i tuoi PDF
-ollama pull qwen2.5:7b        # sul host (default)
+ollama pull qwen3:8b          # sul host (default)
 docker compose up --build     # prima build: ~10-20 min (torch, docling)
 # UI:      http://localhost:8080
 # Nell'app crea il progetto con path: /documents/mio-progetto
@@ -529,7 +529,7 @@ python _old/test/benchmark_ragas.py --judge qwen2.5:7b --providers agent_rag,nai
 | `RERANK_ENABLED` | `1` | `0` per l'ablation senza reranker |
 | `AGENT_SELF_CHECK` | `1` | `0` per l'ablation senza self-check |
 | `VISION_MODEL` | *(vuoto)* | VLM Ollama per il captioning (es. `qwen2.5vl:7b`); vuoto = BLIP |
-| `DEFAULT_LLM` | `qwen2.5:7b` | Modello di generazione di default |
+| `DEFAULT_LLM` | `qwen3:8b` | Modello di generazione di default (ragionamento spento con `OLLAMA_THINK=false`) |
 | `OLLAMA_BASE_URL` | `http://127.0.0.1:11434` | Endpoint Ollama |
 
 ---

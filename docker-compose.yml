@@ -47,7 +47,14 @@ services:
       # Limita la frammentazione glibc durante l'ingestion di PDF lunghi (OOM 2 dic 2026).
       MALLOC_ARENA_MAX: ${MALLOC_ARENA_MAX:-2}
       OLLAMA_BASE_URL: ${OLLAMA_BASE_URL:-http://host.docker.internal:11434}
-      DEFAULT_LLM: ${DEFAULT_LLM:-qwen2.5:7b}
+      DEFAULT_LLM: ${DEFAULT_LLM:-qwen3:8b}
+      # Ragionamento dei modelli Ollama spento: falserebbe latenza e token (prova pilota 8 dic 2026).
+      OLLAMA_THINK: ${OLLAMA_THINK:-false}
+      # Opzioni uguali per ogni chiamata Ollama: contesto pieno, risposte ripetibili.
+      OLLAMA_NUM_CTX: ${OLLAMA_NUM_CTX:-8192}
+      OLLAMA_TEMPERATURE: ${OLLAMA_TEMPERATURE:-0}
+      OLLAMA_SEED: ${OLLAMA_SEED:-2026}
+      OLLAMA_NUM_PREDICT: ${OLLAMA_NUM_PREDICT:-1024}
       EMBED_MODEL: ${EMBED_MODEL:-intfloat/multilingual-e5-small}
       EMBED_MODEL_REVISION: ${EMBED_MODEL_REVISION:-614241f622f53c4eeff9890bdc4f31cfecc418b3}
       RERANKER_MODEL: ${RERANKER_MODEL:-cross-encoder/mmarco-mMiniLMv2-L12-H384-v1}
@@ -55,7 +62,7 @@ services:
       VISUAL_EMBED_MODEL: ${VISUAL_EMBED_MODEL:-sentence-transformers/clip-ViT-B-32}
       VISUAL_MODEL_REVISION: ${VISUAL_MODEL_REVISION:-327ab6726d33c0e22f920c83f2ff9e4bd38ca37f}
       VISION_PROVIDER: ${VISION_PROVIDER:-openai}
-      VISION_MODEL: ${VISION_MODEL:-gpt-5.6-luna}
+      VISION_MODEL: ${VISION_MODEL:-gpt-6-luna}
       VISION_IMAGE_DETAIL: ${VISION_IMAGE_DETAIL:-high}
       VISION_MAX_OUTPUT_TOKENS: ${VISION_MAX_OUTPUT_TOKENS:-900}
       PDF_PARSER: ${PDF_PARSER:-docling}

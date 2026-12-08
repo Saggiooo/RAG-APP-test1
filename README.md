@@ -57,7 +57,7 @@ SQLite conserva documenti, hash, chunk, provenance (pagina, sezione, modalità e
 ```bash
 cp .env.example .env
 mkdir -p data/documents/mio-progetto
-ollama pull qwen2.5:7b
+ollama pull qwen3:8b
 docker compose up --build
 ```
 
@@ -76,7 +76,7 @@ Il comando sostituisce i container dello stack ma non elimina i volumi persisten
 - Su macOS è consigliato Ollama nativo, configurato come in `.env.example`.
 - Il selettore mostra soltanto modelli generativi realmente disponibili: il backend valida ogni tag con Ollama `/api/show`, esclude i modelli embedding-only e i riferimenti cloud ritirati, e separa modelli locali e Ollama Cloud.
 
-La vision è esclusivamente cloud tramite OpenAI Responses API: `gpt-5.6-luna` è il default orientato al costo, mentre `gpt-5.6-terra` può essere impostato con `VISION_MODEL` per l'esperimento qualità/costo. La chiave si inserisce nelle impostazioni dell'app e viene inoltrata per richiesta senza essere persistita dal backend. Senza chiave, la pipeline dichiara la modalità degradata e continua con retrieval visuale locale più OCR/testo pagina. Cambiare il VLM non richiede reindicizzazione.
+La vision è esclusivamente cloud tramite OpenAI Responses API: `gpt-6-luna` è il default orientato al costo, mentre `gpt-5.6-terra` può essere impostato con `VISION_MODEL` per l'esperimento qualità/costo. La chiave si inserisce nelle impostazioni dell'app e viene inoltrata per richiesta senza essere persistita dal backend. Senza chiave, la pipeline dichiara la modalità degradata e continua con retrieval visuale locale più OCR/testo pagina. Cambiare il VLM non richiede reindicizzazione.
 
 ## Sviluppo locale ed Electron
 
@@ -109,7 +109,7 @@ python test/benchmark_pipelines.py \
   --project-id 1 \
   --folder /percorso/assoluto/documenti \
   --prepare-all \
-  --model qwen2.5:7b \
+  --model qwen3:8b \
   --repetitions 5
 ```
 

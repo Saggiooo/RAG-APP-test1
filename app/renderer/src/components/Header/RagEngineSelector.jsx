@@ -14,7 +14,7 @@ const FALLBACK_PIPELINES = [
 ]
 
 const OPENAI_MODELS = [
-  { id: 'gpt-5.6-luna', label: 'GPT Luna' },
+  { id: 'gpt-6-luna', label: 'GPT Luna' },
   { id: 'gpt-5.6-terra', label: 'GPT Terra' },
   { id: 'gpt-4o-mini', label: 'GPT-4o mini' },
 ]

@@ -10,7 +10,7 @@ Example:
       --project-id 1 \
       --folder /absolute/path/to/documents \
       --prepare-all \
-      --model qwen2.5:7b
+      --model qwen3:8b
 """
 
 from __future__ import annotations
@@ -147,6 +147,7 @@ def detected_abstention(answer: str) -> bool:
         "non e possibile determinare",
         "non e presente nell evidenza",
         "non emerge dall evidenza",
+        "l evidenza non contiene",
     )
     return any(marker in normalized for marker in markers)
 
@@ -215,6 +216,23 @@ def engine_snapshot(engine_url: str, project_id: int) -> tuple[dict, dict]:
     return status_response.json(), artifacts_response.json()
 
 
+def ollama_model_info(model: str) -> dict:
+    """Digest, formato e quantizzazione del generatore Ollama: fissano la revisione del modello."""
+    base = os.getenv("OLLAMA_BASE_URL", "http://127.0.0.1:11434").rstrip("/")
+    try:
+        tags = requests.get(f"{base}/api/tags", timeout=30).json().get("models", [])
+        show = requests.post(f"{base}/api/show", json={"model": model}, timeout=30).json()
+    except (requests.RequestException, ValueError) as exc:
+        return {"model": model, "error": str(exc)}
+    digest = next((item.get("digest") for item in tags if item.get("name") == model), None)
+    return {
+        "model": model,
+        "digest": digest,
+        "details": show.get("details"),
+        "capabilities": show.get("capabilities"),
+    }
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description="Maxi confronto paired delle pipeline RAG")
     parser.add_argument("--dataset", default="test/dataset_pipelines.csv")
@@ -223,7 +241,7 @@ def main() -> None:
     parser.add_argument("--folder", help="Root documenti; obbligatoria con --prepare-all")
     parser.add_argument("--prepare-all", action="store_true")
     parser.add_argument("--pipelines", default=",".join(DEFAULT_PIPELINES))
-    parser.add_argument("--model", default="qwen2.5:7b")
+    parser.add_argument("--model", default="qwen3:8b")
     parser.add_argument("--top-k", type=int, default=4)
     parser.add_argument("--repetitions", type=int, default=1)
     parser.add_argument("--results-dir", default="test/results")
@@ -261,6 +279,7 @@ def main() -> None:
         "corpus_version": corpus_version,
         "pipelines": pipelines,
         "model": args.model,
+        "generator_model_info": ollama_model_info(args.model),
         "top_k": args.top_k,
         "repetitions": args.repetitions,
         "vision_credentials_available": bool(openai_api_key),
