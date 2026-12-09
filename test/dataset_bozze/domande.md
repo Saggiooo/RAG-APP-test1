@@ -192,7 +192,7 @@ Nota: le pagine sono quelle del PDF (la numerazione stampata sul documento è pi
 
 **E02-1** Quanto è cresciuto il Pil italiano nel 2025 secondo la Banca d'Italia?
 - Tipo: exact
-- Risposta attesa: +0,5 % in termini reali (0,8 % nel 2024); +0,7 % correggendo per gli effetti di calendario.
+- Risposta attesa: +0,5 % in termini reali (0,8 % nel 2024).
 - Pagina: 57
 - Citazione: "Nel 2025 il PIL italiano è cresciuto dello 0,5 per cento in termini reali (0,8 nel 2024"
 - Nota: per il 2024 l'ISTAT scrive +0,7 %, la Banca d'Italia +0,8 % (dati rivisti): buon candidato per una domanda `compare`.
@@ -523,7 +523,7 @@ Nota: ogni domanda richiede due documenti diversi. Le coppie sono 6 e non si sov
 
 **C02** Le previsioni riportate nel Rapporto ISTAT davano una certa crescita del Pil italiano nel 2025: com'è andata davvero secondo la Banca d'Italia?
 - Tipo: compare
-- Risposta attesa: la previsione era +0,4 % (Tavola 1.1, fonte FMI); secondo la Banca d'Italia il Pil è cresciuto dello 0,5 % (0,7 % correggendo per il calendario), quindi un po' più del previsto.
+- Risposta attesa: la previsione era +0,4 % (Tavola 1.1, fonte FMI); secondo la Banca d'Italia il Pil è cresciuto dello 0,5 %, quindi un po' più del previsto.
 - Fonte 1: `esterni/01_ISTAT_Rapporto_annuale_2025.pdf`, p. 16 (Tavola 1.1)
 - Fonte 2: `esterni/02_BancaItalia_Relazione_annuale_2025.pdf`, p. 57
 - Perché servono entrambi: il Rapporto ISTAT (2025) ha solo la previsione; la Banca d'Italia (2026) ha il dato effettivo ma non quella previsione.

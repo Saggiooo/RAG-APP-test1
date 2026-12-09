@@ -39,8 +39,8 @@ FIELDS = [
     "origin",
 ]
 # Domande su un solo documento riviste e modificate da Simone; compare e unanswerable
-# proposte da Claude: passano a "human_edited" dopo la revisione di Simone.
-ORIGIN_BY_SECTION = {"single": "human_edited", "compare": "llm_draft", "unanswerable": "llm_draft"}
+# proposte da Claude e poi riviste da Simone (09/12/2026), quindi tutte "human_edited".
+ORIGIN_BY_SECTION = {"single": "human_edited", "compare": "human_edited", "unanswerable": "human_edited"}
 # Pagine citate solo come contesto (la risposta non e' li').
 PAGE_OVERRIDES = {
     "E07-3": [27],  # p. 26 spiega il metodo con un esempio diverso; la risposta e' nella Figura 1.2

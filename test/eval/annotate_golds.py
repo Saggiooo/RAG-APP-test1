@@ -82,11 +82,21 @@ def suggest(args: argparse.Namespace) -> None:
             print(f"ATTENZIONE {question_id}: nessun chunk per le fonti {gold_sources}")
             continue
         reference = f"{item.get('ground_truth', '')} {item.get('ground_truth', '')} {item.get('question', '')}"
-        scored = sorted(
+        ranked = sorted(
             candidates,
             key=lambda chunk: token_overlap(reference, chunk.get("text", "")),
             reverse=True,
-        )[: args.candidates]
+        )
+        # Con piu' pagine gold (compare, multihop) i migliori N globali possono
+        # escludere un'intera pagina o fonte: si tengono i migliori N per pagina.
+        groups: dict[tuple, list[dict]] = {}
+        for chunk in ranked:
+            groups.setdefault((chunk["relative_path"], chunk.get("page")), []).append(chunk)
+        if on_page and len(groups) > 1:
+            kept = {id(chunk) for group in groups.values() for chunk in group[: args.candidates]}
+            scored = [chunk for chunk in ranked if id(chunk) in kept]
+        else:
+            scored = ranked[: args.candidates]
         already = set(parse_list(item.get("gold_chunk_ids")))
         for rank, chunk in enumerate(scored, start=1):
             rows.append(
