@@ -41,6 +41,8 @@ export default function ChatView() {
     await api.ragQueryStream(ragPipeline, selectedProject.id, msg, model, history, openAIKey, {
       onMeta: (meta) => patchLastMessage({ citations: meta.citations || meta.sources || [], pipeline: meta.pipeline, route: meta.route }),
       onDelta: (text) => appendToLastMessage(text),
+      // La cascata sale di livello dopo un rifiuto: la nuova risposta sostituisce la precedente.
+      onReset: () => patchLastMessage({ content: '', citations: [] }),
       onDone: (benchmark) => patchLastMessage({ metrics: benchmark || null }),
       onError: (err) => appendToLastMessage(`\n[Errore] ${err.message}`),
     })

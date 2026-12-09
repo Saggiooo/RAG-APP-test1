@@ -253,6 +253,21 @@ VISION_PRICES_USD_PER_MTOK = {
     "output": 0.50,
 }
 VISION_PRICES_SOURCE = "https://developers.openai.com/docs/models/gpt-6-luna (letto 2026-12-09)"
+# Generatori cloud con listino noto (stesso listino della visione per gpt-6-luna).
+CLOUD_GENERATOR_PRICES = {"gpt-6-luna": VISION_PRICES_USD_PER_MTOK}
+
+
+def generation_cloud_cost_usd(metrics: dict, prices: dict[str, float]) -> float:
+    """Costo dei token LLM cloud non di visione (risposta, piano e correzione di agentic).
+
+    Il motore non riporta per queste chiamate le scritture in cache: tutto l'input si
+    conta come scrittura (limite alto, +0,9 % nella prova breve della visione).
+    """
+    input_tokens = max(0, int(metrics.get("input_tokens", 0) or 0) - int(metrics.get("vision_input_tokens", 0) or 0))
+    output_tokens = max(0, int(metrics.get("output_tokens", 0) or 0) - int(metrics.get("vision_output_tokens", 0) or 0))
+    return (input_tokens * prices["cache_write"] + output_tokens * prices["output"]) / 1_000_000
+
+
 WARMUP_QUESTION = "Di che cosa tratta in generale il documento principale della raccolta?"
 
 
@@ -371,11 +386,21 @@ def main() -> None:
         "pipelines": pipelines,
         "model": args.model,
         "generator_model_info": ollama_model_info(args.model),
+        # AGENTS.md: risultati locali e con modello cloud vanno tenuti separati.
+        "generator_provider": "openai" if args.model in CLOUD_GENERATOR_PRICES else "ollama",
+        "results_class": "cloud-model" if args.model in CLOUD_GENERATOR_PRICES else "local-only",
+        "generator_prices_usd_per_mtok": CLOUD_GENERATOR_PRICES.get(args.model),
         "top_k": args.top_k,
         "repetitions": args.repetitions,
         "vision_credentials_available": bool(openai_api_key),
         "execution_order": "pipeline-major (ripetizione > pipeline > domanda)",
-        "warmup": "nessuno" if args.no_warmup else "1 domanda fuori dataset per blocco, senza chiave vision",
+        "warmup": (
+            "nessuno"
+            if args.no_warmup
+            else "nessuno: generatore cloud, niente da caricare in memoria (e senza chiave risponderebbe 400)"
+            if args.model in CLOUD_GENERATOR_PRICES
+            else "1 domanda fuori dataset per blocco, senza chiave vision"
+        ),
         "vision_prices_usd_per_mtok": vision_prices,
         "vision_prices_source": VISION_PRICES_SOURCE,
         "engine_status": engine_status,
@@ -393,7 +418,9 @@ def main() -> None:
     # nella cache KV di Ollama e risulta 2-3 volte piu' veloce (prova breve 09/12).
     for repetition in range(1, args.repetitions + 1):
         for pipeline_id in pipelines:
-            if not args.no_warmup:
+            # Il riscaldamento va senza chiave: con un generatore cloud fallirebbe (400) e
+            # non servirebbe comunque, perche' non c'e' un modello locale da caricare.
+            if not args.no_warmup and args.model not in CLOUD_GENERATOR_PRICES:
                 print(f"[{repetition}/{args.repetitions}] riscaldamento {pipeline_id}")
                 warmups.append({"repetition": repetition, **warmup(
                     engine_url, args.project_id, pipeline_id, args.model, args.top_k
@@ -474,6 +501,9 @@ def main() -> None:
                             "generation_load_sec": metrics.get("generation_load_sec"),
                             "generation_prompt_eval_sec": metrics.get("generation_prompt_eval_sec"),
                             "generation_eval_sec": metrics.get("generation_eval_sec"),
+                            # Cascata con salita su rifiuto: generazioni totali e risposte scartate.
+                            "generation_calls": metrics.get("generation_calls", 1),
+                            "refusal_escalations": metrics.get("refusal_escalations", 0),
                             "vision_calls": metrics.get("vision_calls", 0),
                             "vision_input_tokens": metrics.get("vision_input_tokens", 0),
                             "vision_cached_input_tokens": metrics.get("vision_cached_input_tokens", 0),
@@ -485,6 +515,11 @@ def main() -> None:
                             "vision_cache_write_tokens": metrics.get("vision_cache_write_tokens"),
                             "vision_cost_usd": round(vision_cost_usd(metrics, vision_prices)[0], 8),
                             "vision_cost_basis": vision_cost_usd(metrics, vision_prices)[1],
+                            "generation_cloud_cost_usd": (
+                                round(generation_cloud_cost_usd(metrics, CLOUD_GENERATOR_PRICES[args.model]), 8)
+                                if args.model in CLOUD_GENERATOR_PRICES
+                                else 0.0
+                            ),
                             "input_tokens": metrics.get("input_tokens"),
                             "output_tokens": metrics.get("output_tokens"),
                             "retrieval_input_tokens": metrics.get("retrieval_input_tokens"),
@@ -542,6 +577,8 @@ def main() -> None:
             "answerability_accuracy": statistics.fmean(answerability) if answerability else None,
             # Righe in cui Ollama ha ricaricato il modello (>1 s): latenza da leggere a parte.
             "generation_load_events": len(load_events),
+            "generation_calls": sum(int(row.get("generation_calls") or 1) for row in successful),
+            "refusal_escalations": sum(int(row.get("refusal_escalations") or 0) for row in successful),
             "vision_calls": len(vision_rows),
             "vision_images": sum(int(row.get("vision_images_sent") or 0) for row in vision_rows),
             "vision_discarded": sum(1 for row in vision_rows if row.get("visual_discarded")),
@@ -554,6 +591,9 @@ def main() -> None:
                 int(row.get("vision_reasoning_tokens") or 0) for row in vision_rows
             ),
             "vision_cost_usd_total": round(sum(vision_costs), 6),
+            "generation_cloud_cost_usd_total": round(
+                sum(float(row.get("generation_cloud_cost_usd") or 0.0) for row in successful), 6
+            ),
             "vision_cost_usd_per_visual_call_mean": statistics.fmean(vision_costs) if vision_costs else None,
             "vision_cost_usd_per_question_mean": (
                 sum(vision_costs) / len(successful) if successful else None

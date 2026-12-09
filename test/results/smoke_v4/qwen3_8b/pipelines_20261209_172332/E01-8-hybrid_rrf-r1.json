@@ -1,0 +1,168 @@
+{
+  "request_id": "8a8f73dd-3546-4c6d-b5f5-3b40b378826c",
+  "answer": "In Italia, le donne lavorano di più nella fascia d'età 30-50 anni, che rappresenta il 67,3% del totale dell'organico [C2].",
+  "pipeline": "hybrid_rrf",
+  "pipeline_requested": "hybrid_rrf",
+  "route": {
+    "router": "static",
+    "selected": "hybrid_rrf",
+    "read_gate": {
+      "passed": true,
+      "evidence_count": 4
+    }
+  },
+  "citations": [
+    {
+      "chunk_id": "1469072374ad156a9634f779ac48ca650ef0c4e02a9e2f4890be75e777203359",
+      "document_id": "ff5adc7957238db0b0a45716e765375bb5c1c1719ca3f0d32a7f745e176e7e01",
+      "source": "esterni/02_BancaItalia_Relazione_annuale_2025.pdf",
+      "text": "L'ATTUAZIONE DEL PNRR NELLE SUE FASI CONCLUSIVE\n\nLa partecipazione al mercato del lavoro è rimasta stabile per il secondo anno consecutivo, al 66,7 per cento, 9 punti percentuali al di sotto della media degli altri paesi europei; per le donne il divario è stato di 13,3 punti. All'aumento del tasso di attività nella fascia d'età 50-64 anni si è contrapposta una riduzione tra i più giovani. Il tasso di disoccupazione è sceso al valore medio annuo minimo dal 2007 (6,1 per cento), principalmente per effetto di un minore flusso dall'occupazione alla disoccupazione.",
+      "page": 62,
+      "section": "L'ATTUAZIONE DEL PNRR NELLE SUE FASI CONCLUSIVE",
+      "modality": "text",
+      "path": "/documents/CORPUS_TESI/esterni/02_BancaItalia_Relazione_annuale_2025.pdf",
+      "bbox": [
+        0.2,
+        0.653896,
+        0.866719,
+        0.757845
+      ],
+      "scores": {
+        "dense": 0.858245313167572,
+        "bm25": 15.383291126301875,
+        "rrf": 0.0315136476426799
+      },
+      "citation_id": "C1"
+    },
+    {
+      "chunk_id": "58ec68893a564a52e14910d22c5f83ecd5e46c77371df9f325fa18de49d69beb",
+      "document_id": "27dc49d819e3c9a5c643e9693c44d1140e7f4dee08724b69a1348f1a2533d53f",
+      "source": "sintetici/03_Bilancio_Sostenibilita_Verdeluce_2025.pdf",
+      "text": "[TABELLA]\nSezione: Composizione dell'organico\n| Fascia d'età | Uomini | Donne | Totale | % sul totale |\n|---|---|---|---|---|\n| Sotto i 30 anni | 142 | 71 | 213 | 19,2% |\n| 30 - 50 anni | 551 | 197 | 748 | 67,3% |\n| Oltre 50 anni | 113 | 38 | 151 | 13,6% |\n| Totale | 806 | 306 | 1.112 | 100% |",
+      "page": 11,
+      "section": "Composizione dell'organico",
+      "modality": "table",
+      "path": "/documents/CORPUS_TESI/sintetici/03_Bilancio_Sostenibilita_Verdeluce_2025.pdf",
+      "bbox": [
+        0.092842,
+        0.717828,
+        0.905742,
+        0.850358
+      ],
+      "scores": {
+        "dense": 0.8480237722396851,
+        "bm25": 18.36472989249698,
+        "rrf": 0.02928692699490662
+      },
+      "citation_id": "C2"
+    },
+    {
+      "chunk_id": "da1bfcdf10db82ba32fbbdbc4b83790f18c491adf1a95cb5720c3d46d7d626ac",
+      "document_id": "a27d72dbb35b3e66c9637642f096f40cd24c2a514e026db2d50ceb4c72f4bdb9",
+      "source": "esterni/01_ISTAT_Rapporto_annuale_2025.pdf",
+      "text": "L'INTERRUZIONE VOLONTARIA DI GRAVIDANZA PER GENERAZIONE\n\nLa propensione all'aborto da parte delle donne straniere è più elevata rispetto a quella delle donne italiane, legata anche alle oggettive difficoltà economiche e sociali della vita in un paese straniero. Nonostante ciò il divario iniziale tra le donne straniere e le donne italiane si è notevolmente ridotto: nel 2003 i tassi (standardizzati per eliminare l'influenza della differente struttura per età) delle donne straniere risultavano 5,4 volte superiori a quelli delle donne italiane, mentre nel 2023 tale rapporto scende a 2,4. Le differenze tra i due gruppi sono marcate anche in riferimento all'età (Figura 1, sinistra): il tasso più elevato tra le italiane si registra nella classe di età centrale 30-34 anni (7,6 per mille), mentre tra le donne straniere questo si riferisce alla classe più giovane 25-29 anni (20,0 per mille).",
+      "page": 121,
+      "section": "L'INTERRUZIONE VOLONTARIA DI GRAVIDANZA PER GENERAZIONE",
+      "modality": "text",
+      "path": "/documents/CORPUS_TESI/esterni/01_ISTAT_Rapporto_annuale_2025.pdf",
+      "bbox": [
+        0.131579,
+        0.425025,
+        0.782994,
+        0.571229
+      ],
+      "scores": {
+        "dense": 0.848869800567627,
+        "bm25": 13.077226504658789,
+        "rrf": 0.027402402402402402
+      },
+      "citation_id": "C3"
+    },
+    {
+      "chunk_id": "c289d7185df43a09cd07644dddd5edd614a894a1022ad34952bd34a1f30f295b",
+      "document_id": "ff5adc7957238db0b0a45716e765375bb5c1c1719ca3f0d32a7f745e176e7e01",
+      "source": "esterni/02_BancaItalia_Relazione_annuale_2025.pdf",
+      "text": "L'EVOLUZIONE RECENTE DEI DIVARI GENERAZIONALI NEL MERCATO DEL LAVORO\n\nNell'ultimo decennio si è ridotto lo svantaggio retributivo delle generazioni più giovani rispetto a quelle più anziane, dopo essersi progressivamente ampliato dall'inizio degli anni novanta 1 . Tra il 2015 e il 2024, nel settore privato non agricolo, il divario tra le retribuzioni medie dei dipendenti di età compresa tra i 18 e i 29 anni e quelle dei lavoratori con oltre 50 anni è sceso dal 36,7 al 33,5 per cento 2 . In media la posizione relativa dei giovani nella distribuzione complessiva dei redditi da lavoro è migliorata, passando dal 33° al 35° percentile negli ultimi dieci anni (figura, pannello a). L'avanzamento ha interessato sia gli uomini sia le donne ed è stato molto più pronunciato per i giovani in possesso almeno di una laurea (figura, pannello b), risultato che potrebbe indicare un aumento dei rendimenti dell'istruzione, in Italia ancora relativamente modesti",
+      "page": 113,
+      "section": "L'EVOLUZIONE RECENTE DEI DIVARI GENERAZIONALI NEL MERCATO DEL LAVORO",
+      "modality": "text",
+      "path": "/documents/CORPUS_TESI/esterni/02_BancaItalia_Relazione_annuale_2025.pdf",
+      "bbox": [
+        0.142857,
+        0.259954,
+        0.790597,
+        0.439661
+      ],
+      "scores": {
+        "dense": 0.8670991659164429,
+        "rrf": 0.01639344262295082
+      },
+      "citation_id": "C4"
+    }
+  ],
+  "sources": [
+    "esterni/01_ISTAT_Rapporto_annuale_2025.pdf",
+    "esterni/02_BancaItalia_Relazione_annuale_2025.pdf",
+    "sintetici/03_Bilancio_Sostenibilita_Verdeluce_2025.pdf"
+  ],
+  "contexts": [
+    "L'ATTUAZIONE DEL PNRR NELLE SUE FASI CONCLUSIVE\n\nLa partecipazione al mercato del lavoro è rimasta stabile per il secondo anno consecutivo, al 66,7 per cento, 9 punti percentuali al di sotto della media degli altri paesi europei; per le donne il divario è stato di 13,3 punti. All'aumento del tasso di attività nella fascia d'età 50-64 anni si è contrapposta una riduzione tra i più giovani. Il tasso di disoccupazione è sceso al valore medio annuo minimo dal 2007 (6,1 per cento), principalmente per effetto di un minore flusso dall'occupazione alla disoccupazione.",
+    "[TABELLA]\nSezione: Composizione dell'organico\n| Fascia d'età | Uomini | Donne | Totale | % sul totale |\n|---|---|---|---|---|\n| Sotto i 30 anni | 142 | 71 | 213 | 19,2% |\n| 30 - 50 anni | 551 | 197 | 748 | 67,3% |\n| Oltre 50 anni | 113 | 38 | 151 | 13,6% |\n| Totale | 806 | 306 | 1.112 | 100% |",
+    "L'INTERRUZIONE VOLONTARIA DI GRAVIDANZA PER GENERAZIONE\n\nLa propensione all'aborto da parte delle donne straniere è più elevata rispetto a quella delle donne italiane, legata anche alle oggettive difficoltà economiche e sociali della vita in un paese straniero. Nonostante ciò il divario iniziale tra le donne straniere e le donne italiane si è notevolmente ridotto: nel 2003 i tassi (standardizzati per eliminare l'influenza della differente struttura per età) delle donne straniere risultavano 5,4 volte superiori a quelli delle donne italiane, mentre nel 2023 tale rapporto scende a 2,4. Le differenze tra i due gruppi sono marcate anche in riferimento all'età (Figura 1, sinistra): il tasso più elevato tra le italiane si registra nella classe di età centrale 30-34 anni (7,6 per mille), mentre tra le donne straniere questo si riferisce alla classe più giovane 25-29 anni (20,0 per mille).",
+    "L'EVOLUZIONE RECENTE DEI DIVARI GENERAZIONALI NEL MERCATO DEL LAVORO\n\nNell'ultimo decennio si è ridotto lo svantaggio retributivo delle generazioni più giovani rispetto a quelle più anziane, dopo essersi progressivamente ampliato dall'inizio degli anni novanta 1 . Tra il 2015 e il 2024, nel settore privato non agricolo, il divario tra le retribuzioni medie dei dipendenti di età compresa tra i 18 e i 29 anni e quelle dei lavoratori con oltre 50 anni è sceso dal 36,7 al 33,5 per cento 2 . In media la posizione relativa dei giovani nella distribuzione complessiva dei redditi da lavoro è migliorata, passando dal 33° al 35° percentile negli ultimi dieci anni (figura, pannello a). L'avanzamento ha interessato sia gli uomini sia le donne ed è stato molto più pronunciato per i giovani in possesso almeno di una laurea (figura, pannello b), risultato che potrebbe indicare un aumento dei rendimenti dell'istruzione, in Italia ancora relativamente modesti"
+  ],
+  "citation_audit": {
+    "allowed": [
+      "C1",
+      "C2",
+      "C3",
+      "C4"
+    ],
+    "used": [
+      "C2"
+    ],
+    "invalid": [],
+    "unused": [
+      "C1",
+      "C3",
+      "C4"
+    ],
+    "valid": true
+  },
+  "warnings": [],
+  "benchmark": {
+    "request_id": "8a8f73dd-3546-4c6d-b5f5-3b40b378826c",
+    "pipeline_requested": "hybrid_rrf",
+    "pipeline_executed": "hybrid_rrf",
+    "routing_latency_sec": 0.0,
+    "rag_latency_sec": 0.057906,
+    "retrieval_latency_sec": 0.057906,
+    "reranking_latency_sec": 0.0,
+    "visual_latency_sec": 0.0,
+    "generation_latency_sec": 6.936564,
+    "total_latency_sec": 7.345082,
+    "time_to_first_token_sec": null,
+    "generation_load_sec": 0.001302,
+    "generation_prompt_eval_sec": 4.888049,
+    "generation_eval_sec": 1.932344,
+    "generation_calls": 1,
+    "refusal_escalations": 0,
+    "input_tokens": 1579,
+    "output_tokens": 46,
+    "vision_calls": 0,
+    "vision_images": 0,
+    "vision_input_tokens": 0,
+    "vision_cached_input_tokens": 0,
+    "vision_output_tokens": 0,
+    "vision_reasoning_tokens": 0,
+    "vision_cache_write_tokens": null,
+    "vision_api_latency_sec": 0.0,
+    "vision_verdict": null,
+    "visual_discarded": false,
+    "retrieval_input_tokens": 0,
+    "retrieval_output_tokens": 0,
+    "retrieved_chunks": 4,
+    "rag_engine_cpu_percent": 19.2,
+    "ram_usage_mb": 1426.59
+  }
+}

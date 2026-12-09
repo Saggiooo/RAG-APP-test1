@@ -1,0 +1,59 @@
+9eb31b99d73b0530e606547735e088a5ecb4aea5
+ M .env.example
+ M README.md
+ M TESI/HANDOFF.md
+ M TESI/capitolo3-sezioni-3.3-3.5.md
+ M TESI/cascata-livelli.md
+ M TESI/piano-lavoro.md
+ M TESI/tesi-evidenze-v3.md
+ M app/renderer/src/components/RightPane/ChatView.jsx
+ M app/renderer/src/lib/api.js
+ M docker-compose.yml
+ M rag_providers/pipeline_rag/rag_engine/cascade.py
+ M rag_providers/pipeline_rag/rag_engine/config.py
+ M rag_providers/pipeline_rag/rag_engine/engine.py
+ M rag_providers/pipeline_rag/rag_engine/pipelines.py
+ M test/benchmark_pipelines.py
+ M test/eval/analyze_results.py
+ M test/eval/calibrate_gate.py
+ M test/eval/cascade_sim.py
+ M test/eval/common.py
+ M test/eval/judge_answers.py
+ M test/eval/judge_anthropic.py
+ M test/eval/simulate_cascade.py
+ M test/test_cascade.py
+ M test/test_pipeline_core.py
+?? TESI/capitolo4-sezioni-4.1-4.4.md
+?? test/results/smoke_v2/giudizi_manuali_claude.csv
+?? test/results/smoke_v2/simulazione_prova_intent_or_failure/
+?? test/results/smoke_v2/valutazione_manuale.csv
+?? test/results/smoke_v2/verifica_senza_clip/
+?? test/results/smoke_v3/
+?? test/results/smoke_v4/
+?? test/test_cascade_sim.py
+?? test/test_judge.py
+ .env.example                                       |   6 +
+ README.md                                          |   2 +-
+ TESI/HANDOFF.md                                    |  23 +-
+ TESI/capitolo3-sezioni-3.3-3.5.md                  |   2 +-
+ TESI/cascata-livelli.md                            |  45 ++
+ TESI/piano-lavoro.md                               |  38 +-
+ TESI/tesi-evidenze-v3.md                           |  47 +-
+ app/renderer/src/components/RightPane/ChatView.jsx |   2 +
+ app/renderer/src/lib/api.js                        |   7 +-
+ docker-compose.yml                                 |   2 +
+ rag_providers/pipeline_rag/rag_engine/cascade.py   | 144 +++++-
+ rag_providers/pipeline_rag/rag_engine/config.py    |  15 +
+ rag_providers/pipeline_rag/rag_engine/engine.py    | 229 +++++++---
+ rag_providers/pipeline_rag/rag_engine/pipelines.py |  92 +++-
+ test/benchmark_pipelines.py                        |  39 +-
+ test/eval/analyze_results.py                       |  36 +-
+ test/eval/calibrate_gate.py                        |  25 +-
+ test/eval/cascade_sim.py                           | 151 ++++++-
+ test/eval/common.py                                |  60 ++-
+ test/eval/judge_answers.py                         | 484 ++++++++++++++++-----
+ test/eval/judge_anthropic.py                       | 109 ++++-
+ test/eval/simulate_cascade.py                      |  54 ++-
+ test/test_cascade.py                               | 171 +++++++-
+ test/test_pipeline_core.py                         |  17 +
+ 24 files changed, 1555 insertions(+), 245 deletions(-)

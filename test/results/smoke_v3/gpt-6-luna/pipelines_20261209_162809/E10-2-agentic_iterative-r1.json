@@ -1,0 +1,189 @@
+{
+  "request_id": "1b654dd9-019b-4aa9-9881-c769784f6c4b",
+  "answer": "L’azienda può beneficiare di un esonero del 100 per cento dei contributi previdenziali a suo carico, esclusi i premi e contributi INAIL, per trentasei mesi e fino a 3.000 euro su base annua, se il giovane, nei sei mesi precedenti, ha svolto presso la stessa azienda una delle attività formative indicate nel documento. [C2]\n\nIn generale, l’agevolazione riguarda l’assunzione a tempo indeterminato di un under 30 che non sia mai stato occupato a tempo indeterminato nel corso della vita lavorativa. [C1] Per il mantenimento in servizio al termine dell’apprendistato, il beneficio può durare al massimo dodici mesi, sempre entro il limite di 3.000 euro, se il lavoratore non ha ancora compiuto trent’anni. [C3]",
+  "pipeline": "agentic_iterative",
+  "pipeline_requested": "agentic_iterative",
+  "route": {
+    "router": "llm_planner",
+    "selected": "agentic_iterative",
+    "plan": {
+      "complex": true,
+      "queries": [
+        "Che vantaggio ha un'azienda che assume a tempo indeterminato un under 30?",
+        "Quali incentivi o sgravi contributivi spettano a un'azienda che assume a tempo indeterminato un lavoratore under 30?",
+        "Quali requisiti del lavoratore e del datore di lavoro, importi e durata si applicano agli incentivi per l'assunzione a tempo indeterminato di under 30?"
+      ],
+      "reason": "Per individuare il vantaggio occorre verificare l'incentivo applicabile e confrontarlo con requisiti, importi e durata.",
+      "input_tokens": 110,
+      "output_tokens": 336
+    },
+    "sufficiency": {
+      "sufficient": true,
+      "confidence": 0.8187,
+      "reason": "heuristic_v1",
+      "best_dense": 0.894,
+      "dense_margin": 0.0,
+      "best_reranker": 1.9431,
+      "source_count": 1
+    },
+    "read_gate": {
+      "passed": true,
+      "evidence_count": 4
+    }
+  },
+  "citations": [
+    {
+      "chunk_id": "ac138088afd1ac73d380972312b3c7ca06aa18ca8a3ce82de8841eb4a3d62eaf",
+      "document_id": "bbd82517bfa049f9921c60d94a405e988e0e5c49a4fc739044d6c4a247ddb188",
+      "source": "esterni/10_INPS_Libretto_Giovani.pdf",
+      "text": "Le agevolazioni contributive per under 30\n\nSe vuoi iniziare subito a lavorare, devi sapere che esistono agevolazioni contributive riconoscibili ai datori di lavoro che assumono a tempo indeterminato un giovane che non abbia compiuto il trentesimo anno di età e non sia stato occupato a tempo indeterminato con il medesimo o con altro datore di lavoro nel corso dell'intera vita lavorativa.",
+      "page": 10,
+      "section": "Le agevolazioni contributive per under 30",
+      "modality": "text",
+      "path": "/documents/CORPUS_TESI/esterni/10_INPS_Libretto_Giovani.pdf",
+      "bbox": [
+        0.566856,
+        0.299419,
+        0.930145,
+        0.466806
+      ],
+      "scores": {
+        "dense": 0.8940029144287109,
+        "bm25": 27.588022933500486,
+        "rrf": 0.08118237599993286,
+        "reranker": 1.9430774450302124
+      },
+      "citation_id": "C1"
+    },
+    {
+      "chunk_id": "5695a352b27e55d90fdc2ddc71323b9768058474f1d634f75efb4958160f7bf4",
+      "document_id": "bbd82517bfa049f9921c60d94a405e988e0e5c49a4fc739044d6c4a247ddb188",
+      "source": "esterni/10_INPS_Libretto_Giovani.pdf",
+      "text": "Le agevolazioni contributive per under 30\n\nEsonero del 100 per cento dei complessivi contributi previdenziali a carico dei datori di lavoro, con esclusione dei premi e contributi dovuti all'INAIL, per trentasei mesi a partire dalla data di assunzione e sempre nel limite massimo di 3.000 euro su base annua, nelle ipotesi in cui le assunzioni a tempo indeterminato riguardino giovani che, nei sei mesi precedenti, abbiano svolto presso il medesimo datore di lavoro attività di alternanza scuola-lavoro o periodi di apprendistato per la qualifica e il diploma professionale, il diploma di istruzione secondaria superiore, il certificato di specializzazione tecnica superiore o periodi di apprendistato in alta formazione.",
+      "page": 11,
+      "section": "Le agevolazioni contributive per under 30",
+      "modality": "text",
+      "path": "/documents/CORPUS_TESI/esterni/10_INPS_Libretto_Giovani.pdf",
+      "bbox": [
+        0.568182,
+        0.52071,
+        0.931472,
+        0.889737
+      ],
+      "scores": {
+        "dense": 0.893963098526001,
+        "bm25": 19.02079112432183,
+        "rrf": 0.08065355527016024,
+        "reranker": 1.6492500305175781
+      },
+      "citation_id": "C2"
+    },
+    {
+      "chunk_id": "1c5a62b351b49b02f0c5010dced2141b1e3df782be1d4d38b790b35599952b8b",
+      "document_id": "bbd82517bfa049f9921c60d94a405e988e0e5c49a4fc739044d6c4a247ddb188",
+      "source": "esterni/10_INPS_Libretto_Giovani.pdf",
+      "text": "Le agevolazioni contributive per under 30\n\nLa medesima agevolazione può essere riconosciuta nelle ipotesi di mantenimento in servizio del lavoratore al termine del periodo di apprendistato, a condizione che il lavoratore, al momento del mantenimento in servizio, non abbia compiuto il trentesimo anno di età. In questo caso, il beneficio trova applicazione per un periodo massimo di dodici mesi, fermo restando l'importo massimo pari a 3.000 euro.",
+      "page": 11,
+      "section": "Le agevolazioni contributive per under 30",
+      "modality": "text",
+      "path": "/documents/CORPUS_TESI/esterni/10_INPS_Libretto_Giovani.pdf",
+      "bbox": [
+        0.568182,
+        0.293864,
+        0.931472,
+        0.51166
+      ],
+      "scores": {
+        "dense": 0.8872436285018921,
+        "bm25": 20.228096934808843,
+        "rrf": 0.07897438897998826,
+        "reranker": 1.1727150678634644
+      },
+      "citation_id": "C3"
+    },
+    {
+      "chunk_id": "a9d42436f471bfce46ffd5d1c9692b020788565688931514c2d6b3f18256659f",
+      "document_id": "bbd82517bfa049f9921c60d94a405e988e0e5c49a4fc739044d6c4a247ddb188",
+      "source": "esterni/10_INPS_Libretto_Giovani.pdf",
+      "text": "Le agevolazioni contributive per under 30\n\n2 0",
+      "page": 12,
+      "section": "Le agevolazioni contributive per under 30",
+      "modality": "text",
+      "path": "/documents/CORPUS_TESI/esterni/10_INPS_Libretto_Giovani.pdf",
+      "bbox": [
+        0.239417,
+        0.921694,
+        0.260583,
+        0.936381
+      ],
+      "scores": {
+        "dense": 0.8411053419113159,
+        "bm25": 15.876440460281554,
+        "rrf": 0.04453804453804454,
+        "reranker": -2.670074224472046
+      },
+      "citation_id": "C4"
+    }
+  ],
+  "sources": [
+    "esterni/10_INPS_Libretto_Giovani.pdf"
+  ],
+  "contexts": [
+    "Le agevolazioni contributive per under 30\n\nSe vuoi iniziare subito a lavorare, devi sapere che esistono agevolazioni contributive riconoscibili ai datori di lavoro che assumono a tempo indeterminato un giovane che non abbia compiuto il trentesimo anno di età e non sia stato occupato a tempo indeterminato con il medesimo o con altro datore di lavoro nel corso dell'intera vita lavorativa.",
+    "Le agevolazioni contributive per under 30\n\nEsonero del 100 per cento dei complessivi contributi previdenziali a carico dei datori di lavoro, con esclusione dei premi e contributi dovuti all'INAIL, per trentasei mesi a partire dalla data di assunzione e sempre nel limite massimo di 3.000 euro su base annua, nelle ipotesi in cui le assunzioni a tempo indeterminato riguardino giovani che, nei sei mesi precedenti, abbiano svolto presso il medesimo datore di lavoro attività di alternanza scuola-lavoro o periodi di apprendistato per la qualifica e il diploma professionale, il diploma di istruzione secondaria superiore, il certificato di specializzazione tecnica superiore o periodi di apprendistato in alta formazione.",
+    "Le agevolazioni contributive per under 30\n\nLa medesima agevolazione può essere riconosciuta nelle ipotesi di mantenimento in servizio del lavoratore al termine del periodo di apprendistato, a condizione che il lavoratore, al momento del mantenimento in servizio, non abbia compiuto il trentesimo anno di età. In questo caso, il beneficio trova applicazione per un periodo massimo di dodici mesi, fermo restando l'importo massimo pari a 3.000 euro.",
+    "Le agevolazioni contributive per under 30\n\n2 0"
+  ],
+  "citation_audit": {
+    "allowed": [
+      "C1",
+      "C2",
+      "C3",
+      "C4"
+    ],
+    "used": [
+      "C1",
+      "C2",
+      "C3"
+    ],
+    "invalid": [],
+    "unused": [
+      "C4"
+    ],
+    "valid": true
+  },
+  "warnings": [],
+  "benchmark": {
+    "request_id": "1b654dd9-019b-4aa9-9881-c769784f6c4b",
+    "pipeline_requested": "agentic_iterative",
+    "pipeline_executed": "agentic_iterative",
+    "routing_latency_sec": 3.260511,
+    "rag_latency_sec": 4.848527,
+    "retrieval_latency_sec": 0.352648,
+    "reranking_latency_sec": 1.235368,
+    "visual_latency_sec": 0.0,
+    "generation_latency_sec": 2.839279,
+    "total_latency_sec": 7.743319,
+    "time_to_first_token_sec": null,
+    "generation_load_sec": null,
+    "generation_prompt_eval_sec": null,
+    "generation_eval_sec": null,
+    "input_tokens": 1052,
+    "output_tokens": 648,
+    "vision_calls": 0,
+    "vision_images": 0,
+    "vision_input_tokens": 0,
+    "vision_cached_input_tokens": 0,
+    "vision_output_tokens": 0,
+    "vision_reasoning_tokens": 0,
+    "vision_cache_write_tokens": null,
+    "vision_api_latency_sec": 0.0,
+    "vision_verdict": null,
+    "visual_discarded": false,
+    "retrieval_input_tokens": 110,
+    "retrieval_output_tokens": 336,
+    "retrieved_chunks": 4,
+    "rag_engine_cpu_percent": 148.39,
+    "ram_usage_mb": 1652.87
+  }
+}

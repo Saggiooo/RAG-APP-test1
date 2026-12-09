@@ -1,0 +1,263 @@
+{
+  "request_id": "3a853d3e-88b5-4305-b1e9-c1467a37ccee",
+  "answer": "Il secondo gruppo politico per numero di deputati era l’Alleanza progressista di Socialisti e Democratici, con 189 deputati. [C5]",
+  "pipeline": "selective_multimodal",
+  "pipeline_requested": "selective_multimodal",
+  "route": {
+    "router": "selective_multimodal_rules_v2",
+    "selected": "selective_multimodal",
+    "features": {
+      "token_count": 16,
+      "complex_marker": false,
+      "visual_marker": false,
+      "quoted_or_code": false,
+      "multi_clause": false
+    },
+    "text_sufficiency": {
+      "sufficient": true,
+      "confidence": 0.7196,
+      "reason": "heuristic_v1",
+      "best_dense": 0.8464,
+      "dense_margin": 0.0023,
+      "best_reranker": -0.1328,
+      "source_count": 2
+    },
+    "visual_escalation": true,
+    "visual_trigger": "figure_on_evidence_page",
+    "evidence_figure_count": 1,
+    "visual_clip_used": false,
+    "visual_source_filter": [],
+    "visual_adaptive_k": 0,
+    "visual_anchored_figures": 1,
+    "visual_pages_selected": 1,
+    "visual_backend": "text-anchored-figures",
+    "vision_pages": [
+      {
+        "page_id": "ce1b67b63dc18082fa467a67af363416fdaff0e363275f41deff63760eb699ea",
+        "source": "esterni/13_UE_Europa_in_12_lezioni_2017.pdf",
+        "page": 31,
+        "element_type": "figure",
+        "origin": "anchored",
+        "clip_score": null
+      }
+    ],
+    "vision_provider": "openai",
+    "vision_model": "gpt-6-luna",
+    "vision_image_detail": "high",
+    "vision_max_output_tokens": 900,
+    "vision_prompt_version": "vision_v2_esito",
+    "visual_degraded": false,
+    "vision_images_sent": 1,
+    "vision_verdict": "sufficient",
+    "vision_usage": {
+      "calls": 1,
+      "images": 1,
+      "input_tokens": 903,
+      "cached_input_tokens": 0,
+      "output_tokens": 130,
+      "reasoning_tokens": 71,
+      "cache_write_tokens": 0,
+      "raw_usage": {
+        "input_tokens": 903,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 0
+        },
+        "output_tokens": 130,
+        "output_tokens_details": {
+          "reasoning_tokens": 71
+        },
+        "total_tokens": 1033
+      },
+      "latency_sec": 1.730083,
+      "status": "completed"
+    },
+    "visual_discarded": false,
+    "read_gate": {
+      "passed": true,
+      "evidence_count": 5
+    }
+  },
+  "citations": [
+    {
+      "chunk_id": "9a218f8108f33339f499b821cf8501f0fc19c7f5aa2ec65d096fea87f1711114",
+      "document_id": "35db38acb5479ef4b82e20aefedee9ce19ec7bf53be0da401d58131f24bef5a8",
+      "source": "esterni/13_UE_Europa_in_12_lezioni_2017.pdf",
+      "text": "I gruppi politici nel Parlamento europeo\n\nAlleanza dei Democratici e dei Liberali per l'Europa",
+      "page": 31,
+      "section": "I gruppi politici nel Parlamento europeo",
+      "modality": "text",
+      "path": "/documents/CORPUS_TESI/esterni/13_UE_Europa_in_12_lezioni_2017.pdf",
+      "bbox": [
+        0.084175,
+        0.48615,
+        0.323391,
+        0.499814
+      ],
+      "scores": {
+        "dense": 0.8418281078338623,
+        "rrf": 0.015151515151515152,
+        "reranker": -0.13284476101398468
+      },
+      "citation_id": "C1"
+    },
+    {
+      "chunk_id": "403e7dcc46f528463ee08f8bce2a4eb7a6ca4b144aec23e67f179ee32ec5466a",
+      "document_id": "35db38acb5479ef4b82e20aefedee9ce19ec7bf53be0da401d58131f24bef5a8",
+      "source": "esterni/13_UE_Europa_in_12_lezioni_2017.pdf",
+      "text": "[FIGURA]\nDidascalia: Totale 751 - Situazione a novembre del 2016\nTesto OCR: e A TA Pei SERA.\n\n69\n\nVerdi/Alleanza libera europea\n50\n\nPartito popolare europeo (Democratici Cristiani)\n216\n\nAlleanza progressista di Socialisti\ne Democratici\n189\n\nSinistra unitaria europea/\nSinistra verde nordica\n52\n\nConservatori e Riformisti europei\n74\n\nEuropa della Libertà\ne della Democrazia diretta\n44\n\nEuropa delle Nazioni e della Libertà\n39\n\nDeputati non iscritti\n18\nSezione: I gruppi politici nel Parlamento europeo",
+      "page": 31,
+      "section": "Totale 751 - Situazione a novembre del 2016",
+      "modality": "figure",
+      "path": "/documents/CORPUS_TESI/esterni/13_UE_Europa_in_12_lezioni_2017.pdf",
+      "bbox": [
+        0.082141,
+        0.492044,
+        0.900544,
+        0.820501
+      ],
+      "scores": {
+        "dense": 0.8463774919509888,
+        "bm25": 15.26506277481617,
+        "rrf": 0.03149801587301587,
+        "reranker": -1.2780944108963013
+      },
+      "citation_id": "C2"
+    },
+    {
+      "chunk_id": "dde95d55d720799ed5e06925adbc4708c89681c49d8dc0d5d35403792f510a8f",
+      "document_id": "cc8a98b99eade18bb1b45b260511696146f9cc56051a09b9a62079a90ee22b74",
+      "source": "esterni/03_Costituzione_Repubblica_Italiana.pdf",
+      "text": "ART. 55\n\nIl Parlamento si compone della Camera dei deputati e del Senato della Repubblica.\n\nIl Parlamento si riunisce in seduta comune dei membri delle due Camere nei soli casi stabiliti dalla Costituzione.",
+      "page": 26,
+      "section": "ART. 55",
+      "modality": "text",
+      "path": "/documents/CORPUS_TESI/esterni/03_Costituzione_Repubblica_Italiana.pdf",
+      "bbox": [
+        0.200191,
+        0.3892,
+        0.843074,
+        0.489868
+      ],
+      "scores": {
+        "dense": 0.8243201971054077,
+        "bm25": 12.735781665044808,
+        "rrf": 0.02758751902587519,
+        "reranker": -2.364837169647217
+      },
+      "citation_id": "C3"
+    },
+    {
+      "chunk_id": "363367f57931fd8839236111bf567d4556538f9ede91309c0fa1cdaad0806a96",
+      "document_id": "35db38acb5479ef4b82e20aefedee9ce19ec7bf53be0da401d58131f24bef5a8",
+      "source": "esterni/13_UE_Europa_in_12_lezioni_2017.pdf",
+      "text": "[TABELLA]\nSezione: Numero di seggi nel Parlamento europeo attribuiti per paese\n| Irlanda | 11 |\n|---|---|\n| Italia | 73 |\n| Lettonia | 8 |\n| Lituania | 11 |\n| Lussemburgo | 6 |\n| Malta | 6 |\n| Paesi Bassi | 26 |\n| Polonia | 51 |\n| Portogallo | 21 |\n| Regno Unito | 73 |\n| Repubblica ceca | 21 |\n| Romania | 32 |\n| Slovacchia | 13 |\n| Slovenia | 8 |\n| Spagna | 54 |\n| Svezia | 20 |\n| Ungheria | 21 |\n| Totale | 751 |",
+      "page": 29,
+      "section": "Numero di seggi nel Parlamento europeo attribuiti per paese",
+      "modality": "table",
+      "path": "/documents/CORPUS_TESI/esterni/13_UE_Europa_in_12_lezioni_2017.pdf",
+      "bbox": [
+        0.082543,
+        0.278757,
+        0.471339,
+        0.863121
+      ],
+      "scores": {
+        "dense": 0.8440550565719604,
+        "bm25": 12.39087144625415,
+        "rrf": 0.028782894736842105,
+        "reranker": -2.7189462184906006
+      },
+      "citation_id": "C4"
+    },
+    {
+      "chunk_id": "9666ec83992634cdf66dc1481a77c6e8e2b183c1e4fda0c5e816655bb0214e9e",
+      "document_id": "35db38acb5479ef4b82e20aefedee9ce19ec7bf53be0da401d58131f24bef5a8",
+      "source": "esterni/13_UE_Europa_in_12_lezioni_2017.pdf",
+      "text": "Analisi VLM delle pagine selezionate:\nIl secondo gruppo per numero di deputati era l’**Alleanza progressista di Socialisti e Democratici**, con **189 deputati** (immagine 1).\n\n[FIGURA]\nDidascalia: Totale 751 - Situazione a novembre del 2016\nTesto OCR: e A TA Pei SERA.\n\n69\n\nVerdi/Alleanza libera europea\n50\n\nPartito popolare europeo (Democratici Cristiani)\n216\n\nAlleanza progressista di Socialisti\ne Democratici\n189\n\nSinistra unitaria europea/\nSinistra verde nordica\n52\n\nConservatori e Riformisti europei\n74\n\nEuropa della Libertà\ne della Democrazia diretta\n44\n\nEuropa delle Nazioni e della Libertà\n39\n\nDeputati non iscritti\n18\nSezione: I gruppi politici nel Parlamento europeo",
+      "page": 31,
+      "section": "Totale 751 - Situazione a novembre del 2016",
+      "modality": "visual_figure",
+      "path": "/documents/CORPUS_TESI/esterni/13_UE_Europa_in_12_lezioni_2017.pdf",
+      "bbox": [
+        0.082141,
+        0.492044,
+        0.900544,
+        0.820501
+      ],
+      "scores": {
+        "visual_anchor": 1.0
+      },
+      "citation_id": "C5"
+    }
+  ],
+  "sources": [
+    "esterni/03_Costituzione_Repubblica_Italiana.pdf",
+    "esterni/13_UE_Europa_in_12_lezioni_2017.pdf"
+  ],
+  "contexts": [
+    "I gruppi politici nel Parlamento europeo\n\nAlleanza dei Democratici e dei Liberali per l'Europa",
+    "[FIGURA]\nDidascalia: Totale 751 - Situazione a novembre del 2016\nTesto OCR: e A TA Pei SERA.\n\n69\n\nVerdi/Alleanza libera europea\n50\n\nPartito popolare europeo (Democratici Cristiani)\n216\n\nAlleanza progressista di Socialisti\ne Democratici\n189\n\nSinistra unitaria europea/\nSinistra verde nordica\n52\n\nConservatori e Riformisti europei\n74\n\nEuropa della Libertà\ne della Democrazia diretta\n44\n\nEuropa delle Nazioni e della Libertà\n39\n\nDeputati non iscritti\n18\nSezione: I gruppi politici nel Parlamento europeo",
+    "ART. 55\n\nIl Parlamento si compone della Camera dei deputati e del Senato della Repubblica.\n\nIl Parlamento si riunisce in seduta comune dei membri delle due Camere nei soli casi stabiliti dalla Costituzione.",
+    "[TABELLA]\nSezione: Numero di seggi nel Parlamento europeo attribuiti per paese\n| Irlanda | 11 |\n|---|---|\n| Italia | 73 |\n| Lettonia | 8 |\n| Lituania | 11 |\n| Lussemburgo | 6 |\n| Malta | 6 |\n| Paesi Bassi | 26 |\n| Polonia | 51 |\n| Portogallo | 21 |\n| Regno Unito | 73 |\n| Repubblica ceca | 21 |\n| Romania | 32 |\n| Slovacchia | 13 |\n| Slovenia | 8 |\n| Spagna | 54 |\n| Svezia | 20 |\n| Ungheria | 21 |\n| Totale | 751 |",
+    "Analisi VLM delle pagine selezionate:\nIl secondo gruppo per numero di deputati era l’**Alleanza progressista di Socialisti e Democratici**, con **189 deputati** (immagine 1).\n\n[FIGURA]\nDidascalia: Totale 751 - Situazione a novembre del 2016\nTesto OCR: e A TA Pei SERA.\n\n69\n\nVerdi/Alleanza libera europea\n50\n\nPartito popolare europeo (Democratici Cristiani)\n216\n\nAlleanza progressista di Socialisti\ne Democratici\n189\n\nSinistra unitaria europea/\nSinistra verde nordica\n52\n\nConservatori e Riformisti europei\n74\n\nEuropa della Libertà\ne della Democrazia diretta\n44\n\nEuropa delle Nazioni e della Libertà\n39\n\nDeputati non iscritti\n18\nSezione: I gruppi politici nel Parlamento europeo"
+  ],
+  "citation_audit": {
+    "allowed": [
+      "C1",
+      "C2",
+      "C3",
+      "C4",
+      "C5"
+    ],
+    "used": [
+      "C5"
+    ],
+    "invalid": [],
+    "unused": [
+      "C1",
+      "C2",
+      "C3",
+      "C4"
+    ],
+    "valid": true
+  },
+  "warnings": [],
+  "benchmark": {
+    "request_id": "3a853d3e-88b5-4305-b1e9-c1467a37ccee",
+    "pipeline_requested": "selective_multimodal",
+    "pipeline_executed": "selective_multimodal",
+    "routing_latency_sec": 0.0,
+    "rag_latency_sec": 2.697755,
+    "retrieval_latency_sec": 0.075663,
+    "reranking_latency_sec": 0.885746,
+    "visual_latency_sec": 1.736346,
+    "generation_latency_sec": 1.93517,
+    "total_latency_sec": 4.689225,
+    "time_to_first_token_sec": null,
+    "generation_load_sec": null,
+    "generation_prompt_eval_sec": null,
+    "generation_eval_sec": null,
+    "input_tokens": 2100,
+    "output_tokens": 212,
+    "vision_calls": 1,
+    "vision_images": 1,
+    "vision_input_tokens": 903,
+    "vision_cached_input_tokens": 0,
+    "vision_output_tokens": 130,
+    "vision_reasoning_tokens": 71,
+    "vision_cache_write_tokens": 0,
+    "vision_api_latency_sec": 1.730083,
+    "vision_verdict": "sufficient",
+    "visual_discarded": false,
+    "retrieval_input_tokens": 903,
+    "retrieval_output_tokens": 130,
+    "retrieved_chunks": 5,
+    "rag_engine_cpu_percent": 144.8,
+    "ram_usage_mb": 1660.2
+  }
+}

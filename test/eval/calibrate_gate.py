@@ -27,13 +27,15 @@ from pathlib import Path
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from cascade_sim import build_questions  # noqa: E402
+from cascade_sim import DEFAULT_VISUAL_POLICY, VISUAL_POLICIES, build_questions  # noqa: E402
 from common import (  # noqa: E402
     QUERY_FEATURES,
     RETRIEVAL_FEATURES,
     TEXT_LEVELS,
     Run,
     load_dataset,
+    answer_check_policy,
+    answer_step_limit,
     load_judgments,
     split_of,
     write_json,
@@ -160,6 +162,17 @@ def main() -> None:
     parser.add_argument("--c", type=float, default=0.5, help="regolarizzazione L2 (piu' basso = piu' forte)")
     parser.add_argument("--folds", type=int, default=5)
     parser.add_argument("--seed", type=int, default=2026)
+    parser.add_argument("--visual-policy", choices=VISUAL_POLICIES, help="default: quella del motore nel manifest")
+    parser.add_argument(
+        "--answer-check",
+        choices=["off", "refusal", "grounding"],
+        help="controllo della risposta della cascata; default: quello del motore nel manifest",
+    )
+    parser.add_argument(
+        "--refusal-max-steps",
+        type=int,
+        help="massimo di salite per rifiuto (0 = illimitato); default: quello del motore nel manifest",
+    )
     args = parser.parse_args()
 
     run = Run(args.run)
@@ -171,7 +184,12 @@ def main() -> None:
     question_ids = split_of(dataset, args.split)
     if not question_ids:
         raise SystemExit(f"Nessuna domanda con split={args.split!r}: lancia prima split_dataset.py")
-    questions = build_questions(run, dataset, judgments, question_ids)
+    visual_policy = args.visual_policy or (run.manifest.get("engine_status") or {}).get(
+        "cascade_visual", DEFAULT_VISUAL_POLICY
+    )
+    answer_check_mode = answer_check_policy(args.answer_check, run.manifest)
+    max_steps = answer_step_limit(args.refusal_max_steps, run.manifest)
+    questions = build_questions(run, dataset, judgments, question_ids, visual_policy, answer_check_mode, max_steps)
     out = Path(args.out or Path(args.run) / "calibration")
 
     meta = {
@@ -183,6 +201,9 @@ def main() -> None:
         "questions": len(questions),
         "judgments": str(judgments_path) if judgments_path else "fallback_token_f1",
         "target_precision": args.target_precision,
+        "visual_policy": visual_policy,
+        "answer_check": answer_check_mode,
+        "refusal_max_steps": max_steps,
         "c": args.c,
     }
     logistic, logistic_report = calibrate(questions, RETRIEVAL_FEATURES + QUERY_FEATURES, args, "logistic_v1")

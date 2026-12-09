@@ -1,0 +1,186 @@
+{
+  "request_id": "8109565c-dae9-456a-9732-dd0839fad235",
+  "answer": "Non posso rispondere: l'evidenza non contiene questa informazione. Mancano dati che confrontino quante donne lavorano nelle diverse fasce d'età; l'evidenza riferisce solo un aumento del tasso di attività tra i 50-64enni, senza specificare il dato per le donne [C2].",
+  "pipeline": "dense_naive",
+  "pipeline_requested": "adaptive_selective",
+  "route": {
+    "router": "rules_v1",
+    "selected": "dense_naive",
+    "reason": "high_dense_confidence",
+    "features": {
+      "token_count": 12,
+      "complex_marker": false,
+      "visual_marker": false,
+      "quoted_or_code": true,
+      "multi_clause": false
+    },
+    "probe_sufficiency": {
+      "sufficient": true,
+      "confidence": 0.7361,
+      "reason": "heuristic_v1",
+      "best_dense": 0.8671,
+      "dense_margin": 0.0089,
+      "best_reranker": null,
+      "source_count": 3
+    },
+    "final_sufficiency": {
+      "sufficient": true,
+      "confidence": 0.7361,
+      "reason": "heuristic_v1",
+      "best_dense": 0.8671,
+      "dense_margin": 0.0089,
+      "best_reranker": null,
+      "source_count": 2
+    },
+    "read_gate": {
+      "passed": true,
+      "evidence_count": 4
+    }
+  },
+  "citations": [
+    {
+      "chunk_id": "c289d7185df43a09cd07644dddd5edd614a894a1022ad34952bd34a1f30f295b",
+      "document_id": "ff5adc7957238db0b0a45716e765375bb5c1c1719ca3f0d32a7f745e176e7e01",
+      "source": "esterni/02_BancaItalia_Relazione_annuale_2025.pdf",
+      "text": "L'EVOLUZIONE RECENTE DEI DIVARI GENERAZIONALI NEL MERCATO DEL LAVORO\n\nNell'ultimo decennio si è ridotto lo svantaggio retributivo delle generazioni più giovani rispetto a quelle più anziane, dopo essersi progressivamente ampliato dall'inizio degli anni novanta 1 . Tra il 2015 e il 2024, nel settore privato non agricolo, il divario tra le retribuzioni medie dei dipendenti di età compresa tra i 18 e i 29 anni e quelle dei lavoratori con oltre 50 anni è sceso dal 36,7 al 33,5 per cento 2 . In media la posizione relativa dei giovani nella distribuzione complessiva dei redditi da lavoro è migliorata, passando dal 33° al 35° percentile negli ultimi dieci anni (figura, pannello a). L'avanzamento ha interessato sia gli uomini sia le donne ed è stato molto più pronunciato per i giovani in possesso almeno di una laurea (figura, pannello b), risultato che potrebbe indicare un aumento dei rendimenti dell'istruzione, in Italia ancora relativamente modesti",
+      "page": 113,
+      "section": "L'EVOLUZIONE RECENTE DEI DIVARI GENERAZIONALI NEL MERCATO DEL LAVORO",
+      "modality": "text",
+      "path": "/documents/CORPUS_TESI/esterni/02_BancaItalia_Relazione_annuale_2025.pdf",
+      "bbox": [
+        0.142857,
+        0.259954,
+        0.790597,
+        0.439661
+      ],
+      "scores": {
+        "dense": 0.8670991659164429
+      },
+      "citation_id": "C1"
+    },
+    {
+      "chunk_id": "1469072374ad156a9634f779ac48ca650ef0c4e02a9e2f4890be75e777203359",
+      "document_id": "ff5adc7957238db0b0a45716e765375bb5c1c1719ca3f0d32a7f745e176e7e01",
+      "source": "esterni/02_BancaItalia_Relazione_annuale_2025.pdf",
+      "text": "L'ATTUAZIONE DEL PNRR NELLE SUE FASI CONCLUSIVE\n\nLa partecipazione al mercato del lavoro è rimasta stabile per il secondo anno consecutivo, al 66,7 per cento, 9 punti percentuali al di sotto della media degli altri paesi europei; per le donne il divario è stato di 13,3 punti. All'aumento del tasso di attività nella fascia d'età 50-64 anni si è contrapposta una riduzione tra i più giovani. Il tasso di disoccupazione è sceso al valore medio annuo minimo dal 2007 (6,1 per cento), principalmente per effetto di un minore flusso dall'occupazione alla disoccupazione.",
+      "page": 62,
+      "section": "L'ATTUAZIONE DEL PNRR NELLE SUE FASI CONCLUSIVE",
+      "modality": "text",
+      "path": "/documents/CORPUS_TESI/esterni/02_BancaItalia_Relazione_annuale_2025.pdf",
+      "bbox": [
+        0.2,
+        0.653896,
+        0.866719,
+        0.757845
+      ],
+      "scores": {
+        "dense": 0.858245313167572
+      },
+      "citation_id": "C2"
+    },
+    {
+      "chunk_id": "39a9d5c2b01b0be1a736ea216584770355b1c6d33ce5558e111da974b5d89fe0",
+      "document_id": "a27d72dbb35b3e66c9637642f096f40cd24c2a514e026db2d50ceb4c72f4bdb9",
+      "source": "esterni/01_ISTAT_Rapporto_annuale_2025.pdf",
+      "text": "2.4.3 I giovani e il mercato del lavoro\n\n. In Italia, i bassi tassi di partecipazione femminile si traducono in una maggiore quota di donne nella condizione di NEET (16,6 contro 13,8 per cento degli uomini). Il divario di genere aumenta con l'età, indicando l'influenza del ruolo in famiglia e delle responsabilità familiari nella condizione femminile di NEET. La condizione di NEET presenta, infine, un forte divario tra cittadini italiani e cittadini stranieri (rispettivamente 14,3 e 23,7 per cento), distanza dovuta quasi esclusivamente al segmento femminile (34,7 per cento tra le giovani straniere e 14,8 per cento tra le italiane).",
+      "page": 89,
+      "section": "2.4.3 I giovani e il mercato del lavoro",
+      "modality": "text",
+      "path": "/documents/CORPUS_TESI/esterni/01_ISTAT_Rapporto_annuale_2025.pdf",
+      "bbox": [
+        0.105262,
+        0.52713,
+        0.789573,
+        0.802534
+      ],
+      "scores": {
+        "dense": 0.8580586314201355
+      },
+      "citation_id": "C3"
+    },
+    {
+      "chunk_id": "f24960e0f2d76224a6720809a3af8c6a3d71ef48e149ec30e3ac59280856c385",
+      "document_id": "a27d72dbb35b3e66c9637642f096f40cd24c2a514e026db2d50ceb4c72f4bdb9",
+      "source": "esterni/01_ISTAT_Rapporto_annuale_2025.pdf",
+      "text": "2.4 GLI OCCUPATI E I DISOCCUPATI\n2.4.1 La dinamica del mercato del lavoro italiano nel periodo 2019-2024\n\nIn generale, la bassa partecipazione al lavoro riguarda soprattutto la componente femminile: in Italia, nel 2024, il tasso di inattività delle donne è pari al 42,4 per cento, con una distanza dal valore medio europeo di 13,1 punti percentuali, che scende a 4,4 punti per gli uomini, soprattutto per quelli nelle classi di età 25-54 e 55-64 anni (rispettivamente 2,9 e 1,8 punti). L'Italia, infine, è l'unico paese in cui il tasso di inattività giovanile (15-24 anni) è aumentato nell'ultimo quinquennio (dal 74,1 per cento del 2019 al 75,3 per cento del 2024), esclusivamente per effetto dell'incremento per le donne, anche in ragione della loro maggiore partecipazione al sistema di istruzione.",
+      "page": 86,
+      "section": "2.4.1 La dinamica del mercato del lavoro italiano nel periodo 2019-2024",
+      "modality": "text",
+      "path": "/documents/CORPUS_TESI/esterni/01_ISTAT_Rapporto_annuale_2025.pdf",
+      "bbox": [
+        0.210526,
+        0.111111,
+        0.894818,
+        0.221886
+      ],
+      "scores": {
+        "dense": 0.8560330271720886
+      },
+      "citation_id": "C4"
+    }
+  ],
+  "sources": [
+    "esterni/01_ISTAT_Rapporto_annuale_2025.pdf",
+    "esterni/02_BancaItalia_Relazione_annuale_2025.pdf"
+  ],
+  "contexts": [
+    "L'EVOLUZIONE RECENTE DEI DIVARI GENERAZIONALI NEL MERCATO DEL LAVORO\n\nNell'ultimo decennio si è ridotto lo svantaggio retributivo delle generazioni più giovani rispetto a quelle più anziane, dopo essersi progressivamente ampliato dall'inizio degli anni novanta 1 . Tra il 2015 e il 2024, nel settore privato non agricolo, il divario tra le retribuzioni medie dei dipendenti di età compresa tra i 18 e i 29 anni e quelle dei lavoratori con oltre 50 anni è sceso dal 36,7 al 33,5 per cento 2 . In media la posizione relativa dei giovani nella distribuzione complessiva dei redditi da lavoro è migliorata, passando dal 33° al 35° percentile negli ultimi dieci anni (figura, pannello a). L'avanzamento ha interessato sia gli uomini sia le donne ed è stato molto più pronunciato per i giovani in possesso almeno di una laurea (figura, pannello b), risultato che potrebbe indicare un aumento dei rendimenti dell'istruzione, in Italia ancora relativamente modesti",
+    "L'ATTUAZIONE DEL PNRR NELLE SUE FASI CONCLUSIVE\n\nLa partecipazione al mercato del lavoro è rimasta stabile per il secondo anno consecutivo, al 66,7 per cento, 9 punti percentuali al di sotto della media degli altri paesi europei; per le donne il divario è stato di 13,3 punti. All'aumento del tasso di attività nella fascia d'età 50-64 anni si è contrapposta una riduzione tra i più giovani. Il tasso di disoccupazione è sceso al valore medio annuo minimo dal 2007 (6,1 per cento), principalmente per effetto di un minore flusso dall'occupazione alla disoccupazione.",
+    "2.4.3 I giovani e il mercato del lavoro\n\n. In Italia, i bassi tassi di partecipazione femminile si traducono in una maggiore quota di donne nella condizione di NEET (16,6 contro 13,8 per cento degli uomini). Il divario di genere aumenta con l'età, indicando l'influenza del ruolo in famiglia e delle responsabilità familiari nella condizione femminile di NEET. La condizione di NEET presenta, infine, un forte divario tra cittadini italiani e cittadini stranieri (rispettivamente 14,3 e 23,7 per cento), distanza dovuta quasi esclusivamente al segmento femminile (34,7 per cento tra le giovani straniere e 14,8 per cento tra le italiane).",
+    "2.4 GLI OCCUPATI E I DISOCCUPATI\n2.4.1 La dinamica del mercato del lavoro italiano nel periodo 2019-2024\n\nIn generale, la bassa partecipazione al lavoro riguarda soprattutto la componente femminile: in Italia, nel 2024, il tasso di inattività delle donne è pari al 42,4 per cento, con una distanza dal valore medio europeo di 13,1 punti percentuali, che scende a 4,4 punti per gli uomini, soprattutto per quelli nelle classi di età 25-54 e 55-64 anni (rispettivamente 2,9 e 1,8 punti). L'Italia, infine, è l'unico paese in cui il tasso di inattività giovanile (15-24 anni) è aumentato nell'ultimo quinquennio (dal 74,1 per cento del 2019 al 75,3 per cento del 2024), esclusivamente per effetto dell'incremento per le donne, anche in ragione della loro maggiore partecipazione al sistema di istruzione."
+  ],
+  "citation_audit": {
+    "allowed": [
+      "C1",
+      "C2",
+      "C3",
+      "C4"
+    ],
+    "used": [
+      "C2"
+    ],
+    "invalid": [],
+    "unused": [
+      "C1",
+      "C3",
+      "C4"
+    ],
+    "valid": true
+  },
+  "warnings": [],
+  "benchmark": {
+    "request_id": "8109565c-dae9-456a-9732-dd0839fad235",
+    "pipeline_requested": "adaptive_selective",
+    "pipeline_executed": "dense_naive",
+    "routing_latency_sec": 0.0,
+    "rag_latency_sec": 0.143855,
+    "retrieval_latency_sec": 0.143855,
+    "reranking_latency_sec": 0.0,
+    "visual_latency_sec": 0.0,
+    "generation_latency_sec": 2.368768,
+    "total_latency_sec": 2.560827,
+    "time_to_first_token_sec": null,
+    "generation_load_sec": null,
+    "generation_prompt_eval_sec": null,
+    "generation_eval_sec": null,
+    "generation_calls": 1,
+    "refusal_escalations": 0,
+    "input_tokens": 1409,
+    "output_tokens": 271,
+    "vision_calls": 0,
+    "vision_images": 0,
+    "vision_input_tokens": 0,
+    "vision_cached_input_tokens": 0,
+    "vision_output_tokens": 0,
+    "vision_reasoning_tokens": 0,
+    "vision_cache_write_tokens": null,
+    "vision_api_latency_sec": 0.0,
+    "vision_verdict": null,
+    "visual_discarded": false,
+    "retrieval_input_tokens": 0,
+    "retrieval_output_tokens": 0,
+    "retrieved_chunks": 4,
+    "rag_engine_cpu_percent": 81.61,
+    "ram_usage_mb": 1626.43
+  }
+}

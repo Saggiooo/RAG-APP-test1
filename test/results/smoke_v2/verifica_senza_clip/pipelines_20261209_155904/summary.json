@@ -1,0 +1,27 @@
+{
+  "selective_multimodal": {
+    "runs": 14,
+    "successes": 14,
+    "success_rate": 1.0,
+    "latency_mean_sec": 12.320965642857143,
+    "latency_p50_sec": 11.838619999999999,
+    "latency_p95_sec": 17.2654074,
+    "source_recall_mean": 0.9583333333333334,
+    "page_recall_mean": 0.6944444444444445,
+    "chunk_recall_mean": 0.5972222222222222,
+    "chunk_ndcg_mean": 0.5466740105037652,
+    "answer_token_f1_mean": 0.265136436335821,
+    "answerability_accuracy": 0.9285714285714286,
+    "generation_load_events": 1,
+    "vision_calls": 0,
+    "vision_images": 0,
+    "vision_discarded": 0,
+    "vision_input_tokens": 0,
+    "vision_cached_input_tokens": 0,
+    "vision_output_tokens": 0,
+    "vision_reasoning_tokens": 0,
+    "vision_cost_usd_total": 0,
+    "vision_cost_usd_per_visual_call_mean": null,
+    "vision_cost_usd_per_question_mean": 0.0
+  }
+}

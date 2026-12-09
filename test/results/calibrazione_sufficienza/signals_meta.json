@@ -1,0 +1,15 @@
+{
+  "created_at": "2026-12-09T21:37:07",
+  "project_id": 2,
+  "dataset": "test/dataset_tesi_split.csv",
+  "dataset_sha256": "b69e6d235cf13dbc4f63513a518e1f258223ee856f669a3b14d13549d1b902be",
+  "split": "validation",
+  "questions": 49,
+  "top_k": 4,
+  "retrievals": [
+    "hybrid_rrf",
+    "dense_naive",
+    "hybrid_reranked"
+  ],
+  "label": "almeno un chunk gold nell'evidenza (0 per le domande senza risposta)"
+}

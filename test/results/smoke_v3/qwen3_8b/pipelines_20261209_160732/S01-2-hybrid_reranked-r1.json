@@ -1,0 +1,168 @@
+{
+  "request_id": "4413f0f1-2d3e-48c4-a2d1-e1b9c283182d",
+  "answer": "Devi rigenerare l'addolcitore ogni 7 giorni [C1]. Questo si riferisce al consumo oltre 2 kg caffè/giorno e alla durezza dell'acqua compresa tra 20 - 30 °f.",
+  "pipeline": "hybrid_reranked",
+  "pipeline_requested": "hybrid_reranked",
+  "route": {
+    "router": "static",
+    "selected": "hybrid_reranked",
+    "read_gate": {
+      "passed": true,
+      "evidence_count": 4
+    }
+  },
+  "citations": [
+    {
+      "chunk_id": "0e1bee071227361f372397d7d926669a3b6332b929b57434c60c60b64879bcc4",
+      "document_id": "1515e82da797820ea5fce78574e7219ba6d3ef92e8e8c36a00adf3270ec1f5af",
+      "source": "sintetici/01_Manuale_Ardesia_PRO.pdf",
+      "text": "[TABELLA]\nSezione: 9.3 Rigenerazione dell'addolcitore\n| Durezza acqua di rete | Consumo fino a 2 kg caffè/giorno | Consumo oltre 2 kg caffè/giorno |\n|---|---|---|\n| fino a 20 °f | Ogni 15 giorni | Ogni 10 giorni |\n| 20 - 30 °f | Ogni 10 giorni | Ogni 7 giorni |\n| 30 - 40 °f | Ogni 7 giorni | Ogni 4 giorni |\n| oltre 40 °f | Ogni 4 giorni | Ogni 2 giorni |",
+      "page": 11,
+      "section": "9.3 Rigenerazione dell'addolcitore",
+      "modality": "table",
+      "path": "/documents/CORPUS_TESI/sintetici/01_Manuale_Ardesia_PRO.pdf",
+      "bbox": [
+        0.083021,
+        0.347645,
+        0.915247,
+        0.474621
+      ],
+      "scores": {
+        "dense": 0.9374910593032837,
+        "bm25": 54.08221130368973,
+        "rrf": 0.03278688524590164,
+        "reranker": 3.9678521156311035
+      },
+      "citation_id": "C1"
+    },
+    {
+      "chunk_id": "cbfed13296f2255911990c3ab6aaa2ea5552f36b2c210d2f9b184ac4c7f5f7f2",
+      "document_id": "1515e82da797820ea5fce78574e7219ba6d3ef92e8e8c36a00adf3270ec1f5af",
+      "source": "sintetici/01_Manuale_Ardesia_PRO.pdf",
+      "text": "9.3 Rigenerazione dell'addolcitore\n\nL'addolcitore a resine trattiene il calcio e il magnesio presenti nell'acqua, prevenendo la formazione di calcare nella caldaia e negli scambiatori. Le resine devono essere rigenerate periodicamente con sale da cucina grosso, con una frequenza che dipende dalla durezza dell'acqua di rete e dal consumo del locale.",
+      "page": 11,
+      "section": "9.3 Rigenerazione dell'addolcitore",
+      "modality": "text",
+      "path": "/documents/CORPUS_TESI/sintetici/01_Manuale_Ardesia_PRO.pdf",
+      "bbox": [
+        0.095794,
+        0.276705,
+        0.904206,
+        0.337726
+      ],
+      "scores": {
+        "dense": 0.8854653835296631,
+        "rrf": 0.016129032258064516,
+        "reranker": -4.8448262214660645
+      },
+      "citation_id": "C2"
+    },
+    {
+      "chunk_id": "51382504d7061ccbf16cfd98fb23466736a1150b92a58535de38dc7f654de61a",
+      "document_id": "734f26cc52d330c6c4c9ca32a32dc15768414d43dc532f8f89810bad29616f71",
+      "source": "esterni/07_CREA_Linee_guida_sana_alimentazione_2018.pdf",
+      "text": "[TABELLA]\nSezione: 4 Standard quantitativi e porzioni consigliate\n| RACCOMANDAZIONI DI CONSUMO | Adulti | OCCASIONALE | OCCASIONALE | 3-5 tazzine di caffè al giorno, in assenza di altre fonti di caffeina, è un consumo compatibile con la salute per la maggior parte degli adulti sani. Attenzione all'aggiunta di zucchero, miele o altri dolcificanti. | OCCASIONALE | CONSUMO NON CONSIGLIATO non si beve, meglio continuare a non farlo; se si beve limitarsi alle quantità indicate, occasionalmente e durante i pasti | ATTENZIONE: MAI per bambini, adolescenti, allattamento e gravidanza |\n|---|---|---|---|---|---|---|---|\n| RACCOMANDAZIONI DI CONSUMO | Bambini e adolescenti | Come riportato in tabella 1.2 | OCCASIONALE | 3-5 tazzine di caffè al giorno, in assenza di altre fonti di caffeina, è un consumo compatibile con la salute per la maggior parte degli adulti sani. Attenzione all'aggiunta di zucchero, miele o altri dolcificanti. | OCCASIONALE | Se | ATTENZIONE: MAI per bambini, adolescenti, allattamento e gravidanza |",
+      "page": 140,
+      "section": "4 Standard quantitativi e porzioni consigliate",
+      "modality": "table",
+      "path": "/documents/CORPUS_TESI/esterni/07_CREA_Linee_guida_sana_alimentazione_2018.pdf",
+      "bbox": [
+        0.175109,
+        0.041544,
+        0.851825,
+        0.958718
+      ],
+      "scores": {
+        "bm25": 19.280799180131996,
+        "rrf": 0.015151515151515152,
+        "reranker": -5.620687961578369
+      },
+      "citation_id": "C3"
+    },
+    {
+      "chunk_id": "600ae8e85b9d397ea64351c2a3c9e968112231ecb7fbde289a3fb3d3036e2fe3",
+      "document_id": "1515e82da797820ea5fce78574e7219ba6d3ef92e8e8c36a00adf3270ec1f5af",
+      "source": "sintetici/01_Manuale_Ardesia_PRO.pdf",
+      "text": "8. Uso quotidiano\n8.1 Preparazione dell'espresso\n\nErogare per 2-3 secondi acqua dal gruppo (flush) per stabilizzare la temperatura e pulire la doccetta.\n\nRiempire il filtro con la dose di caffè macinato al momento e livellarla.\n\nPressare in modo uniforme con il pressino, esercitando una forza di circa 15-20 kg.\n\nPulire il bordo del filtro da eventuali residui e agganciare il portafiltro al gruppo.\n\nPosizionare la tazza preriscaldata e premere il tasto della dose desiderata.",
+      "page": 10,
+      "section": "8.1 Preparazione dell'espresso",
+      "modality": "text",
+      "path": "/documents/CORPUS_TESI/sintetici/01_Manuale_Ardesia_PRO.pdf",
+      "bbox": [
+        0.102513,
+        0.083957,
+        0.861184,
+        0.193532
+      ],
+      "scores": {
+        "dense": 0.8718026876449585,
+        "bm25": 22.944269870137845,
+        "rrf": 0.031754032258064516,
+        "reranker": -6.063199043273926
+      },
+      "citation_id": "C4"
+    }
+  ],
+  "sources": [
+    "esterni/07_CREA_Linee_guida_sana_alimentazione_2018.pdf",
+    "sintetici/01_Manuale_Ardesia_PRO.pdf"
+  ],
+  "contexts": [
+    "[TABELLA]\nSezione: 9.3 Rigenerazione dell'addolcitore\n| Durezza acqua di rete | Consumo fino a 2 kg caffè/giorno | Consumo oltre 2 kg caffè/giorno |\n|---|---|---|\n| fino a 20 °f | Ogni 15 giorni | Ogni 10 giorni |\n| 20 - 30 °f | Ogni 10 giorni | Ogni 7 giorni |\n| 30 - 40 °f | Ogni 7 giorni | Ogni 4 giorni |\n| oltre 40 °f | Ogni 4 giorni | Ogni 2 giorni |",
+    "9.3 Rigenerazione dell'addolcitore\n\nL'addolcitore a resine trattiene il calcio e il magnesio presenti nell'acqua, prevenendo la formazione di calcare nella caldaia e negli scambiatori. Le resine devono essere rigenerate periodicamente con sale da cucina grosso, con una frequenza che dipende dalla durezza dell'acqua di rete e dal consumo del locale.",
+    "[TABELLA]\nSezione: 4 Standard quantitativi e porzioni consigliate\n| RACCOMANDAZIONI DI CONSUMO | Adulti | OCCASIONALE | OCCASIONALE | 3-5 tazzine di caffè al giorno, in assenza di altre fonti di caffeina, è un consumo compatibile con la salute per la maggior parte degli adulti sani. Attenzione all'aggiunta di zucchero, miele o altri dolcificanti. | OCCASIONALE | CONSUMO NON CONSIGLIATO non si beve, meglio continuare a non farlo; se si beve limitarsi alle quantità indicate, occasionalmente e durante i pasti | ATTENZIONE: MAI per bambini, adolescenti, allattamento e gravidanza |\n|---|---|---|---|---|---|---|---|\n| RACCOMANDAZIONI DI CONSUMO | Bambini e adolescenti | Come riportato in tabella 1.2 | OCCASIONALE | 3-5 tazzine di caffè al giorno, in assenza di altre fonti di caffeina, è un consumo compatibile con la salute per la maggior parte degli adulti sani. Attenzione all'aggiunta di zucchero, miele o altri dolcificanti. | OCCASIONALE | Se | ATTENZIONE: MAI per bambini, adolescenti, allattamento e gravidanza |",
+    "8. Uso quotidiano\n8.1 Preparazione dell'espresso\n\nErogare per 2-3 secondi acqua dal gruppo (flush) per stabilizzare la temperatura e pulire la doccetta.\n\nRiempire il filtro con la dose di caffè macinato al momento e livellarla.\n\nPressare in modo uniforme con il pressino, esercitando una forza di circa 15-20 kg.\n\nPulire il bordo del filtro da eventuali residui e agganciare il portafiltro al gruppo.\n\nPosizionare la tazza preriscaldata e premere il tasto della dose desiderata."
+  ],
+  "citation_audit": {
+    "allowed": [
+      "C1",
+      "C2",
+      "C3",
+      "C4"
+    ],
+    "used": [
+      "C1"
+    ],
+    "invalid": [],
+    "unused": [
+      "C2",
+      "C3",
+      "C4"
+    ],
+    "valid": true
+  },
+  "warnings": [],
+  "benchmark": {
+    "request_id": "4413f0f1-2d3e-48c4-a2d1-e1b9c283182d",
+    "pipeline_requested": "hybrid_reranked",
+    "pipeline_executed": "hybrid_reranked",
+    "routing_latency_sec": 0.0,
+    "rag_latency_sec": 2.440996,
+    "retrieval_latency_sec": 0.200225,
+    "reranking_latency_sec": 2.240771,
+    "visual_latency_sec": 0.0,
+    "generation_latency_sec": 6.953129,
+    "total_latency_sec": 9.474871,
+    "time_to_first_token_sec": null,
+    "generation_load_sec": 0.002785,
+    "generation_prompt_eval_sec": 4.280728,
+    "generation_eval_sec": 2.520304,
+    "input_tokens": 1392,
+    "output_tokens": 60,
+    "vision_calls": 0,
+    "vision_images": 0,
+    "vision_input_tokens": 0,
+    "vision_cached_input_tokens": 0,
+    "vision_output_tokens": 0,
+    "vision_reasoning_tokens": 0,
+    "vision_cache_write_tokens": null,
+    "vision_api_latency_sec": 0.0,
+    "vision_verdict": null,
+    "visual_discarded": false,
+    "retrieval_input_tokens": 0,
+    "retrieval_output_tokens": 0,
+    "retrieved_chunks": 4,
+    "rag_engine_cpu_percent": 179.0,
+    "ram_usage_mb": 1668.81
+  }
+}

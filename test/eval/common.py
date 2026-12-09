@@ -30,7 +30,7 @@ if str(PROVIDER) not in sys.path:
 # Il config del motore crea DATA_DIR all'import: fuori dal container usiamo una cartella temporanea.
 os.environ.setdefault("DATA_DIR", str(Path(tempfile.gettempdir()) / "rag-eval-data"))
 
-from rag_engine.cascade import SufficiencyGate, gate_features  # noqa: E402
+from rag_engine.cascade import ANSWER_CHECKS, SufficiencyGate, answer_check, answer_needs_escalation, gate_features, is_refusal  # noqa: E402
 from rag_engine.config import CASCADE_THRESHOLDS  # noqa: E402
 from rag_engine.models import Evidence  # noqa: E402
 from rag_engine.pipelines import query_features  # noqa: E402
@@ -61,6 +61,8 @@ RETRIEVAL_FEATURES = [
     "has_reranker",
     "best_reranker",
     "reranker_margin",
+    "query_coverage",
+    "best_chunk_coverage",
 ]
 QUERY_FEATURES = ["q_token_count", "q_complex_marker", "q_quoted_or_code", "q_multi_clause"]
 
@@ -132,6 +134,19 @@ def load_dataset(path: str | Path) -> dict[str, dict[str, str]]:
         row["question_id"] = question_id
         dataset[question_id] = row
     return dataset
+
+
+def corpus_origin(item: dict[str, str]) -> str:
+    """Origine dei documenti gold: ``sintetici`` (scritti per la tesi), ``esterni`` (reali),
+    ``misto`` oppure ``senza_risposta`` (nessuna fonte gold)."""
+    folders = {source.split("/", 1)[0] for source in parse_list(item.get("gold_sources")) if "/" in source}
+    if not folders:
+        return "senza_risposta"
+    if folders == {"sintetici"}:
+        return "sintetici"
+    if folders == {"esterni"}:
+        return "esterni"
+    return "misto"
 
 
 def split_of(dataset: dict[str, dict[str, str]], split: str | None) -> set[str]:
@@ -222,7 +237,7 @@ def evidence_from_citations(citations: Iterable[dict]) -> list[Evidence]:
 def level_features(run: Run, row: dict[str, str], question: str) -> dict[str, float]:
     """Le stesse feature che la cascata calcola online, ricostruite dal trace."""
     citations = run.trace(row).get("citations", [])
-    return gate_features(query_features(question), evidence_from_citations(citations))
+    return gate_features(query_features(question), evidence_from_citations(citations), question)
 
 
 # ----------------------------------------------------------------------------- giudizi
@@ -250,6 +265,17 @@ def is_correct(judgments: dict, question_id: str, pipeline: str, row: dict[str, 
     if not answerable:
         return abstained
     return (not abstained) and to_float(row.get("answer_token_f1")) >= 0.5
+
+
+def judged_flag(judgments: dict, question_id: str, pipeline: str, field: str) -> bool | None:
+    """Campo booleano del giudice (``precise``, ``faithful``, ``extra_errors``); None se assente.
+
+    ``faithful`` e' vuoto per i rifiuti puri (fedelta' non applicabile).
+    """
+    value = (judgments.get((question_id, pipeline)) or {}).get(field)
+    if value in (None, ""):
+        return None
+    return parse_bool(value, False)
 
 
 def answer_score(judgments: dict, question_id: str, pipeline: str, row: dict[str, str] | None) -> float | None:
@@ -287,6 +313,7 @@ def level_increment(run: Run, row: dict[str, str], level: str, previous: list[st
         "retrieval_output_tokens": to_float(row.get("retrieval_output_tokens")),
         "llm_calls": float(llm_calls(level, route)),
         "cloud_images": to_float(row.get("vision_images_sent")) if level == VISUAL_LEVEL else 0.0,
+        "cloud_cost_usd": to_float(row.get("vision_cost_usd")) if level == VISUAL_LEVEL else 0.0,
     }
 
 
@@ -308,6 +335,7 @@ def static_cost(run: Run, row: dict[str, str], pipeline: str) -> dict[str, float
         "tokens": to_float(row.get("input_tokens")) + to_float(row.get("output_tokens")),
         "llm_calls": float(llm_calls(pipeline, route)) + 1.0,
         "cloud_images": to_float(row.get("vision_images_sent")),
+        "cloud_cost_usd": to_float(row.get("vision_cost_usd")),
     }
 
 
@@ -336,6 +364,26 @@ def token_overlap(reference: str, text: str) -> float:
     return sum((ref & got).values()) / sum(ref.values())
 
 
+def answer_check_policy(choice: str | None, manifest: dict) -> str:
+    """Controllo della risposta per la simulazione (``off``/``refusal``/``grounding``): scelta
+    esplicita, altrimenti quella del motore nel manifest; run precedenti: ``off``, oppure
+    ``refusal`` se il motore aveva solo la salita su rifiuto."""
+    if choice:
+        return choice
+    status = manifest.get("engine_status") or {}
+    if status.get("cascade_answer_check") in ANSWER_CHECKS:
+        return status["cascade_answer_check"]
+    return "refusal" if status.get("cascade_refusal_escalation") else "off"
+
+
+def answer_step_limit(choice: int | None, manifest: dict) -> int:
+    """Limite di salite per rifiuto (0 = illimitato): esplicito, altrimenti quello del motore
+    nel manifest; le run precedenti al limite non lo avevano (illimitato)."""
+    if choice is not None:
+        return choice
+    return int((manifest.get("engine_status") or {}).get("cascade_refusal_max_steps", 0) or 0)
+
+
 def heuristic_gate() -> SufficiencyGate:
     return SufficiencyGate()
 
@@ -353,4 +401,12 @@ __all__ = [
     "VERDICTS",
     "VERDICT_SCORE",
     "VISUAL_LEVEL",
+    "corpus_origin",
+    "ANSWER_CHECKS",
+    "answer_check",
+    "answer_check_policy",
+    "answer_step_limit",
+    "answer_needs_escalation",
+    "is_refusal",
+    "judged_flag",
 ]

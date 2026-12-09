@@ -1,0 +1,192 @@
+{
+  "request_id": "7c2d63a0-b3ea-4390-b2af-90d31d9a447c",
+  "answer": "Non posso rispondere: l'evidenza non contiene questa informazione. Manca il numero dei decessi attribuiti al caldo a Castelmare nell'estate 2024; l'evidenza riporta dati sulla popolazione esposta, non sui decessi [C1].",
+  "pipeline": "agentic_iterative",
+  "pipeline_requested": "agentic_iterative",
+  "route": {
+    "router": "llm_planner",
+    "selected": "agentic_iterative",
+    "plan": {
+      "complex": true,
+      "queries": [
+        "Quante persone sono morte per il caldo a Castelmare nell'estate 2024?",
+        "Quanti decessi sono stati attribuiti al caldo a Castelmare tra giugno e settembre 2024?",
+        "Dati ufficiali sulla mortalità estiva 2024 a Castelmare e sui decessi correlati alle ondate di calore"
+      ],
+      "reason": "Serve verificare luogo, periodo e attribuzione dei decessi al caldo, confrontando possibili fonti sanitarie e ufficiali.",
+      "input_tokens": 109,
+      "output_tokens": 340
+    },
+    "sufficiency": {
+      "sufficient": true,
+      "confidence": 0.7419,
+      "reason": "heuristic_v1",
+      "best_dense": 0.8949,
+      "dense_margin": 0.0153,
+      "best_reranker": -0.0357,
+      "source_count": 2
+    },
+    "read_gate": {
+      "passed": true,
+      "evidence_count": 4
+    }
+  },
+  "citations": [
+    {
+      "chunk_id": "bc1687bc1365dc0f6a18c47618e552e773593f17258b063d2e6727464c23e6c4",
+      "document_id": "3a21ca7591136ec04b11f48ddfca471bc2815c66c94f91a539bee66e92a80884",
+      "source": "sintetici/05_Articolo_Isole_di_Calore_Castelmare.pdf",
+      "text": "4.6 Popolazione esposta e comfort termico\n\nPer valutare le implicazioni sanitarie dei risultati, le temperature notturne stimate dal modello sono state interpolate su una griglia di 100 m e sovrapposte ai dati censuari sulla popolazione residente. Durante le notti di ondata di calore il 46% dei residenti di Castelmare, pari a circa 143.000 persone, vive in celle con temperatura minima superiore a 25 °C, soglia oltre la quale il riposo notturno risulta significativamente compromesso e aumenta il rischio di eventi cardiovascolari nella popolazione anziana. La quota sale al 71% tra i residenti del centro storico e dei quartieri di Borgo Marina e San Rocco.",
+      "page": 8,
+      "section": "4.6 Popolazione esposta e comfort termico",
+      "modality": "text",
+      "path": "/documents/CORPUS_TESI/sintetici/05_Articolo_Isole_di_Calore_Castelmare.pdf",
+      "bbox": [
+        0.129127,
+        0.402268,
+        0.870873,
+        0.527674
+      ],
+      "scores": {
+        "dense": 0.8796201944351196,
+        "bm25": 10.016905186064978,
+        "rrf": 0.061829710526131204,
+        "reranker": -0.035749651491642
+      },
+      "citation_id": "C1"
+    },
+    {
+      "chunk_id": "e243c6b966bff6be251c3bd208ff0c221bef8d2273f05f7fef56378ba49165b8",
+      "document_id": "3a21ca7591136ec04b11f48ddfca471bc2815c66c94f91a539bee66e92a80884",
+      "source": "sintetici/05_Articolo_Isole_di_Calore_Castelmare.pdf",
+      "text": "Isole di calore urbane e infrastrutture verdi: evidenze da una campagna di monitoraggio ad alta risoluzione a Castelmare (2023-2025)\n\nParole chiave: isola di calore urbana; infrastrutture verdi; copertura arborea; monitoraggio a basso costo; adattamento climatico; modelli a effetti misti\n\nAbstract. Urban heat islands (UHI) are one of the most relevant local expressions of climate change and an increasing health risk in Mediterranean cities. Using a network of 64 low-cost weather stations deployed in Castelmare between 2023 and 2025, together with drone thermography and satellite land surface temperature, we estimate a mean nocturnal summer UHI intensity of 3.4 °C. Mixed-effects regression shows that a 10-point increase in tree canopy cover within 200 m is associated with a 0.52 °C reduction in nocturnal air temperature. Urban forestry interventions carried out in 2024 produced measurable cooling within two summers.",
+      "page": 1,
+      "section": "Isole di calore urbane e infrastrutture verdi: evidenze da una campagna di monitoraggio ad alta risoluzione a Castelmare (2023-2025)",
+      "modality": "text",
+      "path": "/documents/CORPUS_TESI/sintetici/05_Articolo_Isole_di_Calore_Castelmare.pdf",
+      "bbox": [
+        0.129127,
+        0.513123,
+        0.870873,
+        0.670286
+      ],
+      "scores": {
+        "dense": 0.874077558517456,
+        "bm25": 15.476059100753348,
+        "rrf": 0.059636544011544015,
+        "reranker": -0.21964207291603088
+      },
+      "citation_id": "C2"
+    },
+    {
+      "chunk_id": "818f6adc4b938bb7d364573cd58b28273a57528066828b81599923b7444c7189",
+      "document_id": "3a21ca7591136ec04b11f48ddfca471bc2815c66c94f91a539bee66e92a80884",
+      "source": "sintetici/05_Articolo_Isole_di_Calore_Castelmare.pdf",
+      "text": "Isole di calore urbane e infrastrutture verdi: evidenze da una campagna di monitoraggio ad alta risoluzione a Castelmare (2023-2025)\n\nSommario. Le isole di calore urbane (UHI) rappresentano una delle principali manifestazioni locali del cambiamento climatico e un fattore di rischio sanitario crescente nelle città mediterranee. Il presente studio analizza i dati raccolti da una rete di 64 stazioni meteorologiche a basso costo installate nella città di Castelmare nel triennio 2023-2025, integrati con rilievi termografici da drone e con immagini satellitari della temperatura superficiale. L'intensità media notturna dell'isola di calore estiva è risultata pari a 3,4 °C, con picchi superiori a 6 °C durante le ondate di calore. Un modello di regressione a effetti misti mostra che ogni aumento di 10 punti percentuali della copertura arborea entro un raggio di 200 m è associato a una riduzione della temperatura dell'aria notturna di 0,52 °C (IC 95%: 0,41-0,63), mentre l'impermeabilizzazione del suolo e il rapporto tra altezza degli edifici e larghezza delle strade risultano i principali fattori di riscaldamento",
+      "page": 1,
+      "section": "Isole di calore urbane e infrastrutture verdi: evidenze da una campagna di monitoraggio ad alta risoluzione a Castelmare (2023-2025)",
+      "modality": "text",
+      "path": "/documents/CORPUS_TESI/sintetici/05_Articolo_Isole_di_Calore_Castelmare.pdf",
+      "bbox": [
+        0.135847,
+        0.302169,
+        0.864153,
+        0.504231
+      ],
+      "scores": {
+        "dense": 0.8949434161186218,
+        "bm25": 25.75141258385865,
+        "rrf": 0.06530936012691697,
+        "reranker": -1.5174403190612793
+      },
+      "citation_id": "C3"
+    },
+    {
+      "chunk_id": "87496120732a737f0b5714e7604990dcdb96b98cb4f57b788e9b1dff1f587a5d",
+      "document_id": "a27d72dbb35b3e66c9637642f096f40cd24c2a514e026db2d50ceb4c72f4bdb9",
+      "source": "esterni/01_ISTAT_Rapporto_annuale_2025.pdf",
+      "text": "2.1.1 La dinamica naturale\n\nL'Italia è uno dei paesi con la più bassa mortalità al mondo. Gli elevati livelli di mortalità osservati nel triennio pandemico (740 mila decessi nel 2020, 701 mila nel 2021 e 715 mila nel 2022) rappresentano un picco straordinario. Il 2024 segna un ritorno a livelli di mortalità più vicini a quelli pre-pandemici, per effetto anche della riduzione della mortalità precoce di individui anziani o fragili registrata negli anni della pandemia. Il tasso generico di mortalità si attesta nel 2024 all'11,0 per mille, inferiore al 12,5 per mille del 2020, ma ancora superiore al 10,6 per mille del 2019. Questo dato riflette in parte l'invecchiamento della popolazione con un aumento della popolazione nelle classi di età a più alta mortalità.\n\nNel 2024, i decessi scendono a 651 mila unità (-3,1 per cento rispetto al 2023), ritornando ai livelli pre-pandemici, ma, nonostante questa flessione, il saldo naturale rimane ancora fortemente negativo (-281 mila unità).",
+      "page": 68,
+      "section": "2.1.1 La dinamica naturale",
+      "modality": "text",
+      "path": "/documents/CORPUS_TESI/esterni/01_ISTAT_Rapporto_annuale_2025.pdf",
+      "bbox": [
+        0.210526,
+        0.251704,
+        0.89482,
+        0.432775
+      ],
+      "scores": {
+        "dense": 0.8544595241546631,
+        "bm25": 17.720160849979088,
+        "rrf": 0.04112554112554113,
+        "reranker": -1.5442001819610596
+      },
+      "citation_id": "C4"
+    }
+  ],
+  "sources": [
+    "esterni/01_ISTAT_Rapporto_annuale_2025.pdf",
+    "sintetici/05_Articolo_Isole_di_Calore_Castelmare.pdf"
+  ],
+  "contexts": [
+    "4.6 Popolazione esposta e comfort termico\n\nPer valutare le implicazioni sanitarie dei risultati, le temperature notturne stimate dal modello sono state interpolate su una griglia di 100 m e sovrapposte ai dati censuari sulla popolazione residente. Durante le notti di ondata di calore il 46% dei residenti di Castelmare, pari a circa 143.000 persone, vive in celle con temperatura minima superiore a 25 °C, soglia oltre la quale il riposo notturno risulta significativamente compromesso e aumenta il rischio di eventi cardiovascolari nella popolazione anziana. La quota sale al 71% tra i residenti del centro storico e dei quartieri di Borgo Marina e San Rocco.",
+    "Isole di calore urbane e infrastrutture verdi: evidenze da una campagna di monitoraggio ad alta risoluzione a Castelmare (2023-2025)\n\nParole chiave: isola di calore urbana; infrastrutture verdi; copertura arborea; monitoraggio a basso costo; adattamento climatico; modelli a effetti misti\n\nAbstract. Urban heat islands (UHI) are one of the most relevant local expressions of climate change and an increasing health risk in Mediterranean cities. Using a network of 64 low-cost weather stations deployed in Castelmare between 2023 and 2025, together with drone thermography and satellite land surface temperature, we estimate a mean nocturnal summer UHI intensity of 3.4 °C. Mixed-effects regression shows that a 10-point increase in tree canopy cover within 200 m is associated with a 0.52 °C reduction in nocturnal air temperature. Urban forestry interventions carried out in 2024 produced measurable cooling within two summers.",
+    "Isole di calore urbane e infrastrutture verdi: evidenze da una campagna di monitoraggio ad alta risoluzione a Castelmare (2023-2025)\n\nSommario. Le isole di calore urbane (UHI) rappresentano una delle principali manifestazioni locali del cambiamento climatico e un fattore di rischio sanitario crescente nelle città mediterranee. Il presente studio analizza i dati raccolti da una rete di 64 stazioni meteorologiche a basso costo installate nella città di Castelmare nel triennio 2023-2025, integrati con rilievi termografici da drone e con immagini satellitari della temperatura superficiale. L'intensità media notturna dell'isola di calore estiva è risultata pari a 3,4 °C, con picchi superiori a 6 °C durante le ondate di calore. Un modello di regressione a effetti misti mostra che ogni aumento di 10 punti percentuali della copertura arborea entro un raggio di 200 m è associato a una riduzione della temperatura dell'aria notturna di 0,52 °C (IC 95%: 0,41-0,63), mentre l'impermeabilizzazione del suolo e il rapporto tra altezza degli edifici e larghezza delle strade risultano i principali fattori di riscaldamento",
+    "2.1.1 La dinamica naturale\n\nL'Italia è uno dei paesi con la più bassa mortalità al mondo. Gli elevati livelli di mortalità osservati nel triennio pandemico (740 mila decessi nel 2020, 701 mila nel 2021 e 715 mila nel 2022) rappresentano un picco straordinario. Il 2024 segna un ritorno a livelli di mortalità più vicini a quelli pre-pandemici, per effetto anche della riduzione della mortalità precoce di individui anziani o fragili registrata negli anni della pandemia. Il tasso generico di mortalità si attesta nel 2024 all'11,0 per mille, inferiore al 12,5 per mille del 2020, ma ancora superiore al 10,6 per mille del 2019. Questo dato riflette in parte l'invecchiamento della popolazione con un aumento della popolazione nelle classi di età a più alta mortalità.\n\nNel 2024, i decessi scendono a 651 mila unità (-3,1 per cento rispetto al 2023), ritornando ai livelli pre-pandemici, ma, nonostante questa flessione, il saldo naturale rimane ancora fortemente negativo (-281 mila unità)."
+  ],
+  "citation_audit": {
+    "allowed": [
+      "C1",
+      "C2",
+      "C3",
+      "C4"
+    ],
+    "used": [
+      "C1"
+    ],
+    "invalid": [],
+    "unused": [
+      "C2",
+      "C3",
+      "C4"
+    ],
+    "valid": true
+  },
+  "warnings": [],
+  "benchmark": {
+    "request_id": "7c2d63a0-b3ea-4390-b2af-90d31d9a447c",
+    "pipeline_requested": "agentic_iterative",
+    "pipeline_executed": "agentic_iterative",
+    "routing_latency_sec": 2.896217,
+    "rag_latency_sec": 4.250777,
+    "retrieval_latency_sec": 0.305638,
+    "reranking_latency_sec": 1.048922,
+    "visual_latency_sec": 0.0,
+    "generation_latency_sec": 1.796898,
+    "total_latency_sec": 6.108032,
+    "time_to_first_token_sec": null,
+    "generation_load_sec": null,
+    "generation_prompt_eval_sec": null,
+    "generation_eval_sec": null,
+    "generation_calls": 1,
+    "refusal_escalations": 0,
+    "input_tokens": 1671,
+    "output_tokens": 542,
+    "vision_calls": 0,
+    "vision_images": 0,
+    "vision_input_tokens": 0,
+    "vision_cached_input_tokens": 0,
+    "vision_output_tokens": 0,
+    "vision_reasoning_tokens": 0,
+    "vision_cache_write_tokens": null,
+    "vision_api_latency_sec": 0.0,
+    "vision_verdict": null,
+    "visual_discarded": false,
+    "retrieval_input_tokens": 109,
+    "retrieval_output_tokens": 340,
+    "retrieved_chunks": 4,
+    "rag_engine_cpu_percent": 168.79,
+    "ram_usage_mb": 1680.5
+  }
+}

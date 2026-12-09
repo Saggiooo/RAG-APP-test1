@@ -1,0 +1,182 @@
+{
+  "request_id": "86d34c7b-a07d-4418-8038-4f7bff422254",
+  "answer": "Non posso rispondere: l'evidenza non contiene questa informazione. La domanda richiede di conoscere l'autorità italiana specifica, mentre l'evidenza menziona solo l'ufficio per l'IA come autorità di vigilanza del mercato, senza indicare una specifica autorità italiana.",
+  "pipeline": "dense_naive",
+  "pipeline_requested": "adaptive_selective",
+  "route": {
+    "router": "rules_v1",
+    "selected": "dense_naive",
+    "reason": "high_dense_confidence",
+    "features": {
+      "token_count": 17,
+      "complex_marker": false,
+      "visual_marker": false,
+      "quoted_or_code": true,
+      "multi_clause": false
+    },
+    "probe_sufficiency": {
+      "sufficient": true,
+      "confidence": 0.7375,
+      "reason": "heuristic_v1",
+      "best_dense": 0.8564,
+      "dense_margin": 0.01,
+      "best_reranker": null,
+      "source_count": 1
+    },
+    "final_sufficiency": {
+      "sufficient": true,
+      "confidence": 0.7283,
+      "reason": "heuristic_v1",
+      "best_dense": 0.8564,
+      "dense_margin": 0.0027,
+      "best_reranker": null,
+      "source_count": 1
+    },
+    "read_gate": {
+      "passed": true,
+      "evidence_count": 4
+    }
+  },
+  "citations": [
+    {
+      "chunk_id": "09fc048292d9a20e2cbcca62f94683b8b3058ab17a63fbeae06d7b1a6359580c",
+      "document_id": "e0ffaf3f6766fb7b78cd67d59b49c6e525fe09b0191dbc4dec277aa920fdae7a",
+      "source": "esterni/04_AI_Act_Regolamento_UE_2024_1689.pdf",
+      "text": "MISURE A SOSTEGNO DELL'INNOVAZIONE\nArticolo 57\nSpazi di sperimentazione normativa per l'IA\n\nLe autorità nazionali competenti garantiscono che, nella misura in cui i sistemi di IA innovativi comportano il trattamento di dati personali o rientrano altrimenti nell'ambito di competenza di altre autorità nazionali o autorità competenti che forniscono o sostengono l'accesso ai dati, le autorità nazionali per la protezione dei dati e tali altre autorità nazionali o competenti siano associate al funzionamento dello spazio di sperimentazione normativa per l'IA e partecipino al controllo di tali aspetti nei limiti dei rispettivi compiti e poteri.",
+      "page": 89,
+      "section": "Spazi di sperimentazione normativa per l'IA",
+      "modality": "text",
+      "path": "/documents/CORPUS_TESI/esterni/04_AI_Act_Regolamento_UE_2024_1689.pdf",
+      "bbox": [
+        0.113238,
+        0.252699,
+        0.886777,
+        0.312576
+      ],
+      "scores": {
+        "dense": 0.8564059734344482
+      },
+      "citation_id": "C1"
+    },
+    {
+      "chunk_id": "bff6dfe3e3a34dd78d3b3670583acb4c8b7361ef8147167f554b163568b903bb",
+      "document_id": "e0ffaf3f6766fb7b78cd67d59b49c6e525fe09b0191dbc4dec277aa920fdae7a",
+      "source": "esterni/04_AI_Act_Regolamento_UE_2024_1689.pdf",
+      "text": "Sistemi di IA ad alto rischio di cui all'articolo 6, paragrafo 2\n\ni sistemi di IA destinati a essere utilizzati per adottare decisioni riguardanti le condizioni dei rapporti di lavoro, la promozione o cessazione dei rapporti contrattuali di lavoro, per assegnare compiti sulla base del comportamento individuale o dei tratti e delle caratteristiche personali o per monitorare e valutare le prestazioni e il comportamento delle persone nell'ambito di tali rapporti di lavoro.\n\nAccesso a servizi privati essenziali e a prestazioni e servizi pubblici essenziali e fruizione degli stessi:\n\ni sistemi di IA destinati a essere utilizzati dalle autorità pubbliche o per conto di autorità pubbliche per valutare l'ammissibilità delle persone fisiche alle prestazioni e ai servizi di assistenza pubblica essenziali, compresi i servizi di assistenza sanitaria, nonché per concedere, ridurre, revocare o recuperare tali prestazioni e servizi;",
+      "page": 127,
+      "section": "Sistemi di IA ad alto rischio di cui all'articolo 6, paragrafo 2",
+      "modality": "text",
+      "path": "/documents/CORPUS_TESI/esterni/04_AI_Act_Regolamento_UE_2024_1689.pdf",
+      "bbox": [
+        0.113241,
+        0.727915,
+        0.88678,
+        0.861933
+      ],
+      "scores": {
+        "dense": 0.8537360429763794
+      },
+      "citation_id": "C2"
+    },
+    {
+      "chunk_id": "9edd9b93a7fd0e2af700a40c1a07db2fbf9a91e7e18b122b4e415cd2d8d7ade1",
+      "document_id": "e0ffaf3f6766fb7b78cd67d59b49c6e525fe09b0191dbc4dec277aa920fdae7a",
+      "source": "esterni/04_AI_Act_Regolamento_UE_2024_1689.pdf",
+      "text": "Sistemi di IA ad alto rischio di cui all'articolo 6, paragrafo 2\n\nI sistemi di IA ad alto rischio a norma dell'articolo 6, paragrafo 2, sono i sistemi di IA elencati in uno dei settori indicati di seguito.\n\nBiometria, nella misura in cui il pertinente diritto dell'Unione o nazionale ne permette l'uso:\n\ni sistemi di identificazione biometrica remota.\n\nNon vi rientrano i sistemi di IA destinati a essere utilizzati per la verifica biometrica la cui unica finalità è confermare che una determinata persona fisica è la persona che dice di essere;\n\ni sistemi di IA destinati a essere utilizzati per la categorizzazione biometrica in base ad attributi o caratteristiche sensibili protetti basati sulla deduzione di tali attributi o caratteristiche;\n\ni sistemi di IA destinati a essere utilizzati per il riconoscimento delle emozioni.",
+      "page": 127,
+      "section": "Sistemi di IA ad alto rischio di cui all'articolo 6, paragrafo 2",
+      "modality": "text",
+      "path": "/documents/CORPUS_TESI/esterni/04_AI_Act_Regolamento_UE_2024_1689.pdf",
+      "bbox": [
+        0.113241,
+        0.158829,
+        0.886879,
+        0.360389
+      ],
+      "scores": {
+        "dense": 0.8514971733093262
+      },
+      "citation_id": "C3"
+    },
+    {
+      "chunk_id": "2bc4b6cc957f4e00d0bc3b441f5048d56f90d5e0e16c0a800148d7e9f3fbcf71",
+      "document_id": "e0ffaf3f6766fb7b78cd67d59b49c6e525fe09b0191dbc4dec277aa920fdae7a",
+      "source": "esterni/04_AI_Act_Regolamento_UE_2024_1689.pdf",
+      "text": "Articolo 75\nAssistenza reciproca, vigilanza del mercato e controllo dei sistemi di IA per finalità generali\n\nQualora un sistema di IA si basi su un modello di IA per finalità generali e il modello e il sistema siano sviluppati dallo stesso fornitore, l'ufficio per l'IA ha il potere di monitorare e supervisionare la conformità di tale sistema di IA agli obblighi di cui al presente regolamento. Per svolgere i suoi compiti di monitoraggio e supervisione, l'ufficio per l'IA dispone di tutti i poteri di un'autorità di vigilanza del mercato prevista dalla presente sezione e dal regolamento (UE) 2019/1020.",
+      "page": 104,
+      "section": "Assistenza reciproca, vigilanza del mercato e controllo dei sistemi di IA per finalità generali",
+      "modality": "text",
+      "path": "/documents/CORPUS_TESI/esterni/04_AI_Act_Regolamento_UE_2024_1689.pdf",
+      "bbox": [
+        0.113238,
+        0.558691,
+        0.886723,
+        0.606109
+      ],
+      "scores": {
+        "dense": 0.8509801626205444
+      },
+      "citation_id": "C4"
+    }
+  ],
+  "sources": [
+    "esterni/04_AI_Act_Regolamento_UE_2024_1689.pdf"
+  ],
+  "contexts": [
+    "MISURE A SOSTEGNO DELL'INNOVAZIONE\nArticolo 57\nSpazi di sperimentazione normativa per l'IA\n\nLe autorità nazionali competenti garantiscono che, nella misura in cui i sistemi di IA innovativi comportano il trattamento di dati personali o rientrano altrimenti nell'ambito di competenza di altre autorità nazionali o autorità competenti che forniscono o sostengono l'accesso ai dati, le autorità nazionali per la protezione dei dati e tali altre autorità nazionali o competenti siano associate al funzionamento dello spazio di sperimentazione normativa per l'IA e partecipino al controllo di tali aspetti nei limiti dei rispettivi compiti e poteri.",
+    "Sistemi di IA ad alto rischio di cui all'articolo 6, paragrafo 2\n\ni sistemi di IA destinati a essere utilizzati per adottare decisioni riguardanti le condizioni dei rapporti di lavoro, la promozione o cessazione dei rapporti contrattuali di lavoro, per assegnare compiti sulla base del comportamento individuale o dei tratti e delle caratteristiche personali o per monitorare e valutare le prestazioni e il comportamento delle persone nell'ambito di tali rapporti di lavoro.\n\nAccesso a servizi privati essenziali e a prestazioni e servizi pubblici essenziali e fruizione degli stessi:\n\ni sistemi di IA destinati a essere utilizzati dalle autorità pubbliche o per conto di autorità pubbliche per valutare l'ammissibilità delle persone fisiche alle prestazioni e ai servizi di assistenza pubblica essenziali, compresi i servizi di assistenza sanitaria, nonché per concedere, ridurre, revocare o recuperare tali prestazioni e servizi;",
+    "Sistemi di IA ad alto rischio di cui all'articolo 6, paragrafo 2\n\nI sistemi di IA ad alto rischio a norma dell'articolo 6, paragrafo 2, sono i sistemi di IA elencati in uno dei settori indicati di seguito.\n\nBiometria, nella misura in cui il pertinente diritto dell'Unione o nazionale ne permette l'uso:\n\ni sistemi di identificazione biometrica remota.\n\nNon vi rientrano i sistemi di IA destinati a essere utilizzati per la verifica biometrica la cui unica finalità è confermare che una determinata persona fisica è la persona che dice di essere;\n\ni sistemi di IA destinati a essere utilizzati per la categorizzazione biometrica in base ad attributi o caratteristiche sensibili protetti basati sulla deduzione di tali attributi o caratteristiche;\n\ni sistemi di IA destinati a essere utilizzati per il riconoscimento delle emozioni.",
+    "Articolo 75\nAssistenza reciproca, vigilanza del mercato e controllo dei sistemi di IA per finalità generali\n\nQualora un sistema di IA si basi su un modello di IA per finalità generali e il modello e il sistema siano sviluppati dallo stesso fornitore, l'ufficio per l'IA ha il potere di monitorare e supervisionare la conformità di tale sistema di IA agli obblighi di cui al presente regolamento. Per svolgere i suoi compiti di monitoraggio e supervisione, l'ufficio per l'IA dispone di tutti i poteri di un'autorità di vigilanza del mercato prevista dalla presente sezione e dal regolamento (UE) 2019/1020."
+  ],
+  "citation_audit": {
+    "allowed": [
+      "C1",
+      "C2",
+      "C3",
+      "C4"
+    ],
+    "used": [],
+    "invalid": [],
+    "unused": [
+      "C1",
+      "C2",
+      "C3",
+      "C4"
+    ],
+    "valid": true
+  },
+  "warnings": [],
+  "benchmark": {
+    "request_id": "86d34c7b-a07d-4418-8038-4f7bff422254",
+    "pipeline_requested": "adaptive_selective",
+    "pipeline_executed": "dense_naive",
+    "routing_latency_sec": 0.0,
+    "rag_latency_sec": 0.293821,
+    "retrieval_latency_sec": 0.293821,
+    "reranking_latency_sec": 0.0,
+    "visual_latency_sec": 0.0,
+    "generation_latency_sec": 9.325137,
+    "total_latency_sec": 9.686265,
+    "time_to_first_token_sec": null,
+    "generation_load_sec": 0.002034,
+    "generation_prompt_eval_sec": 4.698726,
+    "generation_eval_sec": 3.068195,
+    "input_tokens": 1550,
+    "output_tokens": 72,
+    "vision_calls": 0,
+    "vision_images": 0,
+    "vision_input_tokens": 0,
+    "vision_cached_input_tokens": 0,
+    "vision_output_tokens": 0,
+    "vision_reasoning_tokens": 0,
+    "vision_cache_write_tokens": null,
+    "vision_api_latency_sec": 0.0,
+    "vision_verdict": null,
+    "visual_discarded": false,
+    "retrieval_input_tokens": 0,
+    "retrieval_output_tokens": 0,
+    "retrieved_chunks": 4,
+    "rag_engine_cpu_percent": 31.18,
+    "ram_usage_mb": 1622.7
+  }
+}

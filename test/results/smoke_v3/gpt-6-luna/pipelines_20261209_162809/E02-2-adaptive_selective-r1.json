@@ -1,0 +1,183 @@
+{
+  "request_id": "43aac072-df79-4e44-b986-06a96e1d6414",
+  "answer": "Sì, nel 2025 gli investimenti nelle costruzioni sono cresciuti, soprattutto nella componente non residenziale; la spesa per immobili residenziali, invece, è diminuita ancora [C3][C4]. Lo scorso anno il valore aggiunto delle costruzioni era calato in connessione con la riduzione delle agevolazioni fiscali per l’edilizia [C3].",
+  "pipeline": "dense_naive",
+  "pipeline_requested": "adaptive_selective",
+  "route": {
+    "router": "rules_v1",
+    "selected": "dense_naive",
+    "reason": "high_dense_confidence",
+    "features": {
+      "token_count": 14,
+      "complex_marker": false,
+      "visual_marker": false,
+      "quoted_or_code": true,
+      "multi_clause": false
+    },
+    "probe_sufficiency": {
+      "sufficient": true,
+      "confidence": 0.7264,
+      "reason": "heuristic_v1",
+      "best_dense": 0.8843,
+      "dense_margin": 0.0012,
+      "best_reranker": null,
+      "source_count": 1
+    },
+    "final_sufficiency": {
+      "sufficient": true,
+      "confidence": 0.7277,
+      "reason": "heuristic_v1",
+      "best_dense": 0.8871,
+      "dense_margin": 0.0021,
+      "best_reranker": null,
+      "source_count": 1
+    },
+    "read_gate": {
+      "passed": true,
+      "evidence_count": 4
+    }
+  },
+  "citations": [
+    {
+      "chunk_id": "febde665a6b6a0f0b5acd48f313f87e2a5a2e861a5de167f5616fd6fff82d78b",
+      "document_id": "ff5adc7957238db0b0a45716e765375bb5c1c1719ca3f0d32a7f745e176e7e01",
+      "source": "esterni/02_BancaItalia_Relazione_annuale_2025.pdf",
+      "text": "La finanza pubblica nel 2025\n\nNella primavera dello scorso anno il Documento di finanza pubblica 2025 (DFP 2025) confermava l'obiettivo per il disavanzo indicato nel PSBMT 2025-29, mentre il Documento programmatico di finanza pubblica 2025 (DPFP 2025) di ottobre rivedeva la stima al ribasso, al 3 per cento, per effetto sia di minori spese (in particolare dei contributi agli investimenti), sia di maggiori entrate fiscali 3 .\n\nA consuntivo, il disavanzo per il 2025 è risultato marginalmente superiore (3,1 per cento del PIL), soprattutto per effetto della dinamica più sostenuta dei contributi agli investimenti rispetto a quanto previsto a ottobre 4 . A tale dinamica, secondo le informazioni contenute nel DFP 2026, avrebbero contribuito anche i crediti di imposta per ristrutturazioni edilizie (che nel complesso nel 2025 sarebbero stati pari a quasi lo 0,4 per cento del prodotto) 5 .",
+      "page": 143,
+      "section": "La finanza pubblica nel 2025",
+      "modality": "text",
+      "path": "/documents/CORPUS_TESI/esterni/02_BancaItalia_Relazione_annuale_2025.pdf",
+      "bbox": [
+        0.133333,
+        0.366016,
+        0.800083,
+        0.560874
+      ],
+      "scores": {
+        "dense": 0.8870586156845093
+      },
+      "citation_id": "C1"
+    },
+    {
+      "chunk_id": "e7a36c9ee5de5072bd7f199c64343e71628a7557615b8514e19f6ab8094b67dc",
+      "document_id": "ff5adc7957238db0b0a45716e765375bb5c1c1719ca3f0d32a7f745e176e7e01",
+      "source": "esterni/02_BancaItalia_Relazione_annuale_2025.pdf",
+      "text": "Gli investimenti\n\nSecondo l'indagine Invind, nel 2025 l'aumento degli investimenti è stato diffuso a tutte le classi dimensionali e ai principali comparti; incrementi marcati si sono osservati fra le grandi imprese dell'industria in senso stretto (tav. 6.2). In media la spesa effettiva è risultata lievemente superiore ai piani formulati in precedenza. Le imprese edili indicano un rialzo delle opere pubbliche realizzate che, secondo le attese, si interromperebbe nel 2026. I programmi delle aziende per quest'anno prefigurano nel complesso un indebolimento della spesa in capitale, con una flessione maggiore nelle imprese con un numero di addetti compreso tra 20 e 49.",
+      "page": 92,
+      "section": "Gli investimenti",
+      "modality": "text",
+      "path": "/documents/CORPUS_TESI/esterni/02_BancaItalia_Relazione_annuale_2025.pdf",
+      "bbox": [
+        0.2,
+        0.578138,
+        0.866766,
+        0.697239
+      ],
+      "scores": {
+        "dense": 0.8849153518676758
+      },
+      "citation_id": "C2"
+    },
+    {
+      "chunk_id": "b4976ee6c959513bc1f60b0c46ae71ded6b0d153097778616f88c7bf4ee00f96",
+      "document_id": "ff5adc7957238db0b0a45716e765375bb5c1c1719ca3f0d32a7f745e176e7e01",
+      "source": "esterni/02_BancaItalia_Relazione_annuale_2025.pdf",
+      "text": "LA DIFESA IN ITALIA: STRUTTURA DELLA FILIERA E IMPATTI MACROECONOMICI DI UN INCREMENTO DELLA SPESA\n\nNelle costruzioni il valore aggiunto è aumentato dopo il calo del 2024 connesso con la riduzione delle agevolazioni fiscali per l'edilizia. Gli investimenti sono cresciuti in misura più accentuata nella componente non residenziale (cfr. il paragrafo: Gli investimenti), anche grazie ai finanziamenti del Piano nazionale di ripresa e resilienza (PNRR; cfr. il riquadro: L'attuazione del PNRR nelle sue fasi conclusive del capitolo 4). Sulla base dell'indagine Invind, condotta tra febbraio e maggio di quest'anno, il 47 per cento delle imprese con almeno dieci addetti prevede di ricevere nel 2026 ordini legati ai bandi del PNRR (dal 51 nel secondo semestre del 2025).",
+      "page": 90,
+      "section": "LA DIFESA IN ITALIA: STRUTTURA DELLA FILIERA E IMPATTI MACROECONOMICI DI UN INCREMENTO DELLA SPESA",
+      "modality": "text",
+      "path": "/documents/CORPUS_TESI/esterni/02_BancaItalia_Relazione_annuale_2025.pdf",
+      "bbox": [
+        0.2,
+        0.6842,
+        0.866709,
+        0.818452
+      ],
+      "scores": {
+        "dense": 0.8842669129371643
+      },
+      "citation_id": "C3"
+    },
+    {
+      "chunk_id": "e29c6baef219db94aba149d60cc53ad36c4b7310535c33e9df56efc8d8b8da2d",
+      "document_id": "ff5adc7957238db0b0a45716e765375bb5c1c1719ca3f0d32a7f745e176e7e01",
+      "source": "esterni/02_BancaItalia_Relazione_annuale_2025.pdf",
+      "text": "Gli investimenti\n\nNel 2025 è ripresa l'accumulazione lorda di capitale dell'economia italiana (3,5 per cento, da -3,1 nel 2024; tav. 6.1), innalzando la quota di investimenti sul PIL. Tale dinamica è stata sostenuta da incentivi fiscali, come il piano Transizione 5.0, e dal PNRR, che hanno trainato in particolare gli investimenti in costruzioni non residenziali e quelli in macchinari e attrezzature, inclusi i mezzi di trasporto. All'aumento della spesa per beni strumentali avrebbero contribuito anche i maggiori investimenti in energie rinnovabili (cfr. il riquadro: La produzione di elettricità da fonti energetiche rinnovabili in Italia del capitolo 14). La spesa per immobili residenziali è invece ancora diminuita, dopo la forte contrazione dell'anno precedente connessa con il netto ridimensionamento del Superbonus. È infine proseguita la crescita degli investimenti in prodotti di proprietà intellettuale, in linea con una tendenza di lungo periodo 5 .",
+      "page": 92,
+      "section": "Gli investimenti",
+      "modality": "text",
+      "path": "/documents/CORPUS_TESI/esterni/02_BancaItalia_Relazione_annuale_2025.pdf",
+      "bbox": [
+        0.2,
+        0.396319,
+        0.866761,
+        0.560874
+      ],
+      "scores": {
+        "dense": 0.8831079006195068
+      },
+      "citation_id": "C4"
+    }
+  ],
+  "sources": [
+    "esterni/02_BancaItalia_Relazione_annuale_2025.pdf"
+  ],
+  "contexts": [
+    "La finanza pubblica nel 2025\n\nNella primavera dello scorso anno il Documento di finanza pubblica 2025 (DFP 2025) confermava l'obiettivo per il disavanzo indicato nel PSBMT 2025-29, mentre il Documento programmatico di finanza pubblica 2025 (DPFP 2025) di ottobre rivedeva la stima al ribasso, al 3 per cento, per effetto sia di minori spese (in particolare dei contributi agli investimenti), sia di maggiori entrate fiscali 3 .\n\nA consuntivo, il disavanzo per il 2025 è risultato marginalmente superiore (3,1 per cento del PIL), soprattutto per effetto della dinamica più sostenuta dei contributi agli investimenti rispetto a quanto previsto a ottobre 4 . A tale dinamica, secondo le informazioni contenute nel DFP 2026, avrebbero contribuito anche i crediti di imposta per ristrutturazioni edilizie (che nel complesso nel 2025 sarebbero stati pari a quasi lo 0,4 per cento del prodotto) 5 .",
+    "Gli investimenti\n\nSecondo l'indagine Invind, nel 2025 l'aumento degli investimenti è stato diffuso a tutte le classi dimensionali e ai principali comparti; incrementi marcati si sono osservati fra le grandi imprese dell'industria in senso stretto (tav. 6.2). In media la spesa effettiva è risultata lievemente superiore ai piani formulati in precedenza. Le imprese edili indicano un rialzo delle opere pubbliche realizzate che, secondo le attese, si interromperebbe nel 2026. I programmi delle aziende per quest'anno prefigurano nel complesso un indebolimento della spesa in capitale, con una flessione maggiore nelle imprese con un numero di addetti compreso tra 20 e 49.",
+    "LA DIFESA IN ITALIA: STRUTTURA DELLA FILIERA E IMPATTI MACROECONOMICI DI UN INCREMENTO DELLA SPESA\n\nNelle costruzioni il valore aggiunto è aumentato dopo il calo del 2024 connesso con la riduzione delle agevolazioni fiscali per l'edilizia. Gli investimenti sono cresciuti in misura più accentuata nella componente non residenziale (cfr. il paragrafo: Gli investimenti), anche grazie ai finanziamenti del Piano nazionale di ripresa e resilienza (PNRR; cfr. il riquadro: L'attuazione del PNRR nelle sue fasi conclusive del capitolo 4). Sulla base dell'indagine Invind, condotta tra febbraio e maggio di quest'anno, il 47 per cento delle imprese con almeno dieci addetti prevede di ricevere nel 2026 ordini legati ai bandi del PNRR (dal 51 nel secondo semestre del 2025).",
+    "Gli investimenti\n\nNel 2025 è ripresa l'accumulazione lorda di capitale dell'economia italiana (3,5 per cento, da -3,1 nel 2024; tav. 6.1), innalzando la quota di investimenti sul PIL. Tale dinamica è stata sostenuta da incentivi fiscali, come il piano Transizione 5.0, e dal PNRR, che hanno trainato in particolare gli investimenti in costruzioni non residenziali e quelli in macchinari e attrezzature, inclusi i mezzi di trasporto. All'aumento della spesa per beni strumentali avrebbero contribuito anche i maggiori investimenti in energie rinnovabili (cfr. il riquadro: La produzione di elettricità da fonti energetiche rinnovabili in Italia del capitolo 14). La spesa per immobili residenziali è invece ancora diminuita, dopo la forte contrazione dell'anno precedente connessa con il netto ridimensionamento del Superbonus. È infine proseguita la crescita degli investimenti in prodotti di proprietà intellettuale, in linea con una tendenza di lungo periodo 5 ."
+  ],
+  "citation_audit": {
+    "allowed": [
+      "C1",
+      "C2",
+      "C3",
+      "C4"
+    ],
+    "used": [
+      "C3",
+      "C4"
+    ],
+    "invalid": [],
+    "unused": [
+      "C1",
+      "C2"
+    ],
+    "valid": true
+  },
+  "warnings": [],
+  "benchmark": {
+    "request_id": "43aac072-df79-4e44-b986-06a96e1d6414",
+    "pipeline_requested": "adaptive_selective",
+    "pipeline_executed": "dense_naive",
+    "routing_latency_sec": 0.0,
+    "rag_latency_sec": 0.172643,
+    "retrieval_latency_sec": 0.172643,
+    "reranking_latency_sec": 0.0,
+    "visual_latency_sec": 0.0,
+    "generation_latency_sec": 1.933987,
+    "total_latency_sec": 2.160046,
+    "time_to_first_token_sec": null,
+    "generation_load_sec": null,
+    "generation_prompt_eval_sec": null,
+    "generation_eval_sec": null,
+    "input_tokens": 1456,
+    "output_tokens": 194,
+    "vision_calls": 0,
+    "vision_images": 0,
+    "vision_input_tokens": 0,
+    "vision_cached_input_tokens": 0,
+    "vision_output_tokens": 0,
+    "vision_reasoning_tokens": 0,
+    "vision_cache_write_tokens": null,
+    "vision_api_latency_sec": 0.0,
+    "vision_verdict": null,
+    "visual_discarded": false,
+    "retrieval_input_tokens": 0,
+    "retrieval_output_tokens": 0,
+    "retrieved_chunks": 4,
+    "rag_engine_cpu_percent": 105.09,
+    "ram_usage_mb": 1576.64
+  }
+}

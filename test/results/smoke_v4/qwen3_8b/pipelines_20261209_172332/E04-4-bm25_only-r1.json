@@ -1,0 +1,160 @@
+{
+  "request_id": "c6843fdf-ff1f-4a69-b71f-4047d9f0de48",
+  "answer": "Il tuo datore di lavoro non può usare un'IA che identifica o inferisce emozioni dei dipendenti, poiché il Regolamento (UE) 2024/1689 del 13 giugno 2024 sottolinea che tali sistemi presentano limitazioni scientifiche e rischi di discriminazione e invasività dei diritti delle persone [C3].",
+  "pipeline": "bm25_only",
+  "pipeline_requested": "bm25_only",
+  "route": {
+    "router": "static",
+    "selected": "bm25_only",
+    "read_gate": {
+      "passed": true,
+      "evidence_count": 4
+    }
+  },
+  "citations": [
+    {
+      "chunk_id": "61fdd13e992543282aa2ccc4b1039708e022186d15ca60536b7ee2a2e6d3d8ff",
+      "document_id": "bbd82517bfa049f9921c60d94a405e988e0e5c49a4fc739044d6c4a247ddb188",
+      "source": "esterni/10_INPS_Libretto_Giovani.pdf",
+      "text": "L'apprendista è assicurato ai fini previdenziali?\n\nSì, il datore di lavoro ha l'obbligo di versare all'INPS una contribuzione agevolata: 15,84 % di cui il 10% a carico del datore di lavoro e il 5,84% a carico dell'Apprendista e quindi inferiore rispetto a quella dovuta per la generalità dei lavoratori dipendenti (sempre superiore al 33%) che godono delle stesse tutele.",
+      "page": 9,
+      "section": "L'apprendista è assicurato ai fini previdenziali?",
+      "modality": "text",
+      "path": "/documents/CORPUS_TESI/esterni/10_INPS_Libretto_Giovani.pdf",
+      "bbox": [
+        0.56819,
+        0.650667,
+        0.931851,
+        0.818053
+      ],
+      "scores": {
+        "bm25": 18.63515646006155
+      },
+      "citation_id": "C1"
+    },
+    {
+      "chunk_id": "70fe45818f88ea0e3bd6652910a0f53b4e077b1e8193bb25c0fbd99dfd2e288e",
+      "document_id": "bbd82517bfa049f9921c60d94a405e988e0e5c49a4fc739044d6c4a247ddb188",
+      "source": "esterni/10_INPS_Libretto_Giovani.pdf",
+      "text": "Il TFR: Fondo di Tesoreria e Fondo di Garanzia\n\nIndipendentemente dalle ragioni che hanno portato alla cessazione del rapporto di lavoro, il datore di lavoro è obbligato per legge a pagare il Trattamento di fine rapporto (TFR). Si tratta di un compenso la cui corresponsione è differita al momento della cessazione del rapporto di lavoro.\n\nPer quantificarlo si somma per ciascun anno di servizio una quota pari e comunque non superiore all'importo della retribuzione complessiva annua divisa per 13,5.\n\nDal 1° gennaio 2007 i datori di lavoro privati (a esclusione dei datori di lavoro domestico) con più di 50 dipendenti hanno l'obbligo di versare al Fondo di Tesoreria, gestito da INPS, le quote maturate da ciascun lavoratore e non destinate a fondi pensione.\n\nInoltre, a garanzia del TFR è stato istituto il Fondo di Garanzia, in caso di mancato pagamento o assoggettamento del datore di lavoro a procedure concorsuali.",
+      "page": 18,
+      "section": "Il TFR: Fondo di Tesoreria e Fondo di Garanzia",
+      "modality": "text",
+      "path": "/documents/CORPUS_TESI/esterni/10_INPS_Libretto_Giovani.pdf",
+      "bbox": [
+        0.568182,
+        0.296642,
+        0.931878,
+        0.842049
+      ],
+      "scores": {
+        "bm25": 15.714100024482608
+      },
+      "citation_id": "C2"
+    },
+    {
+      "chunk_id": "b66e40c96503b04c86c229818face00eac52dcc540f1df9fc55b9ac19d097ab9",
+      "document_id": "e0ffaf3f6766fb7b78cd67d59b49c6e525fe09b0191dbc4dec277aa920fdae7a",
+      "source": "esterni/04_AI_Act_Regolamento_UE_2024_1689.pdf",
+      "text": "2024/1689\nREGOLAMENTO (UE) 2024/1689 DEL PARLAMENTO EUROPEO E DEL CONSIGLIO\ndel 13 giugno 2024\n\nSussistono serie preoccupazioni in merito alla base scientifica dei sistemi di IA volti a identificare o inferire emozioni, in particolare perché l'espressione delle emozioni varia notevolmente in base alle culture e alle situazioni e persino in relazione a una stessa persona. Tra le principali carenze di tali sistemi figurano la limitata affidabilità, la mancanza di specificità e la limitata generalizzabilità. Pertanto, i sistemi di IA che identificano o inferiscono emozioni o intenzioni di persone fisiche sulla base dei loro dati biometrici possono portare a risultati discriminatori e possono essere invasivi dei diritti e delle libertà delle persone interessate. Considerando lo squilibrio di potere nel contesto del lavoro o dell'istruzione, combinato con la natura invasiva di tali sistemi, questi ultimi potrebbero determinare un trattamento pregiudizievole o sfavorevole di talune persone fisiche o di interi gruppi di persone fisiche",
+      "page": 12,
+      "section": "del 13 giugno 2024",
+      "modality": "text",
+      "path": "/documents/CORPUS_TESI/esterni/04_AI_Act_Regolamento_UE_2024_1689.pdf",
+      "bbox": [
+        0.113238,
+        0.469806,
+        0.886796,
+        0.617089
+      ],
+      "scores": {
+        "bm25": 15.04052191729883
+      },
+      "citation_id": "C3"
+    },
+    {
+      "chunk_id": "c7008232017348ec994e37b9880ede4e5e986bd2f33d8a97f1b18d71ec2ee733",
+      "document_id": "bbd82517bfa049f9921c60d94a405e988e0e5c49a4fc739044d6c4a247ddb188",
+      "source": "esterni/10_INPS_Libretto_Giovani.pdf",
+      "text": "Il lavoro nero è illegale.\n\nSi 'lavora in nero' per non pagare imposte e contributi. Sembrerebbe forse più conveniente, sia per le imprese che per i lavoratori, invece nasconde molti svantaggi, soprattutto per chi lavora, poiché non è coperto da nessuna assicurazione sociale (malattia, maternità, disoccupazione ecc) e non è utile per alimentare il salvadanaio della pensione. In caso di accertato lavoro nero, è prevista per il datore di lavoro una Maxi sanzione commisurata per fasce proporzionali alla durata della violazione.\n\nInsomma, anche se in qualche caso può sembrarti una scelta conveniente, il lavoro nero è sempre contro il lavoratore, per questo le sanzioni - molto pesanti - sono a carico del datore di lavoro.",
+      "page": 35,
+      "section": "Il lavoro nero è illegale.",
+      "modality": "text",
+      "path": "/documents/CORPUS_TESI/esterni/10_INPS_Libretto_Giovani.pdf",
+      "bbox": [
+        0.568182,
+        0.499436,
+        0.930361,
+        0.868445
+      ],
+      "scores": {
+        "bm25": 14.742018717137613
+      },
+      "citation_id": "C4"
+    }
+  ],
+  "sources": [
+    "esterni/04_AI_Act_Regolamento_UE_2024_1689.pdf",
+    "esterni/10_INPS_Libretto_Giovani.pdf"
+  ],
+  "contexts": [
+    "L'apprendista è assicurato ai fini previdenziali?\n\nSì, il datore di lavoro ha l'obbligo di versare all'INPS una contribuzione agevolata: 15,84 % di cui il 10% a carico del datore di lavoro e il 5,84% a carico dell'Apprendista e quindi inferiore rispetto a quella dovuta per la generalità dei lavoratori dipendenti (sempre superiore al 33%) che godono delle stesse tutele.",
+    "Il TFR: Fondo di Tesoreria e Fondo di Garanzia\n\nIndipendentemente dalle ragioni che hanno portato alla cessazione del rapporto di lavoro, il datore di lavoro è obbligato per legge a pagare il Trattamento di fine rapporto (TFR). Si tratta di un compenso la cui corresponsione è differita al momento della cessazione del rapporto di lavoro.\n\nPer quantificarlo si somma per ciascun anno di servizio una quota pari e comunque non superiore all'importo della retribuzione complessiva annua divisa per 13,5.\n\nDal 1° gennaio 2007 i datori di lavoro privati (a esclusione dei datori di lavoro domestico) con più di 50 dipendenti hanno l'obbligo di versare al Fondo di Tesoreria, gestito da INPS, le quote maturate da ciascun lavoratore e non destinate a fondi pensione.\n\nInoltre, a garanzia del TFR è stato istituto il Fondo di Garanzia, in caso di mancato pagamento o assoggettamento del datore di lavoro a procedure concorsuali.",
+    "2024/1689\nREGOLAMENTO (UE) 2024/1689 DEL PARLAMENTO EUROPEO E DEL CONSIGLIO\ndel 13 giugno 2024\n\nSussistono serie preoccupazioni in merito alla base scientifica dei sistemi di IA volti a identificare o inferire emozioni, in particolare perché l'espressione delle emozioni varia notevolmente in base alle culture e alle situazioni e persino in relazione a una stessa persona. Tra le principali carenze di tali sistemi figurano la limitata affidabilità, la mancanza di specificità e la limitata generalizzabilità. Pertanto, i sistemi di IA che identificano o inferiscono emozioni o intenzioni di persone fisiche sulla base dei loro dati biometrici possono portare a risultati discriminatori e possono essere invasivi dei diritti e delle libertà delle persone interessate. Considerando lo squilibrio di potere nel contesto del lavoro o dell'istruzione, combinato con la natura invasiva di tali sistemi, questi ultimi potrebbero determinare un trattamento pregiudizievole o sfavorevole di talune persone fisiche o di interi gruppi di persone fisiche",
+    "Il lavoro nero è illegale.\n\nSi 'lavora in nero' per non pagare imposte e contributi. Sembrerebbe forse più conveniente, sia per le imprese che per i lavoratori, invece nasconde molti svantaggi, soprattutto per chi lavora, poiché non è coperto da nessuna assicurazione sociale (malattia, maternità, disoccupazione ecc) e non è utile per alimentare il salvadanaio della pensione. In caso di accertato lavoro nero, è prevista per il datore di lavoro una Maxi sanzione commisurata per fasce proporzionali alla durata della violazione.\n\nInsomma, anche se in qualche caso può sembrarti una scelta conveniente, il lavoro nero è sempre contro il lavoratore, per questo le sanzioni - molto pesanti - sono a carico del datore di lavoro."
+  ],
+  "citation_audit": {
+    "allowed": [
+      "C1",
+      "C2",
+      "C3",
+      "C4"
+    ],
+    "used": [
+      "C3"
+    ],
+    "invalid": [],
+    "unused": [
+      "C1",
+      "C2",
+      "C4"
+    ],
+    "valid": true
+  },
+  "warnings": [],
+  "benchmark": {
+    "request_id": "c6843fdf-ff1f-4a69-b71f-4047d9f0de48",
+    "pipeline_requested": "bm25_only",
+    "pipeline_executed": "bm25_only",
+    "routing_latency_sec": 0.0,
+    "rag_latency_sec": 0.02675,
+    "retrieval_latency_sec": 0.02675,
+    "reranking_latency_sec": 0.0,
+    "visual_latency_sec": 0.0,
+    "generation_latency_sec": 8.89767,
+    "total_latency_sec": 8.978221,
+    "time_to_first_token_sec": null,
+    "generation_load_sec": 0.001845,
+    "generation_prompt_eval_sec": 4.772256,
+    "generation_eval_sec": 3.995456,
+    "generation_calls": 1,
+    "refusal_escalations": 0,
+    "input_tokens": 1549,
+    "output_tokens": 94,
+    "vision_calls": 0,
+    "vision_images": 0,
+    "vision_input_tokens": 0,
+    "vision_cached_input_tokens": 0,
+    "vision_output_tokens": 0,
+    "vision_reasoning_tokens": 0,
+    "vision_cache_write_tokens": null,
+    "vision_api_latency_sec": 0.0,
+    "vision_verdict": null,
+    "visual_discarded": false,
+    "retrieval_input_tokens": 0,
+    "retrieval_output_tokens": 0,
+    "retrieved_chunks": 4,
+    "rag_engine_cpu_percent": 1.45,
+    "ram_usage_mb": 1460.6
+  }
+}

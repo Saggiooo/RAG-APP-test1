@@ -1,15 +1,16 @@
 from __future__ import annotations
 
-import math
 import re
 import time
 from dataclasses import dataclass, field
 from difflib import SequenceMatcher
 from typing import Any
 
-from .cascade import gate_features, load_gate
+from .cascade import gate_features, heuristic_confidence, is_refusal, load_gate, sufficiency_threshold  # noqa: F401 (is_refusal riesportato)
+from .config import SUFFICIENCY_VERSION
 from .config import (
     CASCADE_LEVELS,
+    CASCADE_REFUSAL_MAX_STEPS,
     CASCADE_VISUAL,
     MAX_VISUAL_PAGES,
     RERANK_CANDIDATES,
@@ -262,6 +263,12 @@ def rerank_evidence(question: str, evidence: list[Evidence], top_k: int) -> list
 
 
 def evidence_sufficiency(evidence: list[Evidence]) -> dict[str, Any]:
+    """Sufficienza dell'evidenza per adaptive, agentic e multimodale.
+
+    Usa la stessa confidence del gate della cascata (``cascade.heuristic_confidence``) e la
+    soglia tarata per il tipo di evidenza (con o senza reranker), cosi' le quattro pipeline
+    adattive decidono con la stessa regola.
+    """
     if not evidence:
         return {"sufficient": False, "confidence": 0.0, "reason": "no_evidence"}
     dense = sorted(
@@ -270,41 +277,33 @@ def evidence_sufficiency(evidence: list[Evidence]) -> dict[str, Any]:
     reranker_scores = sorted(
         [item.scores["reranker"] for item in evidence if "reranker" in item.scores], reverse=True
     )
-    source_count = len({item.source for item in evidence})
     best_dense = dense[0] if dense else 0.0
     dense_margin = dense[0] - dense[1] if len(dense) > 1 else best_dense
     best_reranker = reranker_scores[0] if reranker_scores else None
-    dense_component = max(0.0, min(1.0, (best_dense - 0.45) / 0.35))
-    margin_component = max(0.0, min(1.0, dense_margin / 0.12))
-    coverage_component = min(1.0, len(evidence) / 3.0)
-    rerank_component = 0.5 if best_reranker is None else 1.0 / (1.0 + math.exp(-best_reranker))
-    confidence = (
-        0.45 * dense_component
-        + 0.15 * margin_component
-        + 0.15 * coverage_component
-        + 0.25 * rerank_component
-    )
-    sufficient = confidence >= 0.52
+    confidence = heuristic_confidence(evidence)
+    threshold = sufficiency_threshold(evidence)
     return {
-        "sufficient": sufficient,
+        "sufficient": confidence >= threshold,
         "confidence": round(confidence, 4),
-        "reason": "heuristic_v1",
+        "threshold": threshold,
+        "reason": SUFFICIENCY_VERSION,
         "best_dense": round(best_dense, 4),
         "dense_margin": round(dense_margin, 4),
         "best_reranker": round(best_reranker, 4) if best_reranker is not None else None,
-        "source_count": source_count,
+        "source_count": len({item.source for item in evidence}),
     }
 
 
 def choose_adaptive_route(question: str, probe: list[Evidence]) -> dict[str, Any]:
     features = query_features(question)
     sufficiency = evidence_sufficiency(probe)
-    dense_scores = [item.scores.get("dense", -1.0) for item in probe]
     bm25_hits = sum(1 for item in probe if item.scores.get("bm25", 0.0) > 0)
     if features["complex_marker"] or features["multi_clause"]:
         selected = "agentic_iterative"
         reason = "query_complexity"
-    elif sufficiency["confidence"] >= 0.72 and dense_scores and dense_scores[0] >= 0.72:
+    elif sufficiency["sufficient"]:
+        # sonda sufficiente (soglia tarata): basta il recupero denso, il piu' economico.
+        # In v1 la regola era confidence >= 0,72 e similarita' densa >= 0,72: sempre vera con E5.
         selected = "dense_naive"
         reason = "high_dense_confidence"
     elif features["quoted_or_code"] or bm25_hits >= 2:
@@ -370,7 +369,11 @@ class PipelineRunner:
         model: str,
         top_k: int = 4,
         openai_api_key: str | None = None,
+        resume_route: dict[str, Any] | None = None,
+        resume_evidence: list[Evidence] | None = None,
     ) -> RetrievalResult:
+        """``resume_route``/``resume_evidence`` (solo cascata): riprende dal livello dopo
+        ``stopped_at``; l'evidenza di quel livello serve se resta solo il livello visuale."""
         get_pipeline(pipeline_id)
         started = time.perf_counter()
         timings: dict[str, float] = {}
@@ -491,13 +494,14 @@ class PipelineRunner:
                     warnings,
                     timings,
                     visual_first=bool(features["visual_marker"]),
+                    clip_candidates=bool(features["visual_marker"]),
                 )
                 input_tokens += visual_in
                 output_tokens += visual_out
                 executed = "selective_multimodal" if used_visual else "hybrid_reranked"
         elif pipeline_id == "escalation_cascade":
             evidence, executed, route, cascade_in, cascade_out = self._run_cascade(
-                question, model, top_k, openai_api_key, timings, warnings
+                question, model, top_k, openai_api_key, timings, warnings, resume_route, resume_evidence
             )
             input_tokens += cascade_in
             output_tokens += cascade_out
@@ -532,6 +536,7 @@ class PipelineRunner:
         warnings: list[str],
         timings: dict[str, float],
         visual_first: bool = True,
+        clip_candidates: bool = True,
     ) -> tuple[list[Evidence], bool, int, int]:
         """Livello visuale condiviso da selective_multimodal ed escalation_cascade.
 
@@ -541,22 +546,34 @@ class PipelineRunner:
         nominati. Al VLM cloud vanno al massimo MAX_VISUAL_PAGES immagini.
         ``visual_first``: con intento visivo esplicito l'evidenza visuale va in testa,
         altrimenti resta dopo quella testuale per non distrarre il generatore.
+        ``clip_candidates``: le pagine CLIP si aggiungono solo con intento visivo esplicito;
+        senza, vanno al VLM soltanto le figure ancorate all'evidenza testuale.
         Se il VLM chiude con ``ESITO: INSUFFICIENTE`` l'evidenza visuale si scarta e si
         restituisce quella testuale (``visual_discarded``); i token VLM restano contati.
         Restituisce (evidenza, livello_visuale_usato, token_in, token_out).
         """
         visual_started = time.perf_counter()
-        try:
-            visual_candidates = visual_search(
-                self.store,
-                question,
-                max(MAX_VISUAL_PAGES * 4, MAX_VISUAL_PAGES),
-            )
-        except Exception as exc:  # indice visuale assente o modello non disponibile
+        if clip_candidates:
+            try:
+                visual_candidates = visual_search(
+                    self.store,
+                    question,
+                    max(MAX_VISUAL_PAGES * 4, MAX_VISUAL_PAGES),
+                )
+            except Exception as exc:  # indice visuale assente o modello non disponibile
+                visual_candidates = []
+                warnings.append(f"Retrieval visuale non disponibile: {exc}")
+            visual_candidates, focused_sources = focus_visual_candidates(question, visual_candidates)
+            visual_candidates = visual_candidates[:MAX_VISUAL_PAGES]
+        else:
+            # Senza intento visivo esplicito niente pagine CLIP: nella prova breve del 09/12
+            # avevano punteggi quasi uguali (0,31-0,36) e venivano da documenti non pertinenti.
+            # Il filtro sul nome del file si applica alle sole figure ancorate.
             visual_candidates = []
-            warnings.append(f"Retrieval visuale non disponibile: {exc}")
-        visual_candidates, focused_sources = focus_visual_candidates(question, visual_candidates)
-        visual_candidates = visual_candidates[:MAX_VISUAL_PAGES]
+            _, focused_sources = focus_visual_candidates(
+                question, [(page, 0.0) for page in self._evidence_figures(text_evidence)]
+            )
+        route["visual_clip_used"] = clip_candidates
         route["visual_source_filter"] = focused_sources
         if focused_sources:
             previous_text_count = len(text_evidence)
@@ -583,7 +600,21 @@ class PipelineRunner:
         route["visual_adaptive_k"] = clip_k
         route["visual_anchored_figures"] = sum(1 for _, score in selected if score is None)
         route["visual_pages_selected"] = selected_k
-        route["visual_backend"] = "text-anchored-figures+clip-single-vector"
+        route["visual_backend"] = (
+            "text-anchored-figures+clip-single-vector" if clip_candidates else "text-anchored-figures"
+        )
+        # Quali immagini vanno al VLM: resta nel trace anche se poi vengono scartate.
+        route["vision_pages"] = [
+            {
+                "page_id": page["page_id"],
+                "source": page.get("relative_path"),
+                "page": page.get("page"),
+                "element_type": page.get("element_type", "page"),
+                "origin": "anchored" if score is None else "clip",
+                "clip_score": None if score is None else round(float(score), 4),
+            }
+            for page, score in selected
+        ]
         if not selected_pages:
             warnings.append(
                 "Nessuna pagina visuale disponibile: fallback alla pipeline testuale reranked."
@@ -698,8 +729,14 @@ class PipelineRunner:
         openai_api_key: str | None,
         timings: dict[str, float],
         warnings: list[str],
+        resume_route: dict[str, Any] | None = None,
+        resume_evidence: list[Evidence] | None = None,
     ) -> tuple[list[Evidence], str, dict[str, Any], int, int]:
         """Escalation progressiva: livelli testuali a costo crescente con regola di arresto.
+
+        Con ``resume_route`` (route di un tentativo precedente la cui risposta era un rifiuto)
+        si riparte dal livello successivo a ``stopped_at``, conservando il trace dei livelli
+        gia' eseguiti; se i livelli testuali sono finiti si passa alla politica visuale.
 
         Ogni livello produce evidenza; il gate decide se e' sufficiente. Se si', la
         cascata si ferma; altrimenti sale al livello successivo. Il livello visuale (VLM
@@ -736,6 +773,17 @@ class PipelineRunner:
         evidence: list[Evidence] = []
         executed = levels[0]
         stopped = False
+        if resume_route is not None:
+            done = str(resume_route.get("stopped_at") or "")
+            if done not in levels:
+                raise ValueError(f"Impossibile riprendere la cascata dopo '{done}'")
+            trace.extend(resume_route.get("levels") or [])
+            for key in ("refusal_escalations",):
+                if key in resume_route:
+                    route[key] = list(resume_route[key])
+            executed = done
+            evidence = list(resume_evidence or [])
+            levels = levels[levels.index(done) + 1 :]
         for level in levels:
             level_started = time.perf_counter()
             level_tokens = (input_tokens, output_tokens)
@@ -764,7 +812,7 @@ class PipelineRunner:
                         timing_name, 0.0
                     )
                 route["agentic_route"] = nested.route
-            features = gate_features(q_features, evidence)
+            features = gate_features(q_features, evidence, question)
             decision = gate.decide(level, features)
             executed = level
             trace.append(
@@ -798,6 +846,7 @@ class PipelineRunner:
                     warnings,
                     timings,
                     visual_first=visual_intent,
+                    clip_candidates=visual_intent,
                 )
                 input_tokens += visual_in
                 output_tokens += visual_out
@@ -832,3 +881,16 @@ class PipelineRunner:
 
 
 _CASCADE_TEXT_LEVELS = ("bm25_only", "dense_naive", "hybrid_rrf", "hybrid_reranked", "agentic_iterative")
+
+
+def cascade_can_escalate(route: dict[str, Any], max_steps: int | None = None) -> bool:
+    """La cascata si e' fermata per evidenza sufficiente, ha ancora dove salire e non ha
+    esaurito le salite per rifiuto (``CASCADE_REFUSAL_MAX_STEPS``, 0 = illimitato)."""
+    if route.get("router") != "escalation_cascade_v1" or route.get("stop_reason") != "sufficient_evidence":
+        return False
+    limit = CASCADE_REFUSAL_MAX_STEPS if max_steps is None else max_steps
+    if limit and len(route.get("refusal_escalations") or []) >= limit:
+        return False
+    stopped = route.get("stopped_at")
+    remaining = list(CASCADE_LEVELS)[list(CASCADE_LEVELS).index(stopped) + 1 :] if stopped in CASCADE_LEVELS else []
+    return bool(remaining) or CASCADE_VISUAL == "intent_or_failure"

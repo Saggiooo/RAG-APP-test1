@@ -1,0 +1,187 @@
+{
+  "request_id": "c18982d9-dfb2-4c9c-8925-af03accf42b7",
+  "answer": "In Italia, le donne lavorano di più nella fascia d'età 25-54 e 55-64 anni, dove il tasso di inattività degli uomini è rispettivamente 2,9 e 1,8 punti percentuali inferiore a quello delle donne [C2].",
+  "pipeline": "agentic_iterative",
+  "pipeline_requested": "agentic_iterative",
+  "route": {
+    "router": "llm_planner",
+    "selected": "agentic_iterative",
+    "plan": {
+      "complex": true,
+      "queries": [
+        "In Italia, in quale fascia d'età le donne lavorano di più?",
+        "Quali sono le statistiche sulle ore di lavoro settimanali delle donne in Italia in base all'età?",
+        "Qual è la percentuale di donne che lavorano a tempo pieno in Italia in diverse fasce d'età?"
+      ],
+      "reason": "La domanda richiede un'analisi comparativa di dati demografici e statistiche sul lavoro delle donne in Italia, suddivise per fasce d'età.",
+      "input_tokens": 128,
+      "output_tokens": 142
+    },
+    "sufficiency": {
+      "sufficient": true,
+      "confidence": 0.8018,
+      "reason": "heuristic_v1",
+      "best_dense": 0.8686,
+      "dense_margin": 0.0031,
+      "best_reranker": 1.3347,
+      "source_count": 1
+    },
+    "read_gate": {
+      "passed": true,
+      "evidence_count": 4
+    }
+  },
+  "citations": [
+    {
+      "chunk_id": "d637fce0b55cca21e86ec3219d3fda03389f2fa68c553c0c0f71093c72ab1dc7",
+      "document_id": "a27d72dbb35b3e66c9637642f096f40cd24c2a514e026db2d50ceb4c72f4bdb9",
+      "source": "esterni/01_ISTAT_Rapporto_annuale_2025.pdf",
+      "text": "2.4.2 Le caratteristiche dell'occupazione in Italia\n\nNel 2024, la quota degli occupati 15-89 anni 17 che svolgono un lavoro standard, pari al 63,0 per cento degli occupati, aumenta di 2,1 punti percentuali rispetto al 2023 (+4,8 punti rispetto al 2019). Presentano, invece, almeno una vulnerabilità lavorativa - tempo determinato o tempo parziale involontario - oltre un terzo dei giovani 15-34enni e quasi un quarto delle donne. I giovani con meno di 35 anni sono più occupati in lavori a tempo determinato 18 (28,1 per cento) e il 5,9 per cento ha un lavoro a termine con part-time involontario. Le occupate hanno più spesso lavori con part-time involontario (13,7 per cento, di cui il 4,3 per cento anche con contratto a tempo determinato) (Figura 2.11).",
+      "page": 87,
+      "section": "2.4.2 Le caratteristiche dell'occupazione in Italia",
+      "modality": "text",
+      "path": "/documents/CORPUS_TESI/esterni/01_ISTAT_Rapporto_annuale_2025.pdf",
+      "bbox": [
+        0.105257,
+        0.399386,
+        0.789558,
+        0.527108
+      ],
+      "scores": {
+        "dense": 0.8685662150382996,
+        "rrf": 0.04466340526821057,
+        "reranker": 1.334747314453125
+      },
+      "citation_id": "C1"
+    },
+    {
+      "chunk_id": "f24960e0f2d76224a6720809a3af8c6a3d71ef48e149ec30e3ac59280856c385",
+      "document_id": "a27d72dbb35b3e66c9637642f096f40cd24c2a514e026db2d50ceb4c72f4bdb9",
+      "source": "esterni/01_ISTAT_Rapporto_annuale_2025.pdf",
+      "text": "2.4 GLI OCCUPATI E I DISOCCUPATI\n2.4.1 La dinamica del mercato del lavoro italiano nel periodo 2019-2024\n\nIn generale, la bassa partecipazione al lavoro riguarda soprattutto la componente femminile: in Italia, nel 2024, il tasso di inattività delle donne è pari al 42,4 per cento, con una distanza dal valore medio europeo di 13,1 punti percentuali, che scende a 4,4 punti per gli uomini, soprattutto per quelli nelle classi di età 25-54 e 55-64 anni (rispettivamente 2,9 e 1,8 punti). L'Italia, infine, è l'unico paese in cui il tasso di inattività giovanile (15-24 anni) è aumentato nell'ultimo quinquennio (dal 74,1 per cento del 2019 al 75,3 per cento del 2024), esclusivamente per effetto dell'incremento per le donne, anche in ragione della loro maggiore partecipazione al sistema di istruzione.",
+      "page": 86,
+      "section": "2.4.1 La dinamica del mercato del lavoro italiano nel periodo 2019-2024",
+      "modality": "text",
+      "path": "/documents/CORPUS_TESI/esterni/01_ISTAT_Rapporto_annuale_2025.pdf",
+      "bbox": [
+        0.210526,
+        0.111111,
+        0.894818,
+        0.221886
+      ],
+      "scores": {
+        "dense": 0.8654181957244873,
+        "rrf": 0.047169957774465976,
+        "reranker": 1.2037606239318848
+      },
+      "citation_id": "C2"
+    },
+    {
+      "chunk_id": "39a9d5c2b01b0be1a736ea216584770355b1c6d33ce5558e111da974b5d89fe0",
+      "document_id": "a27d72dbb35b3e66c9637642f096f40cd24c2a514e026db2d50ceb4c72f4bdb9",
+      "source": "esterni/01_ISTAT_Rapporto_annuale_2025.pdf",
+      "text": "2.4.3 I giovani e il mercato del lavoro\n\n. In Italia, i bassi tassi di partecipazione femminile si traducono in una maggiore quota di donne nella condizione di NEET (16,6 contro 13,8 per cento degli uomini). Il divario di genere aumenta con l'età, indicando l'influenza del ruolo in famiglia e delle responsabilità familiari nella condizione femminile di NEET. La condizione di NEET presenta, infine, un forte divario tra cittadini italiani e cittadini stranieri (rispettivamente 14,3 e 23,7 per cento), distanza dovuta quasi esclusivamente al segmento femminile (34,7 per cento tra le giovani straniere e 14,8 per cento tra le italiane).",
+      "page": 89,
+      "section": "2.4.3 I giovani e il mercato del lavoro",
+      "modality": "text",
+      "path": "/documents/CORPUS_TESI/esterni/01_ISTAT_Rapporto_annuale_2025.pdf",
+      "bbox": [
+        0.105262,
+        0.52713,
+        0.789573,
+        0.802534
+      ],
+      "scores": {
+        "dense": 0.8591450452804565,
+        "rrf": 0.043565911212970036,
+        "reranker": -0.297237753868103
+      },
+      "citation_id": "C3"
+    },
+    {
+      "chunk_id": "c99be4c7445ad37c1fac8fd78a5d273377ed3883868b237a18f138d362283a98",
+      "document_id": "a27d72dbb35b3e66c9637642f096f40cd24c2a514e026db2d50ceb4c72f4bdb9",
+      "source": "esterni/01_ISTAT_Rapporto_annuale_2025.pdf",
+      "text": "CAPITOLO 2\nPOPOLAZIONE E SOCIETÀ\nINTRODUZIONE E PRINCIPALI RISULTATI\n\nNel mercato del lavoro, nonostante l'occupazione abbia raggiunto il massimo storico di quasi 23,9 milioni di occupati, l'Italia presenta ancora tassi di partecipazione tra i più bassi d'Europa, in particolare per giovani e donne. Il tasso di occupazione è salito al 62,2 per cento, ma l'inattività resta elevata, soprattutto per la componente femminile e tra i giovani. L'inattività giovanile è l'unica in Europa a essere aumentata dal 2019, principalmente per effetto del calo della partecipazione delle giovani donne.\n\nLa qualità dell'occupazione è migliorata in termini di stabilità: aumentano i contratti a tempo indeterminato e cala la quota di occupati a termine. Tuttavia, persistono forti vulnerabilità. Oltre un terzo dei giovani e quasi un quarto delle donne sperimenta forme di lavoro precario o part-time involontario. Quest'ultimo, diffuso soprattutto tra le donne, rappresenta ancora una criticità.",
+      "page": 64,
+      "section": "INTRODUZIONE E PRINCIPALI RISULTATI",
+      "modality": "text",
+      "path": "/documents/CORPUS_TESI/esterni/01_ISTAT_Rapporto_annuale_2025.pdf",
+      "bbox": [
+        0.210526,
+        0.523982,
+        0.789912,
+        0.748449
+      ],
+      "scores": {
+        "dense": 0.8603728413581848,
+        "rrf": 0.03007688828584351,
+        "reranker": -1.6112730503082275
+      },
+      "citation_id": "C4"
+    }
+  ],
+  "sources": [
+    "esterni/01_ISTAT_Rapporto_annuale_2025.pdf"
+  ],
+  "contexts": [
+    "2.4.2 Le caratteristiche dell'occupazione in Italia\n\nNel 2024, la quota degli occupati 15-89 anni 17 che svolgono un lavoro standard, pari al 63,0 per cento degli occupati, aumenta di 2,1 punti percentuali rispetto al 2023 (+4,8 punti rispetto al 2019). Presentano, invece, almeno una vulnerabilità lavorativa - tempo determinato o tempo parziale involontario - oltre un terzo dei giovani 15-34enni e quasi un quarto delle donne. I giovani con meno di 35 anni sono più occupati in lavori a tempo determinato 18 (28,1 per cento) e il 5,9 per cento ha un lavoro a termine con part-time involontario. Le occupate hanno più spesso lavori con part-time involontario (13,7 per cento, di cui il 4,3 per cento anche con contratto a tempo determinato) (Figura 2.11).",
+    "2.4 GLI OCCUPATI E I DISOCCUPATI\n2.4.1 La dinamica del mercato del lavoro italiano nel periodo 2019-2024\n\nIn generale, la bassa partecipazione al lavoro riguarda soprattutto la componente femminile: in Italia, nel 2024, il tasso di inattività delle donne è pari al 42,4 per cento, con una distanza dal valore medio europeo di 13,1 punti percentuali, che scende a 4,4 punti per gli uomini, soprattutto per quelli nelle classi di età 25-54 e 55-64 anni (rispettivamente 2,9 e 1,8 punti). L'Italia, infine, è l'unico paese in cui il tasso di inattività giovanile (15-24 anni) è aumentato nell'ultimo quinquennio (dal 74,1 per cento del 2019 al 75,3 per cento del 2024), esclusivamente per effetto dell'incremento per le donne, anche in ragione della loro maggiore partecipazione al sistema di istruzione.",
+    "2.4.3 I giovani e il mercato del lavoro\n\n. In Italia, i bassi tassi di partecipazione femminile si traducono in una maggiore quota di donne nella condizione di NEET (16,6 contro 13,8 per cento degli uomini). Il divario di genere aumenta con l'età, indicando l'influenza del ruolo in famiglia e delle responsabilità familiari nella condizione femminile di NEET. La condizione di NEET presenta, infine, un forte divario tra cittadini italiani e cittadini stranieri (rispettivamente 14,3 e 23,7 per cento), distanza dovuta quasi esclusivamente al segmento femminile (34,7 per cento tra le giovani straniere e 14,8 per cento tra le italiane).",
+    "CAPITOLO 2\nPOPOLAZIONE E SOCIETÀ\nINTRODUZIONE E PRINCIPALI RISULTATI\n\nNel mercato del lavoro, nonostante l'occupazione abbia raggiunto il massimo storico di quasi 23,9 milioni di occupati, l'Italia presenta ancora tassi di partecipazione tra i più bassi d'Europa, in particolare per giovani e donne. Il tasso di occupazione è salito al 62,2 per cento, ma l'inattività resta elevata, soprattutto per la componente femminile e tra i giovani. L'inattività giovanile è l'unica in Europa a essere aumentata dal 2019, principalmente per effetto del calo della partecipazione delle giovani donne.\n\nLa qualità dell'occupazione è migliorata in termini di stabilità: aumentano i contratti a tempo indeterminato e cala la quota di occupati a termine. Tuttavia, persistono forti vulnerabilità. Oltre un terzo dei giovani e quasi un quarto delle donne sperimenta forme di lavoro precario o part-time involontario. Quest'ultimo, diffuso soprattutto tra le donne, rappresenta ancora una criticità."
+  ],
+  "citation_audit": {
+    "allowed": [
+      "C1",
+      "C2",
+      "C3",
+      "C4"
+    ],
+    "used": [
+      "C2"
+    ],
+    "invalid": [],
+    "unused": [
+      "C1",
+      "C3",
+      "C4"
+    ],
+    "valid": true
+  },
+  "warnings": [],
+  "benchmark": {
+    "request_id": "c18982d9-dfb2-4c9c-8925-af03accf42b7",
+    "pipeline_requested": "agentic_iterative",
+    "pipeline_executed": "agentic_iterative",
+    "routing_latency_sec": 6.44218,
+    "rag_latency_sec": 7.828932,
+    "retrieval_latency_sec": 0.395149,
+    "reranking_latency_sec": 0.991603,
+    "visual_latency_sec": 0.0,
+    "generation_latency_sec": 8.295779,
+    "total_latency_sec": 16.194052,
+    "time_to_first_token_sec": null,
+    "generation_load_sec": 0.001257,
+    "generation_prompt_eval_sec": 5.309481,
+    "generation_eval_sec": 2.882823,
+    "generation_calls": 1,
+    "refusal_escalations": 0,
+    "input_tokens": 1829,
+    "output_tokens": 210,
+    "vision_calls": 0,
+    "vision_images": 0,
+    "vision_input_tokens": 0,
+    "vision_cached_input_tokens": 0,
+    "vision_output_tokens": 0,
+    "vision_reasoning_tokens": 0,
+    "vision_cache_write_tokens": null,
+    "vision_api_latency_sec": 0.0,
+    "vision_verdict": null,
+    "visual_discarded": false,
+    "retrieval_input_tokens": 128,
+    "retrieval_output_tokens": 142,
+    "retrieved_chunks": 4,
+    "rag_engine_cpu_percent": 64.28,
+    "ram_usage_mb": 1583.11
+  }
+}

@@ -1,0 +1,190 @@
+{
+  "request_id": "38e055f2-6ac5-45fe-9440-bd7cf7f2a5d5",
+  "answer": "Il voto minimo per superare l'esame di laurea è di sessantasei centodecimi [C2].",
+  "pipeline": "agentic_iterative",
+  "pipeline_requested": "agentic_iterative",
+  "route": {
+    "router": "llm_planner",
+    "selected": "agentic_iterative",
+    "plan": {
+      "complex": true,
+      "queries": [
+        "Qual è il voto minimo per superare l'esame di laurea?",
+        "Quali sono i criteri stabiliti dall'università per il superamento dell'esame di laurea?",
+        "Qual è la normativa nazionale riguardo ai voti di laurea?"
+      ],
+      "reason": "La domanda richiede informazioni specifiche e potrebbe variare in base alle normative universitarie e nazionali, richiedendo quindi un'analisi dettagliata.",
+      "input_tokens": 128,
+      "output_tokens": 135
+    },
+    "sufficiency": {
+      "sufficient": true,
+      "confidence": 0.7843,
+      "reason": "heuristic_v1",
+      "best_dense": 0.8568,
+      "dense_margin": 0.0052,
+      "best_reranker": 0.9011,
+      "source_count": 2
+    },
+    "read_gate": {
+      "passed": true,
+      "evidence_count": 4
+    }
+  },
+  "citations": [
+    {
+      "chunk_id": "3b81612594ba020bba985f3edc199255be7354ac23267cd18ef7b7b12c7c60d5",
+      "document_id": "ed5b60b9947e74a8dd6a1de2d11f0d1da4c5e72c5dcd948de3850791d7da935f",
+      "source": "esterni/08_UniBS_Regolamento_didattico_2026.pdf",
+      "text": "Art. 25 - Esami di profitto\n\nLa valutazione dell'esame è espressa in trentesimi. Ai fini del superamento dell'esame è necessario conseguire il punteggio minimo di 18. L'eventuale attribuzione della lode, in aggiunta al punteggio massimo di 30, è subordinata alla valutazione unanime della commissione o sottocommissione esaminatrice. La valutazione di insufficienza non è corredata da votazione. Nel caso di prove scritte, è consentito allo o alla studente per tutta la durata delle stesse di ritirarsi. Nel caso di prove orali con esito positivo, è consentito allo o alla studente di ritirarsi, secondo le modalità definite dai regolamenti di corso di studio, e comunque almeno fino al momento antecedente la verbalizzazione della valutazione finale di profitto.\n\nQualora lo o la studente non abbia conseguito una valutazione di sufficienza, l'esito insufficiente deve essere verbalizzato e registrato nella sua carriera, ma non viene riportato nella certificazione della carriera stessa.",
+      "page": 21,
+      "section": "Art. 25 - Esami di profitto",
+      "modality": "text",
+      "path": "/documents/CORPUS_TESI/esterni/08_UniBS_Regolamento_didattico_2026.pdf",
+      "bbox": [
+        0.059336,
+        0.459174,
+        0.917031,
+        0.613609
+      ],
+      "scores": {
+        "dense": 0.8568198680877686,
+        "bm25": 9.715173792482286,
+        "rrf": 0.04566694689645509,
+        "reranker": 0.9011445641517639
+      },
+      "citation_id": "C1"
+    },
+    {
+      "chunk_id": "f919cdc197e0d1fcf737966d85a618ba2d007cb4b09fe2382df0cf954e67ea42",
+      "document_id": "ed5b60b9947e74a8dd6a1de2d11f0d1da4c5e72c5dcd948de3850791d7da935f",
+      "source": "esterni/08_UniBS_Regolamento_didattico_2026.pdf",
+      "text": "Art. 27 - Prova finale e conseguimento dei titoli di studio\n\nIn deroga a quanto sopra, per i corsi di laurea abilitanti, in conformità alle norme specifiche a livello nazionale, le commissioni sono nominate dal Rettore o dalla Rettrice su proposta del Consiglio di corso di studio.\n\nIl voto finale è espresso in centodecimi a prescindere dal numero di componenti facenti parte delle commissioni e la lode è attribuita all'unanimità. L'esame è superato con il conseguimento di almeno sessantasei centodecimi. I regolamenti didattici dei corsi di studio stabiliscono le modalità di assegnazione della votazione finale in base all'intero curriculum di studi nonché alla valutazione espressa dalla commissione sulla prova finale.\n\nPuò essere relatore il personale docente titolare di insegnamento del corso di studio, nonché il personale docente di ruolo e il personale ricercatore dell'Ateneo. Sono fatte salve eventuali restrizioni deliberate dal Consiglio di corso di studio.",
+      "page": 23,
+      "section": "Art. 27 - Prova finale e conseguimento dei titoli di studio",
+      "modality": "text",
+      "path": "/documents/CORPUS_TESI/esterni/08_UniBS_Regolamento_didattico_2026.pdf",
+      "bbox": [
+        0.059392,
+        0.167948,
+        0.916998,
+        0.344606
+      ],
+      "scores": {
+        "dense": 0.8515853881835938,
+        "bm25": 12.432998273970497,
+        "rrf": 0.06354700590554636,
+        "reranker": 0.17635956406593323
+      },
+      "citation_id": "C2"
+    },
+    {
+      "chunk_id": "abab11df3dc849804da2e9e234200c97dbc7bc913678f4dc834721c9e81fa55e",
+      "document_id": "34de30d0b16e57a686e52a8475130fb5bbc1500e1f3a1fa23fd20792246ed617",
+      "source": "esterni/09_LazioDisco_Bando_DSU_2026_27.pdf",
+      "text": "Studenti con disabilità pari o superiore al 66%\n\nI requisiti di merito sono valutati sulla base dei crediti/esami acquisiti complessivamente e regolarmente verbalizzati dal momento dell'immatricolazione fino al 10 agosto 2026 così come determinati nella tabella 4 dell'allegato H .",
+      "page": 68,
+      "section": "Studenti con disabilità pari o superiore al 66%",
+      "modality": "text",
+      "path": "/documents/CORPUS_TESI/esterni/09_LazioDisco_Bando_DSU_2026_27.pdf",
+      "bbox": [
+        0.07127,
+        0.067942,
+        0.928128,
+        0.115713
+      ],
+      "scores": {
+        "dense": 0.844908595085144,
+        "rrf": 0.027799227799227798,
+        "reranker": -3.725607395172119
+      },
+      "citation_id": "C3"
+    },
+    {
+      "chunk_id": "c4d08f6f7eb13c0a71e12a4c27f21f39859920255a5ea52f6b72562f7bea40a2",
+      "document_id": "ed5b60b9947e74a8dd6a1de2d11f0d1da4c5e72c5dcd948de3850791d7da935f",
+      "source": "esterni/08_UniBS_Regolamento_didattico_2026.pdf",
+      "text": "Art. 21 - Ammissione ai corsi di laurea e di laurea magistrale a ciclo unico\n\ngli specifici obblighi formativi aggiuntivi che devono essere soddisfatti nel primo anno di corso. I regolamenti didattici dei corsi di studio determinano, altresì, le relative modalità di accertamento e possono condizionare il successivo percorso curriculare ai risultati dell'accertamento stesso.\n\nAgli e alle studenti dei corsi di laurea e di laurea magistrale a ciclo unico ad accesso programmato che hanno ottenuto l'ammissione con una votazione inferiore ad una soglia minima prefissata dal consiglio di corso di studio, sono assegnati obblighi formativi aggiuntivi. I regolamenti didattici dei corsi di studio determinano, altresì, le relative modalità di accertamento e possono condizionare il successivo percorso curriculare ai risultati dell'accertamento stesso.",
+      "page": 18,
+      "section": "Art. 21 - Ammissione ai corsi di laurea e di laurea magistrale a ciclo unico",
+      "modality": "text",
+      "path": "/documents/CORPUS_TESI/esterni/08_UniBS_Regolamento_didattico_2026.pdf",
+      "bbox": [
+        0.059355,
+        0.145724,
+        0.917022,
+        0.269969
+      ],
+      "scores": {
+        "dense": 0.8505216836929321,
+        "rrf": 0.04712301587301587,
+        "reranker": -3.767327308654785
+      },
+      "citation_id": "C4"
+    }
+  ],
+  "sources": [
+    "esterni/08_UniBS_Regolamento_didattico_2026.pdf",
+    "esterni/09_LazioDisco_Bando_DSU_2026_27.pdf"
+  ],
+  "contexts": [
+    "Art. 25 - Esami di profitto\n\nLa valutazione dell'esame è espressa in trentesimi. Ai fini del superamento dell'esame è necessario conseguire il punteggio minimo di 18. L'eventuale attribuzione della lode, in aggiunta al punteggio massimo di 30, è subordinata alla valutazione unanime della commissione o sottocommissione esaminatrice. La valutazione di insufficienza non è corredata da votazione. Nel caso di prove scritte, è consentito allo o alla studente per tutta la durata delle stesse di ritirarsi. Nel caso di prove orali con esito positivo, è consentito allo o alla studente di ritirarsi, secondo le modalità definite dai regolamenti di corso di studio, e comunque almeno fino al momento antecedente la verbalizzazione della valutazione finale di profitto.\n\nQualora lo o la studente non abbia conseguito una valutazione di sufficienza, l'esito insufficiente deve essere verbalizzato e registrato nella sua carriera, ma non viene riportato nella certificazione della carriera stessa.",
+    "Art. 27 - Prova finale e conseguimento dei titoli di studio\n\nIn deroga a quanto sopra, per i corsi di laurea abilitanti, in conformità alle norme specifiche a livello nazionale, le commissioni sono nominate dal Rettore o dalla Rettrice su proposta del Consiglio di corso di studio.\n\nIl voto finale è espresso in centodecimi a prescindere dal numero di componenti facenti parte delle commissioni e la lode è attribuita all'unanimità. L'esame è superato con il conseguimento di almeno sessantasei centodecimi. I regolamenti didattici dei corsi di studio stabiliscono le modalità di assegnazione della votazione finale in base all'intero curriculum di studi nonché alla valutazione espressa dalla commissione sulla prova finale.\n\nPuò essere relatore il personale docente titolare di insegnamento del corso di studio, nonché il personale docente di ruolo e il personale ricercatore dell'Ateneo. Sono fatte salve eventuali restrizioni deliberate dal Consiglio di corso di studio.",
+    "Studenti con disabilità pari o superiore al 66%\n\nI requisiti di merito sono valutati sulla base dei crediti/esami acquisiti complessivamente e regolarmente verbalizzati dal momento dell'immatricolazione fino al 10 agosto 2026 così come determinati nella tabella 4 dell'allegato H .",
+    "Art. 21 - Ammissione ai corsi di laurea e di laurea magistrale a ciclo unico\n\ngli specifici obblighi formativi aggiuntivi che devono essere soddisfatti nel primo anno di corso. I regolamenti didattici dei corsi di studio determinano, altresì, le relative modalità di accertamento e possono condizionare il successivo percorso curriculare ai risultati dell'accertamento stesso.\n\nAgli e alle studenti dei corsi di laurea e di laurea magistrale a ciclo unico ad accesso programmato che hanno ottenuto l'ammissione con una votazione inferiore ad una soglia minima prefissata dal consiglio di corso di studio, sono assegnati obblighi formativi aggiuntivi. I regolamenti didattici dei corsi di studio determinano, altresì, le relative modalità di accertamento e possono condizionare il successivo percorso curriculare ai risultati dell'accertamento stesso."
+  ],
+  "citation_audit": {
+    "allowed": [
+      "C1",
+      "C2",
+      "C3",
+      "C4"
+    ],
+    "used": [
+      "C2"
+    ],
+    "invalid": [],
+    "unused": [
+      "C1",
+      "C3",
+      "C4"
+    ],
+    "valid": true
+  },
+  "warnings": [],
+  "benchmark": {
+    "request_id": "38e055f2-6ac5-45fe-9440-bd7cf7f2a5d5",
+    "pipeline_requested": "agentic_iterative",
+    "pipeline_executed": "agentic_iterative",
+    "routing_latency_sec": 6.149442,
+    "rag_latency_sec": 7.601662,
+    "retrieval_latency_sec": 0.476656,
+    "reranking_latency_sec": 0.975564,
+    "visual_latency_sec": 0.0,
+    "generation_latency_sec": 3.448038,
+    "total_latency_sec": 11.111265,
+    "time_to_first_token_sec": null,
+    "generation_load_sec": 0.005797,
+    "generation_prompt_eval_sec": 1.905258,
+    "generation_eval_sec": 1.201251,
+    "generation_calls": 1,
+    "refusal_escalations": 0,
+    "input_tokens": 1643,
+    "output_tokens": 164,
+    "vision_calls": 0,
+    "vision_images": 0,
+    "vision_input_tokens": 0,
+    "vision_cached_input_tokens": 0,
+    "vision_output_tokens": 0,
+    "vision_reasoning_tokens": 0,
+    "vision_cache_write_tokens": null,
+    "vision_api_latency_sec": 0.0,
+    "vision_verdict": null,
+    "visual_discarded": false,
+    "retrieval_input_tokens": 128,
+    "retrieval_output_tokens": 135,
+    "retrieved_chunks": 4,
+    "rag_engine_cpu_percent": 93.06,
+    "ram_usage_mb": 1587.31
+  }
+}

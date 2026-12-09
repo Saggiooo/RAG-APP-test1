@@ -1,0 +1,159 @@
+{
+  "request_id": "cad22fa4-c530-46fa-895a-b384496eb34b",
+  "answer": "Il Partito popolare europeo aveva 216 seggi su 751, pari a circa il 28,8% dei seggi. [C4]",
+  "pipeline": "bm25_only",
+  "pipeline_requested": "bm25_only",
+  "route": {
+    "router": "static",
+    "selected": "bm25_only",
+    "read_gate": {
+      "passed": true,
+      "evidence_count": 4
+    }
+  },
+  "citations": [
+    {
+      "chunk_id": "3ff33e1dd8d01fbb7803f58a0f602a681d43d23e54559a1b8edadbcb632eaf60",
+      "document_id": "35db38acb5479ef4b82e20aefedee9ce19ec7bf53be0da401d58131f24bef5a8",
+      "source": "esterni/13_UE_Europa_in_12_lezioni_2017.pdf",
+      "text": "Numero di seggi nel Parlamento europeo attribuiti per paese\n\nDopo l'entrata in vigore del trattato di Lisbona e per la prima volta nel 2014 i partiti paneuropei hanno scelto ciascuno un proprio candidato di punta, peraltro candidato anche alla presidenza della Commissione europea. Il Partito popolare europeo ha ottenuto la maggioranza dei seggi e il suo candidato, Jean-Claude Juncker, già primo ministro del Lussemburgo, si è aggiudicato la carica di presidente con decisione a maggioranza qualificata del Consiglio europeo, ottenendo una forte maggioranza di voti (422 favorevoli, 250 contrari e 47 astenuti).",
+      "page": 30,
+      "section": "Numero di seggi nel Parlamento europeo attribuiti per paese",
+      "modality": "text",
+      "path": "/documents/CORPUS_TESI/esterni/13_UE_Europa_in_12_lezioni_2017.pdf",
+      "bbox": [
+        0.369343,
+        0.752948,
+        0.915894,
+        0.861817
+      ],
+      "scores": {
+        "bm25": 33.60990330465
+      },
+      "citation_id": "C1"
+    },
+    {
+      "chunk_id": "047b2cf412c4c6e943b26faf1a6e1ed67f52b29683b7321b16b2a4eef16fa0e8",
+      "document_id": "35db38acb5479ef4b82e20aefedee9ce19ec7bf53be0da401d58131f24bef5a8",
+      "source": "esterni/13_UE_Europa_in_12_lezioni_2017.pdf",
+      "text": "Dodici tappe storiche\n\nLe elezioni europee del maggio 2014 segnano una svolta nelle prassi istituzionali dell'UE, in quanto i partiti politici propongono i loro candidati alla presidenza della Commissione europea. Il Consiglio europeo designa il candidato del partito che ha ottenuto il maggior numero di seggi, come previsto dal trattato di Lisbona: è Jean-Claude Juncker, lussemburghese, candidato del Partito popolare europeo, la",
+      "page": 16,
+      "section": "Dodici tappe storiche",
+      "modality": "text",
+      "path": "/documents/CORPUS_TESI/esterni/13_UE_Europa_in_12_lezioni_2017.pdf",
+      "bbox": [
+        0.597643,
+        0.704759,
+        0.915864,
+        0.861817
+      ],
+      "scores": {
+        "bm25": 33.39511607919985
+      },
+      "citation_id": "C2"
+    },
+    {
+      "chunk_id": "3f2642b9c91309dbd2e31994fe24ce17af0823a5e47784d541562c7aa2c733d7",
+      "document_id": "35db38acb5479ef4b82e20aefedee9ce19ec7bf53be0da401d58131f24bef5a8",
+      "source": "esterni/13_UE_Europa_in_12_lezioni_2017.pdf",
+      "text": "A. Il Parlamento europeo\n\nIl Parlamento europeo è l'organo eletto che rappresenta i cittadini dei paesi membri dell'Unione. Esercita un controllo sulle attività dell'UE e, insieme al Consiglio, produce la legislazione dell'Unione. Dal 1979 i deputati europei sono eletti a suffragio universale diretto ogni cinque anni.\n\nNel 2014 il tedesco Martin Schultz (Alleanza progressista di Socialisti e Democratici) è stato rieletto presidente del Parlamento europeo per un periodo di due anni e mezzo, a seguito di un accordo politico raggiunto tra i tre gruppi principali della maggioranza filoeuropea: il Partito popolare europeo, i Socialisti e i Liberali.",
+      "page": 28,
+      "section": "A. Il Parlamento europeo",
+      "modality": "text",
+      "path": "/documents/CORPUS_TESI/esterni/13_UE_Europa_in_12_lezioni_2017.pdf",
+      "bbox": [
+        0.10101,
+        0.353134,
+        0.915868,
+        0.81478
+      ],
+      "scores": {
+        "bm25": 26.667423534570027
+      },
+      "citation_id": "C3"
+    },
+    {
+      "chunk_id": "403e7dcc46f528463ee08f8bce2a4eb7a6ca4b144aec23e67f179ee32ec5466a",
+      "document_id": "35db38acb5479ef4b82e20aefedee9ce19ec7bf53be0da401d58131f24bef5a8",
+      "source": "esterni/13_UE_Europa_in_12_lezioni_2017.pdf",
+      "text": "[FIGURA]\nDidascalia: Totale 751 - Situazione a novembre del 2016\nTesto OCR: e A TA Pei SERA.\n\n69\n\nVerdi/Alleanza libera europea\n50\n\nPartito popolare europeo (Democratici Cristiani)\n216\n\nAlleanza progressista di Socialisti\ne Democratici\n189\n\nSinistra unitaria europea/\nSinistra verde nordica\n52\n\nConservatori e Riformisti europei\n74\n\nEuropa della Libertà\ne della Democrazia diretta\n44\n\nEuropa delle Nazioni e della Libertà\n39\n\nDeputati non iscritti\n18\nSezione: I gruppi politici nel Parlamento europeo",
+      "page": 31,
+      "section": "Totale 751 - Situazione a novembre del 2016",
+      "modality": "figure",
+      "path": "/documents/CORPUS_TESI/esterni/13_UE_Europa_in_12_lezioni_2017.pdf",
+      "bbox": [
+        0.082141,
+        0.492044,
+        0.900544,
+        0.820501
+      ],
+      "scores": {
+        "bm25": 25.22846366428941
+      },
+      "citation_id": "C4"
+    }
+  ],
+  "sources": [
+    "esterni/13_UE_Europa_in_12_lezioni_2017.pdf"
+  ],
+  "contexts": [
+    "Numero di seggi nel Parlamento europeo attribuiti per paese\n\nDopo l'entrata in vigore del trattato di Lisbona e per la prima volta nel 2014 i partiti paneuropei hanno scelto ciascuno un proprio candidato di punta, peraltro candidato anche alla presidenza della Commissione europea. Il Partito popolare europeo ha ottenuto la maggioranza dei seggi e il suo candidato, Jean-Claude Juncker, già primo ministro del Lussemburgo, si è aggiudicato la carica di presidente con decisione a maggioranza qualificata del Consiglio europeo, ottenendo una forte maggioranza di voti (422 favorevoli, 250 contrari e 47 astenuti).",
+    "Dodici tappe storiche\n\nLe elezioni europee del maggio 2014 segnano una svolta nelle prassi istituzionali dell'UE, in quanto i partiti politici propongono i loro candidati alla presidenza della Commissione europea. Il Consiglio europeo designa il candidato del partito che ha ottenuto il maggior numero di seggi, come previsto dal trattato di Lisbona: è Jean-Claude Juncker, lussemburghese, candidato del Partito popolare europeo, la",
+    "A. Il Parlamento europeo\n\nIl Parlamento europeo è l'organo eletto che rappresenta i cittadini dei paesi membri dell'Unione. Esercita un controllo sulle attività dell'UE e, insieme al Consiglio, produce la legislazione dell'Unione. Dal 1979 i deputati europei sono eletti a suffragio universale diretto ogni cinque anni.\n\nNel 2014 il tedesco Martin Schultz (Alleanza progressista di Socialisti e Democratici) è stato rieletto presidente del Parlamento europeo per un periodo di due anni e mezzo, a seguito di un accordo politico raggiunto tra i tre gruppi principali della maggioranza filoeuropea: il Partito popolare europeo, i Socialisti e i Liberali.",
+    "[FIGURA]\nDidascalia: Totale 751 - Situazione a novembre del 2016\nTesto OCR: e A TA Pei SERA.\n\n69\n\nVerdi/Alleanza libera europea\n50\n\nPartito popolare europeo (Democratici Cristiani)\n216\n\nAlleanza progressista di Socialisti\ne Democratici\n189\n\nSinistra unitaria europea/\nSinistra verde nordica\n52\n\nConservatori e Riformisti europei\n74\n\nEuropa della Libertà\ne della Democrazia diretta\n44\n\nEuropa delle Nazioni e della Libertà\n39\n\nDeputati non iscritti\n18\nSezione: I gruppi politici nel Parlamento europeo"
+  ],
+  "citation_audit": {
+    "allowed": [
+      "C1",
+      "C2",
+      "C3",
+      "C4"
+    ],
+    "used": [
+      "C4"
+    ],
+    "invalid": [],
+    "unused": [
+      "C1",
+      "C2",
+      "C3"
+    ],
+    "valid": true
+  },
+  "warnings": [],
+  "benchmark": {
+    "request_id": "cad22fa4-c530-46fa-895a-b384496eb34b",
+    "pipeline_requested": "bm25_only",
+    "pipeline_executed": "bm25_only",
+    "routing_latency_sec": 0.0,
+    "rag_latency_sec": 0.009062,
+    "retrieval_latency_sec": 0.009062,
+    "reranking_latency_sec": 0.0,
+    "visual_latency_sec": 0.0,
+    "generation_latency_sec": 1.816936,
+    "total_latency_sec": 1.865599,
+    "time_to_first_token_sec": null,
+    "generation_load_sec": null,
+    "generation_prompt_eval_sec": null,
+    "generation_eval_sec": null,
+    "generation_calls": 1,
+    "refusal_escalations": 0,
+    "input_tokens": 1131,
+    "output_tokens": 152,
+    "vision_calls": 0,
+    "vision_images": 0,
+    "vision_input_tokens": 0,
+    "vision_cached_input_tokens": 0,
+    "vision_output_tokens": 0,
+    "vision_reasoning_tokens": 0,
+    "vision_cache_write_tokens": null,
+    "vision_api_latency_sec": 0.0,
+    "vision_verdict": null,
+    "visual_discarded": false,
+    "retrieval_input_tokens": 0,
+    "retrieval_output_tokens": 0,
+    "retrieved_chunks": 4,
+    "rag_engine_cpu_percent": 3.22,
+    "ram_usage_mb": 1640.47
+  }
+}

@@ -29,6 +29,8 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from cascade_sim import (  # noqa: E402
+    DEFAULT_VISUAL_POLICY,
+    VISUAL_POLICIES,
     build_questions,
     gate_decider,
     heuristic_threshold_decider,
@@ -47,6 +49,8 @@ from common import (  # noqa: E402
     Run,
     SufficiencyGate,
     load_dataset,
+    answer_check_policy,
+    answer_step_limit,
     load_judgments,
     mean,
     percentile,
@@ -61,9 +65,15 @@ def summarize(results: list[dict]) -> dict:
     scores = [float(r["score"]) for r in results if r.get("score") is not None]
     latency = [float(r["latency"]) for r in results]
     recall = [float(r["chunk_recall"]) for r in results if r.get("chunk_recall") not in (None, "")]
+    precise = [float(r["precise"]) for r in results if r.get("precise") not in (None, "")]
+    faithful = [float(r["faithful"]) for r in results if r.get("faithful") not in (None, "")]
     return {
         "n": len(results),
         "accuracy": mean(correct),
+        # corretta e senza affermazioni sbagliate in piu' (rubrica v2 del giudice)
+        "precise_rate": mean(precise),
+        # quota di risposte con affermazioni tutte supportate dall'evidenza (rifiuti puri esclusi)
+        "faithful_rate": mean(faithful),
         "mean_score": mean(scores),
         "latency_mean": mean(latency),
         "latency_p50": percentile(latency, 0.5),
@@ -71,6 +81,9 @@ def summarize(results: list[dict]) -> dict:
         "tokens_mean": mean([float(r["tokens"]) for r in results]),
         "llm_calls_mean": mean([float(r["llm_calls"]) for r in results]),
         "cloud_images_mean": mean([float(r["cloud_images"]) for r in results]),
+        "cloud_cost_usd_mean": mean([float(r.get("cloud_cost_usd") or 0.0) for r in results]),
+        # Quante domande sono arrivate al livello visuale e con quale stima (vedi cascade_sim).
+        "visual_estimates": dict(Counter(r.get("visual_estimate") for r in results if r.get("visual_estimate"))),
         "escalation_rate": mean([1.0 if int(r["escalations"]) > 0 else 0.0 for r in results]),
         "chunk_recall_mean": mean(recall),
         "stop_levels": dict(Counter(r["stop_level"] for r in results)),
@@ -121,6 +134,21 @@ def main() -> None:
     parser.add_argument("--gate", help="gate_logistic.json (da calibrate_gate.py)")
     parser.add_argument("--query-gate", help="gate_query_only.json")
     parser.add_argument("--out")
+    parser.add_argument(
+        "--visual-policy",
+        choices=VISUAL_POLICIES,
+        help="default: CASCADE_VISUAL registrato nel manifest della run, altrimenti intent_or_failure (default del motore)",
+    )
+    parser.add_argument(
+        "--answer-check",
+        choices=["off", "refusal", "grounding"],
+        help="controllo della risposta della cascata; default: quello del motore nel manifest",
+    )
+    parser.add_argument(
+        "--refusal-max-steps",
+        type=int,
+        help="massimo di salite per rifiuto (0 = illimitato); default: quello del motore nel manifest",
+    )
     parser.add_argument("--random-draws", type=int, default=500)
     parser.add_argument("--seed", type=int, default=2026)
     args = parser.parse_args()
@@ -131,7 +159,12 @@ def main() -> None:
     judgments = load_judgments(judgments_path)
     if not judgments:
         print("ATTENZIONE: nessun giudizio LLM, uso il fallback token-F1 (solo per prove).")
-    questions = build_questions(run, dataset, judgments, split_of(dataset, args.split))
+    visual_policy = args.visual_policy or (run.manifest.get("engine_status") or {}).get(
+        "cascade_visual", DEFAULT_VISUAL_POLICY
+    )
+    answer_check_mode = answer_check_policy(args.answer_check, run.manifest)
+    max_steps = answer_step_limit(args.refusal_max_steps, run.manifest)
+    questions = build_questions(run, dataset, judgments, split_of(dataset, args.split), visual_policy, answer_check_mode, max_steps)
     if not questions:
         raise SystemExit("Nessuna domanda da simulare (controlla --split e la run)")
     out = Path(args.out or Path(args.run) / f"simulation_{args.split or 'all'}")
@@ -169,7 +202,7 @@ def main() -> None:
         base = dict(samples[0])
         for key in ("latency", "tokens", "llm_calls", "cloud_images", "escalations"):
             base[key] = mean([float(s[key]) for s in samples])
-        for key in ("correct", "score"):
+        for key in ("correct", "score", "precise", "faithful"):
             values = [float(s[key]) for s in samples if s.get(key) is not None]
             base[key] = mean(values)
         base["stop_level"] = Counter(s["stop_level"] for s in samples).most_common(1)[0][0]
@@ -194,6 +227,18 @@ def main() -> None:
         for category, rows in by_cat.items():
             per_category[category][policy] = {k: v for k, v in summarize(rows).items() if k in ("n", "accuracy", "latency_mean", "escalation_rate")}
 
+    # Documenti scritti per la tesi contro documenti reali (domanda di Simone, 09/12).
+    per_origin: dict[str, dict] = defaultdict(dict)
+    for policy in summaries:
+        by_origin: dict[str, list] = defaultdict(list)
+        for row in per_question:
+            if row["policy"] == policy:
+                by_origin[row.get("origin") or ""].append(row)
+        for origin, rows in by_origin.items():
+            per_origin[origin][policy] = {
+                k: v for k, v in summarize(rows).items() if k in ("n", "accuracy", "precise_rate", "faithful_rate", "latency_mean")
+            }
+
     write_csv(out / "per_question.csv", per_question)
     for name, points in curves.items():
         write_csv(out / f"curve_{name}.csv", points)
@@ -208,12 +253,15 @@ def main() -> None:
                 "judgments": str(judgments_path) if judgments_path else "fallback_token_f1",
                 "gate": str(gate_path) if logistic else None,
                 "query_gate": str(query_path) if query_only else None,
-                "visual_policy": "intent",
+                "visual_policy": visual_policy,
+        "answer_check": answer_check_mode,
+        "refusal_max_steps": max_steps,
                 "random_stop_rates": rates,
             },
             "policies": summaries,
             "routing_metrics": {k: {kk: vv for kk, vv in v.items() if kk != "points"} for k, v in routing.items()},
             "per_category": per_category,
+            "per_origin": per_origin,
         },
     )
     print(f"Domande simulate: {len(questions)}  ->  {out}")

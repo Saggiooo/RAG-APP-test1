@@ -1,0 +1,157 @@
+{
+  "request_id": "5f8f34f0-a6ea-47e9-9895-c2e401a0fb07",
+  "answer": "Nel 2025 gli investimenti nelle costruzioni sono cresciuti del 3,3 per cento, ma l’evidenza non dice che l’investimento complessivo fosse calato l’anno prima: il calo del 2024 menzionato riguarda il valore aggiunto. [C2] [C1]\n\nNel comparto residenziale gli investimenti si sono ridotti, mentre in quello non residenziale sono aumentati, come nell’anno precedente. [C2]",
+  "pipeline": "bm25_only",
+  "pipeline_requested": "bm25_only",
+  "route": {
+    "router": "static",
+    "selected": "bm25_only",
+    "read_gate": {
+      "passed": true,
+      "evidence_count": 4
+    }
+  },
+  "citations": [
+    {
+      "chunk_id": "b4976ee6c959513bc1f60b0c46ae71ded6b0d153097778616f88c7bf4ee00f96",
+      "document_id": "ff5adc7957238db0b0a45716e765375bb5c1c1719ca3f0d32a7f745e176e7e01",
+      "source": "esterni/02_BancaItalia_Relazione_annuale_2025.pdf",
+      "text": "LA DIFESA IN ITALIA: STRUTTURA DELLA FILIERA E IMPATTI MACROECONOMICI DI UN INCREMENTO DELLA SPESA\n\nNelle costruzioni il valore aggiunto è aumentato dopo il calo del 2024 connesso con la riduzione delle agevolazioni fiscali per l'edilizia. Gli investimenti sono cresciuti in misura più accentuata nella componente non residenziale (cfr. il paragrafo: Gli investimenti), anche grazie ai finanziamenti del Piano nazionale di ripresa e resilienza (PNRR; cfr. il riquadro: L'attuazione del PNRR nelle sue fasi conclusive del capitolo 4). Sulla base dell'indagine Invind, condotta tra febbraio e maggio di quest'anno, il 47 per cento delle imprese con almeno dieci addetti prevede di ricevere nel 2026 ordini legati ai bandi del PNRR (dal 51 nel secondo semestre del 2025).",
+      "page": 90,
+      "section": "LA DIFESA IN ITALIA: STRUTTURA DELLA FILIERA E IMPATTI MACROECONOMICI DI UN INCREMENTO DELLA SPESA",
+      "modality": "text",
+      "path": "/documents/CORPUS_TESI/esterni/02_BancaItalia_Relazione_annuale_2025.pdf",
+      "bbox": [
+        0.2,
+        0.6842,
+        0.866709,
+        0.818452
+      ],
+      "scores": {
+        "bm25": 27.977751024523172
+      },
+      "citation_id": "C1"
+    },
+    {
+      "chunk_id": "9688b5aad1173df24b2cce6811efc8ec375b03bf39165d0f0c4162e52883b24d",
+      "document_id": "ff5adc7957238db0b0a45716e765375bb5c1c1719ca3f0d32a7f745e176e7e01",
+      "source": "esterni/02_BancaItalia_Relazione_annuale_2025.pdf",
+      "text": "L'ECONOMIA ITALIANA\n4. IL QUADRO DI INSIEME\nGli andamenti nel 2025\n\nLa spesa per macchinari e attrezzature è aumentata, anche per i maggiori investimenti in energie rinnovabili, così come gli acquisti in mezzi di trasporto. La spesa in proprietà intellettuale ha continuato a espandersi a ritmi sostenuti (4,0 per cento; 4,3 nel 2024). Gli investimenti in costruzioni sono cresciuti del 3,3 per cento: come nell'anno precedente si sono ridotti nel comparto residenziale e sono saliti in quello non residenziale, trainati dall'avanzamento dei progetti di investimento pubblico (cfr. il riquadro: L'attuazione del PNRR nelle sue fasi conclusive).",
+      "page": 59,
+      "section": "Gli andamenti nel 2025",
+      "modality": "text",
+      "path": "/documents/CORPUS_TESI/esterni/02_BancaItalia_Relazione_annuale_2025.pdf",
+      "bbox": [
+        0.133333,
+        0.12359,
+        0.800103,
+        0.227538
+      ],
+      "scores": {
+        "bm25": 22.457234042665615
+      },
+      "citation_id": "C2"
+    },
+    {
+      "chunk_id": "e9d34a1ce2291277fbdf05950cde487644a9bca5d43d2599494d19f990aa6a3f",
+      "document_id": "ff5adc7957238db0b0a45716e765375bb5c1c1719ca3f0d32a7f745e176e7e01",
+      "source": "esterni/02_BancaItalia_Relazione_annuale_2025.pdf",
+      "text": "La bilancia dei pagamenti e la posizione patrimoniale sull'estero\n\nIn base a dati provvisori, nel 2025 gli investimenti diretti all'estero, al netto della componente dei debiti infragruppo, sono stati pari a 26 miliardi, in linea con l'anno precedente; si sono indirizzati soprattutto verso la Germania (guidati dal settore bancario), gli Stati Uniti e alcune economie emergenti. Gli investimenti diretti esteri in Italia sono stati più contenuti (9 miliardi al netto dei debiti infragruppo, in lieve calo rispetto allo scorso anno), risentendo di una scarsa vivacità nelle operazioni di fusione e acquisizione.\n\nTra gli 'altri investimenti', la raccolta netta all'estero delle banche italiane è rimasta stabile, mentre il settore pubblico ha registrato un aumento delle passività di 23 miliardi, per effetto dell'incasso della settima e dell'ottava rata del PNRR (al netto delle sovvenzioni spese; cfr. il riquadro: L'attuazione del PNRR nelle sue fasi conclusive del capitolo 4).",
+      "page": 140,
+      "section": "La bilancia dei pagamenti e la posizione patrimoniale sull'estero",
+      "modality": "text",
+      "path": "/documents/CORPUS_TESI/esterni/02_BancaItalia_Relazione_annuale_2025.pdf",
+      "bbox": [
+        0.2,
+        0.12359,
+        0.866747,
+        0.318448
+      ],
+      "scores": {
+        "bm25": 21.710111374451273
+      },
+      "citation_id": "C3"
+    },
+    {
+      "chunk_id": "fadb6b4d30049eacfb3f160754ee76abcd3e2dd00919d25c0c06ac877ee179b1",
+      "document_id": "ff5adc7957238db0b0a45716e765375bb5c1c1719ca3f0d32a7f745e176e7e01",
+      "source": "esterni/02_BancaItalia_Relazione_annuale_2025.pdf",
+      "text": "La produttività e l'innovazione\n\nFra il 2019 e il 2025 la riallocazione delle risorse da settori a produttività relativamente alta (come quelli della manifattura) verso settori con livelli di produttività più bassi (quali le costruzioni e i servizi di alloggio e ristorazione) ha fornito un apporto negativo, seppure lieve, alla crescita della produttività del settore privato 10 .\n\nNel totale dell'economia la produttività del lavoro è diminuita per il terzo anno consecutivo, dello 0,7 per cento - per il calo osservato nel settore pubblico e in quello dei servizi immobiliari - nonostante il contributo positivo della crescita dell'intensità di capitale 11 . Per la prima volta in oltre un decennio il capitale per ora lavorata è aumentato, riflettendo il recente incremento dello stock (cfr. il paragrafo: Gli investimenti nel lungo periodo).",
+      "page": 95,
+      "section": "La produttività e l'innovazione",
+      "modality": "text",
+      "path": "/documents/CORPUS_TESI/esterni/02_BancaItalia_Relazione_annuale_2025.pdf",
+      "bbox": [
+        0.133333,
+        0.12359,
+        0.800103,
+        0.272993
+      ],
+      "scores": {
+        "bm25": 21.29928671823177
+      },
+      "citation_id": "C4"
+    }
+  ],
+  "sources": [
+    "esterni/02_BancaItalia_Relazione_annuale_2025.pdf"
+  ],
+  "contexts": [
+    "LA DIFESA IN ITALIA: STRUTTURA DELLA FILIERA E IMPATTI MACROECONOMICI DI UN INCREMENTO DELLA SPESA\n\nNelle costruzioni il valore aggiunto è aumentato dopo il calo del 2024 connesso con la riduzione delle agevolazioni fiscali per l'edilizia. Gli investimenti sono cresciuti in misura più accentuata nella componente non residenziale (cfr. il paragrafo: Gli investimenti), anche grazie ai finanziamenti del Piano nazionale di ripresa e resilienza (PNRR; cfr. il riquadro: L'attuazione del PNRR nelle sue fasi conclusive del capitolo 4). Sulla base dell'indagine Invind, condotta tra febbraio e maggio di quest'anno, il 47 per cento delle imprese con almeno dieci addetti prevede di ricevere nel 2026 ordini legati ai bandi del PNRR (dal 51 nel secondo semestre del 2025).",
+    "L'ECONOMIA ITALIANA\n4. IL QUADRO DI INSIEME\nGli andamenti nel 2025\n\nLa spesa per macchinari e attrezzature è aumentata, anche per i maggiori investimenti in energie rinnovabili, così come gli acquisti in mezzi di trasporto. La spesa in proprietà intellettuale ha continuato a espandersi a ritmi sostenuti (4,0 per cento; 4,3 nel 2024). Gli investimenti in costruzioni sono cresciuti del 3,3 per cento: come nell'anno precedente si sono ridotti nel comparto residenziale e sono saliti in quello non residenziale, trainati dall'avanzamento dei progetti di investimento pubblico (cfr. il riquadro: L'attuazione del PNRR nelle sue fasi conclusive).",
+    "La bilancia dei pagamenti e la posizione patrimoniale sull'estero\n\nIn base a dati provvisori, nel 2025 gli investimenti diretti all'estero, al netto della componente dei debiti infragruppo, sono stati pari a 26 miliardi, in linea con l'anno precedente; si sono indirizzati soprattutto verso la Germania (guidati dal settore bancario), gli Stati Uniti e alcune economie emergenti. Gli investimenti diretti esteri in Italia sono stati più contenuti (9 miliardi al netto dei debiti infragruppo, in lieve calo rispetto allo scorso anno), risentendo di una scarsa vivacità nelle operazioni di fusione e acquisizione.\n\nTra gli 'altri investimenti', la raccolta netta all'estero delle banche italiane è rimasta stabile, mentre il settore pubblico ha registrato un aumento delle passività di 23 miliardi, per effetto dell'incasso della settima e dell'ottava rata del PNRR (al netto delle sovvenzioni spese; cfr. il riquadro: L'attuazione del PNRR nelle sue fasi conclusive del capitolo 4).",
+    "La produttività e l'innovazione\n\nFra il 2019 e il 2025 la riallocazione delle risorse da settori a produttività relativamente alta (come quelli della manifattura) verso settori con livelli di produttività più bassi (quali le costruzioni e i servizi di alloggio e ristorazione) ha fornito un apporto negativo, seppure lieve, alla crescita della produttività del settore privato 10 .\n\nNel totale dell'economia la produttività del lavoro è diminuita per il terzo anno consecutivo, dello 0,7 per cento - per il calo osservato nel settore pubblico e in quello dei servizi immobiliari - nonostante il contributo positivo della crescita dell'intensità di capitale 11 . Per la prima volta in oltre un decennio il capitale per ora lavorata è aumentato, riflettendo il recente incremento dello stock (cfr. il paragrafo: Gli investimenti nel lungo periodo)."
+  ],
+  "citation_audit": {
+    "allowed": [
+      "C1",
+      "C2",
+      "C3",
+      "C4"
+    ],
+    "used": [
+      "C1",
+      "C2"
+    ],
+    "invalid": [],
+    "unused": [
+      "C3",
+      "C4"
+    ],
+    "valid": true
+  },
+  "warnings": [],
+  "benchmark": {
+    "request_id": "5f8f34f0-a6ea-47e9-9895-c2e401a0fb07",
+    "pipeline_requested": "bm25_only",
+    "pipeline_executed": "bm25_only",
+    "routing_latency_sec": 0.0,
+    "rag_latency_sec": 0.013852,
+    "retrieval_latency_sec": 0.013852,
+    "reranking_latency_sec": 0.0,
+    "visual_latency_sec": 0.0,
+    "generation_latency_sec": 2.652633,
+    "total_latency_sec": 2.725644,
+    "time_to_first_token_sec": null,
+    "generation_load_sec": null,
+    "generation_prompt_eval_sec": null,
+    "generation_eval_sec": null,
+    "input_tokens": 1446,
+    "output_tokens": 325,
+    "vision_calls": 0,
+    "vision_images": 0,
+    "vision_input_tokens": 0,
+    "vision_cached_input_tokens": 0,
+    "vision_output_tokens": 0,
+    "vision_reasoning_tokens": 0,
+    "vision_cache_write_tokens": null,
+    "vision_api_latency_sec": 0.0,
+    "vision_verdict": null,
+    "visual_discarded": false,
+    "retrieval_input_tokens": 0,
+    "retrieval_output_tokens": 0,
+    "retrieved_chunks": 4,
+    "rag_engine_cpu_percent": 5.5,
+    "ram_usage_mb": 1618.07
+  }
+}

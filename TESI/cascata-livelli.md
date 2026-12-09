@@ -308,3 +308,67 @@ Il VLM chiude la sua analisi con una riga `ESITO: SUFFICIENTE | PARZIALE | INSUF
 
 Costo misurato nella prova breve e verificato sul pannello OpenAI: 0,0027 $ per 8 chiamate, circa 0,00034 $ per domanda che va alla visione (gpt-6-luna, 3–6 immagini, ~440 token per immagine; la maggior parte dell'input è fatturata come scrittura in cache, 1,25× l'input).
 
+### Simulazione offline e politica visuale (09/12, segnalato da Simone)
+
+La simulazione offline (`test/eval/cascade_sim.py`) assumeva `CASCADE_VISUAL=intent`, mentre il motore usa di default `intent_or_failure`: la cascata simulata non arrivava mai alla visione dopo il fallimento dei tre livelli testuali. Ora la politica è un parametro (`--visual-policy` in `simulate_cascade.py` e `calibrate_gate.py`), con default quello registrato nel manifest della run (`engine_status.cascade_visual`, esposto da `/status`) e, in mancanza, `intent_or_failure`. Il percorso visuale dopo il fallimento è un'**approssimazione**, coerente con la 4.1: la pipeline statica `selective_multimodal` parte dall'evidenza di `hybrid_reranked` e chiama la visione solo se scattano i suoi trigger, mentre nella cascata la visione parte sempre dall'evidenza di `agentic_iterative`. Regole: visione usata e tenuta nella run statica → qualità di `selective_multimodal` (`measured`); immagini scartate → il motore risponde col testo dell'ultimo livello, quindi qualità di `agentic_iterative` (`text_fallback`); visione mai chiamata nella run statica → qualità di `agentic_iterative` e costo visuale medio delle chiamate osservate (`not_observed`). Il riepilogo della simulazione conta le domande per ciascuna stima (`visual_estimates`) e riporta il costo cloud medio. Sulla seconda prova breve (giudizi manuali di Claude, solo verifica): l'oracolo passa da 9/14 con `intent` a 10/14 con `intent_or_failure` (E13-1, risolta solo dalla visione).
+
+### Pagine CLIP solo con intento visivo esplicito (09/12, decisione di Simone)
+
+Nella seconda prova breve le pagine proposte da CLIP avevano punteggi quasi uguali (0,31–0,36) e venivano quasi sempre da documenti non pertinenti (piano di protezione civile, indice della Costituzione, guida di LibreOffice); in 6 chiamate visuali su 8 il VLM ha dichiarato le immagini insufficienti. Ora il livello visuale (condiviso da `selective_multimodal` e cascata) aggiunge le pagine CLIP **solo con intento visivo esplicito**; senza, invia soltanto le figure ancorate alle pagine dell'evidenza testuale, e il filtro sul nome del file si applica a quelle (`clip_candidates` in `_visual_escalation`; route `visual_clip_used`, `visual_backend = text-anchored-figures`). Il trace registra anche quali immagini sono state inviate (`vision_pages`: fonte, pagina, tipo, origine ancorata/CLIP, punteggio), anche quando l'esito porta a scartarle. Prova a secco senza chiave sulle 14 domande: immagini da 36 a 11 (−69 %), chiamate invariate (8, la regola di attivazione non cambia); in E13-1 parte solo la figura giusta (p. 31). Regola decisa guardando il validation: va dichiarata nella tesi.
+
+### Gate saturato, copertura lessicale e salita su rifiuto (09/12, dopo la terza prova)
+**Problema.** Nella terza prova la cascata si è fermata al livello 1 in 14 domande su 14. Con il nostro modello di embedding la similarità densa sta sempre tra 0,85 e 0,94, quindi la sua componente nella formula `heuristic_v1` satura. In più, al livello 1 il reranker (0,5 fisso) e il numero di chunk (sempre 4) danno punti regalati. Il punteggio resta sempre ≥ 0,725, contro una soglia di 0,62. La similarità non separa nemmeno i casi: E02-2 ha chunk recall 0 e 0,884, E13-1 ha chunk recall 1 e 0,849.
+
+**Due segnali nuovi (decisione di Simone):**
+- **Copertura lessicale** (`query_coverage`, `best_chunk_coverage` in `cascade.py`): quota dei termini di contenuto della domanda presenti nell'evidenza. È solo una feature salvata nel trace per la calibrazione e non cambia da sola la decisione. Nella terza prova separa poco: E01-8 ha copertura 1,00 con recall 0, E04-4 ha 0,33 con recall 1 perché la domanda usa sinonimi. L'evidenza parla quasi sempre dell'argomento giusto: manca il fatto preciso, non le parole.
+- **Salita su rifiuto** (`CASCADE_REFUSAL_ESCALATION`, default attivo): se la risposta generata contiene la frase di rifiuto del prompt, la cascata riprende dal livello successivo e rigenera. Dopo l'ultimo livello testuale passa al livello visuale, secondo la politica visuale. Costo: una generazione in più per ogni rifiuto scartato. La simulazione offline modella lo stesso comportamento (`--refusal-escalation`, default letto dal manifest).
+
+**Stima offline sulle 14 domande** (giudizi manuali, gate euristico):
+
+| Generatore | Corrette senza salita su rifiuto | Corrette con salita su rifiuto | Latenza media |
+|---|---|---|---|
+| qwen3:8b | 9 | 9 | da 8,4 a 13,5 s |
+| gpt-6-luna | 8 | 8 | da 3,5 a 5,8 s |
+
+Nessun guadagno, per tre motivi:
+1. Le domande senza risposta (N05, N07) rifiutano giustamente e salgono fino alla visione: si paga di più per la stessa risposta.
+2. I livelli della cascata condividono lo stesso insieme di candidati ibridi, quindi raramente recuperano ciò che il livello 1 ha perso. I dati mancanti stanno in bm25 (E13-3) o nel recupero denso (E10-2), che non sono livelli della cascata.
+3. Luna rifiuta spesso con parole diverse dalla frase imposta ("L'evidenza non indica…") e il segnale non scatta.
+
+Da validare sul benchmark completo (validazione).
+
+### Limite alle salite per rifiuto e controllo della risposta (09/12, decisioni di Simone)
+- **Il generatore non cambia mai dentro la cascata:** la serie qwen e la serie luna sono separate, e l'unica eccezione è il modello visivo. La cascata serve a dare appunti migliori allo stesso modello.
+- **Ogni salita dovuta alla risposta costa una generazione in più:** la risposta scartata si butta e il modello rigenera con gli appunti del livello successivo. Il gate sugli appunti invece decide prima di generare.
+- **Limite:** `CASCADE_REFUSAL_MAX_STEPS` (default 1). Per rifiuto si sale solo dal livello 1 al 2; oltre decide il gate. Simulazione sulle 14 domande della terza prova:
+
+| Salite per rifiuto | qwen: corrette, latenza media (massima) | luna: corrette, latenza media (massima) |
+|---|---|---|
+| nessuna | 9/14, 8,4 s (11,3) | 8/14, 3,5 s (7,2) |
+| **massimo 1 (default)** | 9/14, 10,2 s (21,6) | 8/14, 4,3 s (8,3) |
+| massimo 2 | 9/14, 12,3 s (36,7) | 8/14, 5,3 s (12,9) |
+| illimitate | 9/14, 13,5 s (45,5) | 8/14, 5,8 s (16,9) |
+
+  Prova dal vivo su N05 (senza risposta, qwen3:8b): ora 2 generazioni e 27 s, contro 4 generazioni e 50 s senza limite.
+- **Controllo locale della risposta** (`answer_check` in `cascade.py`): è codice, nessun modello; guarda rifiuto, numeri assenti dall'evidenza e citazioni non valide o assenti. Nella simulazione (`--answer-check grounding`) qwen scende da 9 a 8/14. Il motivo è un falso allarme su un calcolo corretto (E09-2: 7.885,33 € = +20 %, numero che non compare negli appunti): la cascata sale e al livello alto la risposta diventa sbagliata. Resta solo nella simulazione, per l'analisi nel Capitolo 5.
+- **Perché la cascata resta conveniente in media:** la maggior parte delle domande si ferma al livello 1 (12 su 14 con il limite a 1). Attenzione però: oggi questo accade perché il gate dice sempre "basta", non perché lo abbia verificato; con il gate calibrato la quota potrà cambiare.
+
+### Solo il rifiuto pieno fa salire (09/12, dopo la quarta prova, decisione di Simone)
+Nella quarta prova (C04, luna) la risposta del livello 1 era parziale ma buona: dava 25 crediti e usava la frase di rifiuto solo per dire che mancava il dato di Brescia. Contava come rifiuto, quindi la cascata è salita al reranker, i cui appunti non avevano più i 25 crediti, e la risposta è diventata errata. Ora `is_refusal` (`cascade.py`) riconosce solo il **rifiuto pieno**, cioè una risposta che *inizia* con "Non posso rispondere" (ignorando grassetto e virgolette); il rifiuto parziale resta registrato come `partial_refusal` nel controllo della risposta, ma non fa salire. Simulazione sulle prove 3 e 4: la cascata sale solo sulle domande senza risposta (N05, N07) con entrambi i generatori; nessuna risposta parziale viene sostituita. Prova dal vivo: N05 sale al reranker (2 generazioni), C04 si ferma al livello 1 con i 25 crediti.
+
+### Confidence di sufficienza ritarata: heuristic_v2 (09/12, decisione di Simone)
+La formula che giudica se gli appunti bastano (`evidence_sufficiency`, la stessa del gate) era tarata per similarità tra 0,45 e 0,80. E5 dà sempre 0,80–0,94, quindi la confidence saturava e l'evidenza risultava **sufficiente nel 100% dei casi**: adaptive sceglieva sempre dense, agentic non correggeva mai, la multimodale non andava mai alla visione per testo insufficiente, la cascata si fermava sempre al livello 1. Era un difetto di taratura che rendeva il confronto ingiusto, perché quattro pipeline "adattive" non si adattavano mai.
+
+**Correzione (una sola variabile):** stessa forma e stessi pesi; si ritarano solo la normalizzazione (similarità densa tra il 10° e il 90° percentile del validation, 0,849–0,897; margine sul suo 90° percentile, 0,022) e le soglie (Youden, etichetta = "l'evidenza contiene un chunk gold"). Le soglie sono due perché con il reranker la formula ha un'altra scala: 0,578 senza reranker e 0,769 con. Si usano solo le 49 domande di validation e solo il recupero, senza LLM. Script: `test/eval/sufficiency_signals.py` e `test/eval/calibrate_sufficiency.py`; risultati in `test/results/calibrazione_sufficienza/`.
+
+| Recupero (validation) | AUROC v1 → v2 | "Sufficiente" v1 → v2 | Precisione v1 → v2 |
+|---|---|---|---|
+| hybrid_rrf | 0,51 → 0,63 | 100% → 57% | 51% → 64% |
+| dense_naive | 0,64 → 0,74 | 100% → 57% | 55% → 75% |
+| hybrid_reranked | 0,69 → 0,73 | 100% → 37% | 53% → 83% |
+
+Sulle 14 domande della prova breve (solo instradamento, senza generare): adaptive 8 dense e 6 rrf→reranker (prima 14 dense); agentic corregge in 9 casi (prima 0); multimodale alla visione in 11 (prima 8, mai per testo insufficiente); cascata ferma al livello 1 in 8, negli altri 6 sale fino alla visione.
+
+**Limite strutturale emerso:** quando il livello 1 è insufficiente, il livello 2 non lo salva quasi mai. Sul validation, delle 22 domande con il livello 1 insufficiente il reranker ha il gold in 8, esattamente come rrf, e con la soglia tarata non ferma nessuna domanda. Il motivo è che i due livelli riordinano lo stesso insieme di candidati. Il primo livello davvero diverso è l'agentic, con le query riscritte.
+
+**Decisione (Simone, 09/12):** la cascata usa le **stesse soglie tarate** delle altre pipeline (0,578 per rrf, 0,769 per reranker e agentic), senza una soglia propria per il livello 2. Il motivo è che una sola regola per tutte le pipeline rende il confronto pulito. La conseguenza attesa, da misurare sul benchmark, è che il livello 2 fermi poche domande e che circa il 45% salga all'agentic.

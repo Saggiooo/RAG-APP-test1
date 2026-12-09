@@ -1,0 +1,187 @@
+{
+  "request_id": "1735bc43-c775-43b2-9d08-f99b6e287994",
+  "answer": "Per avere la borsa DiSCo al secondo anno di una triennale servono 20 crediti, che devono essere verbalizzati entro il 10 agosto 2027 [C1]. Riguardo al valore in crediti di un anno di studio a tempo pieno secondo il regolamento di Brescia, l'evidenza non contiene questa informazione.",
+  "pipeline": "agentic_iterative",
+  "pipeline_requested": "agentic_iterative",
+  "route": {
+    "router": "llm_planner",
+    "selected": "agentic_iterative",
+    "plan": {
+      "complex": true,
+      "queries": [
+        "Per avere la borsa DiSCo al secondo anno di una triennale quanti crediti servono, e quanti crediti vale un anno di studio a tempo pieno secondo il regolamento di Brescia?",
+        "Quanti crediti è necessario accumulare per ottenere la borsa DiSCo al secondo anno di una triennale?",
+        "Qual è il numero di crediti che si acquisisce con un anno di studio a tempo pieno secondo il regolamento di Brescia?"
+      ],
+      "reason": "La domanda richiede informazioni specifiche su crediti per la borsa DiSCo e il valore di un anno di studio a tempo pieno, necessitando di confronto tra diversi regolamenti e criteri.",
+      "input_tokens": 158,
+      "output_tokens": 169
+    },
+    "sufficiency": {
+      "sufficient": true,
+      "confidence": 0.7338,
+      "reason": "heuristic_v1",
+      "best_dense": 0.8858,
+      "dense_margin": 0.0106,
+      "best_reranker": -0.0701,
+      "source_count": 1
+    },
+    "read_gate": {
+      "passed": true,
+      "evidence_count": 4
+    }
+  },
+  "citations": [
+    {
+      "chunk_id": "db04fccec78c6eac306f2dfeb75492dd51f38cc86852f0875893e5973816aff0",
+      "document_id": "34de30d0b16e57a686e52a8475130fb5bbc1500e1f3a1fa23fd20792246ed617",
+      "source": "esterni/09_LazioDisco_Bando_DSU_2026_27.pdf",
+      "text": "41.4 Modalità di erogazione\n\nLa borsa di studio è erogata per intero solo a coloro che abbiano verbalizzato presso la segreteria dell'università di appartenenza 20 crediti entro il 10 agosto 2027.\n\nLa verifica viene effettuata d'ufficio da DiSCo e, in merito, non sono richiesti adempimenti da parte dello studente.\n\nI 20 crediti richiesti devono derivare da esami effettivamente sostenuti dallo studente e riconosciuti dall'università ai fini del conseguimento del titolo. Concorrono inoltre al raggiungimento del requisito di merito i crediti indicati nella tabella 5 dell'allegato H .\n\nPer il raggiungimento del requisito minimo di merito non può essere utilizzato il bonus (successivo art.45.4).\n\nIn caso di riconoscimento di crediti derivanti da convalide si fa riferimento all'art. 6 del DPCM 9 aprile 2001.",
+      "page": 61,
+      "section": "41.4 Modalità di erogazione",
+      "modality": "text",
+      "path": "/documents/CORPUS_TESI/esterni/09_LazioDisco_Bando_DSU_2026_27.pdf",
+      "bbox": [
+        0.07127,
+        0.174931,
+        0.921757,
+        0.329821
+      ],
+      "scores": {
+        "dense": 0.8857676982879639,
+        "bm25": 22.906106217649732,
+        "rrf": 0.07807802787643428,
+        "reranker": -0.07008592784404755
+      },
+      "citation_id": "C1"
+    },
+    {
+      "chunk_id": "a998e199a1d224746a14329b84f827cbf6a5dc7dc433ae43c497369d06f05980",
+      "document_id": "34de30d0b16e57a686e52a8475130fb5bbc1500e1f3a1fa23fd20792246ed617",
+      "source": "esterni/09_LazioDisco_Bando_DSU_2026_27.pdf",
+      "text": "[TABELLA]\nSezione: 45.4 Bonus\n| PUNTI DI BONUS DISPONIBILI | ANNO DI CORSO FREQUENTATO |\n|---|---|\n| 5 crediti | Se utilizzato per la prima volta per il conseguimento dei benefici nel secondo anno di corso di laurea triennale o magistrale a ciclo unico |\n| 12 crediti | • Se utilizzato per la prima volta per il conseguimento dei benefici nel terzo anno di corso triennale o magistrale a ciclo unico • Se utilizzato per la prima volta per il conseguimento dei benefici nel corso della laurea magistrale |\n| 15 crediti | Se utilizzato per la prima volta per il conseguimento dei benefici negli anni di corso successivi al terzo, per corsi di laurea a ciclo unico, oppure da studenti iscritti ad un primo anno fuori corso di laurea triennale |",
+      "page": 68,
+      "section": "45.4 Bonus",
+      "modality": "table",
+      "path": "/documents/CORPUS_TESI/esterni/09_LazioDisco_Bando_DSU_2026_27.pdf",
+      "bbox": [
+        0.071418,
+        0.615112,
+        0.929744,
+        0.865607
+      ],
+      "scores": {
+        "dense": 0.8595995903015137,
+        "bm25": 34.20633260896454,
+        "rrf": 0.06138165648773171,
+        "reranker": -1.3061912059783936
+      },
+      "citation_id": "C2"
+    },
+    {
+      "chunk_id": "829cd399ef3d4127de73242eaae7635d1e3d64aa54dd72185196991cf3c70bab",
+      "document_id": "34de30d0b16e57a686e52a8475130fb5bbc1500e1f3a1fa23fd20792246ed617",
+      "source": "esterni/09_LazioDisco_Bando_DSU_2026_27.pdf",
+      "text": "Art.35 Importo del contributo\n\nGli studenti beneficiari di borsa di studio DiSCo iscritti presso le università del Lazio, compresi gli iscritti ai corsi di dottorato, hanno diritto nei limiti della disponibilità dei fondi, ad una integrazione alla borsa di studio, fino ad un massimo di € 510,00 su base mensile, per la partecipazione ai programmi di mobilità internazionale promossi dall'Unione Europea o non comunitari.",
+      "page": 58,
+      "section": "Art.35 Importo del contributo",
+      "modality": "text",
+      "path": "/documents/CORPUS_TESI/esterni/09_LazioDisco_Bando_DSU_2026_27.pdf",
+      "bbox": [
+        0.07127,
+        0.650279,
+        0.92948,
+        0.715545
+      ],
+      "scores": {
+        "dense": 0.8751928806304932,
+        "rrf": 0.031746031746031744,
+        "reranker": -1.8343119621276855
+      },
+      "citation_id": "C3"
+    },
+    {
+      "chunk_id": "b250b8f6d0a6a1f128740733b6cc373b8521be76db08512d8b5b07bd5a651c8b",
+      "document_id": "34de30d0b16e57a686e52a8475130fb5bbc1500e1f3a1fa23fd20792246ed617",
+      "source": "esterni/09_LazioDisco_Bando_DSU_2026_27.pdf",
+      "text": "Art.36 Modalità di erogazione del contributo\n\nLa corresponsione del contributo viene effettuata in un'unica soluzione tramite accredito sul conto indicato dallo studente nella sezione 'Profilo' all'interno della sua Area riservata.\n\nL'integrazione, pari ad un massimo di € 510,00 su base mensile, viene erogata unicamente per i mesi autorizzati e finanziati dall'università (ad esclusione quindi di eventuali periodi di prolungamento del soggiorno), fino a un massimo di dieci mesi.\n\nDa detto importo è detratto l'ammontare di un'eventuale borsa concessa a valere sui fondi dell'Unione Europea o su altro eventuale accordo bilaterale specifico che lo studente è tenuto a comunicare a DiSCo, pena la decadenza dal beneficio.",
+      "page": 58,
+      "section": "Art.36 Modalità di erogazione del contributo",
+      "modality": "text",
+      "path": "/documents/CORPUS_TESI/esterni/09_LazioDisco_Bando_DSU_2026_27.pdf",
+      "bbox": [
+        0.07127,
+        0.756852,
+        0.929143,
+        0.928793
+      ],
+      "scores": {
+        "dense": 0.8672710657119751,
+        "rrf": 0.03007688828584351,
+        "reranker": -1.8619017601013184
+      },
+      "citation_id": "C4"
+    }
+  ],
+  "sources": [
+    "esterni/09_LazioDisco_Bando_DSU_2026_27.pdf"
+  ],
+  "contexts": [
+    "41.4 Modalità di erogazione\n\nLa borsa di studio è erogata per intero solo a coloro che abbiano verbalizzato presso la segreteria dell'università di appartenenza 20 crediti entro il 10 agosto 2027.\n\nLa verifica viene effettuata d'ufficio da DiSCo e, in merito, non sono richiesti adempimenti da parte dello studente.\n\nI 20 crediti richiesti devono derivare da esami effettivamente sostenuti dallo studente e riconosciuti dall'università ai fini del conseguimento del titolo. Concorrono inoltre al raggiungimento del requisito di merito i crediti indicati nella tabella 5 dell'allegato H .\n\nPer il raggiungimento del requisito minimo di merito non può essere utilizzato il bonus (successivo art.45.4).\n\nIn caso di riconoscimento di crediti derivanti da convalide si fa riferimento all'art. 6 del DPCM 9 aprile 2001.",
+    "[TABELLA]\nSezione: 45.4 Bonus\n| PUNTI DI BONUS DISPONIBILI | ANNO DI CORSO FREQUENTATO |\n|---|---|\n| 5 crediti | Se utilizzato per la prima volta per il conseguimento dei benefici nel secondo anno di corso di laurea triennale o magistrale a ciclo unico |\n| 12 crediti | • Se utilizzato per la prima volta per il conseguimento dei benefici nel terzo anno di corso triennale o magistrale a ciclo unico • Se utilizzato per la prima volta per il conseguimento dei benefici nel corso della laurea magistrale |\n| 15 crediti | Se utilizzato per la prima volta per il conseguimento dei benefici negli anni di corso successivi al terzo, per corsi di laurea a ciclo unico, oppure da studenti iscritti ad un primo anno fuori corso di laurea triennale |",
+    "Art.35 Importo del contributo\n\nGli studenti beneficiari di borsa di studio DiSCo iscritti presso le università del Lazio, compresi gli iscritti ai corsi di dottorato, hanno diritto nei limiti della disponibilità dei fondi, ad una integrazione alla borsa di studio, fino ad un massimo di € 510,00 su base mensile, per la partecipazione ai programmi di mobilità internazionale promossi dall'Unione Europea o non comunitari.",
+    "Art.36 Modalità di erogazione del contributo\n\nLa corresponsione del contributo viene effettuata in un'unica soluzione tramite accredito sul conto indicato dallo studente nella sezione 'Profilo' all'interno della sua Area riservata.\n\nL'integrazione, pari ad un massimo di € 510,00 su base mensile, viene erogata unicamente per i mesi autorizzati e finanziati dall'università (ad esclusione quindi di eventuali periodi di prolungamento del soggiorno), fino a un massimo di dieci mesi.\n\nDa detto importo è detratto l'ammontare di un'eventuale borsa concessa a valere sui fondi dell'Unione Europea o su altro eventuale accordo bilaterale specifico che lo studente è tenuto a comunicare a DiSCo, pena la decadenza dal beneficio."
+  ],
+  "citation_audit": {
+    "allowed": [
+      "C1",
+      "C2",
+      "C3",
+      "C4"
+    ],
+    "used": [
+      "C1"
+    ],
+    "invalid": [],
+    "unused": [
+      "C2",
+      "C3",
+      "C4"
+    ],
+    "valid": true
+  },
+  "warnings": [],
+  "benchmark": {
+    "request_id": "1735bc43-c775-43b2-9d08-f99b6e287994",
+    "pipeline_requested": "agentic_iterative",
+    "pipeline_executed": "agentic_iterative",
+    "routing_latency_sec": 7.778371,
+    "rag_latency_sec": 10.26024,
+    "retrieval_latency_sec": 0.659795,
+    "reranking_latency_sec": 1.822074,
+    "visual_latency_sec": 0.0,
+    "generation_latency_sec": 5.312254,
+    "total_latency_sec": 15.669166,
+    "time_to_first_token_sec": null,
+    "generation_load_sec": 0.003661,
+    "generation_prompt_eval_sec": 0.163461,
+    "generation_eval_sec": 3.686104,
+    "input_tokens": 1636,
+    "output_tokens": 254,
+    "vision_calls": 0,
+    "vision_images": 0,
+    "vision_input_tokens": 0,
+    "vision_cached_input_tokens": 0,
+    "vision_output_tokens": 0,
+    "vision_reasoning_tokens": 0,
+    "vision_cache_write_tokens": null,
+    "vision_api_latency_sec": 0.0,
+    "vision_verdict": null,
+    "visual_discarded": false,
+    "retrieval_input_tokens": 158,
+    "retrieval_output_tokens": 169,
+    "retrieved_chunks": 4,
+    "rag_engine_cpu_percent": 108.24,
+    "ram_usage_mb": 1621.29
+  }
+}

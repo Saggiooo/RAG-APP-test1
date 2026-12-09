@@ -1,0 +1,1189 @@
+diff --git a/README.md b/README.md
+index 45e74fb..d46810b 100644
+--- a/README.md
++++ b/README.md
+@@ -29,7 +29,7 @@ Documenti principali:
+ 
+ Tutte e otto le pipeline consumano la stessa ingestion PDF strutturata di Docling: ordine di lettura, titoli, testo, OCR, tabelle ricostruite, didascalie e coordinate normalizzate. Un quality gate per pagina riconosce text layer mancanti o corrotti e li sostituisce con OCR completo `ita+eng` soltanto quando produce testo sensibilmente migliore; la decisione resta auditabile in `ocr_quality.json`. I paragrafi della stessa sezione e pagina vengono fusi in chunk di circa 1000 caratteri con il titolo della sezione in testa (profilo `structure-v5`, dettagli in [PIPELINE_ARCHITECTURE.md](PIPELINE_ARCHITECTURE.md)). Le tabelle diventano chunk Markdown interrogabili anche da BM25 e Dense, spezzati per righe con l'intestazione ripetuta; pagine e crop di tabelle/figure sono inoltre artifact visuali. Solo `selective_multimodal` costruisce l'indice CLIP; `selective_multimodal` ed `escalation_cascade` (come ultimo livello) lo interrogano e passa gli elementi recuperati al modello vision cloud OpenAI. Retrieval CLIP, OCR e preselezione restano locali; vengono trasmesse soltanto le immagini top-k selezionate.
+ 
+-`escalation_cascade` esegue i livelli testuali in ordine di costo (`CASCADE_LEVELS`, default `hybrid_rrf,hybrid_reranked,agentic_iterative`) e si ferma al primo la cui evidenza supera la regola di arresto. La regola di default `heuristic_v1` usa soglie per livello (`CASCADE_THRESHOLDS`) **non calibrate**; `CASCADE_GATE_MODEL` permette di caricare una regressione logistica calibrata (JSON). Il livello visuale cloud è l'ultimo e dipende da `CASCADE_VISUAL` (`off`, `intent`, `intent_or_failure`). Ogni livello salva feature, punteggio e decisione nel trace, per la calibrazione offline. La pipeline multimodale va alla visione per parola visiva nella domanda, evidenza testuale insufficiente o figura presente su una pagina dell'evidenza testuale; al VLM manda prima i ritagli di quelle figure e poi le pagine preselezionate da una baseline locale **CLIP single-vector** con adaptive-k euristico (al massimo `MAX_VISUAL_PAGES` immagini). Se il VLM chiude con `ESITO: INSUFFICIENTE`, le immagini vengono scartate e la risposta usa solo l'evidenza testuale. Non è una riproduzione di ColPali o ViSAR.
++`escalation_cascade` esegue i livelli testuali in ordine di costo (`CASCADE_LEVELS`, default `hybrid_rrf,hybrid_reranked,agentic_iterative`) e si ferma al primo la cui evidenza supera la regola di arresto. La regola di default `heuristic_v1` usa soglie per livello (`CASCADE_THRESHOLDS`) **non calibrate**; `CASCADE_GATE_MODEL` permette di caricare una regressione logistica calibrata (JSON). Il livello visuale cloud è l'ultimo e dipende da `CASCADE_VISUAL` (`off`, `intent`, `intent_or_failure`). Ogni livello salva feature, punteggio e decisione nel trace, per la calibrazione offline. La pipeline multimodale va alla visione per parola visiva nella domanda, evidenza testuale insufficiente o figura presente su una pagina dell'evidenza testuale; al VLM manda i ritagli di quelle figure e, solo se la domanda ha un intento visivo esplicito, anche le pagine preselezionate da una baseline locale **CLIP single-vector** con adaptive-k euristico (al massimo `MAX_VISUAL_PAGES` immagini). Se il VLM chiude con `ESITO: INSUFFICIENTE`, le immagini vengono scartate e la risposta usa solo l'evidenza testuale. Non è una riproduzione di ColPali o ViSAR.
+ 
+ ## Storage
+ 
+diff --git a/TESI/cascata-livelli.md b/TESI/cascata-livelli.md
+index 0358752..d52bc25 100644
+--- a/TESI/cascata-livelli.md
++++ b/TESI/cascata-livelli.md
+@@ -308,3 +308,10 @@ Il VLM chiude la sua analisi con una riga `ESITO: SUFFICIENTE | PARZIALE | INSUF
+ 
+ Costo misurato nella prova breve e verificato sul pannello OpenAI: 0,0027 $ per 8 chiamate, circa 0,00034 $ per domanda che va alla visione (gpt-6-luna, 3–6 immagini, ~440 token per immagine; la maggior parte dell'input è fatturata come scrittura in cache, 1,25× l'input).
+ 
++### Simulazione offline e politica visuale (09/12, segnalato da Simone)
++
++La simulazione offline (`test/eval/cascade_sim.py`) assumeva `CASCADE_VISUAL=intent`, mentre il motore usa di default `intent_or_failure`: la cascata simulata non arrivava mai alla visione dopo il fallimento dei tre livelli testuali. Ora la politica è un parametro (`--visual-policy` in `simulate_cascade.py` e `calibrate_gate.py`), con default quello registrato nel manifest della run (`engine_status.cascade_visual`, esposto da `/status`) e, in mancanza, `intent_or_failure`. Il percorso visuale dopo il fallimento è un'**approssimazione**, coerente con la 4.1: la pipeline statica `selective_multimodal` parte dall'evidenza di `hybrid_reranked` e chiama la visione solo se scattano i suoi trigger, mentre nella cascata la visione parte sempre dall'evidenza di `agentic_iterative`. Regole: visione usata e tenuta nella run statica → qualità di `selective_multimodal` (`measured`); immagini scartate → il motore risponde col testo dell'ultimo livello, quindi qualità di `agentic_iterative` (`text_fallback`); visione mai chiamata nella run statica → qualità di `agentic_iterative` e costo visuale medio delle chiamate osservate (`not_observed`). Il riepilogo della simulazione conta le domande per ciascuna stima (`visual_estimates`) e riporta il costo cloud medio. Sulla seconda prova breve (giudizi manuali di Claude, solo verifica): l'oracolo passa da 9/14 con `intent` a 10/14 con `intent_or_failure` (E13-1, risolta solo dalla visione).
++
++### Pagine CLIP solo con intento visivo esplicito (09/12, decisione di Simone)
++
++Nella seconda prova breve le pagine proposte da CLIP avevano punteggi quasi uguali (0,31–0,36) e venivano quasi sempre da documenti non pertinenti (piano di protezione civile, indice della Costituzione, guida di LibreOffice); in 6 chiamate visuali su 8 il VLM ha dichiarato le immagini insufficienti. Ora il livello visuale (condiviso da `selective_multimodal` e cascata) aggiunge le pagine CLIP **solo con intento visivo esplicito**; senza, invia soltanto le figure ancorate alle pagine dell'evidenza testuale, e il filtro sul nome del file si applica a quelle (`clip_candidates` in `_visual_escalation`; route `visual_clip_used`, `visual_backend = text-anchored-figures`). Il trace registra anche quali immagini sono state inviate (`vision_pages`: fonte, pagina, tipo, origine ancorata/CLIP, punteggio), anche quando l'esito porta a scartarle. Prova a secco senza chiave sulle 14 domande: immagini da 36 a 11 (−69 %), chiamate invariate (8, la regola di attivazione non cambia); in E13-1 parte solo la figura giusta (p. 31). Regola decisa guardando il validation: va dichiarata nella tesi.
+diff --git a/TESI/piano-lavoro.md b/TESI/piano-lavoro.md
+index ea35ef4..2be0600 100644
+--- a/TESI/piano-lavoro.md
++++ b/TESI/piano-lavoro.md
+@@ -81,16 +81,18 @@ Distribuzione (decisa l'08/12, 100 domande): fact 24, exact 12, multihop 13, tab
+ Lancio io lo strumento: produce `test/gold_review.csv` con, per ogni domanda, 5 frammenti candidati presi dalle pagine che hai indicato.
+ Tu apri il CSV (Excel o Numbers) e scrivi **`x`** nella colonna `seleziona` accanto ai frammenti che contengono la risposta. Poi lo rilancio e i chunk vengono inseriti nel dataset.
+ 
+-### D. Validazione del giudice (circa 2 ore)
+-Ti preparo `test/results/.../human_review.csv` con 60 risposte. Per ognuna scrivi nella colonna `verdetto_umano` uno di:
+-`corretta`, `parziale`, `errata`, `rifiuto_corretto`, `rifiuto_errato`.
+-Non vedrai il giudizio del modello (per non influenzarti).
++### D. Validazione del giudice (circa 3 ore)
++Ti preparo `test/results/.../human_review.csv` con 60 risposte e `human_review_evidenza.md` con l'evidenza che il sistema aveva davanti per ognuna. Per ogni risposta compili tre colonne (rubrica v2 del giudice, dal 09/12):
++- `verdetto_umano`: `corretta`, `parziale`, `errata`, `rifiuto_corretto`, `rifiuto_errato` (confronto con la risposta attesa);
++- `errori_aggiuntivi_umano`: `si` / `no` (affermazioni sbagliate oltre alla risposta attesa);
++- `fedelta_umana`: `supportata`, `parzialmente_supportata`, `non_supportata`, `non_applicabile` (le affermazioni sono nell'evidenza?).
++Non vedrai i giudizi del modello (per non influenzarti).
+ 
+ ### E. Tempo di preparazione del corpus
+ Docling impiega circa **5,5 secondi a pagina** (misurato): i 12 PDF pubblici (1.982 pagine) richiedono circa **3 ore**. Il PDF più pesante è la guida LibreOffice (515 pagine). Se vuoi ridurre i tempi puoi tenerne solo i primi capitoli (ad esempio 100–150 pagine): dimmelo e lo taglio io.
+ 
+ ### F. Giudice: Claude Opus 5.5 (deciso il 1/12)
+-Il giudice valuta le risposte, non fa parte del sistema: può stare in cloud. Usiamo **Claude Opus 5.5** (`claude-opus-5-5`) per la run finale e **Claude Haiku 5.5** (`claude-haiku-5-5`) per le prove intermedie. Entrambi sono di famiglia diversa da Qwen (generatore locale) e da GPT (eventuale generatore cloud), quindi non c'è il rischio che il giudice favorisca il proprio modello. Costo stimato per la run finale: circa 5 $.
++Il giudice valuta le risposte, non fa parte del sistema: può stare in cloud. Usiamo **Claude Opus 5.5** (`claude-opus-5-5`) per la run finale e **Claude Haiku 5.5** (`claude-haiku-5-5`) per le prove intermedie. Entrambi sono di famiglia diversa da Qwen (generatore locale) e da GPT (eventuale generatore cloud), quindi non c'è il rischio che il giudice favorisca il proprio modello. Costo stimato per la run finale: circa 5 $ con la rubrica v1; con la rubrica v2 (evidenza nel prompt, ~1.900 token di input in media) circa 15–30 $ per 800 risposte, soprattutto per i token di ragionamento.
+ Il sistema studiato resta local-first; nella tesi va scritto "valutazione con giudice cloud, validato su 60 risposte annotate a mano".
+ 
+ 👤 **Cosa fare:** al passo 6 lanci tu il giudice dal tuo terminale, con la chiave impostata solo per quella sessione:
+@@ -193,3 +195,9 @@ test/eval/run.sh test/eval/analyze_results.py --run <RUN> --sim <RUN>/simulation
+ - **09/12/2026** — **Costo della visione verificato sul pannello OpenAI** (Simone): token della prova breve identici a quelli misurati (input 15.994, output 1.510), costo 0,0027 $ invece dei 0,0024 $ stimati. Differenza spiegata: 14.961 token di input sono stati scritti in cache, fatturati a 1,25× l'input (0,125 $ per 1M, listino ufficiale); con questa voce il conto torna a 0,00273 $. Corretto `vision_cost_usd` in `test/benchmark_pipelines.py` (nuovo prezzo `cache_write`, colonna `vision_cost_basis`): usa le scritture riportate dall'API se presenti, altrimenti il limite alto (tutto l'input non letto dalla cache come scrittura, +0,9 % sulla prova breve). Il motore salva anche l'usage grezzo di ogni chiamata (`raw_usage`) e `vision_cache_write_tokens`. Costo per domanda con visione ≈ 0,00034 $; benchmark completo stimato < 0,10 $. Test 17/17 e 8/8, motore ricostruito.
+ - **09/12/2026** — **Pulizia dopo la prima prova** (su richiesta di Simone; risultati tenuti): cancellate dal registro delle domande del progetto 2 (`query_runs`) le 118 righe della prova breve, della verifica senza chiave e dei riscaldamenti, già salvate nei trace JSON (abbinate per `request_id`; restano le 3 righe dell'altra sessione); rimosse le immagini Docker senza nome lasciate dalle ricostruzioni del motore (da 180 a 20 immagini, ≈ 5,5 GB); tolto lo script `verifica_scarto` mai eseguito. Non toccati build cache, volumi e immagini con nome.
+ - **09/12/2026** — **Seconda prova breve, identica alla prima, dopo le correzioni** (`test/results/smoke_v2/`, analisi in `ANALISI.md`, codice non committato salvato in `code_diff.patch`). 112/112 risposte in ≈ 21 minuti, nessun errore. Esiti: (1) latenze confrontabili, cascata 7,9 s e `adaptive_selective` 8,3 s contro `hybrid_rrf` 8,6 s e `dense_naive` 9,0 s (prima 4,5–4,6 s per la cache di Ollama); il riscaldamento ha assorbito un caricamento di 4,4 s; (2) le 7 pipeline senza visione danno risposte identiche parola per parola nelle due prove (generazione deterministica), `selective_multimodal` no (6/14, visione non deterministica); (3) scarto: 6 chiamate visuali su 8 con esito `INSUFFICIENTE` e immagini scartate, errori di rispondibilità a 0 per tutte le pipeline, C01 ora giusta; E02-2 è giusta ma con esito `PARZIALE`, quindi per la variabilità del VLM e non per lo scarto; (4) costo esatto (l'API riporta le scritture in cache): 0,0035 $ per 8 chiamate, 0,00043 $ a chiamata, 69 % dell'output è ragionamento; stima benchmark completo ≈ 0,07 $ e 7–8 ore. Per l'analisi degli errori: E10-2, tutte le pipeline dicono esonero del 100 % (vale solo dopo alternanza/apprendistato, p. 11) invece del 50 % generale (p. 10, chunk gold non recuperato); l'F1 le premia comunque.
++- **09/12/2026** — **Valutazione manuale delle 112 risposte della seconda prova** (Claude, su domanda di Simone; un solo valutatore, non alla cieca, non sostituisce giudice + annotazione): `test/results/smoke_v2/valutazione_manuale.csv`. 62 corrette, 19 parziali, 31 sbagliate; per pipeline (corrette/parziali/sbagliate): bm25 8/5/1, dense 6/4/4, rrf 9/1/4, reranked 8/1/5, agentic 8/1/5, adaptive 6/4/4, cascata 9/1/4, multimodal 8/2/4. Su 14 domande le differenze non sono significative. **L'F1 sui token non misura la correttezza**: media 0,25 sulle risposte corrette, 0,31 sulle sbagliate. Diagnosi delle immagini non pertinenti (6 chiamate su 8 con esito insufficiente): tutte le 8 chiamate partono da `figure_on_evidence_page`, che scatta quasi sempre nei rapporti ISTAT/Banca d'Italia (figure in quasi ogni pagina); le figure ancorate stanno sulla stessa pagina del testo ma parlano d'altro (es. E02-2: figura sulla produzione legislativa) o su pagine recuperate sbagliate (E01-8: p89 e p68, gold p85); le pagine CLIP hanno punteggi quasi uguali (0,31–0,36) e vengono da documenti non pertinenti (Piacenza, Costituzione, LibreOffice). Solo in E13-1 la figura ancorata è la pagina gold. Da decidere con Simone prima del benchmark completo.
++- **09/12/2026** — **Cosa dice già la seconda prova (14 domande, valutazione manuale di Claude)**, da usare solo come studio pilota. Tetto di qualunque cascata con queste pipeline (oracolo che sceglie il livello giusto per ogni domanda): 10/14 corrette, contro 9/14 della migliore pipeline singola (`hybrid_rrf`); 4 domande (E01-8, E10-2, E13-3, C04) non sono risolte da nessuna pipeline. Pagina gold recuperata ma risposta non corretta: `hybrid_rrf` 3 su 9, `hybrid_reranked` 5 su 10 → il collo di bottiglia è spesso la lettura di qwen3:8b, non il recupero. `hybrid_rrf` contro `bm25_only`: McNemar esatto p = 1 (2 contro 1 discordanti), nessuna differenza dimostrabile. Ipotesi da verificare sulle 100 domande.
++- **09/12/2026** — **Corretta la simulazione offline della cascata** (segnalazione di Simone): `cascade_sim.py` assumeva `CASCADE_VISUAL=intent`, il motore usa `intent_or_failure`, quindi la cascata simulata non andava mai alla visione dopo il fallimento dei livelli testuali e i numeri del Cap. 5 non avrebbero descritto la cascata reale. Ora la politica visuale è un parametro di simulazione e calibrazione (`--visual-policy`), di default quella del motore letta dal manifest (`/status` espone `cascade_visual` e `cascade_levels`; motore ricostruito) o `intent_or_failure`. Il livello visuale dopo il fallimento usa un'approssimazione dichiarata (dettagli in `TESI/cascata-livelli.md`): stima `measured`, `text_fallback` o `not_observed`, contata nel riepilogo; anche l'oracolo usa la stessa qualità del percorso simulato. Aggiunto il costo cloud in dollari alla simulazione. Nuovo `test/test_cascade_sim.py` (7 test); `test_cascade.py` 8/8, `test_pipeline_core.py` 17/17. Prova sulla seconda prova breve con i giudizi manuali di Claude (`test/results/smoke_v2/simulazione_prova_intent_or_failure/`): oracolo 9/14 con `intent`, 10/14 con `intent_or_failure`.
++- **09/12/2026** — **Giudice allargato (rubrica `judge-it-rubric-v2`)**, su decisione di Simone. Il giudice ora vede anche l'evidenza passata al generatore (etichette [C1]…, max 2.500 caratteri per elemento e 24.000 in tutto, limiti salvati nei metadati) e dà tre giudizi separati: **correttezza** rispetto alla risposta attesa (stesse 5 classi; ora "parziale" anche se un fatto essenziale viene affermato e poi messo in dubbio), **errori aggiuntivi** (affermazioni sbagliate oltre alla risposta attesa: condizioni o eccezioni inventate, calcoli sbagliati) e **fedeltà** all'evidenza (supportata, parzialmente supportata, non supportata, non applicabile per i rifiuti puri). Nuove colonne in `judgments.csv`: `extra_errors`, `precise` (corretta e senza errori aggiuntivi), `faithfulness`, `faithful`. Lo schema strutturato di Opus 5.5 vincola i valori; il giudice si rifiuta di riprendere un file scritto con un'altra rubrica. Campione per Simone: tre colonne da compilare più `human_review_evidenza.md` con l'evidenza; l'accordo (kappa con IC bootstrap) si calcola su tutti e tre i giudizi. Simulazione e report riportano per ogni politica anche "precisa", "fedele" e il costo cloud. Corretto un **bug preesistente** in `analyze_results.py`: l'IC95 dell'accuratezza delle pipeline statiche e delle cascate usciva [0, 0] perché la correttezza salvata come "True"/"False" veniva letta come 0. Prompt medio da ~2.000 a ~6.500 caratteri (~1.900 token); costo stimato del giudice 15–30 $ per 800 risposte. Test: nuovo `test/test_judge.py` 4/4, `test_cascade_sim.py` 7/7, `test_cascade.py` 8/8, `test_pipeline_core.py` 17/17; catena completa (giudizio, campione, accordo, simulazione, report) provata con un giudice finto su una copia della seconda prova, poi cancellata.
++- **09/12/2026** — **Pagine CLIP solo con intento visivo esplicito** (decisione di Simone). Nel livello visuale condiviso da `selective_multimodal` e cascata, senza parola visiva nella domanda CLIP non viene interrogato e al VLM vanno solo le figure ancorate alle pagine dell'evidenza testuale (il filtro sul nome del file si applica a quelle); con intento esplicito resta tutto come prima (figure ancorate, poi pagine CLIP con adaptive-k). Il trace ora salva quali immagini sono state inviate (`vision_pages`), anche se poi vengono scartate. Motivo: nella seconda prova CLIP dava punteggi piatti (0,31–0,36) e pagine di documenti non pertinenti. Test aggiornato (`test_pipeline_core.py` 17/17, cascata 8/8), motore ricostruito. Prova a secco senza chiave su `selective_multimodal`, 14 domande (`test/results/smoke_v2/verifica_senza_clip/`): immagini inviate da 36 a 11, chiamate invariate (8), E13-1 manda solo la figura gold (p. 31). Resta il limite della regola di attivazione (figura sulla pagina dell'evidenza): scatta spesso su domande testuali. **Da aggiornare nella tesi, sezione 4.4**, il paragrafo sulla selezione delle immagini (le pagine CLIP si aggiungono solo con intento esplicito) e il dato "6 chiamate su 8 insufficienti" come motivazione.
++- **09/12/2026** — **Da dove vengono gli errori** (domanda di Simone, seconda prova, valutazione manuale). Delle 14 domande della prova solo 1 è sui documenti sintetici (S01-2, giusta per tutte le pipeline), 11 sui reali, 2 senza risposta: **il confronto sintetici/reali non si può fare su questa prova**; lo farà il benchmark completo (22 domande sintetiche, 64 reali, 2 miste, 12 senza risposta). Cause dei 50 esiti non corretti (parziali e sbagliati): **29 con il chunk gold tra l'evidenza** (errore di lettura/generazione), 16 con la pagina gold mai recuperata, 5 con la pagina trovata ma non il chunk gold. Il collo di bottiglia principale sembra il generatore. Aggiunte: analisi **per origine dei documenti** (`corpus_origin` in `test/eval/common.py`; `per_origin` nel riepilogo della simulazione; tabella nel report); nel benchmark classe dei risultati (`results_class` local-only / cloud-model, `generator_provider`) e costo della generazione cloud (`generation_cloud_cost_usd`, limite alto). Preparato `test/results/smoke_v3/run.sh`: stesse 14 domande × 8 pipeline, prima con qwen3:8b e poi con **gpt-6-luna come generatore** (unica variabile cambiata), per misurare quanto degli errori dipende da qwen. I risultati con generatore cloud vanno tenuti separati da quelli locali.
+diff --git a/rag_providers/pipeline_rag/rag_engine/engine.py b/rag_providers/pipeline_rag/rag_engine/engine.py
+index 9083f2c..e4462c8 100644
+--- a/rag_providers/pipeline_rag/rag_engine/engine.py
++++ b/rag_providers/pipeline_rag/rag_engine/engine.py
+@@ -27,6 +27,8 @@ from .config import (
+     PROJECTS_DIR,
+     RERANKER_MODEL,
+     RERANKER_MODEL_REVISION,
++    CASCADE_LEVELS,
++    CASCADE_VISUAL,
+     RRF_K,
+     PDF_PARSER,
+     VISUAL_ARTIFACT_VERSION,
+@@ -673,4 +675,7 @@ RISPOSTA:
+             "ollama_think": OLLAMA_THINK,
+             "ollama_options": dict(OLLAMA_OPTIONS),
+             "rrf_k": RRF_K,
++            # Politica della cascata: la simulazione offline la legge dal manifest.
++            "cascade_levels": list(CASCADE_LEVELS),
++            "cascade_visual": CASCADE_VISUAL,
+         }
+diff --git a/rag_providers/pipeline_rag/rag_engine/pipelines.py b/rag_providers/pipeline_rag/rag_engine/pipelines.py
+index 472587b..54f5303 100644
+--- a/rag_providers/pipeline_rag/rag_engine/pipelines.py
++++ b/rag_providers/pipeline_rag/rag_engine/pipelines.py
+@@ -491,6 +491,7 @@ class PipelineRunner:
+                     warnings,
+                     timings,
+                     visual_first=bool(features["visual_marker"]),
++                    clip_candidates=bool(features["visual_marker"]),
+                 )
+                 input_tokens += visual_in
+                 output_tokens += visual_out
+@@ -532,6 +533,7 @@ class PipelineRunner:
+         warnings: list[str],
+         timings: dict[str, float],
+         visual_first: bool = True,
++        clip_candidates: bool = True,
+     ) -> tuple[list[Evidence], bool, int, int]:
+         """Livello visuale condiviso da selective_multimodal ed escalation_cascade.
+ 
+@@ -541,22 +543,34 @@ class PipelineRunner:
+         nominati. Al VLM cloud vanno al massimo MAX_VISUAL_PAGES immagini.
+         ``visual_first``: con intento visivo esplicito l'evidenza visuale va in testa,
+         altrimenti resta dopo quella testuale per non distrarre il generatore.
++        ``clip_candidates``: le pagine CLIP si aggiungono solo con intento visivo esplicito;
++        senza, vanno al VLM soltanto le figure ancorate all'evidenza testuale.
+         Se il VLM chiude con ``ESITO: INSUFFICIENTE`` l'evidenza visuale si scarta e si
+         restituisce quella testuale (``visual_discarded``); i token VLM restano contati.
+         Restituisce (evidenza, livello_visuale_usato, token_in, token_out).
+         """
+         visual_started = time.perf_counter()
+-        try:
+-            visual_candidates = visual_search(
+-                self.store,
+-                question,
+-                max(MAX_VISUAL_PAGES * 4, MAX_VISUAL_PAGES),
+-            )
+-        except Exception as exc:  # indice visuale assente o modello non disponibile
++        if clip_candidates:
++            try:
++                visual_candidates = visual_search(
++                    self.store,
++                    question,
++                    max(MAX_VISUAL_PAGES * 4, MAX_VISUAL_PAGES),
++                )
++            except Exception as exc:  # indice visuale assente o modello non disponibile
++                visual_candidates = []
++                warnings.append(f"Retrieval visuale non disponibile: {exc}")
++            visual_candidates, focused_sources = focus_visual_candidates(question, visual_candidates)
++            visual_candidates = visual_candidates[:MAX_VISUAL_PAGES]
++        else:
++            # Senza intento visivo esplicito niente pagine CLIP: nella prova breve del 09/12
++            # avevano punteggi quasi uguali (0,31-0,36) e venivano da documenti non pertinenti.
++            # Il filtro sul nome del file si applica alle sole figure ancorate.
+             visual_candidates = []
+-            warnings.append(f"Retrieval visuale non disponibile: {exc}")
+-        visual_candidates, focused_sources = focus_visual_candidates(question, visual_candidates)
+-        visual_candidates = visual_candidates[:MAX_VISUAL_PAGES]
++            _, focused_sources = focus_visual_candidates(
++                question, [(page, 0.0) for page in self._evidence_figures(text_evidence)]
++            )
++        route["visual_clip_used"] = clip_candidates
+         route["visual_source_filter"] = focused_sources
+         if focused_sources:
+             previous_text_count = len(text_evidence)
+@@ -583,7 +597,21 @@ class PipelineRunner:
+         route["visual_adaptive_k"] = clip_k
+         route["visual_anchored_figures"] = sum(1 for _, score in selected if score is None)
+         route["visual_pages_selected"] = selected_k
+-        route["visual_backend"] = "text-anchored-figures+clip-single-vector"
++        route["visual_backend"] = (
++            "text-anchored-figures+clip-single-vector" if clip_candidates else "text-anchored-figures"
++        )
++        # Quali immagini vanno al VLM: resta nel trace anche se poi vengono scartate.
++        route["vision_pages"] = [
++            {
++                "page_id": page["page_id"],
++                "source": page.get("relative_path"),
++                "page": page.get("page"),
++                "element_type": page.get("element_type", "page"),
++                "origin": "anchored" if score is None else "clip",
++                "clip_score": None if score is None else round(float(score), 4),
++            }
++            for page, score in selected
++        ]
+         if not selected_pages:
+             warnings.append(
+                 "Nessuna pagina visuale disponibile: fallback alla pipeline testuale reranked."
+@@ -798,6 +826,7 @@ class PipelineRunner:
+                     warnings,
+                     timings,
+                     visual_first=visual_intent,
++                    clip_candidates=visual_intent,
+                 )
+                 input_tokens += visual_in
+                 output_tokens += visual_out
+diff --git a/test/benchmark_pipelines.py b/test/benchmark_pipelines.py
+index a76833c..99fedc7 100644
+--- a/test/benchmark_pipelines.py
++++ b/test/benchmark_pipelines.py
+@@ -253,6 +253,21 @@ VISION_PRICES_USD_PER_MTOK = {
+     "output": 0.50,
+ }
+ VISION_PRICES_SOURCE = "https://developers.openai.com/docs/models/gpt-6-luna (letto 2026-12-09)"
++# Generatori cloud con listino noto (stesso listino della visione per gpt-6-luna).
++CLOUD_GENERATOR_PRICES = {"gpt-6-luna": VISION_PRICES_USD_PER_MTOK}
++
++
++def generation_cloud_cost_usd(metrics: dict, prices: dict[str, float]) -> float:
++    """Costo dei token LLM cloud non di visione (risposta, piano e correzione di agentic).
++
++    Il motore non riporta per queste chiamate le scritture in cache: tutto l'input si
++    conta come scrittura (limite alto, +0,9 % nella prova breve della visione).
++    """
++    input_tokens = max(0, int(metrics.get("input_tokens", 0) or 0) - int(metrics.get("vision_input_tokens", 0) or 0))
++    output_tokens = max(0, int(metrics.get("output_tokens", 0) or 0) - int(metrics.get("vision_output_tokens", 0) or 0))
++    return (input_tokens * prices["cache_write"] + output_tokens * prices["output"]) / 1_000_000
++
++
+ WARMUP_QUESTION = "Di che cosa tratta in generale il documento principale della raccolta?"
+ 
+ 
+@@ -371,6 +386,10 @@ def main() -> None:
+         "pipelines": pipelines,
+         "model": args.model,
+         "generator_model_info": ollama_model_info(args.model),
++        # AGENTS.md: risultati locali e con modello cloud vanno tenuti separati.
++        "generator_provider": "openai" if args.model in CLOUD_GENERATOR_PRICES else "ollama",
++        "results_class": "cloud-model" if args.model in CLOUD_GENERATOR_PRICES else "local-only",
++        "generator_prices_usd_per_mtok": CLOUD_GENERATOR_PRICES.get(args.model),
+         "top_k": args.top_k,
+         "repetitions": args.repetitions,
+         "vision_credentials_available": bool(openai_api_key),
+@@ -485,6 +504,11 @@ def main() -> None:
+                             "vision_cache_write_tokens": metrics.get("vision_cache_write_tokens"),
+                             "vision_cost_usd": round(vision_cost_usd(metrics, vision_prices)[0], 8),
+                             "vision_cost_basis": vision_cost_usd(metrics, vision_prices)[1],
++                            "generation_cloud_cost_usd": (
++                                round(generation_cloud_cost_usd(metrics, CLOUD_GENERATOR_PRICES[args.model]), 8)
++                                if args.model in CLOUD_GENERATOR_PRICES
++                                else 0.0
++                            ),
+                             "input_tokens": metrics.get("input_tokens"),
+                             "output_tokens": metrics.get("output_tokens"),
+                             "retrieval_input_tokens": metrics.get("retrieval_input_tokens"),
+@@ -554,6 +578,9 @@ def main() -> None:
+                 int(row.get("vision_reasoning_tokens") or 0) for row in vision_rows
+             ),
+             "vision_cost_usd_total": round(sum(vision_costs), 6),
++            "generation_cloud_cost_usd_total": round(
++                sum(float(row.get("generation_cloud_cost_usd") or 0.0) for row in successful), 6
++            ),
+             "vision_cost_usd_per_visual_call_mean": statistics.fmean(vision_costs) if vision_costs else None,
+             "vision_cost_usd_per_question_mean": (
+                 sum(vision_costs) / len(successful) if successful else None
+diff --git a/test/eval/analyze_results.py b/test/eval/analyze_results.py
+index dc7b0f3..3ed4b22 100644
+--- a/test/eval/analyze_results.py
++++ b/test/eval/analyze_results.py
+@@ -33,6 +33,17 @@ COMPARISONS = [
+ ]
+ 
+ 
++def as_number(value) -> float:
++    """per_question.csv salva la correttezza come "True"/"False" (statiche, cascate) o come
++    media (router casuale): to_float da solo trasformava "True" in 0 e azzerava l'IC."""
++    text = str(value).strip()
++    if text == "True":
++        return 1.0
++    if text == "False":
++        return 0.0
++    return to_float(value)
++
++
+ def bootstrap_ci(values: list[float], draws: int, rng: random.Random) -> tuple[float, float] | None:
+     if not values:
+         return None
+@@ -151,7 +162,7 @@ def main() -> None:
+     # --- politiche con IC bootstrap
+     policy_stats: dict[str, dict] = {}
+     for policy, items in by_policy.items():
+-        correct = [to_float(r["correct"]) for r in items.values() if r.get("correct") not in (None, "")]
++        correct = [as_number(r["correct"]) for r in items.values() if r.get("correct") not in (None, "")]
+         latency = [to_float(r["latency"]) for r in items.values()]
+         tokens = [to_float(r["tokens"]) for r in items.values()]
+         policy_stats[policy] = {
+@@ -170,8 +181,8 @@ def main() -> None:
+         ra = [by_policy[a][q] for q in common_ids]
+         rb = [by_policy[b][q] for q in common_ids]
+         paired = [(x, y) for x, y in zip(ra, rb) if x.get("correct") not in (None, "") and y.get("correct") not in (None, "")]
+-        acc_a = [x["correct"] == "True" for x, _ in paired]
+-        acc_b = [y["correct"] == "True" for _, y in paired]
++        acc_a = [as_number(x["correct"]) >= 0.5 for x, _ in paired]
++        acc_b = [as_number(y["correct"]) >= 0.5 for _, y in paired]
+         lat_a = [to_float(x["latency"]) for x in ra]
+         lat_b = [to_float(y["latency"]) for y in rb]
+         diffs = [float(x) - float(y) for x, y in zip(acc_a, acc_b)]
+@@ -214,18 +225,23 @@ def main() -> None:
+         "",
+         "## Qualità e costo delle politiche",
+         "",
+-        "| Politica | Accuratezza [IC95%] | Latenza media s [IC95%] | p95 s | Token | Chiamate LLM | Immagini cloud | Escalation |",
+-        "|---|---:|---:|---:|---:|---:|---:|---:|",
++        "| Politica | Accuratezza [IC95%] | Precisa | Fedele | Latenza media s [IC95%] | p95 s | Token | Chiamate LLM | Immagini cloud | Costo cloud $ | Escalation |",
++        "|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
+     ]
+     for policy, s in policy_stats.items():
+         acc_ci = s.get("accuracy_ci95") or (None, None)
+         lat_ci = s.get("latency_ci95") or (None, None)
+         lines.append(
+             f"| {policy} | {fmt(s.get('accuracy'), pct=True)} [{fmt(acc_ci[0], pct=True)}, {fmt(acc_ci[1], pct=True)}] "
++            f"| {fmt(s.get('precise_rate'), pct=True)} | {fmt(s.get('faithful_rate'), pct=True)} "
+             f"| {fmt(s.get('latency_mean'), 2)} [{fmt(lat_ci[0], 2)}, {fmt(lat_ci[1], 2)}] | {fmt(s.get('latency_p95'), 2)} "
+-            f"| {fmt(s.get('tokens_mean'), 0)} | {fmt(s.get('llm_calls_mean'), 2)} | {fmt(s.get('cloud_images_mean'), 2)} | {fmt(s.get('escalation_rate'), pct=True)} |"
++            f"| {fmt(s.get('tokens_mean'), 0)} | {fmt(s.get('llm_calls_mean'), 2)} | {fmt(s.get('cloud_images_mean'), 2)} "
++            f"| {fmt(s.get('cloud_cost_usd_mean'), 5)} | {fmt(s.get('escalation_rate'), pct=True)} |"
+         )
+     lines += [
++        "",
++        "Precisa = corretta e senza affermazioni sbagliate in piu'; Fedele = tutte le affermazioni "
++        "supportate dall'evidenza passata al generatore (rifiuti puri esclusi). Entrambe dal giudice, rubrica v2.",
+         "",
+         "## Confronti appaiati (stesse domande)",
+         "",
+@@ -251,6 +267,14 @@ def main() -> None:
+     for category, values in sorted(categories.items()):
+         cells = [fmt((values.get(p) or {}).get("accuracy"), pct=True) for p in policies]
+         lines.append(f"| {category} | " + " | ".join(cells) + " |")
++    lines += ["", "## Accuratezza per origine dei documenti", "",
++              "`sintetici` = documenti scritti per la tesi; `esterni` = documenti pubblici reali.", ""]
++    lines.append("| Origine | n | " + " | ".join(p.replace("static:", "") for p in policies) + " |")
++    lines.append("|---|---:|" + "---:|" * len(policies))
++    for origin, values in sorted((summary.get("per_origin") or {}).items()):
++        n = next((v.get("n") for v in values.values() if v.get("n")), 0)
++        cells = [fmt((values.get(p) or {}).get("accuracy"), pct=True) for p in policies]
++        lines.append(f"| {origin} | {n} | " + " | ".join(cells) + " |")
+     lines += ["", "![Qualità vs costo](quality_cost.svg)", ""]
+     (sim / "report.md").write_text("\n".join(lines), encoding="utf-8")
+     print(f"Scritti {sim / 'report.md'}, {sim / 'quality_cost.svg'}, {sim / 'stats.json'}")
+diff --git a/test/eval/calibrate_gate.py b/test/eval/calibrate_gate.py
+index 52fd145..376dc61 100644
+--- a/test/eval/calibrate_gate.py
++++ b/test/eval/calibrate_gate.py
+@@ -27,7 +27,7 @@ from pathlib import Path
+ import numpy as np
+ 
+ sys.path.insert(0, str(Path(__file__).resolve().parent))
+-from cascade_sim import build_questions  # noqa: E402
++from cascade_sim import DEFAULT_VISUAL_POLICY, VISUAL_POLICIES, build_questions  # noqa: E402
+ from common import (  # noqa: E402
+     QUERY_FEATURES,
+     RETRIEVAL_FEATURES,
+@@ -160,6 +160,7 @@ def main() -> None:
+     parser.add_argument("--c", type=float, default=0.5, help="regolarizzazione L2 (piu' basso = piu' forte)")
+     parser.add_argument("--folds", type=int, default=5)
+     parser.add_argument("--seed", type=int, default=2026)
++    parser.add_argument("--visual-policy", choices=VISUAL_POLICIES, help="default: quella del motore nel manifest")
+     args = parser.parse_args()
+ 
+     run = Run(args.run)
+@@ -171,7 +172,10 @@ def main() -> None:
+     question_ids = split_of(dataset, args.split)
+     if not question_ids:
+         raise SystemExit(f"Nessuna domanda con split={args.split!r}: lancia prima split_dataset.py")
+-    questions = build_questions(run, dataset, judgments, question_ids)
++    visual_policy = args.visual_policy or (run.manifest.get("engine_status") or {}).get(
++        "cascade_visual", DEFAULT_VISUAL_POLICY
++    )
++    questions = build_questions(run, dataset, judgments, question_ids, visual_policy)
+     out = Path(args.out or Path(args.run) / "calibration")
+ 
+     meta = {
+@@ -183,6 +187,7 @@ def main() -> None:
+         "questions": len(questions),
+         "judgments": str(judgments_path) if judgments_path else "fallback_token_f1",
+         "target_precision": args.target_precision,
++        "visual_policy": visual_policy,
+         "c": args.c,
+     }
+     logistic, logistic_report = calibrate(questions, RETRIEVAL_FEATURES + QUERY_FEATURES, args, "logistic_v1")
+diff --git a/test/eval/cascade_sim.py b/test/eval/cascade_sim.py
+index ac2ca97..7ea4ea8 100644
+--- a/test/eval/cascade_sim.py
++++ b/test/eval/cascade_sim.py
+@@ -9,13 +9,30 @@ qualsiasi soglia senza rieseguire il sistema:
+ - costo = somma dei costi incrementali dei livelli eseguiti + generazione al livello L
+   (il reranker riusa il pool ibrido, quindi in cascata costa solo il reranking).
+ 
+-La simulazione assume CASCADE_VISUAL=intent: il livello visuale e' raggiunto solo con
+-intento visivo esplicito, come nell'implementazione; in quel caso si salta l'agente.
++Politica visuale (``visual_policy``, come ``CASCADE_VISUAL`` del motore, default
++``intent_or_failure``):
++- ``intent``: livello visuale solo con intento visivo esplicito; si salta l'agente;
++- ``intent_or_failure``: in piu', livello visuale quando anche l'ultimo livello testuale
++  (agentic) e' giudicato insufficiente;
++- ``off``: mai visuale; la parola visiva non cambia il percorso.
++
++Approssimazione del livello visuale (dichiarata nella tesi, 4.1). La pipeline statica
++``selective_multimodal`` parte dall'evidenza di ``hybrid_reranked`` e va alla visione solo
++se scattano i suoi trigger; nella cascata, dopo il fallimento dei livelli testuali, la
++visione parte sempre dall'evidenza di ``agentic_iterative``. Per questo percorso:
++- visione usata e tenuta nella run statica -> qualita' della riga ``selective_multimodal``
++  (``visual_estimate = measured``);
++- immagini scartate dal VLM -> il motore risponde col solo testo dell'ultimo livello,
++  quindi qualita' e generazione di ``agentic_iterative`` (``text_fallback``);
++- visione mai chiamata nella run statica -> qualita' di ``agentic_iterative`` e costo
++  visuale stimato con la media delle chiamate osservate (``not_observed``).
+ """
+ 
+ from __future__ import annotations
+ 
++import json
+ import random
++import statistics
+ from dataclasses import dataclass, field
+ from typing import Any, Callable
+ 
+@@ -25,8 +42,10 @@ from common import (
+     Run,
+     SufficiencyGate,
+     answer_score,
++    corpus_origin,
+     generation_cost,
+     is_correct,
++    judged_flag,
+     level_features,
+     level_increment,
+     query_features,
+@@ -43,6 +62,12 @@ class LevelData:
+     correct: bool | None
+     score: float | None
+     chunk_recall: float | None
++    precise: bool | None = None
++    faithful: bool | None = None
++
++
++VISUAL_POLICIES = ("off", "intent", "intent_or_failure")
++DEFAULT_VISUAL_POLICY = "intent_or_failure"  # default del motore (CASCADE_VISUAL)
+ 
+ 
+ @dataclass
+@@ -53,17 +78,48 @@ class QuestionData:
+     answerable: bool
+     visual_intent: bool
+     levels: dict[str, LevelData] = field(default_factory=dict)
++    visual_policy: str = DEFAULT_VISUAL_POLICY
++    visual_cost_estimate: dict[str, float] = field(default_factory=dict)
++    origin: str = ""
+ 
+     def sequence(self) -> list[str]:
+         """Ordine dei livelli effettivamente percorribili per questa domanda."""
+         if self.visual_intent:
+             seq = ["hybrid_rrf", "hybrid_reranked", VISUAL_LEVEL]
++        elif self.visual_policy == "intent_or_failure":
++            seq = list(TEXT_LEVELS) + [VISUAL_LEVEL]
+         else:
+             seq = list(TEXT_LEVELS)
+         return [level for level in seq if level in self.levels]
+ 
+ 
+-def build_questions(run: Run, dataset: dict, judgments: dict, question_ids: set[str]) -> list[QuestionData]:
++def visual_cost_estimate(run: Run) -> dict[str, float]:
++    """Costo medio di una chiamata visuale osservata nella run (per i casi non osservati)."""
++    observed = [
++        row
++        for row in run.rows
++        if row.get("pipeline_requested") == VISUAL_LEVEL and not row.get("error") and to_float(row.get("vision_images_sent")) > 0
++    ]
++    if not observed:
++        return {"latency": 0.0, "cloud_images": 0.0, "cloud_cost_usd": 0.0, "n": 0}
++    return {
++        "latency": statistics.fmean(to_float(r.get("visual_latency_sec")) for r in observed),
++        "cloud_images": statistics.fmean(to_float(r.get("vision_images_sent")) for r in observed),
++        "cloud_cost_usd": statistics.fmean(to_float(r.get("vision_cost_usd")) for r in observed),
++        "n": len(observed),
++    }
++
++
++def build_questions(
++    run: Run,
++    dataset: dict,
++    judgments: dict,
++    question_ids: set[str],
++    visual_policy: str = DEFAULT_VISUAL_POLICY,
++) -> list[QuestionData]:
++    if visual_policy not in VISUAL_POLICIES:
++        raise ValueError(f"visual_policy non valida: {visual_policy!r} (ammesse: {', '.join(VISUAL_POLICIES)})")
++    estimate = visual_cost_estimate(run)
+     questions: list[QuestionData] = []
+     for qid in run.question_ids:
+         if qid not in question_ids or qid not in dataset:
+@@ -75,7 +131,11 @@ def build_questions(run: Run, dataset: dict, judgments: dict, question_ids: set[
+             category=item.get("category", ""),
+             split=item.get("split", ""),
+             answerable=str(item.get("answerable", "true")).strip().casefold() not in {"false", "0", "no"},
+-            visual_intent=bool(query_features(text)["visual_marker"]),
++            # Come nel motore: con CASCADE_VISUAL=off la parola visiva non cambia il percorso.
++            visual_intent=bool(query_features(text)["visual_marker"]) and visual_policy != "off",
++            visual_policy=visual_policy,
++            visual_cost_estimate=estimate,
++            origin=corpus_origin(item),
+         )
+         for level in TEXT_LEVELS + [VISUAL_LEVEL]:
+             row = run.row(qid, level)
+@@ -89,6 +149,8 @@ def build_questions(run: Run, dataset: dict, judgments: dict, question_ids: set[
+                 correct=is_correct(judgments, qid, level, row),
+                 score=answer_score(judgments, qid, level, row),
+                 chunk_recall=None if recall in (None, "") else to_float(recall),
++                precise=judged_flag(judgments, qid, level, "precise"),
++                faithful=judged_flag(judgments, qid, level, "faithful"),
+             )
+         if data.sequence():
+             questions.append(data)
+@@ -133,22 +195,50 @@ def heuristic_threshold_decider(threshold: float) -> Decide:
+     ) >= threshold
+ 
+ 
++def visual_after_failure(question: QuestionData) -> tuple[LevelData, str]:
++    """Livello da cui prendere qualita' e generazione quando la cascata arriva alla
++    visione dopo il fallimento dei livelli testuali (vedi docstring del modulo)."""
++    visual = question.levels[VISUAL_LEVEL]
++    text_level = next((lvl for lvl in reversed(TEXT_LEVELS) if lvl in question.levels), None)
++    try:
++        route = json.loads(visual.row.get("route") or "{}")
++    except ValueError:
++        route = {}
++    if visual.row.get("pipeline_executed") == VISUAL_LEVEL:
++        return visual, "measured"
++    estimate = "text_fallback" if route.get("visual_discarded") else "not_observed"
++    if text_level is None:
++        return visual, estimate
++    return question.levels[text_level], estimate
++
++
+ def outcome(run: Run, question: QuestionData, stop_level: str, executed: list[str]) -> dict[str, Any]:
+     latency = 0.0
+     retrieval_tokens = 0.0
+     llm_calls = 0.0
+     cloud_images = 0.0
++    cloud_cost = 0.0
++    final = question.levels[stop_level]
++    visual_estimate = ""
++    if stop_level == VISUAL_LEVEL and not question.visual_intent:
++        final, visual_estimate = visual_after_failure(question)
++    elif stop_level == VISUAL_LEVEL:
++        visual_estimate = "measured" if final.row.get("pipeline_executed") == VISUAL_LEVEL else "text_fallback"
+     for index, level in enumerate(executed):
+         inc = level_increment(run, question.levels[level].row, level, executed[:index])
++        if level == VISUAL_LEVEL and visual_estimate == "not_observed":
++            # La run statica non ha chiamato la visione: costo medio delle chiamate osservate.
++            inc = {**inc, **{k: question.visual_cost_estimate.get(k, 0.0) for k in ("latency", "cloud_images", "cloud_cost_usd")}}
+         latency += inc["latency"]
+         retrieval_tokens += inc["retrieval_input_tokens"] + inc["retrieval_output_tokens"]
+         llm_calls += inc["llm_calls"]
+         cloud_images += inc["cloud_images"]
+-    final = question.levels[stop_level]
++        cloud_cost += inc.get("cloud_cost_usd", 0.0)
+     gen = generation_cost(final.row)
+     return {
+         "question_id": question.question_id,
+         "category": question.category,
++        "origin": question.origin,
+         "split": question.split,
+         "answerable": question.answerable,
+         "visual_intent": question.visual_intent,
+@@ -157,11 +247,15 @@ def outcome(run: Run, question: QuestionData, stop_level: str, executed: list[st
+         "escalations": len(executed) - 1,
+         "correct": final.correct,
+         "score": final.score,
++        "precise": final.precise,
++        "faithful": final.faithful,
+         "chunk_recall": final.chunk_recall,
+         "latency": latency + gen["latency"],
+         "tokens": retrieval_tokens + gen["tokens"],
+         "llm_calls": llm_calls + gen["llm_calls"],
+         "cloud_images": cloud_images,
++        "cloud_cost_usd": cloud_cost,
++        "visual_estimate": visual_estimate,
+     }
+ 
+ 
+@@ -187,6 +281,7 @@ def run_static(run: Run, question: QuestionData, pipeline: str) -> dict[str, Any
+     return {
+         "question_id": question.question_id,
+         "category": question.category,
++        "origin": question.origin,
+         "split": question.split,
+         "answerable": question.answerable,
+         "visual_intent": question.visual_intent,
+@@ -195,11 +290,15 @@ def run_static(run: Run, question: QuestionData, pipeline: str) -> dict[str, Any
+         "escalations": 0,
+         "correct": data.correct,
+         "score": data.score,
++        "precise": data.precise,
++        "faithful": data.faithful,
+         "chunk_recall": data.chunk_recall,
+         "latency": cost["latency"],
+         "tokens": cost["tokens"],
+         "llm_calls": cost["llm_calls"],
+         "cloud_images": cost["cloud_images"],
++        "cloud_cost_usd": cost.get("cloud_cost_usd", 0.0),
++        "visual_estimate": "",
+     }
+ 
+ 
+@@ -207,8 +306,9 @@ def run_oracle(run: Run, question: QuestionData) -> dict[str, Any]:
+     """Livello piu' economico (in ordine di cascata) che risponde correttamente."""
+     sequence = question.sequence()
+     for index, level in enumerate(sequence):
+-        if question.levels[level].correct:
+-            return outcome(run, question, level, sequence[: index + 1])
++        result = outcome(run, question, level, sequence[: index + 1])
++        if result["correct"]:
++            return result
+     return outcome(run, question, sequence[0], sequence[:1])
+ 
+ 
+diff --git a/test/eval/common.py b/test/eval/common.py
+index cad2692..d70f8c3 100644
+--- a/test/eval/common.py
++++ b/test/eval/common.py
+@@ -134,6 +134,19 @@ def load_dataset(path: str | Path) -> dict[str, dict[str, str]]:
+     return dataset
+ 
+ 
++def corpus_origin(item: dict[str, str]) -> str:
++    """Origine dei documenti gold: ``sintetici`` (scritti per la tesi), ``esterni`` (reali),
++    ``misto`` oppure ``senza_risposta`` (nessuna fonte gold)."""
++    folders = {source.split("/", 1)[0] for source in parse_list(item.get("gold_sources")) if "/" in source}
++    if not folders:
++        return "senza_risposta"
++    if folders == {"sintetici"}:
++        return "sintetici"
++    if folders == {"esterni"}:
++        return "esterni"
++    return "misto"
++
++
+ def split_of(dataset: dict[str, dict[str, str]], split: str | None) -> set[str]:
+     if not split:
+         return set(dataset)
+@@ -252,6 +265,17 @@ def is_correct(judgments: dict, question_id: str, pipeline: str, row: dict[str,
+     return (not abstained) and to_float(row.get("answer_token_f1")) >= 0.5
+ 
+ 
++def judged_flag(judgments: dict, question_id: str, pipeline: str, field: str) -> bool | None:
++    """Campo booleano del giudice (``precise``, ``faithful``, ``extra_errors``); None se assente.
++
++    ``faithful`` e' vuoto per i rifiuti puri (fedelta' non applicabile).
++    """
++    value = (judgments.get((question_id, pipeline)) or {}).get(field)
++    if value in (None, ""):
++        return None
++    return parse_bool(value, False)
++
++
+ def answer_score(judgments: dict, question_id: str, pipeline: str, row: dict[str, str] | None) -> float | None:
+     judged = judgments.get((question_id, pipeline))
+     if judged and judged.get("verdict") in VERDICT_SCORE:
+@@ -287,6 +311,7 @@ def level_increment(run: Run, row: dict[str, str], level: str, previous: list[st
+         "retrieval_output_tokens": to_float(row.get("retrieval_output_tokens")),
+         "llm_calls": float(llm_calls(level, route)),
+         "cloud_images": to_float(row.get("vision_images_sent")) if level == VISUAL_LEVEL else 0.0,
++        "cloud_cost_usd": to_float(row.get("vision_cost_usd")) if level == VISUAL_LEVEL else 0.0,
+     }
+ 
+ 
+@@ -308,6 +333,7 @@ def static_cost(run: Run, row: dict[str, str], pipeline: str) -> dict[str, float
+         "tokens": to_float(row.get("input_tokens")) + to_float(row.get("output_tokens")),
+         "llm_calls": float(llm_calls(pipeline, route)) + 1.0,
+         "cloud_images": to_float(row.get("vision_images_sent")),
++        "cloud_cost_usd": to_float(row.get("vision_cost_usd")),
+     }
+ 
+ 
+@@ -353,4 +379,6 @@ __all__ = [
+     "VERDICTS",
+     "VERDICT_SCORE",
+     "VISUAL_LEVEL",
++    "corpus_origin",
++    "judged_flag",
+ ]
+diff --git a/test/eval/judge_answers.py b/test/eval/judge_answers.py
+index 8c85f95..175404b 100644
+--- a/test/eval/judge_answers.py
++++ b/test/eval/judge_answers.py
+@@ -1,12 +1,16 @@
+ """Giudice LLM locale e sua validazione umana (passi 6 e 7).
+ 
+ Comandi:
+-- ``judge``: valuta ogni risposta della run con un LLM locale (Ollama) di famiglia diversa
+-  dal generatore. Rubrica a 5 classi: corretta, parziale, errata, rifiuto_corretto,
+-  rifiuto_errato. Riprende da dove si era fermato se ``judgments.csv`` esiste gia'.
++- ``judge``: valuta ogni risposta della run (default Claude Opus 5.5; anche OpenAI o Ollama).
++  Rubrica ``judge-it-rubric-v2``, tre giudizi separati: correttezza rispetto alla risposta
++  attesa (corretta, parziale, errata, rifiuto_corretto, rifiuto_errato), errori aggiuntivi
++  (affermazioni sbagliate oltre alla risposta attesa) e fedelta' all'evidenza passata al
++  generatore (supportata, parzialmente_supportata, non_supportata, non_applicabile).
++  Riprende da dove si era fermato se ``judgments.csv`` esiste gia' (stessa rubrica).
+ - ``sample``: estrae N risposte stratificate per categoria e pipeline in ``human_review.csv``
+-  (senza il giudizio del modello e senza il nome della pipeline, per non influenzare).
+-- ``agreement``: confronta il verdetto umano con quello del giudice (kappa di Cohen con
++  (senza i giudizi del modello e senza il nome della pipeline, per non influenzare) e
++  l'evidenza di ogni risposta in ``human_review_evidenza.md``.
++- ``agreement``: confronta i tre giudizi umani con quelli del giudice (kappa di Cohen con
+   intervallo bootstrap, accordo grezzo, matrice di confusione).
+ 
+ Esempio:
+@@ -39,37 +43,97 @@ from common import (  # noqa: E402
+     write_json,
+ )
+ 
+-JUDGE_PROMPT_VERSION = "judge-it-rubric-v1"
+-JUDGE_PROMPT = """Sei un valutatore rigoroso di risposte di un sistema di question answering su documenti.
+-Confronta la RISPOSTA DEL SISTEMA con la RISPOSTA ATTESA e scegli un solo verdetto.
++JUDGE_PROMPT_VERSION = "judge-it-rubric-v2"
++FAITHFULNESS = ("supportata", "parzialmente_supportata", "non_supportata", "non_applicabile")
++EVIDENCE_CHARS_PER_ITEM = 2500
++EVIDENCE_CHARS_TOTAL = 24000
+ 
+-Regole:
++JUDGE_PROMPT = """Sei un valutatore rigoroso di risposte di un sistema di question answering su documenti (RAG).
++Valuti TRE aspetti separati della RISPOSTA DEL SISTEMA.
++
++1) "verdetto" - correttezza rispetto alla RISPOSTA ATTESA (un solo valore):
+ - Se la domanda NON ha risposta nei documenti (risposta_presente_nei_documenti = no):
+   * "rifiuto_corretto" se il sistema dichiara che l'informazione non e' disponibile;
+   * "errata" se il sistema fornisce comunque una risposta specifica.
+ - Se la domanda HA risposta nei documenti (risposta_presente_nei_documenti = si):
+-  * "corretta" se la risposta contiene i fatti essenziali della risposta attesa, anche con parole diverse;
+-  * "parziale" se contiene solo una parte dei fatti essenziali o un errore secondario;
+-  * "errata" se i fatti essenziali mancano o sono sbagliati o contraddetti;
++  * "corretta" se contiene tutti i fatti essenziali della risposta attesa, anche con parole
++    diverse o forme equivalenti (es. "sessantasei centodecimi" = 66/110); numeri e unita' devono coincidere;
++  * "parziale" se contiene solo una parte dei fatti essenziali (es. in un confronto ne manca uno),
++    oppure se afferma un fatto essenziale e poi lo nega o lo mette in dubbio;
++  * "errata" se i fatti essenziali mancano, sono sbagliati o contraddetti;
+   * "rifiuto_errato" se il sistema dichiara di non poter rispondere.
+-- Ignora i riferimenti alle fonti come [C1], lo stile e la lunghezza.
+-- Non usare conoscenze esterne: conta solo il confronto con la risposta attesa.
++- Qui conta solo il confronto con i fatti della risposta attesa: le affermazioni in piu' si valutano al punto 2.
++
++2) "errori_aggiuntivi" (true/false): true se la risposta contiene almeno un'affermazione, oltre ai
++fatti della risposta attesa, che e' sbagliata rispetto alla risposta attesa o all'EVIDENZA, oppure che
++contraddice un'altra parte della risposta (es. una condizione o un'eccezione inventata, un passaggio
++di calcolo sbagliato, un dato riferito all'anno sbagliato). I dettagli in piu' corretti NON sono errori.
++
++3) "fedelta" - rispetto all'EVIDENZA fornita al sistema (non alla risposta attesa):
++  * "supportata" se ogni affermazione fattuale della risposta e' scritta nell'evidenza o ne segue con un calcolo diretto;
++  * "parzialmente_supportata" se il contenuto principale e' nell'evidenza ma almeno un'affermazione non lo e',
++    oppure l'evidenza e' riportata alterandone il senso (es. una regola valida solo in un caso presentata come generale);
++  * "non_supportata" se il contenuto principale della risposta non e' nell'evidenza;
++  * "non_applicabile" se la risposta e' solo un rifiuto, senza affermazioni sul contenuto dei documenti
++    (se il rifiuto descrive cosa contiene l'evidenza, valuta quelle affermazioni).
++  Una risposta puo' essere fedele ma sbagliata (evidenza sbagliata o incompleta) o corretta ma non fedele.
++  Le parti "Analisi VLM" sono descrizioni di immagini fatte da un altro modello: trattale come evidenza.
++
++Ignora i riferimenti alle fonti come [C1], lo stile e la lunghezza. Non usare conoscenze esterne.
+ 
+-Rispondi SOLO con un oggetto JSON: {{"verdetto": "<uno tra corretta|parziale|errata|rifiuto_corretto|rifiuto_errato>", "motivazione": "<una frase>"}}
++Rispondi SOLO con un oggetto JSON:
++{{"verdetto": "<corretta|parziale|errata|rifiuto_corretto|rifiuto_errato>", "errori_aggiuntivi": <true|false>, "fedelta": "<supportata|parzialmente_supportata|non_supportata|non_applicabile>", "motivazione": "<una o due frasi>"}}
+ 
+ DOMANDA: {question}
+ risposta_presente_nei_documenti: {answerable}
+ RISPOSTA ATTESA: {ground_truth}
++
++EVIDENZA FORNITA AL SISTEMA:
++{evidence}
++
+ RISPOSTA DEL SISTEMA: {answer}
+ """
+ 
+ 
++def format_evidence(citations: list[dict]) -> str:
++    """Evidenza passata al generatore, con etichette [C1]... come nel prompt di risposta."""
++    if not citations:
++        return "(nessuna evidenza recuperata)"
++    blocks, used = [], 0
++    for index, item in enumerate(citations, start=1):
++        label = item.get("citation_id") or f"C{index}"
++        source = Path(str(item.get("source", ""))).name
++        text = str(item.get("text", "")).strip()
++        if len(text) > EVIDENCE_CHARS_PER_ITEM:
++            text = text[:EVIDENCE_CHARS_PER_ITEM] + " [...]"
++        block = f"[{label}] {source}, p. {item.get('page')}, {item.get('modality', 'text')}\n{text}"
++        if used + len(block) > EVIDENCE_CHARS_TOTAL:
++            blocks.append(f"[... altre {len(citations) - index + 1} evidenze omesse per lunghezza]")
++            break
++        blocks.append(block)
++        used += len(block)
++    return "\n\n".join(blocks)
++
++
+ def _parse_verdict(content: str) -> dict:
+     data = json.loads(content or "{}")
+     verdict = str(data.get("verdetto", "")).strip().casefold().replace(" ", "_")
+     if verdict not in VERDICTS:
+         raise ValueError(f"verdetto non valido: {verdict!r}")
+-    return {"verdict": verdict, "rationale": str(data.get("motivazione", ""))[:500]}
++    extra = data.get("errori_aggiuntivi")
++    if isinstance(extra, str):
++        extra = parse_bool(extra, None)
++    if not isinstance(extra, bool):
++        raise ValueError(f"errori_aggiuntivi non valido: {data.get('errori_aggiuntivi')!r}")
++    faithfulness = str(data.get("fedelta", "")).strip().casefold().replace(" ", "_")
++    if faithfulness not in FAITHFULNESS:
++        raise ValueError(f"fedelta non valida: {faithfulness!r}")
++    return {
++        "verdict": verdict,
++        "extra_errors": extra,
++        "faithfulness": faithfulness,
++        "rationale": str(data.get("motivazione", ""))[:800],
++    }
+ 
+ 
+ def ask_ollama(ollama_url: str, model: str, prompt: str, seed: int) -> dict:
+@@ -138,7 +202,14 @@ def judge(args: argparse.Namespace) -> None:
+     if args.judge_provider == "ollama" and args.judge_model.split(":")[0].rstrip("0123456789.") == generator.split(":")[0].rstrip("0123456789."):
+         print(f"ATTENZIONE: giudice ({args.judge_model}) della stessa famiglia del generatore ({generator}).")
+     out_path = Path(args.out or run.dir / "judgments.csv")
+-    existing = {(r["question_id"], r["pipeline"], r.get("repetition", "1")): r for r in (read_csv(out_path) if out_path.exists() else [])}
++    previous = read_csv(out_path) if out_path.exists() else []
++    versions = {r.get("judge_prompt_version", "") for r in previous}
++    if previous and versions != {JUDGE_PROMPT_VERSION}:
++        raise SystemExit(
++            f"{out_path} contiene giudizi di un'altra rubrica ({', '.join(sorted(versions))}): "
++            "usa --out per scrivere in un file nuovo, non si mescolano versioni."
++        )
++    existing = {(r["question_id"], r["pipeline"], r.get("repetition", "1")): r for r in previous}
+     rows = [row for row in run.rows if not row.get("error")]
+     if not args.all_repetitions:
+         rows = [row for row in rows if str(row.get("repetition", "1")) == "1"]
+@@ -150,6 +221,7 @@ def judge(args: argparse.Namespace) -> None:
+             question=row["question"],
+             answerable="si" if parse_bool(row.get("answerable"), True) else "no",
+             ground_truth=row.get("ground_truth") or "(nessuna: l'informazione non e' nei documenti)",
++            evidence=format_evidence(run.trace(row).get("citations", [])),
+             answer=row.get("answer", ""),
+         )
+         try:
+@@ -158,7 +230,7 @@ def judge(args: argparse.Namespace) -> None:
+         except SystemExit:
+             raise
+         except Exception as exc:  # una risposta non valida non deve fermare tutto
+-            outcome, error = {"verdict": "", "rationale": ""}, str(exc)[:300]
++            outcome, error = {"verdict": "", "extra_errors": "", "faithfulness": "", "rationale": ""}, str(exc)[:300]
+         results.append(
+             {
+                 "question_id": row["question_id"],
+@@ -167,6 +239,15 @@ def judge(args: argparse.Namespace) -> None:
+                 "category": row.get("category", ""),
+                 "verdict": outcome["verdict"],
+                 "correct": outcome["verdict"] in CORRECT_VERDICTS if outcome["verdict"] else "",
++                "extra_errors": outcome.get("extra_errors", ""),
++                # "precisa" = corretta e senza affermazioni sbagliate in piu'
++                "precise": (outcome["verdict"] in CORRECT_VERDICTS and outcome.get("extra_errors") is False)
++                if outcome["verdict"]
++                else "",
++                "faithfulness": outcome.get("faithfulness", ""),
++                "faithful": {"supportata": True, "parzialmente_supportata": False, "non_supportata": False}.get(
++                    outcome.get("faithfulness", ""), ""
++                ),
+                 "rationale": outcome["rationale"],
+                 "judge_provider": args.judge_provider,
+                 "judge_model": args.judge_model,
+@@ -196,6 +277,8 @@ def judge(args: argparse.Namespace) -> None:
+             },
+             "judge_prompt_version": JUDGE_PROMPT_VERSION,
+             "prompt": JUDGE_PROMPT,
++            "evidence_chars_per_item": EVIDENCE_CHARS_PER_ITEM,
++            "evidence_chars_total": EVIDENCE_CHARS_TOTAL,
+             "generator_model": generator,
+             "seed": args.seed,
+             "created_at": datetime.now().astimezone().isoformat(),
+@@ -208,6 +291,13 @@ def judge(args: argparse.Namespace) -> None:
+         write_csv(out_path, kept)
+ 
+ 
++HUMAN_FIELDS = {
++    "verdetto_umano": "verdetto: " + ", ".join(VERDICTS),
++    "errori_aggiuntivi_umano": "si / no",
++    "fedelta_umana": "fedelta: " + ", ".join(FAITHFULNESS),
++}
++
++
+ def sample(args: argparse.Namespace) -> None:
+     run = Run(args.run)
+     judgments = [r for r in read_csv(Path(args.run) / "judgments.csv") if r.get("verdict")]
+@@ -226,6 +316,15 @@ def sample(args: argparse.Namespace) -> None:
+                 chosen.append(strata[key].pop())
+     rng.shuffle(chosen)
+     review, key_rows = [], []
++    evidence_md = [
++        "# Evidenza delle risposte da annotare",
++        "",
++        "Per ogni item: l'evidenza che il sistema aveva davanti quando ha risposto. Serve per il "
++        "giudizio di fedelta'. Compila le colonne in `human_review.csv`.",
++        "",
++        "Valori ammessi: " + "; ".join(f"`{k}` = {v}" for k, v in HUMAN_FIELDS.items()),
++        "",
++    ]
+     for index, judged in enumerate(chosen, start=1):
+         row = rows[(judged["question_id"], judged["pipeline"])]
+         item_id = f"h{index:03d}"
+@@ -236,15 +335,29 @@ def sample(args: argparse.Namespace) -> None:
+                 "risposta_attesa": row.get("ground_truth", ""),
+                 "risposta_nei_documenti": "si" if parse_bool(row.get("answerable"), True) else "no",
+                 "risposta_sistema": row.get("answer", ""),
+-                "verdetto_umano": "",
++                **{field: "" for field in HUMAN_FIELDS},
+                 "note": "",
+             }
+         )
+         key_rows.append({"item_id": item_id, "question_id": judged["question_id"], "pipeline": judged["pipeline"]})
++        evidence_md += [
++            f"## {item_id}",
++            "",
++            f"**Domanda:** {row['question']}",
++            "",
++            f"**Risposta del sistema:** {row.get('answer', '')}",
++            "",
++            "```text",
++            format_evidence(run.trace(row).get("citations", [])),
++            "```",
++            "",
++        ]
+     write_csv(Path(args.run) / "human_review.csv", review)
+     write_csv(Path(args.run) / "human_review_key.csv", key_rows)
+-    print(f"Scritti human_review.csv ({len(review)} righe) e human_review_key.csv in {args.run}")
+-    print("Valori ammessi per 'verdetto_umano': " + ", ".join(VERDICTS))
++    (Path(args.run) / "human_review_evidenza.md").write_text("\n".join(evidence_md), encoding="utf-8")
++    print(f"Scritti human_review.csv ({len(review)} righe), human_review_evidenza.md e human_review_key.csv in {args.run}")
++    for field, allowed in HUMAN_FIELDS.items():
++        print(f"  {field}: {allowed}")
+ 
+ 
+ def kappa(a: list[str], b: list[str]) -> float:
+@@ -255,42 +368,63 @@ def kappa(a: list[str], b: list[str]) -> float:
+     return float(cohen_kappa_score(a, b))
+ 
+ 
++def _agreement_block(pairs: list[tuple[str, str]], binary, rng: random.Random, draws: int) -> dict:
++    """Accordo su una dimensione: classi complete e versione binaria, con IC bootstrap."""
++    human_b = [str(binary(h)) for h, _ in pairs]
++    model_b = [str(binary(m)) for _, m in pairs]
++    boot = []
++    for _ in range(draws):
++        idx = [rng.randrange(len(pairs)) for _ in pairs]
++        boot.append(kappa([human_b[i] for i in idx], [model_b[i] for i in idx]))
++    boot.sort()
++    return {
++        "n": len(pairs),
++        "raw_agreement": sum(h == m for h, m in pairs) / len(pairs),
++        "kappa": kappa([h for h, _ in pairs], [m for _, m in pairs]),
++        "raw_agreement_binary": sum(h == m for h, m in zip(human_b, model_b)) / len(pairs),
++        "kappa_binary": kappa(human_b, model_b),
++        "kappa_binary_ci95": [boot[int(0.025 * len(boot))], boot[int(0.975 * len(boot)) - 1]],
++        "confusion": {f"{h} -> {m}": n for (h, m), n in sorted(Counter(pairs).items())},
++    }
++
++
++def _norm(value: str | None) -> str:
++    return (value or "").strip().casefold().replace(" ", "_")
++
++
+ def agreement(args: argparse.Namespace) -> None:
+     run_dir = Path(args.run)
+     human = {r["item_id"]: r for r in read_csv(run_dir / "human_review.csv")}
+     key = {r["item_id"]: r for r in read_csv(run_dir / "human_review_key.csv")}
+     judged = {(r["question_id"], r["pipeline"]): r for r in read_csv(run_dir / "judgments.csv")}
+-    pairs = []
++    dims: dict[str, list[tuple[str, str]]] = {"verdetto": [], "errori_aggiuntivi": [], "fedelta": []}
+     for item_id, row in human.items():
+-        verdict = (row.get("verdetto_umano") or "").strip().casefold().replace(" ", "_")
+-        if verdict not in VERDICTS:
+-            continue
+         mapping = key[item_id]
+-        model_verdict = judged.get((mapping["question_id"], mapping["pipeline"]), {}).get("verdict", "")
+-        if model_verdict in VERDICTS:
+-            pairs.append((verdict, model_verdict))
+-    if not pairs:
++        model = judged.get((mapping["question_id"], mapping["pipeline"]), {})
++        verdict = _norm(row.get("verdetto_umano"))
++        if verdict in VERDICTS and model.get("verdict") in VERDICTS:
++            dims["verdetto"].append((verdict, model["verdict"]))
++        extra = _norm(row.get("errori_aggiuntivi_umano"))
++        if extra in {"si", "sì", "no", "true", "false"} and model.get("extra_errors") not in (None, ""):
++            dims["errori_aggiuntivi"].append(
++                (str(parse_bool(extra, False)), str(parse_bool(model["extra_errors"], False)))
++            )
++        faith = _norm(row.get("fedelta_umana"))
++        if faith in FAITHFULNESS and model.get("faithfulness") in FAITHFULNESS:
++            dims["fedelta"].append((faith, model["faithfulness"]))
++    if not dims["verdetto"]:
+         raise SystemExit("Nessun verdetto umano valido in human_review.csv")
+-    human_v = [h for h, _ in pairs]
+-    model_v = [m for _, m in pairs]
+-    human_b = [h in CORRECT_VERDICTS for h in human_v]
+-    model_b = [m in CORRECT_VERDICTS for m in model_v]
+     rng = random.Random(args.seed)
+-    boot = []
+-    for _ in range(args.bootstrap):
+-        idx = [rng.randrange(len(pairs)) for _ in pairs]
+-        boot.append(kappa([str(human_b[i]) for i in idx], [str(model_b[i]) for i in idx]))
+-    boot.sort()
+     report = {
+-        "n": len(pairs),
+-        "raw_agreement_5class": sum(h == m for h, m in pairs) / len(pairs),
+-        "kappa_5class": kappa(human_v, model_v),
+-        "raw_agreement_binary": sum(h == m for h, m in zip(human_b, model_b)) / len(pairs),
+-        "kappa_binary": kappa([str(x) for x in human_b], [str(x) for x in model_b]),
+-        "kappa_binary_ci95": [boot[int(0.025 * len(boot))], boot[int(0.975 * len(boot)) - 1]],
+-        "confusion": {f"{h} -> {m}": n for (h, m), n in sorted(Counter(pairs).items())},
++        "verdetto": _agreement_block(dims["verdetto"], lambda v: v in CORRECT_VERDICTS, rng, args.bootstrap),
+         "interpretation": "kappa >= 0.6 sostanziale, >= 0.8 quasi perfetto (Landis & Koch, 1977)",
+     }
++    if dims["errori_aggiuntivi"]:
++        report["errori_aggiuntivi"] = _agreement_block(dims["errori_aggiuntivi"], lambda v: v == "True", rng, args.bootstrap)
++    if dims["fedelta"]:
++        report["fedelta"] = _agreement_block(
++            dims["fedelta"], lambda v: v in {"supportata", "non_applicabile"}, rng, args.bootstrap
++        )
+     write_json(run_dir / "judge_agreement.json", report)
+     print(json.dumps(report, ensure_ascii=False, indent=2))
+ 
+diff --git a/test/eval/judge_anthropic.py b/test/eval/judge_anthropic.py
+index ea0213e..b957db5 100644
+--- a/test/eval/judge_anthropic.py
++++ b/test/eval/judge_anthropic.py
+@@ -5,8 +5,8 @@ Usa l'SDK ufficiale ``anthropic``. Le credenziali arrivano dall'ambiente
+ letta da file, stampata o salvata.
+ 
+ Scelte:
+-- output strutturato (``output_config.format`` con JSON schema): il verdetto e' sempre
+-  uno dei 5 valori ammessi, niente parsing fragile;
++- output strutturato (``output_config.format`` con JSON schema): verdetto, errori
++  aggiuntivi e fedelta' sono sempre tra i valori ammessi, niente parsing fragile;
+ - effort ``medium`` esplicito (e' il default di Opus 5.5; il thinking adattivo e'
+   sempre attivo su questo modello e non si puo' disattivare);
+ - fallback lato server in caso di rifiuto per policy (``fallbacks: "default"``): il
+@@ -27,9 +27,14 @@ VERDICT_SCHEMA = {
+             "type": "string",
+             "enum": ["corretta", "parziale", "errata", "rifiuto_corretto", "rifiuto_errato"],
+         },
++        "errori_aggiuntivi": {"type": "boolean"},
++        "fedelta": {
++            "type": "string",
++            "enum": ["supportata", "parzialmente_supportata", "non_supportata", "non_applicabile"],
++        },
+         "motivazione": {"type": "string"},
+     },
+-    "required": ["verdetto", "motivazione"],
++    "required": ["verdetto", "errori_aggiuntivi", "fedelta", "motivazione"],
+     "additionalProperties": False,
+ }
+ 
+@@ -85,7 +90,9 @@ def ask_anthropic(model: str, prompt: str, effort: str = "medium") -> dict:
+     )
+     return {
+         "verdict": data["verdetto"],
+-        "rationale": str(data.get("motivazione", ""))[:500],
++        "extra_errors": bool(data["errori_aggiuntivi"]),
++        "faithfulness": data["fedelta"],
++        "rationale": str(data.get("motivazione", ""))[:800],
+         "resolved_model": response.model,
+         "fallback_used": fallback_ran,
+         "input_tokens": int(response.usage.input_tokens or 0),
+diff --git a/test/eval/simulate_cascade.py b/test/eval/simulate_cascade.py
+index b8c3249..7c7604e 100644
+--- a/test/eval/simulate_cascade.py
++++ b/test/eval/simulate_cascade.py
+@@ -29,6 +29,8 @@ from pathlib import Path
+ 
+ sys.path.insert(0, str(Path(__file__).resolve().parent))
+ from cascade_sim import (  # noqa: E402
++    DEFAULT_VISUAL_POLICY,
++    VISUAL_POLICIES,
+     build_questions,
+     gate_decider,
+     heuristic_threshold_decider,
+@@ -61,9 +63,15 @@ def summarize(results: list[dict]) -> dict:
+     scores = [float(r["score"]) for r in results if r.get("score") is not None]
+     latency = [float(r["latency"]) for r in results]
+     recall = [float(r["chunk_recall"]) for r in results if r.get("chunk_recall") not in (None, "")]
++    precise = [float(r["precise"]) for r in results if r.get("precise") not in (None, "")]
++    faithful = [float(r["faithful"]) for r in results if r.get("faithful") not in (None, "")]
+     return {
+         "n": len(results),
+         "accuracy": mean(correct),
++        # corretta e senza affermazioni sbagliate in piu' (rubrica v2 del giudice)
++        "precise_rate": mean(precise),
++        # quota di risposte con affermazioni tutte supportate dall'evidenza (rifiuti puri esclusi)
++        "faithful_rate": mean(faithful),
+         "mean_score": mean(scores),
+         "latency_mean": mean(latency),
+         "latency_p50": percentile(latency, 0.5),
+@@ -71,6 +79,9 @@ def summarize(results: list[dict]) -> dict:
+         "tokens_mean": mean([float(r["tokens"]) for r in results]),
+         "llm_calls_mean": mean([float(r["llm_calls"]) for r in results]),
+         "cloud_images_mean": mean([float(r["cloud_images"]) for r in results]),
++        "cloud_cost_usd_mean": mean([float(r.get("cloud_cost_usd") or 0.0) for r in results]),
++        # Quante domande sono arrivate al livello visuale e con quale stima (vedi cascade_sim).
++        "visual_estimates": dict(Counter(r.get("visual_estimate") for r in results if r.get("visual_estimate"))),
+         "escalation_rate": mean([1.0 if int(r["escalations"]) > 0 else 0.0 for r in results]),
+         "chunk_recall_mean": mean(recall),
+         "stop_levels": dict(Counter(r["stop_level"] for r in results)),
+@@ -121,6 +132,11 @@ def main() -> None:
+     parser.add_argument("--gate", help="gate_logistic.json (da calibrate_gate.py)")
+     parser.add_argument("--query-gate", help="gate_query_only.json")
+     parser.add_argument("--out")
++    parser.add_argument(
++        "--visual-policy",
++        choices=VISUAL_POLICIES,
++        help="default: CASCADE_VISUAL registrato nel manifest della run, altrimenti intent_or_failure (default del motore)",
++    )
+     parser.add_argument("--random-draws", type=int, default=500)
+     parser.add_argument("--seed", type=int, default=2026)
+     args = parser.parse_args()
+@@ -131,7 +147,10 @@ def main() -> None:
+     judgments = load_judgments(judgments_path)
+     if not judgments:
+         print("ATTENZIONE: nessun giudizio LLM, uso il fallback token-F1 (solo per prove).")
+-    questions = build_questions(run, dataset, judgments, split_of(dataset, args.split))
++    visual_policy = args.visual_policy or (run.manifest.get("engine_status") or {}).get(
++        "cascade_visual", DEFAULT_VISUAL_POLICY
++    )
++    questions = build_questions(run, dataset, judgments, split_of(dataset, args.split), visual_policy)
+     if not questions:
+         raise SystemExit("Nessuna domanda da simulare (controlla --split e la run)")
+     out = Path(args.out or Path(args.run) / f"simulation_{args.split or 'all'}")
+@@ -169,7 +188,7 @@ def main() -> None:
+         base = dict(samples[0])
+         for key in ("latency", "tokens", "llm_calls", "cloud_images", "escalations"):
+             base[key] = mean([float(s[key]) for s in samples])
+-        for key in ("correct", "score"):
++        for key in ("correct", "score", "precise", "faithful"):
+             values = [float(s[key]) for s in samples if s.get(key) is not None]
+             base[key] = mean(values)
+         base["stop_level"] = Counter(s["stop_level"] for s in samples).most_common(1)[0][0]
+@@ -194,6 +213,18 @@ def main() -> None:
+         for category, rows in by_cat.items():
+             per_category[category][policy] = {k: v for k, v in summarize(rows).items() if k in ("n", "accuracy", "latency_mean", "escalation_rate")}
+ 
++    # Documenti scritti per la tesi contro documenti reali (domanda di Simone, 09/12).
++    per_origin: dict[str, dict] = defaultdict(dict)
++    for policy in summaries:
++        by_origin: dict[str, list] = defaultdict(list)
++        for row in per_question:
++            if row["policy"] == policy:
++                by_origin[row.get("origin") or ""].append(row)
++        for origin, rows in by_origin.items():
++            per_origin[origin][policy] = {
++                k: v for k, v in summarize(rows).items() if k in ("n", "accuracy", "precise_rate", "faithful_rate", "latency_mean")
++            }
++
+     write_csv(out / "per_question.csv", per_question)
+     for name, points in curves.items():
+         write_csv(out / f"curve_{name}.csv", points)
+@@ -208,12 +239,13 @@ def main() -> None:
+                 "judgments": str(judgments_path) if judgments_path else "fallback_token_f1",
+                 "gate": str(gate_path) if logistic else None,
+                 "query_gate": str(query_path) if query_only else None,
+-                "visual_policy": "intent",
++                "visual_policy": visual_policy,
+                 "random_stop_rates": rates,
+             },
+             "policies": summaries,
+             "routing_metrics": {k: {kk: vv for kk, vv in v.items() if kk != "points"} for k, v in routing.items()},
+             "per_category": per_category,
++            "per_origin": per_origin,
+         },
+     )
+     print(f"Domande simulate: {len(questions)}  ->  {out}")
+diff --git a/test/test_pipeline_core.py b/test/test_pipeline_core.py
+index 7dbcf37..71058c1 100644
+--- a/test/test_pipeline_core.py
++++ b/test/test_pipeline_core.py
+@@ -212,6 +212,23 @@ class PipelineCoreTest(unittest.TestCase):
+         self.assertEqual(route["visual_anchored_figures"], 1)
+         self.assertEqual(evidence[0].chunk_id, "c1")  # senza intento esplicito il testo resta primo
+         self.assertIn("valore letto", evidence[1].text)
++        self.assertEqual([item["origin"] for item in route["vision_pages"]], ["anchored", "clip"])
++
++        # Senza intento visivo esplicito: niente CLIP, solo la figura ancorata al testo.
++        route = {}
++        with patch("rag_engine.pipelines.visual_search") as clip, patch(
++            "rag_engine.pipelines.inspect_visual_pages",
++            return_value={"text": "valore letto", "input_tokens": 10, "output_tokens": 5,
++                          "model": "gpt-6-luna", "provider": "openai", "image_detail": "high",
++                          "degraded": False},
++        ) as vlm:
++            runner._visual_escalation(
++                "Quanto vale?", [text], 4, "key", route, [], {}, visual_first=False, clip_candidates=False
++            )
++        clip.assert_not_called()
++        self.assertEqual([page["page_id"] for page in vlm.call_args.args[1]], ["figure-1"])
++        self.assertFalse(route["visual_clip_used"])
++        self.assertEqual(route["visual_backend"], "text-anchored-figures")
+ 
+     def test_visual_level_discards_evidence_when_vlm_declares_it_insufficient(self):
+         sync_corpus(self.store, self.root)

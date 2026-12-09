@@ -1,0 +1,287 @@
+{
+  "retrieval": {
+    "bm25_only": {
+      "chunk_recall": 0.5555555555555556,
+      "chunk_ndcg": 0.38486406463791223,
+      "source_recall": 0.9583333333333334,
+      "page_recall": 0.5694444444444444
+    },
+    "dense_naive": {
+      "chunk_recall": 0.5555555555555556,
+      "chunk_ndcg": 0.43925488984531236,
+      "source_recall": 0.9583333333333334,
+      "page_recall": 0.611111111111111
+    },
+    "hybrid_rrf": {
+      "chunk_recall": 0.5833333333333334,
+      "chunk_ndcg": 0.5103699105911232,
+      "source_recall": 0.9583333333333334,
+      "page_recall": 0.638888888888889
+    },
+    "hybrid_reranked": {
+      "chunk_recall": 0.5972222222222222,
+      "chunk_ndcg": 0.5466740105037652,
+      "source_recall": 0.9583333333333334,
+      "page_recall": 0.6944444444444445
+    },
+    "agentic_iterative": {
+      "chunk_recall": 0.5972222222222222,
+      "chunk_ndcg": 0.5159181566347201,
+      "source_recall": 0.9583333333333334,
+      "page_recall": 0.6944444444444445
+    },
+    "adaptive_selective": {
+      "chunk_recall": 0.5555555555555556,
+      "chunk_ndcg": 0.43925488984531236,
+      "source_recall": 0.9583333333333334,
+      "page_recall": 0.611111111111111
+    },
+    "escalation_cascade": {
+      "chunk_recall": 0.5833333333333334,
+      "chunk_ndcg": 0.5103699105911232,
+      "source_recall": 0.9583333333333334,
+      "page_recall": 0.638888888888889
+    },
+    "selective_multimodal": {
+      "chunk_recall": 0.5972222222222222,
+      "chunk_ndcg": 0.5466740105037652,
+      "source_recall": 0.9583333333333334,
+      "page_recall": 0.6944444444444445
+    }
+  },
+  "policies": {
+    "static:hybrid_rrf": {
+      "n": 14,
+      "accuracy": 0.6428571428571429,
+      "precise_rate": null,
+      "faithful_rate": null,
+      "mean_score": 0.6785714285714286,
+      "latency_mean": 8.618360785714286,
+      "latency_p50": 8.277470000000001,
+      "latency_p95": 11.4764772,
+      "tokens_mean": 1606.2857142857142,
+      "llm_calls_mean": 1.0,
+      "cloud_images_mean": 0.0,
+      "cloud_cost_usd_mean": 0.0,
+      "visual_estimates": {},
+      "escalation_rate": 0.0,
+      "chunk_recall_mean": 0.5833333333333334,
+      "stop_levels": {
+        "hybrid_rrf": 14
+      },
+      "accuracy_ci95": [
+        0.35714285714285715,
+        0.8571428571428571
+      ],
+      "latency_ci95": [
+        7.840834785714286,
+        9.54765357142857
+      ],
+      "tokens_ci95": [
+        1529.642857142857,
+        1681.2857142857142
+      ]
+    },
+    "static:hybrid_reranked": {
+      "n": 14,
+      "accuracy": 0.5714285714285714,
+      "precise_rate": null,
+      "faithful_rate": null,
+      "mean_score": 0.6071428571428571,
+      "latency_mean": 10.523371428571428,
+      "latency_p50": 9.524238,
+      "latency_p95": 14.768014849999998,
+      "tokens_mean": 1597.9285714285713,
+      "llm_calls_mean": 1.0,
+      "cloud_images_mean": 0.0,
+      "cloud_cost_usd_mean": 0.0,
+      "visual_estimates": {},
+      "escalation_rate": 0.0,
+      "chunk_recall_mean": 0.5972222222222222,
+      "stop_levels": {
+        "hybrid_reranked": 14
+      },
+      "accuracy_ci95": [
+        0.2857142857142857,
+        0.7857142857142857
+      ],
+      "latency_ci95": [
+        9.291674,
+        11.835279785714286
+      ],
+      "tokens_ci95": [
+        1480.7142857142858,
+        1713.7142857142858
+      ]
+    },
+    "static:agentic_iterative": {
+      "n": 14,
+      "accuracy": 0.5714285714285714,
+      "precise_rate": null,
+      "faithful_rate": null,
+      "mean_score": 0.6071428571428571,
+      "latency_mean": 15.656569428571428,
+      "latency_p50": 16.0909925,
+      "latency_p95": 19.649888849999996,
+      "tokens_mean": 1868.7857142857142,
+      "llm_calls_mean": 2.0,
+      "cloud_images_mean": 0.0,
+      "cloud_cost_usd_mean": 0.0,
+      "visual_estimates": {},
+      "escalation_rate": 0.0,
+      "chunk_recall_mean": 0.5972222222222222,
+      "stop_levels": {
+        "agentic_iterative": 14
+      },
+      "accuracy_ci95": [
+        0.2857142857142857,
+        0.7857142857142857
+      ],
+      "latency_ci95": [
+        14.204621714285713,
+        17.40381242857143
+      ],
+      "tokens_ci95": [
+        1746.5714285714287,
+        1992.0714285714287
+      ]
+    },
+    "static:selective_multimodal": {
+      "n": 14,
+      "accuracy": 0.5714285714285714,
+      "precise_rate": null,
+      "faithful_rate": null,
+      "mean_score": 0.6428571428571429,
+      "latency_mean": 13.36473292857143,
+      "latency_p50": 13.252976499999999,
+      "latency_p95": 21.5219064,
+      "tokens_mean": 3206.1428571428573,
+      "llm_calls_mean": 1.0,
+      "cloud_images_mean": 2.5714285714285716,
+      "cloud_cost_usd_mean": 0.0002471892857142857,
+      "visual_estimates": {},
+      "escalation_rate": 0.0,
+      "chunk_recall_mean": 0.5972222222222222,
+      "stop_levels": {
+        "selective_multimodal": 14
+      },
+      "accuracy_ci95": [
+        0.35714285714285715,
+        0.7857142857142857
+      ],
+      "latency_ci95": [
+        10.902263428571429,
+        15.959244928571428
+      ],
+      "tokens_ci95": [
+        2410.8571428571427,
+        4075.9285714285716
+      ]
+    },
+    "cascade_heuristic": {
+      "n": 14,
+      "accuracy": 0.6428571428571429,
+      "precise_rate": null,
+      "faithful_rate": null,
+      "mean_score": 0.6785714285714286,
+      "latency_mean": 8.454524571428571,
+      "latency_p50": 8.180636499999999,
+      "latency_p95": 11.01736095,
+      "tokens_mean": 1606.2857142857142,
+      "llm_calls_mean": 1.0,
+      "cloud_images_mean": 0.0,
+      "cloud_cost_usd_mean": 0.0,
+      "visual_estimates": {},
+      "escalation_rate": 0.0,
+      "chunk_recall_mean": 0.5833333333333334,
+      "stop_levels": {
+        "hybrid_rrf": 14
+      },
+      "accuracy_ci95": [
+        0.35714285714285715,
+        0.8571428571428571
+      ],
+      "latency_ci95": [
+        7.647882357142857,
+        9.301224857142858
+      ],
+      "tokens_ci95": [
+        1520.4285714285713,
+        1680.0714285714287
+      ]
+    },
+    "router_random": {
+      "n": 14,
+      "accuracy": 0.6428571428571429,
+      "precise_rate": null,
+      "faithful_rate": null,
+      "mean_score": 0.6785714285714286,
+      "latency_mean": 8.454524571428571,
+      "latency_p50": 8.180636499999999,
+      "latency_p95": 11.01736095,
+      "tokens_mean": 1606.2857142857142,
+      "llm_calls_mean": 1.0,
+      "cloud_images_mean": 0.0,
+      "cloud_cost_usd_mean": 0.0,
+      "visual_estimates": {},
+      "escalation_rate": 0.0,
+      "chunk_recall_mean": 0.5833333333333334,
+      "stop_levels": {
+        "hybrid_rrf": 14
+      },
+      "accuracy_ci95": [
+        0.35714285714285715,
+        0.8571428571428571
+      ],
+      "latency_ci95": [
+        7.695852214285714,
+        9.284907
+      ],
+      "tokens_ci95": [
+        1526.357142857143,
+        1689.642857142857
+      ]
+    },
+    "oracle": {
+      "n": 14,
+      "accuracy": 0.7142857142857143,
+      "precise_rate": null,
+      "faithful_rate": null,
+      "mean_score": 0.75,
+      "latency_mean": 10.034473,
+      "latency_p50": 8.4801895,
+      "latency_p95": 17.331145099999993,
+      "tokens_mean": 2006.142857142857,
+      "llm_calls_mean": 1.0714285714285714,
+      "cloud_images_mean": 0.42857142857142855,
+      "cloud_cost_usd_mean": 3.7637142857142855e-05,
+      "visual_estimates": {
+        "measured": 1
+      },
+      "escalation_rate": 0.07142857142857142,
+      "chunk_recall_mean": 0.5833333333333334,
+      "stop_levels": {
+        "hybrid_rrf": 13,
+        "selective_multimodal": 1
+      },
+      "accuracy_ci95": [
+        0.5,
+        0.9285714285714286
+      ],
+      "latency_ci95": [
+        7.981268999999999,
+        12.939762714285715
+      ],
+      "tokens_ci95": [
+        1546.357142857143,
+        2814.9285714285716
+      ]
+    }
+  },
+  "comparisons": [],
+  "routing": {
+    "heuristic": {
+      "note": "PGR non definito: la pipeline forte non supera quella economica su questo test"
+    }
+  }
+}

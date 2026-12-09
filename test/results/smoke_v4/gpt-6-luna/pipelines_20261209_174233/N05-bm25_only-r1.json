@@ -1,0 +1,158 @@
+{
+  "request_id": "e5aa1c35-6e54-4d5b-bb1c-840f1bded74b",
+  "answer": "Non posso rispondere: l'evidenza non contiene questa informazione. Manca il numero di persone morte per il caldo a Castelmare nell'estate 2024.",
+  "pipeline": "bm25_only",
+  "pipeline_requested": "bm25_only",
+  "route": {
+    "router": "static",
+    "selected": "bm25_only",
+    "read_gate": {
+      "passed": true,
+      "evidence_count": 4
+    }
+  },
+  "citations": [
+    {
+      "chunk_id": "78f5e931b4c157897a850711bb332ee7352db52d0ad86a6df4aa2baf214480b4",
+      "document_id": "3a21ca7591136ec04b11f48ddfca471bc2815c66c94f91a539bee66e92a80884",
+      "source": "sintetici/05_Articolo_Isole_di_Calore_Castelmare.pdf",
+      "text": "3.3 Valutazione degli interventi di forestazione\n\nPer valutare l'effetto degli interventi del programma Castelmare Ombra è stato adottato un disegno before-after-control-impact (BACI). Otto stazioni situate entro 100 m da aree oggetto di nuovi impianti realizzati nell'inverno 2023-2024 (gruppo di trattamento) sono state confrontate con otto stazioni di controllo appaiate per classe LCZ, distanza dalla costa e copertura arborea iniziale. L'effetto è stimato come differenza nelle differenze tra l'estate 2023 (prima dell'intervento) e le estati 2024 e 2025:\n\nGli intervalli di confidenza sono stati ottenuti mediante bootstrap a blocchi giornalieri con 2.000 replicazioni. Tutte le analisi sono state svolte con software statistico open source.",
+      "page": 4,
+      "section": "3.3 Valutazione degli interventi di forestazione",
+      "modality": "text",
+      "path": "/documents/CORPUS_TESI/sintetici/05_Articolo_Isole_di_Calore_Castelmare.pdf",
+      "bbox": [
+        0.129127,
+        0.241574,
+        0.870873,
+        0.415442
+      ],
+      "scores": {
+        "bm25": 17.847981534497844
+      },
+      "citation_id": "C1"
+    },
+    {
+      "chunk_id": "4813144432953e68e817ab280bf68ba6851bfd7aafcd984f3cb9526f28d31d6b",
+      "document_id": "3a21ca7591136ec04b11f48ddfca471bc2815c66c94f91a539bee66e92a80884",
+      "source": "sintetici/05_Articolo_Isole_di_Calore_Castelmare.pdf",
+      "text": "Isole di calore urbane e infrastrutture verdi: evidenze da una campagna di monitoraggio ad alta risoluzione a Castelmare (2023-2025)\n\n. Gli interventi di forestazione urbana realizzati nel 2024 hanno determinato un raffrescamento misurabile già nella seconda estate successiva all'impianto. I risultati forniscono indicazioni quantitative per la pianificazione delle infrastrutture verdi e per i piani locali di adattamento.",
+      "page": 1,
+      "section": "Isole di calore urbane e infrastrutture verdi: evidenze da una campagna di monitoraggio ad alta risoluzione a Castelmare (2023-2025)",
+      "modality": "text",
+      "path": "/documents/CORPUS_TESI/sintetici/05_Articolo_Isole_di_Calore_Castelmare.pdf",
+      "bbox": [
+        0.135847,
+        0.302169,
+        0.864153,
+        0.504231
+      ],
+      "scores": {
+        "bm25": 17.650191618984465
+      },
+      "citation_id": "C2"
+    },
+    {
+      "chunk_id": "f2a4089dd2367fde083c72a730c1743a78dbd2fea2fea513df71078fe41ebe61",
+      "document_id": "3a21ca7591136ec04b11f48ddfca471bc2815c66c94f91a539bee66e92a80884",
+      "source": "sintetici/05_Articolo_Isole_di_Calore_Castelmare.pdf",
+      "text": "[FIGURA]\nDidascalia: Figura 4. Intensità media notturna dell'isola di calore nelle stazioni di trattamento (prossime ai nuovi impianti arborei dell'inverno 2023-2024) e nelle stazioni di controllo appaiate, nelle tre estati di osservazione.\nTesto OCR: Stazioni di controllo [J\n\n4 Stazioni di trattamento [ij\n\nAT Co), 5\n\n31 T T 1\nEstate 2023 Estate 2024 Estate 2025\nSezione: 4.5 Effetto degli interventi di forestazione",
+      "page": 8,
+      "section": "Figura 4. Intensità media notturna dell'isola di calore nelle stazioni di trattamento (prossime ai nuovi impianti arborei dell'inverno 2023-2024) e nelle stazioni di controllo appaiate, nelle tre estati di osservazione.",
+      "modality": "figure",
+      "path": "/documents/CORPUS_TESI/sintetici/05_Articolo_Isole_di_Calore_Castelmare.pdf",
+      "bbox": [
+        0.134511,
+        0.105493,
+        0.852578,
+        0.292103
+      ],
+      "scores": {
+        "bm25": 13.617578850552626
+      },
+      "citation_id": "C3"
+    },
+    {
+      "chunk_id": "6d2b315a5734e3418b387a58341563fff6ce58eeeb53075d24e21ad9bf2f09c3",
+      "document_id": "3a21ca7591136ec04b11f48ddfca471bc2815c66c94f91a539bee66e92a80884",
+      "source": "sintetici/05_Articolo_Isole_di_Calore_Castelmare.pdf",
+      "text": "5. Discussione\n\nIl risultato relativo agli interventi del programma Castelmare Ombra fornisce un'indicazione incoraggiante sui tempi di risposta: un effetto misurabile, sebbene contenuto, emerge già nella seconda estate dopo l'impianto. È ragionevole attendersi che l'effetto cresca con lo sviluppo delle chiome, ma la sua entità dipenderà in modo critico dalla sopravvivenza degli alberi, che nel primo biennio è stata dell'89%, e dalla disponibilità di irrigazione di soccorso durante le estati siccitose. L'effetto maggiore osservato nei siti in cui l'impianto è",
+      "page": 9,
+      "section": "5. Discussione",
+      "modality": "text",
+      "path": "/documents/CORPUS_TESI/sintetici/05_Articolo_Isole_di_Calore_Castelmare.pdf",
+      "bbox": [
+        0.129127,
+        0.815779,
+        0.870873,
+        0.922893
+      ],
+      "scores": {
+        "bm25": 13.465107723878637
+      },
+      "citation_id": "C4"
+    }
+  ],
+  "sources": [
+    "sintetici/05_Articolo_Isole_di_Calore_Castelmare.pdf"
+  ],
+  "contexts": [
+    "3.3 Valutazione degli interventi di forestazione\n\nPer valutare l'effetto degli interventi del programma Castelmare Ombra è stato adottato un disegno before-after-control-impact (BACI). Otto stazioni situate entro 100 m da aree oggetto di nuovi impianti realizzati nell'inverno 2023-2024 (gruppo di trattamento) sono state confrontate con otto stazioni di controllo appaiate per classe LCZ, distanza dalla costa e copertura arborea iniziale. L'effetto è stimato come differenza nelle differenze tra l'estate 2023 (prima dell'intervento) e le estati 2024 e 2025:\n\nGli intervalli di confidenza sono stati ottenuti mediante bootstrap a blocchi giornalieri con 2.000 replicazioni. Tutte le analisi sono state svolte con software statistico open source.",
+    "Isole di calore urbane e infrastrutture verdi: evidenze da una campagna di monitoraggio ad alta risoluzione a Castelmare (2023-2025)\n\n. Gli interventi di forestazione urbana realizzati nel 2024 hanno determinato un raffrescamento misurabile già nella seconda estate successiva all'impianto. I risultati forniscono indicazioni quantitative per la pianificazione delle infrastrutture verdi e per i piani locali di adattamento.",
+    "[FIGURA]\nDidascalia: Figura 4. Intensità media notturna dell'isola di calore nelle stazioni di trattamento (prossime ai nuovi impianti arborei dell'inverno 2023-2024) e nelle stazioni di controllo appaiate, nelle tre estati di osservazione.\nTesto OCR: Stazioni di controllo [J\n\n4 Stazioni di trattamento [ij\n\nAT Co), 5\n\n31 T T 1\nEstate 2023 Estate 2024 Estate 2025\nSezione: 4.5 Effetto degli interventi di forestazione",
+    "5. Discussione\n\nIl risultato relativo agli interventi del programma Castelmare Ombra fornisce un'indicazione incoraggiante sui tempi di risposta: un effetto misurabile, sebbene contenuto, emerge già nella seconda estate dopo l'impianto. È ragionevole attendersi che l'effetto cresca con lo sviluppo delle chiome, ma la sua entità dipenderà in modo critico dalla sopravvivenza degli alberi, che nel primo biennio è stata dell'89%, e dalla disponibilità di irrigazione di soccorso durante le estati siccitose. L'effetto maggiore osservato nei siti in cui l'impianto è"
+  ],
+  "citation_audit": {
+    "allowed": [
+      "C1",
+      "C2",
+      "C3",
+      "C4"
+    ],
+    "used": [],
+    "invalid": [],
+    "unused": [
+      "C1",
+      "C2",
+      "C3",
+      "C4"
+    ],
+    "valid": true
+  },
+  "warnings": [],
+  "benchmark": {
+    "request_id": "e5aa1c35-6e54-4d5b-bb1c-840f1bded74b",
+    "pipeline_requested": "bm25_only",
+    "pipeline_executed": "bm25_only",
+    "routing_latency_sec": 0.0,
+    "rag_latency_sec": 0.010666,
+    "retrieval_latency_sec": 0.010666,
+    "reranking_latency_sec": 0.0,
+    "visual_latency_sec": 0.0,
+    "generation_latency_sec": 2.081142,
+    "total_latency_sec": 2.140426,
+    "time_to_first_token_sec": null,
+    "generation_load_sec": null,
+    "generation_prompt_eval_sec": null,
+    "generation_eval_sec": null,
+    "generation_calls": 1,
+    "refusal_escalations": 0,
+    "input_tokens": 1203,
+    "output_tokens": 211,
+    "vision_calls": 0,
+    "vision_images": 0,
+    "vision_input_tokens": 0,
+    "vision_cached_input_tokens": 0,
+    "vision_output_tokens": 0,
+    "vision_reasoning_tokens": 0,
+    "vision_cache_write_tokens": null,
+    "vision_api_latency_sec": 0.0,
+    "vision_verdict": null,
+    "visual_discarded": false,
+    "retrieval_input_tokens": 0,
+    "retrieval_output_tokens": 0,
+    "retrieved_chunks": 4,
+    "rag_engine_cpu_percent": 3.74,
+    "ram_usage_mb": 1640.46
+  }
+}

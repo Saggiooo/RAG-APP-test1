@@ -1,0 +1,224 @@
+{
+  "request_id": "4a983399-ed66-4d5b-b2c5-1797e7abdaca",
+  "answer": "Per avere la borsa DiSCo al secondo anno di una triennale si devono acquisire 25 crediti [C4]. Riguardo al valore di un anno di studio a tempo pieno secondo il regolamento di Brescia, l'evidenza non contiene questa informazione.",
+  "pipeline": "hybrid_rrf",
+  "pipeline_requested": "escalation_cascade",
+  "route": {
+    "router": "escalation_cascade_v1",
+    "gate": "heuristic_v1",
+    "gate_source": null,
+    "visual_policy": "intent_or_failure",
+    "visual_intent": false,
+    "query_features": {
+      "token_count": 30,
+      "complex_marker": false,
+      "visual_marker": false,
+      "quoted_or_code": false,
+      "multi_clause": false
+    },
+    "levels": [
+      {
+        "level": "hybrid_rrf",
+        "level_sec": 0.067007,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "evidence_ids": [
+          "db04fccec78c6eac306f2dfeb75492dd51f38cc86852f0875893e5973816aff0",
+          "a998e199a1d224746a14329b84f827cbf6a5dc7dc433ae43c497369d06f05980",
+          "89ef0b6b35c1ef02cb3906736c4207a371dddf4bd8da85d6c7a18c33896eac0d",
+          "582d7f06e5e964043ccd3d0e9f7db10aadcca89453c2065cb5972f2305813826"
+        ],
+        "features": {
+          "evidence_count": 4.0,
+          "source_count": 1.0,
+          "best_dense": 0.885768,
+          "dense_margin": 0.025171,
+          "mean_dense": 0.865871,
+          "bm25_hits": 4.0,
+          "has_reranker": 0.0,
+          "best_reranker": 0.0,
+          "reranker_margin": 0.0,
+          "heuristic_confidence": 0.756464,
+          "query_coverage": 0.5,
+          "best_chunk_coverage": 0.4,
+          "q_token_count": 30.0,
+          "q_complex_marker": 0.0,
+          "q_visual_marker": 0.0,
+          "q_quoted_or_code": 0.0,
+          "q_multi_clause": 0.0
+        },
+        "decision": {
+          "gate": "heuristic_v1",
+          "score": 0.7565,
+          "threshold": 0.62,
+          "sufficient": true,
+          "reason": "score_above_threshold"
+        }
+      }
+    ],
+    "stop_reason": "sufficient_evidence",
+    "selected": "hybrid_rrf",
+    "stopped_at": "hybrid_rrf",
+    "levels_executed": [
+      "hybrid_rrf"
+    ],
+    "escalations": 0,
+    "read_gate": {
+      "passed": true,
+      "evidence_count": 4
+    }
+  },
+  "citations": [
+    {
+      "chunk_id": "db04fccec78c6eac306f2dfeb75492dd51f38cc86852f0875893e5973816aff0",
+      "document_id": "34de30d0b16e57a686e52a8475130fb5bbc1500e1f3a1fa23fd20792246ed617",
+      "source": "esterni/09_LazioDisco_Bando_DSU_2026_27.pdf",
+      "text": "41.4 Modalità di erogazione\n\nLa borsa di studio è erogata per intero solo a coloro che abbiano verbalizzato presso la segreteria dell'università di appartenenza 20 crediti entro il 10 agosto 2027.\n\nLa verifica viene effettuata d'ufficio da DiSCo e, in merito, non sono richiesti adempimenti da parte dello studente.\n\nI 20 crediti richiesti devono derivare da esami effettivamente sostenuti dallo studente e riconosciuti dall'università ai fini del conseguimento del titolo. Concorrono inoltre al raggiungimento del requisito di merito i crediti indicati nella tabella 5 dell'allegato H .\n\nPer il raggiungimento del requisito minimo di merito non può essere utilizzato il bonus (successivo art.45.4).\n\nIn caso di riconoscimento di crediti derivanti da convalide si fa riferimento all'art. 6 del DPCM 9 aprile 2001.",
+      "page": 61,
+      "section": "41.4 Modalità di erogazione",
+      "modality": "text",
+      "path": "/documents/CORPUS_TESI/esterni/09_LazioDisco_Bando_DSU_2026_27.pdf",
+      "bbox": [
+        0.07127,
+        0.174931,
+        0.921757,
+        0.329821
+      ],
+      "scores": {
+        "dense": 0.8857676982879639,
+        "bm25": 22.906106217649732,
+        "rrf": 0.030886196246139225
+      },
+      "citation_id": "C1"
+    },
+    {
+      "chunk_id": "a998e199a1d224746a14329b84f827cbf6a5dc7dc433ae43c497369d06f05980",
+      "document_id": "34de30d0b16e57a686e52a8475130fb5bbc1500e1f3a1fa23fd20792246ed617",
+      "source": "esterni/09_LazioDisco_Bando_DSU_2026_27.pdf",
+      "text": "[TABELLA]\nSezione: 45.4 Bonus\n| PUNTI DI BONUS DISPONIBILI | ANNO DI CORSO FREQUENTATO |\n|---|---|\n| 5 crediti | Se utilizzato per la prima volta per il conseguimento dei benefici nel secondo anno di corso di laurea triennale o magistrale a ciclo unico |\n| 12 crediti | • Se utilizzato per la prima volta per il conseguimento dei benefici nel terzo anno di corso triennale o magistrale a ciclo unico • Se utilizzato per la prima volta per il conseguimento dei benefici nel corso della laurea magistrale |\n| 15 crediti | Se utilizzato per la prima volta per il conseguimento dei benefici negli anni di corso successivi al terzo, per corsi di laurea a ciclo unico, oppure da studenti iscritti ad un primo anno fuori corso di laurea triennale |",
+      "page": 68,
+      "section": "45.4 Bonus",
+      "modality": "table",
+      "path": "/documents/CORPUS_TESI/esterni/09_LazioDisco_Bando_DSU_2026_27.pdf",
+      "bbox": [
+        0.071418,
+        0.615112,
+        0.929744,
+        0.865607
+      ],
+      "scores": {
+        "dense": 0.8595995903015137,
+        "bm25": 34.20633260896454,
+        "rrf": 0.03028233151183971
+      },
+      "citation_id": "C2"
+    },
+    {
+      "chunk_id": "89ef0b6b35c1ef02cb3906736c4207a371dddf4bd8da85d6c7a18c33896eac0d",
+      "document_id": "34de30d0b16e57a686e52a8475130fb5bbc1500e1f3a1fa23fd20792246ed617",
+      "source": "esterni/09_LazioDisco_Bando_DSU_2026_27.pdf",
+      "text": "[TABELLA]\nTitolo: Tabella 4 - Numero di crediti da acquisire per gli studenti con disabilità pari o superiore al 66%\nSezione: Studenti con disabilità pari o superiore al 66%\n\nTabella 4 - Numero di crediti da acquisire per gli studenti con disabilità pari o superiore al 66%\n| ANNO DI CORSO 2026/2027 | CORSI DI LAUREA TRIENNALE | CORSI DI LAUREA SPECIALISTICA A CICLO UNICO | CORSI DI LAUREA SPECIALISTICA O MAGISTRALE BIENNALE |\n|---|---|---|---|\n| 2° | 15 | 15 | 18 |\n| 3° | 56 | 56 | - |\n| 4° | - | 94 | - |\n| 5° | - | 133 | - |\n| 1° Fuori corso | 94 | 171 | 56 |\n| 2° Fuori corso | 133 | 222 | 94 |\n| 6° (Medicina) | - | 171 | - |\n| 1° Fuori corso (Medicina) | - | 222 | - |\n| 2° Fuori corso (Medicina) | - | 228 | - |",
+      "page": 68,
+      "section": "Tabella 4 - Numero di crediti da acquisire per gli studenti con disabilità pari o superiore al 66%",
+      "modality": "table",
+      "path": "/documents/CORPUS_TESI/esterni/09_LazioDisco_Bando_DSU_2026_27.pdf",
+      "bbox": [
+        0.070997,
+        0.17767,
+        0.929283,
+        0.498314
+      ],
+      "scores": {
+        "dense": 0.8605967164039612,
+        "bm25": 23.83363476517182,
+        "rrf": 0.029437229437229435
+      },
+      "citation_id": "C3"
+    },
+    {
+      "chunk_id": "582d7f06e5e964043ccd3d0e9f7db10aadcca89453c2065cb5972f2305813826",
+      "document_id": "34de30d0b16e57a686e52a8475130fb5bbc1500e1f3a1fa23fd20792246ed617",
+      "source": "esterni/09_LazioDisco_Bando_DSU_2026_27.pdf",
+      "text": "[TABELLA]\nTitolo: Tabella 2 - Numero di crediti da acquisire\nSezione: 45.3 Requisiti di merito\n\nTabella 2 - Numero di crediti da acquisire\n| Tabella 2 - Numero di ANNO DI CORSO 2026/2027 | crediti da acquisire CORSI DI LAUREA TRIENNALE | CORSI DI LAUREA SPECIALISTICA A CICLO UNICO | CORSI DI LAUREA SPECIALISTICA O MAGISTRALE BIENNALE |\n|---|---|---|---|\n| 2° | 25 | 25 | 30 |\n| 3° | 80 | 80 | - |\n| 4° | - | 135 | - |\n| 5° | - | 190 | - |\n| 1° Fuori corso | 135 | 245 | 80 |\n| 6° (Medicina) | - | 245 | - |\n| 1° Fuori corso (Medicina) | - | 300 | - |",
+      "page": 66,
+      "section": "Tabella 2 - Numero di crediti da acquisire",
+      "modality": "table",
+      "path": "/documents/CORPUS_TESI/esterni/09_LazioDisco_Bando_DSU_2026_27.pdf",
+      "bbox": [
+        0.070826,
+        0.083443,
+        0.930154,
+        0.391154
+      ],
+      "scores": {
+        "dense": 0.8575195670127869,
+        "bm25": 26.749180934656774,
+        "rrf": 0.02928692699490662
+      },
+      "citation_id": "C4"
+    }
+  ],
+  "sources": [
+    "esterni/09_LazioDisco_Bando_DSU_2026_27.pdf"
+  ],
+  "contexts": [
+    "41.4 Modalità di erogazione\n\nLa borsa di studio è erogata per intero solo a coloro che abbiano verbalizzato presso la segreteria dell'università di appartenenza 20 crediti entro il 10 agosto 2027.\n\nLa verifica viene effettuata d'ufficio da DiSCo e, in merito, non sono richiesti adempimenti da parte dello studente.\n\nI 20 crediti richiesti devono derivare da esami effettivamente sostenuti dallo studente e riconosciuti dall'università ai fini del conseguimento del titolo. Concorrono inoltre al raggiungimento del requisito di merito i crediti indicati nella tabella 5 dell'allegato H .\n\nPer il raggiungimento del requisito minimo di merito non può essere utilizzato il bonus (successivo art.45.4).\n\nIn caso di riconoscimento di crediti derivanti da convalide si fa riferimento all'art. 6 del DPCM 9 aprile 2001.",
+    "[TABELLA]\nSezione: 45.4 Bonus\n| PUNTI DI BONUS DISPONIBILI | ANNO DI CORSO FREQUENTATO |\n|---|---|\n| 5 crediti | Se utilizzato per la prima volta per il conseguimento dei benefici nel secondo anno di corso di laurea triennale o magistrale a ciclo unico |\n| 12 crediti | • Se utilizzato per la prima volta per il conseguimento dei benefici nel terzo anno di corso triennale o magistrale a ciclo unico • Se utilizzato per la prima volta per il conseguimento dei benefici nel corso della laurea magistrale |\n| 15 crediti | Se utilizzato per la prima volta per il conseguimento dei benefici negli anni di corso successivi al terzo, per corsi di laurea a ciclo unico, oppure da studenti iscritti ad un primo anno fuori corso di laurea triennale |",
+    "[TABELLA]\nTitolo: Tabella 4 - Numero di crediti da acquisire per gli studenti con disabilità pari o superiore al 66%\nSezione: Studenti con disabilità pari o superiore al 66%\n\nTabella 4 - Numero di crediti da acquisire per gli studenti con disabilità pari o superiore al 66%\n| ANNO DI CORSO 2026/2027 | CORSI DI LAUREA TRIENNALE | CORSI DI LAUREA SPECIALISTICA A CICLO UNICO | CORSI DI LAUREA SPECIALISTICA O MAGISTRALE BIENNALE |\n|---|---|---|---|\n| 2° | 15 | 15 | 18 |\n| 3° | 56 | 56 | - |\n| 4° | - | 94 | - |\n| 5° | - | 133 | - |\n| 1° Fuori corso | 94 | 171 | 56 |\n| 2° Fuori corso | 133 | 222 | 94 |\n| 6° (Medicina) | - | 171 | - |\n| 1° Fuori corso (Medicina) | - | 222 | - |\n| 2° Fuori corso (Medicina) | - | 228 | - |",
+    "[TABELLA]\nTitolo: Tabella 2 - Numero di crediti da acquisire\nSezione: 45.3 Requisiti di merito\n\nTabella 2 - Numero di crediti da acquisire\n| Tabella 2 - Numero di ANNO DI CORSO 2026/2027 | crediti da acquisire CORSI DI LAUREA TRIENNALE | CORSI DI LAUREA SPECIALISTICA A CICLO UNICO | CORSI DI LAUREA SPECIALISTICA O MAGISTRALE BIENNALE |\n|---|---|---|---|\n| 2° | 25 | 25 | 30 |\n| 3° | 80 | 80 | - |\n| 4° | - | 135 | - |\n| 5° | - | 190 | - |\n| 1° Fuori corso | 135 | 245 | 80 |\n| 6° (Medicina) | - | 245 | - |\n| 1° Fuori corso (Medicina) | - | 300 | - |"
+  ],
+  "citation_audit": {
+    "allowed": [
+      "C1",
+      "C2",
+      "C3",
+      "C4"
+    ],
+    "used": [
+      "C4"
+    ],
+    "invalid": [],
+    "unused": [
+      "C1",
+      "C2",
+      "C3"
+    ],
+    "valid": true
+  },
+  "warnings": [],
+  "benchmark": {
+    "request_id": "4a983399-ed66-4d5b-b2c5-1797e7abdaca",
+    "pipeline_requested": "escalation_cascade",
+    "pipeline_executed": "hybrid_rrf",
+    "routing_latency_sec": 0.0,
+    "rag_latency_sec": 0.067128,
+    "retrieval_latency_sec": 0.067128,
+    "reranking_latency_sec": 0.0,
+    "visual_latency_sec": 0.0,
+    "generation_latency_sec": 7.355208,
+    "total_latency_sec": 7.470179,
+    "time_to_first_token_sec": null,
+    "generation_load_sec": 0.004988,
+    "generation_prompt_eval_sec": 4.284198,
+    "generation_eval_sec": 2.797599,
+    "generation_calls": 1,
+    "refusal_escalations": 0,
+    "input_tokens": 1744,
+    "output_tokens": 66,
+    "vision_calls": 0,
+    "vision_images": 0,
+    "vision_input_tokens": 0,
+    "vision_cached_input_tokens": 0,
+    "vision_output_tokens": 0,
+    "vision_reasoning_tokens": 0,
+    "vision_cache_write_tokens": null,
+    "vision_api_latency_sec": 0.0,
+    "vision_verdict": null,
+    "visual_discarded": false,
+    "retrieval_input_tokens": 0,
+    "retrieval_output_tokens": 0,
+    "retrieved_chunks": 4,
+    "rag_engine_cpu_percent": 16.2,
+    "ram_usage_mb": 1529.57
+  }
+}

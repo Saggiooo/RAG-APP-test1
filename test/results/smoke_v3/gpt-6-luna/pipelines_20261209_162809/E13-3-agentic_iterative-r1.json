@@ -1,0 +1,188 @@
+{
+  "request_id": "82f6109d-535a-4c1b-bd7b-4d44f923b3b1",
+  "answer": "Il Partito popolare europeo ottenne la maggioranza dei seggi [C1], ma l’evidenza non specifica la quota esatta. Non posso rispondere: l'evidenza non contiene questa informazione.",
+  "pipeline": "agentic_iterative",
+  "pipeline_requested": "agentic_iterative",
+  "route": {
+    "router": "llm_planner",
+    "selected": "agentic_iterative",
+    "plan": {
+      "complex": true,
+      "queries": [
+        "Che quota dei seggi del Parlamento europeo aveva il Partito popolare europeo?",
+        "Quanti seggi deteneva il Partito popolare europeo nel Parlamento europeo e a quale legislatura o anno si riferiva il dato?",
+        "Quanti seggi aveva complessivamente il Parlamento europeo nella stessa legislatura o nello stesso anno?"
+      ],
+      "reason": "Per determinare la quota occorre individuare il periodo di riferimento e confrontare i seggi del PPE con il totale dei seggi.",
+      "input_tokens": 107,
+      "output_tokens": 385
+    },
+    "sufficiency": {
+      "sufficient": true,
+      "confidence": 0.8614,
+      "reason": "heuristic_v1",
+      "best_dense": 0.8882,
+      "dense_margin": 0.0145,
+      "best_reranker": 3.587,
+      "source_count": 1
+    },
+    "read_gate": {
+      "passed": true,
+      "evidence_count": 4
+    }
+  },
+  "citations": [
+    {
+      "chunk_id": "3ff33e1dd8d01fbb7803f58a0f602a681d43d23e54559a1b8edadbcb632eaf60",
+      "document_id": "35db38acb5479ef4b82e20aefedee9ce19ec7bf53be0da401d58131f24bef5a8",
+      "source": "esterni/13_UE_Europa_in_12_lezioni_2017.pdf",
+      "text": "Numero di seggi nel Parlamento europeo attribuiti per paese\n\nDopo l'entrata in vigore del trattato di Lisbona e per la prima volta nel 2014 i partiti paneuropei hanno scelto ciascuno un proprio candidato di punta, peraltro candidato anche alla presidenza della Commissione europea. Il Partito popolare europeo ha ottenuto la maggioranza dei seggi e il suo candidato, Jean-Claude Juncker, già primo ministro del Lussemburgo, si è aggiudicato la carica di presidente con decisione a maggioranza qualificata del Consiglio europeo, ottenendo una forte maggioranza di voti (422 favorevoli, 250 contrari e 47 astenuti).",
+      "page": 30,
+      "section": "Numero di seggi nel Parlamento europeo attribuiti per paese",
+      "modality": "text",
+      "path": "/documents/CORPUS_TESI/esterni/13_UE_Europa_in_12_lezioni_2017.pdf",
+      "bbox": [
+        0.369343,
+        0.752948,
+        0.915894,
+        0.861817
+      ],
+      "scores": {
+        "dense": 0.8881945013999939,
+        "bm25": 35.388542647571455,
+        "rrf": 0.0951667576313733,
+        "reranker": 3.587038993835449
+      },
+      "citation_id": "C1"
+    },
+    {
+      "chunk_id": "f6607f1ad287997d7c73879f828f60f5350b5a75af3541a430df7e5c03a6add1",
+      "document_id": "35db38acb5479ef4b82e20aefedee9ce19ec7bf53be0da401d58131f24bef5a8",
+      "source": "esterni/13_UE_Europa_in_12_lezioni_2017.pdf",
+      "text": "Dodici tappe storiche\n\ncui nomina è approvata da una vasta coalizione di parlamentari filoeuropei, di cui fanno parte i gruppi socialista e liberale.\n\nAlle elezioni del 2014 i partiti euroscettici guadagnano terreno, ottenendo circa un centinaio dei 751 seggi. Questi partiti spesso si oppongono strenuamente alla linea politica prevalente nelle istituzioni dell'Unione e di solito esprimono scetticismo nei confronti dell'integrazione dell'UE e usano toni veementi sul tema dell'immigrazione.",
+      "page": 17,
+      "section": "Dodici tappe storiche",
+      "modality": "text",
+      "path": "/documents/CORPUS_TESI/esterni/13_UE_Europa_in_12_lezioni_2017.pdf",
+      "bbox": [
+        0.111111,
+        0.282578,
+        0.469728,
+        0.462002
+      ],
+      "scores": {
+        "dense": 0.8588612079620361,
+        "rrf": 0.04424323720098368,
+        "reranker": 2.2189900875091553
+      },
+      "citation_id": "C2"
+    },
+    {
+      "chunk_id": "363367f57931fd8839236111bf567d4556538f9ede91309c0fa1cdaad0806a96",
+      "document_id": "35db38acb5479ef4b82e20aefedee9ce19ec7bf53be0da401d58131f24bef5a8",
+      "source": "esterni/13_UE_Europa_in_12_lezioni_2017.pdf",
+      "text": "[TABELLA]\nSezione: Numero di seggi nel Parlamento europeo attribuiti per paese\n| Irlanda | 11 |\n|---|---|\n| Italia | 73 |\n| Lettonia | 8 |\n| Lituania | 11 |\n| Lussemburgo | 6 |\n| Malta | 6 |\n| Paesi Bassi | 26 |\n| Polonia | 51 |\n| Portogallo | 21 |\n| Regno Unito | 73 |\n| Repubblica ceca | 21 |\n| Romania | 32 |\n| Slovacchia | 13 |\n| Slovenia | 8 |\n| Spagna | 54 |\n| Svezia | 20 |\n| Ungheria | 21 |\n| Totale | 751 |",
+      "page": 29,
+      "section": "Numero di seggi nel Parlamento europeo attribuiti per paese",
+      "modality": "table",
+      "path": "/documents/CORPUS_TESI/esterni/13_UE_Europa_in_12_lezioni_2017.pdf",
+      "bbox": [
+        0.082543,
+        0.278757,
+        0.471339,
+        0.863121
+      ],
+      "scores": {
+        "dense": 0.8736808896064758,
+        "bm25": 19.125654716299913,
+        "rrf": 0.09098476896892026,
+        "reranker": 0.9832035303115845
+      },
+      "citation_id": "C3"
+    },
+    {
+      "chunk_id": "99d501842ec5acbe9cd5bdfbbba44bef89413c872db2afdf25920fac3f2130e8",
+      "document_id": "35db38acb5479ef4b82e20aefedee9ce19ec7bf53be0da401d58131f24bef5a8",
+      "source": "esterni/13_UE_Europa_in_12_lezioni_2017.pdf",
+      "text": "[TABELLA]\nSezione: Numero di seggi nel Parlamento europeo attribuiti per paese\n| Austria | 18 |\n|---|---|\n| Belgio | 21 |\n| Bulgaria | 17 |\n| Cipro | 6 |\n| Croazia | 11 |\n| Danimarca | 13 |\n| Estonia | 6 |\n| Finlandia | 13 |\n| Francia | 74 |\n| Germania | 96 |\n| Grecia | 21 |",
+      "page": 28,
+      "section": "Numero di seggi nel Parlamento europeo attribuiti per paese",
+      "modality": "table",
+      "path": "/documents/CORPUS_TESI/esterni/13_UE_Europa_in_12_lezioni_2017.pdf",
+      "bbox": [
+        0.528811,
+        0.52366,
+        0.915905,
+        0.844298
+      ],
+      "scores": {
+        "dense": 0.8722356557846069,
+        "bm25": 21.095204006184996,
+        "rrf": 0.09310944563553672,
+        "reranker": 0.8864067792892456
+      },
+      "citation_id": "C4"
+    }
+  ],
+  "sources": [
+    "esterni/13_UE_Europa_in_12_lezioni_2017.pdf"
+  ],
+  "contexts": [
+    "Numero di seggi nel Parlamento europeo attribuiti per paese\n\nDopo l'entrata in vigore del trattato di Lisbona e per la prima volta nel 2014 i partiti paneuropei hanno scelto ciascuno un proprio candidato di punta, peraltro candidato anche alla presidenza della Commissione europea. Il Partito popolare europeo ha ottenuto la maggioranza dei seggi e il suo candidato, Jean-Claude Juncker, già primo ministro del Lussemburgo, si è aggiudicato la carica di presidente con decisione a maggioranza qualificata del Consiglio europeo, ottenendo una forte maggioranza di voti (422 favorevoli, 250 contrari e 47 astenuti).",
+    "Dodici tappe storiche\n\ncui nomina è approvata da una vasta coalizione di parlamentari filoeuropei, di cui fanno parte i gruppi socialista e liberale.\n\nAlle elezioni del 2014 i partiti euroscettici guadagnano terreno, ottenendo circa un centinaio dei 751 seggi. Questi partiti spesso si oppongono strenuamente alla linea politica prevalente nelle istituzioni dell'Unione e di solito esprimono scetticismo nei confronti dell'integrazione dell'UE e usano toni veementi sul tema dell'immigrazione.",
+    "[TABELLA]\nSezione: Numero di seggi nel Parlamento europeo attribuiti per paese\n| Irlanda | 11 |\n|---|---|\n| Italia | 73 |\n| Lettonia | 8 |\n| Lituania | 11 |\n| Lussemburgo | 6 |\n| Malta | 6 |\n| Paesi Bassi | 26 |\n| Polonia | 51 |\n| Portogallo | 21 |\n| Regno Unito | 73 |\n| Repubblica ceca | 21 |\n| Romania | 32 |\n| Slovacchia | 13 |\n| Slovenia | 8 |\n| Spagna | 54 |\n| Svezia | 20 |\n| Ungheria | 21 |\n| Totale | 751 |",
+    "[TABELLA]\nSezione: Numero di seggi nel Parlamento europeo attribuiti per paese\n| Austria | 18 |\n|---|---|\n| Belgio | 21 |\n| Bulgaria | 17 |\n| Cipro | 6 |\n| Croazia | 11 |\n| Danimarca | 13 |\n| Estonia | 6 |\n| Finlandia | 13 |\n| Francia | 74 |\n| Germania | 96 |\n| Grecia | 21 |"
+  ],
+  "citation_audit": {
+    "allowed": [
+      "C1",
+      "C2",
+      "C3",
+      "C4"
+    ],
+    "used": [
+      "C1"
+    ],
+    "invalid": [],
+    "unused": [
+      "C2",
+      "C3",
+      "C4"
+    ],
+    "valid": true
+  },
+  "warnings": [],
+  "benchmark": {
+    "request_id": "82f6109d-535a-4c1b-bd7b-4d44f923b3b1",
+    "pipeline_requested": "agentic_iterative",
+    "pipeline_executed": "agentic_iterative",
+    "routing_latency_sec": 3.328573,
+    "rag_latency_sec": 4.550744,
+    "retrieval_latency_sec": 0.37326,
+    "reranking_latency_sec": 0.848911,
+    "visual_latency_sec": 0.0,
+    "generation_latency_sec": 5.462736,
+    "total_latency_sec": 10.074724,
+    "time_to_first_token_sec": null,
+    "generation_load_sec": null,
+    "generation_prompt_eval_sec": null,
+    "generation_eval_sec": null,
+    "input_tokens": 1218,
+    "output_tokens": 594,
+    "vision_calls": 0,
+    "vision_images": 0,
+    "vision_input_tokens": 0,
+    "vision_cached_input_tokens": 0,
+    "vision_output_tokens": 0,
+    "vision_reasoning_tokens": 0,
+    "vision_cache_write_tokens": null,
+    "vision_api_latency_sec": 0.0,
+    "vision_verdict": null,
+    "visual_discarded": false,
+    "retrieval_input_tokens": 107,
+    "retrieval_output_tokens": 385,
+    "retrieved_chunks": 4,
+    "rag_engine_cpu_percent": 88.84,
+    "ram_usage_mb": 1644.39
+  }
+}

@@ -1,0 +1,157 @@
+{
+  "request_id": "d16e1eec-44db-405b-b53b-23a3d06aa262",
+  "answer": "La studentessa di ingegneria fuori sede con ISEE di € 16.000,00 riceve una borsa di studio pari a € 6.571,11 [C2]. Questo importo è calcolato sulla base della fascia ISEE compresa fra € 14.169,94 e € 18.893,25, per cui l'importo base è al 100% [C2]. Inoltre, essa ha diritto a 2 pasti giornalieri gratuiti (corrispondente a € 600 complessivi) [C2].",
+  "pipeline": "dense_naive",
+  "pipeline_requested": "dense_naive",
+  "route": {
+    "router": "static",
+    "selected": "dense_naive",
+    "read_gate": {
+      "passed": true,
+      "evidence_count": 4
+    }
+  },
+  "citations": [
+    {
+      "chunk_id": "fced844f99f57f03729d1822502e25eb6b7052801f83959b45d9fd21e990dd20",
+      "document_id": "34de30d0b16e57a686e52a8475130fb5bbc1500e1f3a1fa23fd20792246ed617",
+      "source": "esterni/09_LazioDisco_Bando_DSU_2026_27.pdf",
+      "text": "Art.8 Importi delle borse di studio\n\nTali importi risultano maggiorati nei seguenti casi 3 :\n\nagli studenti con indicatore ISEE inferiore o uguale € 14.169,94 l'importo della borsa di studio spettante è incrementato del 15%;\n\nalle studentesse iscritte ai corsi di studio in materie S.T.E.M. (Scienze, tecnologia, ingegneria e matematica ) l'importo base della borsa di studio spettante è incrementato del 20%;\n\nagli studenti indipendenti con redditi da lavoro dipendente o assimilati fiscalmente dichiarati non inferiori a € 9.000,00 che risultino non residenti, da almeno due anni rispetto alla data di presentazione della domanda, nell'unità abitativa della famiglia di origine, né in alloggio di proprietà di un suo membro solo ove siano altresì titolari di un contratto a titolo oneroso documentabile, relativo all'unità abitativa in cui stabilmente dimorano, viene attribuito l'importo della borsa di studio spettante agli studenti fuori sede;",
+      "page": 19,
+      "section": "Art.8 Importi delle borse di studio",
+      "modality": "text",
+      "path": "/documents/CORPUS_TESI/esterni/09_LazioDisco_Bando_DSU_2026_27.pdf",
+      "bbox": [
+        0.07127,
+        0.299509,
+        0.929639,
+        0.49333
+      ],
+      "scores": {
+        "dense": 0.886028528213501
+      },
+      "citation_id": "C1"
+    },
+    {
+      "chunk_id": "1e0fdf3de3d5cfd553eacc0a944531602436b1e19adb8b19c1f044417f11608e",
+      "document_id": "34de30d0b16e57a686e52a8475130fb5bbc1500e1f3a1fa23fd20792246ed617",
+      "source": "esterni/09_LazioDisco_Bando_DSU_2026_27.pdf",
+      "text": "[TABELLA]\nTitolo: Tabella 6\nSezione: Art.8 Importi delle borse di studio\n\nTabella 6\n| LIVELLO ISEE | STUDENTE FUORI SEDE | STUDENTE PENDOLARE | STUDENTE IN SEDE |\n|---|---|---|---|\n| Minore o uguale a € 14.169,94 | € 7.556,78 (115%) | € 4.129,32 (115%) | € 2.633,68 (115%) |\n| Minore o uguale a € 14.169,94 | + 2 pasti giornalieri gratuiti (corrispondente a € 600 complessivi) | + 2 pasti giornalieri gratuiti (corrispondente a € 600 complessivi) | + 2 pasti giornalieri gratuiti (corrispondente a € 600 complessivi) |\n| Compreso fra € 14.169,94 e 18.893,25 | € 6.571,11 (100%) | € 3.590,71 (100%) | € 2.290,16 (100%) |\n| Compreso fra € 14.169,94 e 18.893,25 | + 2 pasti giornalieri gratuiti (corrispondente a € 600 complessivi) | + 2 pasti giornalieri gratuiti (corrispondente a € 600 complessivi) | + 2 pasti giornalieri gratuiti (corrispondente a € 600 complessivi) |",
+      "page": 20,
+      "section": "Tabella 6",
+      "modality": "table",
+      "path": "/documents/CORPUS_TESI/esterni/09_LazioDisco_Bando_DSU_2026_27.pdf",
+      "bbox": [
+        0.071202,
+        0.083102,
+        0.92877,
+        0.466235
+      ],
+      "scores": {
+        "dense": 0.8744302988052368
+      },
+      "citation_id": "C2"
+    },
+    {
+      "chunk_id": "977a0d09442766361b2f96cc0e71549ed1da45d82f63a6c3e56c202a2e2f95b1",
+      "document_id": "34de30d0b16e57a686e52a8475130fb5bbc1500e1f3a1fa23fd20792246ed617",
+      "source": "esterni/09_LazioDisco_Bando_DSU_2026_27.pdf",
+      "text": "Art.8 Importi delle borse di studio\n\nAgli studenti iscritti al 1°anno fuori corso sarà corrisposto un importo pari al 50% del beneficio totale. Detta disposizione non si applica agli studenti portatori di disabilità pari o superiore al 66%.\n\nAgli studenti con disabilità pari o superiore al 66% iscritti al 2° anno fuori corso sarà corrisposto un importo pari al 50% del beneficio totale.\n\nL'importo della borsa di studio è corrisposto integralmente agli studenti con Indicatore ISEE o ISEEUP inferiore o uguale ai 2/3 del limite massimo di riferimento previsto all'art.12 del presente bando mentre è proporzionalmente ridotto, sino alla metà, in presenza di ISEE uguale o superiore a € 18.893,25, corrispondente ai 2/3 della soglia di cui all'art. 12.",
+      "page": 19,
+      "section": "Art.8 Importi delle borse di studio",
+      "modality": "text",
+      "path": "/documents/CORPUS_TESI/esterni/09_LazioDisco_Bando_DSU_2026_27.pdf",
+      "bbox": [
+        0.07127,
+        0.676343,
+        0.929475,
+        0.813145
+      ],
+      "scores": {
+        "dense": 0.8717986941337585
+      },
+      "citation_id": "C3"
+    },
+    {
+      "chunk_id": "da2e80899793f6e7e02e13e582749aca9eb030d3bbcdd927d9a309131f95698e",
+      "document_id": "34de30d0b16e57a686e52a8475130fb5bbc1500e1f3a1fa23fd20792246ed617",
+      "source": "esterni/09_LazioDisco_Bando_DSU_2026_27.pdf",
+      "text": "Art.8 Importi delle borse di studio\n\nLa tabella 6 riporta il valore delle borse di studio a seconda della fascia ISEE di riferimento Gli studenti vincitori di borsa di studio semestrale (1° Fuori Corso ovvero 2° Fuori Corso per gli studenti con disabilità pari o superiore al 66%) hanno diritto ad una quota monetaria di importo pari al 50% di quello indicato e al relativo servizio mensa per la durata di sei mesi (corrispondente a € 300).\n\n2 MUR-Decreto Direttoriale 10 febbraio 2026, n. 175.\n\n3 Decreto Ministeriale 17 dicembre 2021, n 1320.",
+      "page": 19,
+      "section": "Art.8 Importi delle borse di studio",
+      "modality": "text",
+      "path": "/documents/CORPUS_TESI/esterni/09_LazioDisco_Bando_DSU_2026_27.pdf",
+      "bbox": [
+        0.07127,
+        0.836613,
+        0.826512,
+        0.929051
+      ],
+      "scores": {
+        "dense": 0.8712328672409058
+      },
+      "citation_id": "C4"
+    }
+  ],
+  "sources": [
+    "esterni/09_LazioDisco_Bando_DSU_2026_27.pdf"
+  ],
+  "contexts": [
+    "Art.8 Importi delle borse di studio\n\nTali importi risultano maggiorati nei seguenti casi 3 :\n\nagli studenti con indicatore ISEE inferiore o uguale € 14.169,94 l'importo della borsa di studio spettante è incrementato del 15%;\n\nalle studentesse iscritte ai corsi di studio in materie S.T.E.M. (Scienze, tecnologia, ingegneria e matematica ) l'importo base della borsa di studio spettante è incrementato del 20%;\n\nagli studenti indipendenti con redditi da lavoro dipendente o assimilati fiscalmente dichiarati non inferiori a € 9.000,00 che risultino non residenti, da almeno due anni rispetto alla data di presentazione della domanda, nell'unità abitativa della famiglia di origine, né in alloggio di proprietà di un suo membro solo ove siano altresì titolari di un contratto a titolo oneroso documentabile, relativo all'unità abitativa in cui stabilmente dimorano, viene attribuito l'importo della borsa di studio spettante agli studenti fuori sede;",
+    "[TABELLA]\nTitolo: Tabella 6\nSezione: Art.8 Importi delle borse di studio\n\nTabella 6\n| LIVELLO ISEE | STUDENTE FUORI SEDE | STUDENTE PENDOLARE | STUDENTE IN SEDE |\n|---|---|---|---|\n| Minore o uguale a € 14.169,94 | € 7.556,78 (115%) | € 4.129,32 (115%) | € 2.633,68 (115%) |\n| Minore o uguale a € 14.169,94 | + 2 pasti giornalieri gratuiti (corrispondente a € 600 complessivi) | + 2 pasti giornalieri gratuiti (corrispondente a € 600 complessivi) | + 2 pasti giornalieri gratuiti (corrispondente a € 600 complessivi) |\n| Compreso fra € 14.169,94 e 18.893,25 | € 6.571,11 (100%) | € 3.590,71 (100%) | € 2.290,16 (100%) |\n| Compreso fra € 14.169,94 e 18.893,25 | + 2 pasti giornalieri gratuiti (corrispondente a € 600 complessivi) | + 2 pasti giornalieri gratuiti (corrispondente a € 600 complessivi) | + 2 pasti giornalieri gratuiti (corrispondente a € 600 complessivi) |",
+    "Art.8 Importi delle borse di studio\n\nAgli studenti iscritti al 1°anno fuori corso sarà corrisposto un importo pari al 50% del beneficio totale. Detta disposizione non si applica agli studenti portatori di disabilità pari o superiore al 66%.\n\nAgli studenti con disabilità pari o superiore al 66% iscritti al 2° anno fuori corso sarà corrisposto un importo pari al 50% del beneficio totale.\n\nL'importo della borsa di studio è corrisposto integralmente agli studenti con Indicatore ISEE o ISEEUP inferiore o uguale ai 2/3 del limite massimo di riferimento previsto all'art.12 del presente bando mentre è proporzionalmente ridotto, sino alla metà, in presenza di ISEE uguale o superiore a € 18.893,25, corrispondente ai 2/3 della soglia di cui all'art. 12.",
+    "Art.8 Importi delle borse di studio\n\nLa tabella 6 riporta il valore delle borse di studio a seconda della fascia ISEE di riferimento Gli studenti vincitori di borsa di studio semestrale (1° Fuori Corso ovvero 2° Fuori Corso per gli studenti con disabilità pari o superiore al 66%) hanno diritto ad una quota monetaria di importo pari al 50% di quello indicato e al relativo servizio mensa per la durata di sei mesi (corrispondente a € 300).\n\n2 MUR-Decreto Direttoriale 10 febbraio 2026, n. 175.\n\n3 Decreto Ministeriale 17 dicembre 2021, n 1320."
+  ],
+  "citation_audit": {
+    "allowed": [
+      "C1",
+      "C2",
+      "C3",
+      "C4"
+    ],
+    "used": [
+      "C2"
+    ],
+    "invalid": [],
+    "unused": [
+      "C1",
+      "C3",
+      "C4"
+    ],
+    "valid": true
+  },
+  "warnings": [],
+  "benchmark": {
+    "request_id": "d16e1eec-44db-405b-b53b-23a3d06aa262",
+    "pipeline_requested": "dense_naive",
+    "pipeline_executed": "dense_naive",
+    "routing_latency_sec": 0.0,
+    "rag_latency_sec": 0.150441,
+    "retrieval_latency_sec": 0.150441,
+    "reranking_latency_sec": 0.0,
+    "visual_latency_sec": 0.0,
+    "generation_latency_sec": 12.302832,
+    "total_latency_sec": 12.534671,
+    "time_to_first_token_sec": null,
+    "generation_load_sec": 0.003488,
+    "generation_prompt_eval_sec": 4.36969,
+    "generation_eval_sec": 6.292013,
+    "input_tokens": 1783,
+    "output_tokens": 147,
+    "vision_calls": 0,
+    "vision_images": 0,
+    "vision_input_tokens": 0,
+    "vision_cached_input_tokens": 0,
+    "vision_output_tokens": 0,
+    "vision_reasoning_tokens": 0,
+    "vision_cache_write_tokens": null,
+    "vision_api_latency_sec": 0.0,
+    "vision_verdict": null,
+    "visual_discarded": false,
+    "retrieval_input_tokens": 0,
+    "retrieval_output_tokens": 0,
+    "retrieved_chunks": 4,
+    "rag_engine_cpu_percent": 13.96,
+    "ram_usage_mb": 1511.11
+  }
+}

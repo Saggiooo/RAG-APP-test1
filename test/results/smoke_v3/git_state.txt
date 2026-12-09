@@ -1,0 +1,38 @@
+9eb31b99d73b0530e606547735e088a5ecb4aea5
+ M README.md
+ M TESI/cascata-livelli.md
+ M TESI/piano-lavoro.md
+ M rag_providers/pipeline_rag/rag_engine/engine.py
+ M rag_providers/pipeline_rag/rag_engine/pipelines.py
+ M test/benchmark_pipelines.py
+ M test/eval/analyze_results.py
+ M test/eval/calibrate_gate.py
+ M test/eval/cascade_sim.py
+ M test/eval/common.py
+ M test/eval/judge_answers.py
+ M test/eval/judge_anthropic.py
+ M test/eval/simulate_cascade.py
+ M test/test_pipeline_core.py
+?? TESI/capitolo4-sezioni-4.1-4.4.md
+?? test/results/smoke_v2/giudizi_manuali_claude.csv
+?? test/results/smoke_v2/simulazione_prova_intent_or_failure/
+?? test/results/smoke_v2/valutazione_manuale.csv
+?? test/results/smoke_v2/verifica_senza_clip/
+?? test/results/smoke_v3/
+?? test/test_cascade_sim.py
+?? test/test_judge.py
+ README.md                                          |   2 +-
+ TESI/cascata-livelli.md                            |   7 +
+ TESI/piano-lavoro.md                               |  18 +-
+ rag_providers/pipeline_rag/rag_engine/engine.py    |   5 +
+ rag_providers/pipeline_rag/rag_engine/pipelines.py |  51 ++++-
+ test/benchmark_pipelines.py                        |  27 +++
+ test/eval/analyze_results.py                       |  36 +++-
+ test/eval/calibrate_gate.py                        |   9 +-
+ test/eval/cascade_sim.py                           | 114 ++++++++++-
+ test/eval/common.py                                |  28 +++
+ test/eval/judge_answers.py                         | 224 ++++++++++++++++-----
+ test/eval/judge_anthropic.py                       |  15 +-
+ test/eval/simulate_cascade.py                      |  38 +++-
+ test/test_pipeline_core.py                         |  17 ++
+ 14 files changed, 507 insertions(+), 84 deletions(-)

@@ -1,0 +1,161 @@
+{
+  "request_id": "79353f74-00df-42a2-8c8e-ce6b334ea9ed",
+  "answer": "Il voto minimo per superare l’esame di laurea è sessantasei centodecimi. [C3]",
+  "pipeline": "bm25_only",
+  "pipeline_requested": "bm25_only",
+  "route": {
+    "router": "static",
+    "selected": "bm25_only",
+    "read_gate": {
+      "passed": true,
+      "evidence_count": 4
+    }
+  },
+  "citations": [
+    {
+      "chunk_id": "fed8ddae01b17ab8fa6f4d363a077251fe24906870192892ed4203dcc8b065a1",
+      "document_id": "34de30d0b16e57a686e52a8475130fb5bbc1500e1f3a1fa23fd20792246ed617",
+      "source": "esterni/09_LazioDisco_Bando_DSU_2026_27.pdf",
+      "text": "Art.40 Criteri di formazione delle graduatorie\n\nNel caso in cui le richieste fossero eccedenti la disponibilità dei fondi, si procederà all'attribuzione del beneficio sulla base di una graduatoria predisposta rispetto i seguenti criteri di priorità:\n\nstudenti che non sono stati dichiarati vincitori di premio di laurea in un precedente ciclo di studi, ordinati per voto più alto di laurea e, a parità di punteggio, del valore minore ISEE/ISEEUP riferito all'ultima domanda di borsa di studio;\n\nstudenti già dichiarati vincitori di premio di laurea in un precedente ciclo di studi, ordinati per voto più alto di laurea e, a parità di punteggio, del valore minore ISEE/ISEEUP riferito all'ultima domanda di borsa di studio.",
+      "page": 60,
+      "section": "Art.40 Criteri di formazione delle graduatorie",
+      "modality": "text",
+      "path": "/documents/CORPUS_TESI/esterni/09_LazioDisco_Bando_DSU_2026_27.pdf",
+      "bbox": [
+        0.07127,
+        0.068227,
+        0.929832,
+        0.204732
+      ],
+      "scores": {
+        "bm25": 14.842060259690893
+      },
+      "citation_id": "C1"
+    },
+    {
+      "chunk_id": "749b59d978b160eafbd7dc2619093b4eb908608aebcfb50ab4d7593cbd600146",
+      "document_id": "86095668525fd2c4c3243133e249c0375f0aec75ff4686a72284e5031ad4293c",
+      "source": "sintetici/02_Regolamento_Impianti_Sportivi_Valdoria.pdf",
+      "text": "Art. 8\nAffidamento in concessione della gestione\n\nLa durata della concessione non può essere inferiore a tre anni né superiore a dieci anni, salvo il caso in cui il concessionario si impegni a realizzare investimenti di riqualificazione dell'impianto, nel qual caso la durata è commisurata al piano di ammortamento degli investimenti stessi e non può comunque superare i venti anni.",
+      "page": 5,
+      "section": "Affidamento in concessione della gestione",
+      "modality": "text",
+      "path": "/documents/CORPUS_TESI/sintetici/02_Regolamento_Impianti_Sportivi_Valdoria.pdf",
+      "bbox": [
+        0.129127,
+        0.614801,
+        0.870873,
+        0.681153
+      ],
+      "scores": {
+        "bm25": 14.369365066866006
+      },
+      "citation_id": "C2"
+    },
+    {
+      "chunk_id": "f919cdc197e0d1fcf737966d85a618ba2d007cb4b09fe2382df0cf954e67ea42",
+      "document_id": "ed5b60b9947e74a8dd6a1de2d11f0d1da4c5e72c5dcd948de3850791d7da935f",
+      "source": "esterni/08_UniBS_Regolamento_didattico_2026.pdf",
+      "text": "Art. 27 - Prova finale e conseguimento dei titoli di studio\n\nIn deroga a quanto sopra, per i corsi di laurea abilitanti, in conformità alle norme specifiche a livello nazionale, le commissioni sono nominate dal Rettore o dalla Rettrice su proposta del Consiglio di corso di studio.\n\nIl voto finale è espresso in centodecimi a prescindere dal numero di componenti facenti parte delle commissioni e la lode è attribuita all'unanimità. L'esame è superato con il conseguimento di almeno sessantasei centodecimi. I regolamenti didattici dei corsi di studio stabiliscono le modalità di assegnazione della votazione finale in base all'intero curriculum di studi nonché alla valutazione espressa dalla commissione sulla prova finale.\n\nPuò essere relatore il personale docente titolare di insegnamento del corso di studio, nonché il personale docente di ruolo e il personale ricercatore dell'Ateneo. Sono fatte salve eventuali restrizioni deliberate dal Consiglio di corso di studio.",
+      "page": 23,
+      "section": "Art. 27 - Prova finale e conseguimento dei titoli di studio",
+      "modality": "text",
+      "path": "/documents/CORPUS_TESI/esterni/08_UniBS_Regolamento_didattico_2026.pdf",
+      "bbox": [
+        0.059392,
+        0.167948,
+        0.916998,
+        0.344606
+      ],
+      "scores": {
+        "bm25": 12.432998273970497
+      },
+      "citation_id": "C3"
+    },
+    {
+      "chunk_id": "cbefe9d79a1023e517d64033c98ebc225459ad085b153997a80b78d1168d11f1",
+      "document_id": "ed5b60b9947e74a8dd6a1de2d11f0d1da4c5e72c5dcd948de3850791d7da935f",
+      "source": "esterni/08_UniBS_Regolamento_didattico_2026.pdf",
+      "text": "Art. 16 - Attività formative dei corsi di laurea magistrale e di laurea magistrale a ciclo unico\n\nGli ordinamenti didattici dei corsi di laurea magistrale devono assicurare una solida preparazione nelle discipline caratterizzanti, e in quelle di base e caratterizzanti per i corsi di laurea magistrale a ciclo unico, garantendo la possibilità di un approfondimento critico degli argomenti, anche evitando la dispersione dell'impegno su un numero eccessivo di discipline, di insegnamenti o dei relativi moduli. I regolamenti didattici dei corsi possono definire un numero minimo di crediti da assegnare ai singoli moduli in conformità alle disposizioni di legge e del presente Regolamento.",
+      "page": 14,
+      "section": "Art. 16 - Attività formative dei corsi di laurea magistrale e di laurea magistrale a ciclo unico",
+      "modality": "text",
+      "path": "/documents/CORPUS_TESI/esterni/08_UniBS_Regolamento_didattico_2026.pdf",
+      "bbox": [
+        0.059271,
+        0.384575,
+        0.916751,
+        0.471933
+      ],
+      "scores": {
+        "bm25": 11.687585248085496
+      },
+      "citation_id": "C4"
+    }
+  ],
+  "sources": [
+    "esterni/08_UniBS_Regolamento_didattico_2026.pdf",
+    "esterni/09_LazioDisco_Bando_DSU_2026_27.pdf",
+    "sintetici/02_Regolamento_Impianti_Sportivi_Valdoria.pdf"
+  ],
+  "contexts": [
+    "Art.40 Criteri di formazione delle graduatorie\n\nNel caso in cui le richieste fossero eccedenti la disponibilità dei fondi, si procederà all'attribuzione del beneficio sulla base di una graduatoria predisposta rispetto i seguenti criteri di priorità:\n\nstudenti che non sono stati dichiarati vincitori di premio di laurea in un precedente ciclo di studi, ordinati per voto più alto di laurea e, a parità di punteggio, del valore minore ISEE/ISEEUP riferito all'ultima domanda di borsa di studio;\n\nstudenti già dichiarati vincitori di premio di laurea in un precedente ciclo di studi, ordinati per voto più alto di laurea e, a parità di punteggio, del valore minore ISEE/ISEEUP riferito all'ultima domanda di borsa di studio.",
+    "Art. 8\nAffidamento in concessione della gestione\n\nLa durata della concessione non può essere inferiore a tre anni né superiore a dieci anni, salvo il caso in cui il concessionario si impegni a realizzare investimenti di riqualificazione dell'impianto, nel qual caso la durata è commisurata al piano di ammortamento degli investimenti stessi e non può comunque superare i venti anni.",
+    "Art. 27 - Prova finale e conseguimento dei titoli di studio\n\nIn deroga a quanto sopra, per i corsi di laurea abilitanti, in conformità alle norme specifiche a livello nazionale, le commissioni sono nominate dal Rettore o dalla Rettrice su proposta del Consiglio di corso di studio.\n\nIl voto finale è espresso in centodecimi a prescindere dal numero di componenti facenti parte delle commissioni e la lode è attribuita all'unanimità. L'esame è superato con il conseguimento di almeno sessantasei centodecimi. I regolamenti didattici dei corsi di studio stabiliscono le modalità di assegnazione della votazione finale in base all'intero curriculum di studi nonché alla valutazione espressa dalla commissione sulla prova finale.\n\nPuò essere relatore il personale docente titolare di insegnamento del corso di studio, nonché il personale docente di ruolo e il personale ricercatore dell'Ateneo. Sono fatte salve eventuali restrizioni deliberate dal Consiglio di corso di studio.",
+    "Art. 16 - Attività formative dei corsi di laurea magistrale e di laurea magistrale a ciclo unico\n\nGli ordinamenti didattici dei corsi di laurea magistrale devono assicurare una solida preparazione nelle discipline caratterizzanti, e in quelle di base e caratterizzanti per i corsi di laurea magistrale a ciclo unico, garantendo la possibilità di un approfondimento critico degli argomenti, anche evitando la dispersione dell'impegno su un numero eccessivo di discipline, di insegnamenti o dei relativi moduli. I regolamenti didattici dei corsi possono definire un numero minimo di crediti da assegnare ai singoli moduli in conformità alle disposizioni di legge e del presente Regolamento."
+  ],
+  "citation_audit": {
+    "allowed": [
+      "C1",
+      "C2",
+      "C3",
+      "C4"
+    ],
+    "used": [
+      "C3"
+    ],
+    "invalid": [],
+    "unused": [
+      "C1",
+      "C2",
+      "C4"
+    ],
+    "valid": true
+  },
+  "warnings": [],
+  "benchmark": {
+    "request_id": "79353f74-00df-42a2-8c8e-ce6b334ea9ed",
+    "pipeline_requested": "bm25_only",
+    "pipeline_executed": "bm25_only",
+    "routing_latency_sec": 0.0,
+    "rag_latency_sec": 0.017381,
+    "retrieval_latency_sec": 0.017381,
+    "reranking_latency_sec": 0.0,
+    "visual_latency_sec": 0.0,
+    "generation_latency_sec": 0.873838,
+    "total_latency_sec": 0.947131,
+    "time_to_first_token_sec": null,
+    "generation_load_sec": null,
+    "generation_prompt_eval_sec": null,
+    "generation_eval_sec": null,
+    "generation_calls": 1,
+    "refusal_escalations": 0,
+    "input_tokens": 1252,
+    "output_tokens": 62,
+    "vision_calls": 0,
+    "vision_images": 0,
+    "vision_input_tokens": 0,
+    "vision_cached_input_tokens": 0,
+    "vision_output_tokens": 0,
+    "vision_reasoning_tokens": 0,
+    "vision_cache_write_tokens": null,
+    "vision_api_latency_sec": 0.0,
+    "vision_verdict": null,
+    "visual_discarded": false,
+    "retrieval_input_tokens": 0,
+    "retrieval_output_tokens": 0,
+    "retrieved_chunks": 4,
+    "rag_engine_cpu_percent": 8.45,
+    "ram_usage_mb": 1640.46
+  }
+}

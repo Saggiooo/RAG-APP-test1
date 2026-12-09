@@ -1,0 +1,168 @@
+{
+  "request_id": "acd6be61-edf3-44bd-a8af-975f4ab5b84b",
+  "answer": "Il voto minimo per superare l’esame di laurea è **sessantasei centodecimi**. [C1]",
+  "pipeline": "hybrid_rrf",
+  "pipeline_requested": "hybrid_rrf",
+  "route": {
+    "router": "static",
+    "selected": "hybrid_rrf",
+    "read_gate": {
+      "passed": true,
+      "evidence_count": 4
+    }
+  },
+  "citations": [
+    {
+      "chunk_id": "f919cdc197e0d1fcf737966d85a618ba2d007cb4b09fe2382df0cf954e67ea42",
+      "document_id": "ed5b60b9947e74a8dd6a1de2d11f0d1da4c5e72c5dcd948de3850791d7da935f",
+      "source": "esterni/08_UniBS_Regolamento_didattico_2026.pdf",
+      "text": "Art. 27 - Prova finale e conseguimento dei titoli di studio\n\nIn deroga a quanto sopra, per i corsi di laurea abilitanti, in conformità alle norme specifiche a livello nazionale, le commissioni sono nominate dal Rettore o dalla Rettrice su proposta del Consiglio di corso di studio.\n\nIl voto finale è espresso in centodecimi a prescindere dal numero di componenti facenti parte delle commissioni e la lode è attribuita all'unanimità. L'esame è superato con il conseguimento di almeno sessantasei centodecimi. I regolamenti didattici dei corsi di studio stabiliscono le modalità di assegnazione della votazione finale in base all'intero curriculum di studi nonché alla valutazione espressa dalla commissione sulla prova finale.\n\nPuò essere relatore il personale docente titolare di insegnamento del corso di studio, nonché il personale docente di ruolo e il personale ricercatore dell'Ateneo. Sono fatte salve eventuali restrizioni deliberate dal Consiglio di corso di studio.",
+      "page": 23,
+      "section": "Art. 27 - Prova finale e conseguimento dei titoli di studio",
+      "modality": "text",
+      "path": "/documents/CORPUS_TESI/esterni/08_UniBS_Regolamento_didattico_2026.pdf",
+      "bbox": [
+        0.059392,
+        0.167948,
+        0.916998,
+        0.344606
+      ],
+      "scores": {
+        "dense": 0.8515853881835938,
+        "bm25": 12.432998273970497,
+        "rrf": 0.03200204813108039
+      },
+      "citation_id": "C1"
+    },
+    {
+      "chunk_id": "63ef842114dd2f1f1849e4521dd3aea139b4696ac598969c6b813ac3fa1f5849",
+      "document_id": "ed5b60b9947e74a8dd6a1de2d11f0d1da4c5e72c5dcd948de3850791d7da935f",
+      "source": "esterni/08_UniBS_Regolamento_didattico_2026.pdf",
+      "text": "Art. 27 - Prova finale e conseguimento dei titoli di studio\n\nIl o la presidente della commissione è un membro del personale docente di prima e seconda fascia. Spetta al o alla presidente della commissione garantire la piena regolarità dello svolgimento dei lavori nonché l'aderenza delle valutazioni conclusive ai criteri generali stabiliti dal Consiglio di corso di studio, ivi compresi il controllo sulla omogeneità dei giudizi e la verbalizzazione.\n\nLo svolgimento degli esami finali di laurea, di laurea magistrale è pubblico e pubblico è l'atto della proclamazione del risultato finale, secondo le formule di prassi pronunciate in virtù dei poteri delegati dal Rettore o dalla Rettrice. La decisione di voto avviene senza la presenza di studenti o di persone estranee alla commissione.\n\nIl Regolamento Studenti definisce le specifiche modalità operative delle prove finali.",
+      "page": 23,
+      "section": "Art. 27 - Prova finale e conseguimento dei titoli di studio",
+      "modality": "text",
+      "path": "/documents/CORPUS_TESI/esterni/08_UniBS_Regolamento_didattico_2026.pdf",
+      "bbox": [
+        0.059151,
+        0.466591,
+        0.917124,
+        0.613203
+      ],
+      "scores": {
+        "dense": 0.8476738929748535,
+        "bm25": 10.488435124220853,
+        "rrf": 0.03057889822595705
+      },
+      "citation_id": "C2"
+    },
+    {
+      "chunk_id": "fed8ddae01b17ab8fa6f4d363a077251fe24906870192892ed4203dcc8b065a1",
+      "document_id": "34de30d0b16e57a686e52a8475130fb5bbc1500e1f3a1fa23fd20792246ed617",
+      "source": "esterni/09_LazioDisco_Bando_DSU_2026_27.pdf",
+      "text": "Art.40 Criteri di formazione delle graduatorie\n\nNel caso in cui le richieste fossero eccedenti la disponibilità dei fondi, si procederà all'attribuzione del beneficio sulla base di una graduatoria predisposta rispetto i seguenti criteri di priorità:\n\nstudenti che non sono stati dichiarati vincitori di premio di laurea in un precedente ciclo di studi, ordinati per voto più alto di laurea e, a parità di punteggio, del valore minore ISEE/ISEEUP riferito all'ultima domanda di borsa di studio;\n\nstudenti già dichiarati vincitori di premio di laurea in un precedente ciclo di studi, ordinati per voto più alto di laurea e, a parità di punteggio, del valore minore ISEE/ISEEUP riferito all'ultima domanda di borsa di studio.",
+      "page": 60,
+      "section": "Art.40 Criteri di formazione delle graduatorie",
+      "modality": "text",
+      "path": "/documents/CORPUS_TESI/esterni/09_LazioDisco_Bando_DSU_2026_27.pdf",
+      "bbox": [
+        0.07127,
+        0.068227,
+        0.929832,
+        0.204732
+      ],
+      "scores": {
+        "dense": 0.8312304019927979,
+        "bm25": 14.842060259690893,
+        "rrf": 0.03047794966520434
+      },
+      "citation_id": "C3"
+    },
+    {
+      "chunk_id": "3b81612594ba020bba985f3edc199255be7354ac23267cd18ef7b7b12c7c60d5",
+      "document_id": "ed5b60b9947e74a8dd6a1de2d11f0d1da4c5e72c5dcd948de3850791d7da935f",
+      "source": "esterni/08_UniBS_Regolamento_didattico_2026.pdf",
+      "text": "Art. 25 - Esami di profitto\n\nLa valutazione dell'esame è espressa in trentesimi. Ai fini del superamento dell'esame è necessario conseguire il punteggio minimo di 18. L'eventuale attribuzione della lode, in aggiunta al punteggio massimo di 30, è subordinata alla valutazione unanime della commissione o sottocommissione esaminatrice. La valutazione di insufficienza non è corredata da votazione. Nel caso di prove scritte, è consentito allo o alla studente per tutta la durata delle stesse di ritirarsi. Nel caso di prove orali con esito positivo, è consentito allo o alla studente di ritirarsi, secondo le modalità definite dai regolamenti di corso di studio, e comunque almeno fino al momento antecedente la verbalizzazione della valutazione finale di profitto.\n\nQualora lo o la studente non abbia conseguito una valutazione di sufficienza, l'esito insufficiente deve essere verbalizzato e registrato nella sua carriera, ma non viene riportato nella certificazione della carriera stessa.",
+      "page": 21,
+      "section": "Art. 25 - Esami di profitto",
+      "modality": "text",
+      "path": "/documents/CORPUS_TESI/esterni/08_UniBS_Regolamento_didattico_2026.pdf",
+      "bbox": [
+        0.059336,
+        0.459174,
+        0.917031,
+        0.613609
+      ],
+      "scores": {
+        "dense": 0.8568198680877686,
+        "bm25": 9.715173792482286,
+        "rrf": 0.03028233151183971
+      },
+      "citation_id": "C4"
+    }
+  ],
+  "sources": [
+    "esterni/08_UniBS_Regolamento_didattico_2026.pdf",
+    "esterni/09_LazioDisco_Bando_DSU_2026_27.pdf"
+  ],
+  "contexts": [
+    "Art. 27 - Prova finale e conseguimento dei titoli di studio\n\nIn deroga a quanto sopra, per i corsi di laurea abilitanti, in conformità alle norme specifiche a livello nazionale, le commissioni sono nominate dal Rettore o dalla Rettrice su proposta del Consiglio di corso di studio.\n\nIl voto finale è espresso in centodecimi a prescindere dal numero di componenti facenti parte delle commissioni e la lode è attribuita all'unanimità. L'esame è superato con il conseguimento di almeno sessantasei centodecimi. I regolamenti didattici dei corsi di studio stabiliscono le modalità di assegnazione della votazione finale in base all'intero curriculum di studi nonché alla valutazione espressa dalla commissione sulla prova finale.\n\nPuò essere relatore il personale docente titolare di insegnamento del corso di studio, nonché il personale docente di ruolo e il personale ricercatore dell'Ateneo. Sono fatte salve eventuali restrizioni deliberate dal Consiglio di corso di studio.",
+    "Art. 27 - Prova finale e conseguimento dei titoli di studio\n\nIl o la presidente della commissione è un membro del personale docente di prima e seconda fascia. Spetta al o alla presidente della commissione garantire la piena regolarità dello svolgimento dei lavori nonché l'aderenza delle valutazioni conclusive ai criteri generali stabiliti dal Consiglio di corso di studio, ivi compresi il controllo sulla omogeneità dei giudizi e la verbalizzazione.\n\nLo svolgimento degli esami finali di laurea, di laurea magistrale è pubblico e pubblico è l'atto della proclamazione del risultato finale, secondo le formule di prassi pronunciate in virtù dei poteri delegati dal Rettore o dalla Rettrice. La decisione di voto avviene senza la presenza di studenti o di persone estranee alla commissione.\n\nIl Regolamento Studenti definisce le specifiche modalità operative delle prove finali.",
+    "Art.40 Criteri di formazione delle graduatorie\n\nNel caso in cui le richieste fossero eccedenti la disponibilità dei fondi, si procederà all'attribuzione del beneficio sulla base di una graduatoria predisposta rispetto i seguenti criteri di priorità:\n\nstudenti che non sono stati dichiarati vincitori di premio di laurea in un precedente ciclo di studi, ordinati per voto più alto di laurea e, a parità di punteggio, del valore minore ISEE/ISEEUP riferito all'ultima domanda di borsa di studio;\n\nstudenti già dichiarati vincitori di premio di laurea in un precedente ciclo di studi, ordinati per voto più alto di laurea e, a parità di punteggio, del valore minore ISEE/ISEEUP riferito all'ultima domanda di borsa di studio.",
+    "Art. 25 - Esami di profitto\n\nLa valutazione dell'esame è espressa in trentesimi. Ai fini del superamento dell'esame è necessario conseguire il punteggio minimo di 18. L'eventuale attribuzione della lode, in aggiunta al punteggio massimo di 30, è subordinata alla valutazione unanime della commissione o sottocommissione esaminatrice. La valutazione di insufficienza non è corredata da votazione. Nel caso di prove scritte, è consentito allo o alla studente per tutta la durata delle stesse di ritirarsi. Nel caso di prove orali con esito positivo, è consentito allo o alla studente di ritirarsi, secondo le modalità definite dai regolamenti di corso di studio, e comunque almeno fino al momento antecedente la verbalizzazione della valutazione finale di profitto.\n\nQualora lo o la studente non abbia conseguito una valutazione di sufficienza, l'esito insufficiente deve essere verbalizzato e registrato nella sua carriera, ma non viene riportato nella certificazione della carriera stessa."
+  ],
+  "citation_audit": {
+    "allowed": [
+      "C1",
+      "C2",
+      "C3",
+      "C4"
+    ],
+    "used": [
+      "C1"
+    ],
+    "invalid": [],
+    "unused": [
+      "C2",
+      "C3",
+      "C4"
+    ],
+    "valid": true
+  },
+  "warnings": [],
+  "benchmark": {
+    "request_id": "acd6be61-edf3-44bd-a8af-975f4ab5b84b",
+    "pipeline_requested": "hybrid_rrf",
+    "pipeline_executed": "hybrid_rrf",
+    "routing_latency_sec": 0.0,
+    "rag_latency_sec": 0.039792,
+    "retrieval_latency_sec": 0.039792,
+    "reranking_latency_sec": 0.0,
+    "visual_latency_sec": 0.0,
+    "generation_latency_sec": 2.859237,
+    "total_latency_sec": 2.96147,
+    "time_to_first_token_sec": null,
+    "generation_load_sec": null,
+    "generation_prompt_eval_sec": null,
+    "generation_eval_sec": null,
+    "generation_calls": 1,
+    "refusal_escalations": 0,
+    "input_tokens": 1429,
+    "output_tokens": 61,
+    "vision_calls": 0,
+    "vision_images": 0,
+    "vision_input_tokens": 0,
+    "vision_cached_input_tokens": 0,
+    "vision_output_tokens": 0,
+    "vision_reasoning_tokens": 0,
+    "vision_cache_write_tokens": null,
+    "vision_api_latency_sec": 0.0,
+    "vision_verdict": null,
+    "visual_discarded": false,
+    "retrieval_input_tokens": 0,
+    "retrieval_output_tokens": 0,
+    "retrieved_chunks": 4,
+    "rag_engine_cpu_percent": 36.47,
+    "ram_usage_mb": 1531.17
+  }
+}

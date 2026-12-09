@@ -1,0 +1,630 @@
+{
+  "meta": {
+    "created_at": "2026-12-09T16:04:26.475177+00:00",
+    "run": "/repo/test/results/smoke_v2/pipelines_20261209_145940",
+    "split": "",
+    "questions": 14,
+    "judgments": "test/results/smoke_v2/giudizi_manuali_claude.csv",
+    "gate": null,
+    "query_gate": null,
+    "visual_policy": "intent_or_failure",
+    "random_stop_rates": {
+      "hybrid_rrf": 1.0
+    }
+  },
+  "policies": {
+    "static:hybrid_rrf": {
+      "n": 14,
+      "accuracy": 0.6428571428571429,
+      "precise_rate": null,
+      "faithful_rate": null,
+      "mean_score": 0.6785714285714286,
+      "latency_mean": 8.618360785714286,
+      "latency_p50": 8.277470000000001,
+      "latency_p95": 11.4764772,
+      "tokens_mean": 1606.2857142857142,
+      "llm_calls_mean": 1.0,
+      "cloud_images_mean": 0.0,
+      "cloud_cost_usd_mean": 0.0,
+      "visual_estimates": {},
+      "escalation_rate": 0.0,
+      "chunk_recall_mean": 0.5833333333333334,
+      "stop_levels": {
+        "hybrid_rrf": 14
+      }
+    },
+    "static:hybrid_reranked": {
+      "n": 14,
+      "accuracy": 0.5714285714285714,
+      "precise_rate": null,
+      "faithful_rate": null,
+      "mean_score": 0.6071428571428571,
+      "latency_mean": 10.523371428571428,
+      "latency_p50": 9.524238,
+      "latency_p95": 14.768014849999998,
+      "tokens_mean": 1597.9285714285713,
+      "llm_calls_mean": 1.0,
+      "cloud_images_mean": 0.0,
+      "cloud_cost_usd_mean": 0.0,
+      "visual_estimates": {},
+      "escalation_rate": 0.0,
+      "chunk_recall_mean": 0.5972222222222222,
+      "stop_levels": {
+        "hybrid_reranked": 14
+      }
+    },
+    "static:agentic_iterative": {
+      "n": 14,
+      "accuracy": 0.5714285714285714,
+      "precise_rate": null,
+      "faithful_rate": null,
+      "mean_score": 0.6071428571428571,
+      "latency_mean": 15.656569428571428,
+      "latency_p50": 16.0909925,
+      "latency_p95": 19.649888849999996,
+      "tokens_mean": 1868.7857142857142,
+      "llm_calls_mean": 2.0,
+      "cloud_images_mean": 0.0,
+      "cloud_cost_usd_mean": 0.0,
+      "visual_estimates": {},
+      "escalation_rate": 0.0,
+      "chunk_recall_mean": 0.5972222222222222,
+      "stop_levels": {
+        "agentic_iterative": 14
+      }
+    },
+    "static:selective_multimodal": {
+      "n": 14,
+      "accuracy": 0.5714285714285714,
+      "precise_rate": null,
+      "faithful_rate": null,
+      "mean_score": 0.6428571428571429,
+      "latency_mean": 13.36473292857143,
+      "latency_p50": 13.252976499999999,
+      "latency_p95": 21.5219064,
+      "tokens_mean": 3206.1428571428573,
+      "llm_calls_mean": 1.0,
+      "cloud_images_mean": 2.5714285714285716,
+      "cloud_cost_usd_mean": 0.0002471892857142857,
+      "visual_estimates": {},
+      "escalation_rate": 0.0,
+      "chunk_recall_mean": 0.5972222222222222,
+      "stop_levels": {
+        "selective_multimodal": 14
+      }
+    },
+    "cascade_heuristic": {
+      "n": 14,
+      "accuracy": 0.6428571428571429,
+      "precise_rate": null,
+      "faithful_rate": null,
+      "mean_score": 0.6785714285714286,
+      "latency_mean": 8.454524571428571,
+      "latency_p50": 8.180636499999999,
+      "latency_p95": 11.01736095,
+      "tokens_mean": 1606.2857142857142,
+      "llm_calls_mean": 1.0,
+      "cloud_images_mean": 0.0,
+      "cloud_cost_usd_mean": 0.0,
+      "visual_estimates": {},
+      "escalation_rate": 0.0,
+      "chunk_recall_mean": 0.5833333333333334,
+      "stop_levels": {
+        "hybrid_rrf": 14
+      }
+    },
+    "router_random": {
+      "n": 14,
+      "accuracy": 0.6428571428571429,
+      "precise_rate": null,
+      "faithful_rate": null,
+      "mean_score": 0.6785714285714286,
+      "latency_mean": 8.454524571428571,
+      "latency_p50": 8.180636499999999,
+      "latency_p95": 11.01736095,
+      "tokens_mean": 1606.2857142857142,
+      "llm_calls_mean": 1.0,
+      "cloud_images_mean": 0.0,
+      "cloud_cost_usd_mean": 0.0,
+      "visual_estimates": {},
+      "escalation_rate": 0.0,
+      "chunk_recall_mean": 0.5833333333333334,
+      "stop_levels": {
+        "hybrid_rrf": 14
+      }
+    },
+    "oracle": {
+      "n": 14,
+      "accuracy": 0.7142857142857143,
+      "precise_rate": null,
+      "faithful_rate": null,
+      "mean_score": 0.75,
+      "latency_mean": 10.034473,
+      "latency_p50": 8.4801895,
+      "latency_p95": 17.331145099999993,
+      "tokens_mean": 2006.142857142857,
+      "llm_calls_mean": 1.0714285714285714,
+      "cloud_images_mean": 0.42857142857142855,
+      "cloud_cost_usd_mean": 3.7637142857142855e-05,
+      "visual_estimates": {
+        "measured": 1
+      },
+      "escalation_rate": 0.07142857142857142,
+      "chunk_recall_mean": 0.5833333333333334,
+      "stop_levels": {
+        "hybrid_rrf": 13,
+        "selective_multimodal": 1
+      }
+    }
+  },
+  "routing_metrics": {
+    "heuristic": {
+      "note": "PGR non definito: la pipeline forte non supera quella economica su questo test"
+    }
+  },
+  "per_category": {
+    "table": {
+      "static:hybrid_rrf": {
+        "n": 2,
+        "accuracy": 1.0,
+        "latency_mean": 8.246674500000001,
+        "escalation_rate": 0.0
+      },
+      "static:hybrid_reranked": {
+        "n": 2,
+        "accuracy": 1.0,
+        "latency_mean": 11.2781635,
+        "escalation_rate": 0.0
+      },
+      "static:agentic_iterative": {
+        "n": 2,
+        "accuracy": 1.0,
+        "latency_mean": 16.871778,
+        "escalation_rate": 0.0
+      },
+      "static:selective_multimodal": {
+        "n": 2,
+        "accuracy": 0.5,
+        "latency_mean": 17.5150955,
+        "escalation_rate": 0.0
+      },
+      "cascade_heuristic": {
+        "n": 2,
+        "accuracy": 1.0,
+        "latency_mean": 8.1524025,
+        "escalation_rate": 0.0
+      },
+      "router_random": {
+        "n": 2,
+        "accuracy": 1.0,
+        "latency_mean": 8.1524025,
+        "escalation_rate": 0.0
+      },
+      "oracle": {
+        "n": 2,
+        "accuracy": 1.0,
+        "latency_mean": 8.1524025,
+        "escalation_rate": 0.0
+      }
+    },
+    "visual": {
+      "static:hybrid_rrf": {
+        "n": 2,
+        "accuracy": 0.0,
+        "latency_mean": 6.882129,
+        "escalation_rate": 0.0
+      },
+      "static:hybrid_reranked": {
+        "n": 2,
+        "accuracy": 0.0,
+        "latency_mean": 8.5925625,
+        "escalation_rate": 0.0
+      },
+      "static:agentic_iterative": {
+        "n": 2,
+        "accuracy": 0.0,
+        "latency_mean": 15.525315500000001,
+        "escalation_rate": 0.0
+      },
+      "static:selective_multimodal": {
+        "n": 2,
+        "accuracy": 0.5,
+        "latency_mean": 17.554549,
+        "escalation_rate": 0.0
+      },
+      "cascade_heuristic": {
+        "n": 2,
+        "accuracy": 0.0,
+        "latency_mean": 6.7896355,
+        "escalation_rate": 0.0
+      },
+      "router_random": {
+        "n": 2,
+        "accuracy": 0.0,
+        "latency_mean": 6.789635500000001,
+        "escalation_rate": 0.0
+      },
+      "oracle": {
+        "n": 2,
+        "accuracy": 0.5,
+        "latency_mean": 17.8492745,
+        "escalation_rate": 0.5
+      }
+    },
+    "exact": {
+      "static:hybrid_rrf": {
+        "n": 2,
+        "accuracy": 1.0,
+        "latency_mean": 7.15456,
+        "escalation_rate": 0.0
+      },
+      "static:hybrid_reranked": {
+        "n": 2,
+        "accuracy": 1.0,
+        "latency_mean": 7.993406,
+        "escalation_rate": 0.0
+      },
+      "static:agentic_iterative": {
+        "n": 2,
+        "accuracy": 1.0,
+        "latency_mean": 11.544089,
+        "escalation_rate": 0.0
+      },
+      "static:selective_multimodal": {
+        "n": 2,
+        "accuracy": 1.0,
+        "latency_mean": 8.2353165,
+        "escalation_rate": 0.0
+      },
+      "cascade_heuristic": {
+        "n": 2,
+        "accuracy": 1.0,
+        "latency_mean": 7.065332999999999,
+        "escalation_rate": 0.0
+      },
+      "router_random": {
+        "n": 2,
+        "accuracy": 1.0,
+        "latency_mean": 7.065332999999999,
+        "escalation_rate": 0.0
+      },
+      "oracle": {
+        "n": 2,
+        "accuracy": 1.0,
+        "latency_mean": 7.065332999999999,
+        "escalation_rate": 0.0
+      }
+    },
+    "fact": {
+      "static:hybrid_rrf": {
+        "n": 2,
+        "accuracy": 0.5,
+        "latency_mean": 11.2337795,
+        "escalation_rate": 0.0
+      },
+      "static:hybrid_reranked": {
+        "n": 2,
+        "accuracy": 0.5,
+        "latency_mean": 14.359471,
+        "escalation_rate": 0.0
+      },
+      "static:agentic_iterative": {
+        "n": 2,
+        "accuracy": 0.5,
+        "latency_mean": 19.697327,
+        "escalation_rate": 0.0
+      },
+      "static:selective_multimodal": {
+        "n": 2,
+        "accuracy": 0.5,
+        "latency_mean": 13.252976499999999,
+        "escalation_rate": 0.0
+      },
+      "cascade_heuristic": {
+        "n": 2,
+        "accuracy": 0.5,
+        "latency_mean": 10.654613000000001,
+        "escalation_rate": 0.0
+      },
+      "router_random": {
+        "n": 2,
+        "accuracy": 0.5,
+        "latency_mean": 10.654613000000001,
+        "escalation_rate": 0.0
+      },
+      "oracle": {
+        "n": 2,
+        "accuracy": 0.5,
+        "latency_mean": 10.654613000000001,
+        "escalation_rate": 0.0
+      }
+    },
+    "multihop": {
+      "static:hybrid_rrf": {
+        "n": 2,
+        "accuracy": 0.5,
+        "latency_mean": 9.2495115,
+        "escalation_rate": 0.0
+      },
+      "static:hybrid_reranked": {
+        "n": 2,
+        "accuracy": 0.0,
+        "latency_mean": 10.648055,
+        "escalation_rate": 0.0
+      },
+      "static:agentic_iterative": {
+        "n": 2,
+        "accuracy": 0.0,
+        "latency_mean": 14.125406000000002,
+        "escalation_rate": 0.0
+      },
+      "static:selective_multimodal": {
+        "n": 2,
+        "accuracy": 0.0,
+        "latency_mean": 12.9786015,
+        "escalation_rate": 0.0
+      },
+      "cascade_heuristic": {
+        "n": 2,
+        "accuracy": 0.5,
+        "latency_mean": 9.1546165,
+        "escalation_rate": 0.0
+      },
+      "router_random": {
+        "n": 2,
+        "accuracy": 0.5,
+        "latency_mean": 9.1546165,
+        "escalation_rate": 0.0
+      },
+      "oracle": {
+        "n": 2,
+        "accuracy": 0.5,
+        "latency_mean": 9.1546165,
+        "escalation_rate": 0.0
+      }
+    },
+    "compare": {
+      "static:hybrid_rrf": {
+        "n": 2,
+        "accuracy": 0.5,
+        "latency_mean": 8.241022000000001,
+        "escalation_rate": 0.0
+      },
+      "static:hybrid_reranked": {
+        "n": 2,
+        "accuracy": 0.5,
+        "latency_mean": 8.873937999999999,
+        "escalation_rate": 0.0
+      },
+      "static:agentic_iterative": {
+        "n": 2,
+        "accuracy": 0.5,
+        "latency_mean": 17.053058,
+        "escalation_rate": 0.0
+      },
+      "static:selective_multimodal": {
+        "n": 2,
+        "accuracy": 0.5,
+        "latency_mean": 15.130874500000001,
+        "escalation_rate": 0.0
+      },
+      "cascade_heuristic": {
+        "n": 2,
+        "accuracy": 0.5,
+        "latency_mean": 8.15752,
+        "escalation_rate": 0.0
+      },
+      "router_random": {
+        "n": 2,
+        "accuracy": 0.5,
+        "latency_mean": 8.15752,
+        "escalation_rate": 0.0
+      },
+      "oracle": {
+        "n": 2,
+        "accuracy": 0.5,
+        "latency_mean": 8.15752,
+        "escalation_rate": 0.0
+      }
+    },
+    "unanswerable": {
+      "static:hybrid_rrf": {
+        "n": 2,
+        "accuracy": 1.0,
+        "latency_mean": 9.320848999999999,
+        "escalation_rate": 0.0
+      },
+      "static:hybrid_reranked": {
+        "n": 2,
+        "accuracy": 1.0,
+        "latency_mean": 11.918004,
+        "escalation_rate": 0.0
+      },
+      "static:agentic_iterative": {
+        "n": 2,
+        "accuracy": 1.0,
+        "latency_mean": 14.7790125,
+        "escalation_rate": 0.0
+      },
+      "static:selective_multimodal": {
+        "n": 2,
+        "accuracy": 1.0,
+        "latency_mean": 8.885717,
+        "escalation_rate": 0.0
+      },
+      "cascade_heuristic": {
+        "n": 2,
+        "accuracy": 1.0,
+        "latency_mean": 9.2075515,
+        "escalation_rate": 0.0
+      },
+      "router_random": {
+        "n": 2,
+        "accuracy": 1.0,
+        "latency_mean": 9.2075515,
+        "escalation_rate": 0.0
+      },
+      "oracle": {
+        "n": 2,
+        "accuracy": 1.0,
+        "latency_mean": 9.2075515,
+        "escalation_rate": 0.0
+      }
+    }
+  },
+  "per_origin": {
+    "sintetici": {
+      "static:hybrid_rrf": {
+        "n": 1,
+        "accuracy": 1.0,
+        "precise_rate": null,
+        "faithful_rate": null,
+        "latency_mean": 8.216338
+      },
+      "static:hybrid_reranked": {
+        "n": 1,
+        "accuracy": 1.0,
+        "precise_rate": null,
+        "faithful_rate": null,
+        "latency_mean": 9.120353
+      },
+      "static:agentic_iterative": {
+        "n": 1,
+        "accuracy": 1.0,
+        "precise_rate": null,
+        "faithful_rate": null,
+        "latency_mean": 16.026189
+      },
+      "static:selective_multimodal": {
+        "n": 1,
+        "accuracy": 1.0,
+        "precise_rate": null,
+        "faithful_rate": null,
+        "latency_mean": 9.702753
+      },
+      "cascade_heuristic": {
+        "n": 1,
+        "accuracy": 1.0,
+        "precise_rate": null,
+        "faithful_rate": null,
+        "latency_mean": 8.134624
+      },
+      "router_random": {
+        "n": 1,
+        "accuracy": 1.0,
+        "precise_rate": null,
+        "faithful_rate": null,
+        "latency_mean": 8.134624
+      },
+      "oracle": {
+        "n": 1,
+        "accuracy": 1.0,
+        "precise_rate": null,
+        "faithful_rate": null,
+        "latency_mean": 8.134624
+      }
+    },
+    "esterni": {
+      "static:hybrid_rrf": {
+        "n": 11,
+        "accuracy": 0.5454545454545454,
+        "precise_rate": null,
+        "faithful_rate": null,
+        "latency_mean": 8.527183181818181
+      },
+      "static:hybrid_reranked": {
+        "n": 11,
+        "accuracy": 0.45454545454545453,
+        "precise_rate": null,
+        "faithful_rate": null,
+        "latency_mean": 10.397349
+      },
+      "static:agentic_iterative": {
+        "n": 11,
+        "accuracy": 0.45454545454545453,
+        "precise_rate": null,
+        "faithful_rate": null,
+        "latency_mean": 15.782523454545453
+      },
+      "static:selective_multimodal": {
+        "n": 11,
+        "accuracy": 0.45454545454545453,
+        "precise_rate": null,
+        "faithful_rate": null,
+        "latency_mean": 14.512006727272727
+      },
+      "cascade_heuristic": {
+        "n": 11,
+        "accuracy": 0.5454545454545454,
+        "precise_rate": null,
+        "faithful_rate": null,
+        "latency_mean": 8.346692454545455
+      },
+      "router_random": {
+        "n": 11,
+        "accuracy": 0.5454545454545454,
+        "precise_rate": null,
+        "faithful_rate": null,
+        "latency_mean": 8.346692454545455
+      },
+      "oracle": {
+        "n": 11,
+        "accuracy": 0.6363636363636364,
+        "precise_rate": null,
+        "faithful_rate": null,
+        "latency_mean": 10.35753590909091
+      }
+    },
+    "senza_risposta": {
+      "static:hybrid_rrf": {
+        "n": 2,
+        "accuracy": 1.0,
+        "precise_rate": null,
+        "faithful_rate": null,
+        "latency_mean": 9.320848999999999
+      },
+      "static:hybrid_reranked": {
+        "n": 2,
+        "accuracy": 1.0,
+        "precise_rate": null,
+        "faithful_rate": null,
+        "latency_mean": 11.918004
+      },
+      "static:agentic_iterative": {
+        "n": 2,
+        "accuracy": 1.0,
+        "precise_rate": null,
+        "faithful_rate": null,
+        "latency_mean": 14.7790125
+      },
+      "static:selective_multimodal": {
+        "n": 2,
+        "accuracy": 1.0,
+        "precise_rate": null,
+        "faithful_rate": null,
+        "latency_mean": 8.885717
+      },
+      "cascade_heuristic": {
+        "n": 2,
+        "accuracy": 1.0,
+        "precise_rate": null,
+        "faithful_rate": null,
+        "latency_mean": 9.2075515
+      },
+      "router_random": {
+        "n": 2,
+        "accuracy": 1.0,
+        "precise_rate": null,
+        "faithful_rate": null,
+        "latency_mean": 9.2075515
+      },
+      "oracle": {
+        "n": 2,
+        "accuracy": 1.0,
+        "precise_rate": null,
+        "faithful_rate": null,
+        "latency_mean": 9.2075515
+      }
+    }
+  }
+}

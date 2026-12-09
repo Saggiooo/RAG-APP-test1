@@ -1,0 +1,167 @@
+{
+  "request_id": "c158fdee-0db1-4e50-9814-891297218b99",
+  "answer": "In Italia, le donne lavorano di più nelle fasce d'età 25-54 e 55-64 anni, dove il tasso di inattività degli uomini è rispettivamente 2,9 e 1,8 punti percentuali inferiore a quello delle donne [C1].",
+  "pipeline": "hybrid_reranked",
+  "pipeline_requested": "hybrid_reranked",
+  "route": {
+    "router": "static",
+    "selected": "hybrid_reranked",
+    "read_gate": {
+      "passed": true,
+      "evidence_count": 4
+    }
+  },
+  "citations": [
+    {
+      "chunk_id": "f24960e0f2d76224a6720809a3af8c6a3d71ef48e149ec30e3ac59280856c385",
+      "document_id": "a27d72dbb35b3e66c9637642f096f40cd24c2a514e026db2d50ceb4c72f4bdb9",
+      "source": "esterni/01_ISTAT_Rapporto_annuale_2025.pdf",
+      "text": "2.4 GLI OCCUPATI E I DISOCCUPATI\n2.4.1 La dinamica del mercato del lavoro italiano nel periodo 2019-2024\n\nIn generale, la bassa partecipazione al lavoro riguarda soprattutto la componente femminile: in Italia, nel 2024, il tasso di inattività delle donne è pari al 42,4 per cento, con una distanza dal valore medio europeo di 13,1 punti percentuali, che scende a 4,4 punti per gli uomini, soprattutto per quelli nelle classi di età 25-54 e 55-64 anni (rispettivamente 2,9 e 1,8 punti). L'Italia, infine, è l'unico paese in cui il tasso di inattività giovanile (15-24 anni) è aumentato nell'ultimo quinquennio (dal 74,1 per cento del 2019 al 75,3 per cento del 2024), esclusivamente per effetto dell'incremento per le donne, anche in ragione della loro maggiore partecipazione al sistema di istruzione.",
+      "page": 86,
+      "section": "2.4.1 La dinamica del mercato del lavoro italiano nel periodo 2019-2024",
+      "modality": "text",
+      "path": "/documents/CORPUS_TESI/esterni/01_ISTAT_Rapporto_annuale_2025.pdf",
+      "bbox": [
+        0.210526,
+        0.111111,
+        0.894818,
+        0.221886
+      ],
+      "scores": {
+        "dense": 0.8560330271720886,
+        "rrf": 0.015625,
+        "reranker": 1.2037606239318848
+      },
+      "citation_id": "C1"
+    },
+    {
+      "chunk_id": "39a9d5c2b01b0be1a736ea216584770355b1c6d33ce5558e111da974b5d89fe0",
+      "document_id": "a27d72dbb35b3e66c9637642f096f40cd24c2a514e026db2d50ceb4c72f4bdb9",
+      "source": "esterni/01_ISTAT_Rapporto_annuale_2025.pdf",
+      "text": "2.4.3 I giovani e il mercato del lavoro\n\n. In Italia, i bassi tassi di partecipazione femminile si traducono in una maggiore quota di donne nella condizione di NEET (16,6 contro 13,8 per cento degli uomini). Il divario di genere aumenta con l'età, indicando l'influenza del ruolo in famiglia e delle responsabilità familiari nella condizione femminile di NEET. La condizione di NEET presenta, infine, un forte divario tra cittadini italiani e cittadini stranieri (rispettivamente 14,3 e 23,7 per cento), distanza dovuta quasi esclusivamente al segmento femminile (34,7 per cento tra le giovani straniere e 14,8 per cento tra le italiane).",
+      "page": 89,
+      "section": "2.4.3 I giovani e il mercato del lavoro",
+      "modality": "text",
+      "path": "/documents/CORPUS_TESI/esterni/01_ISTAT_Rapporto_annuale_2025.pdf",
+      "bbox": [
+        0.105262,
+        0.52713,
+        0.789573,
+        0.802534
+      ],
+      "scores": {
+        "dense": 0.8580586314201355,
+        "rrf": 0.015873015873015872,
+        "reranker": -0.297237753868103
+      },
+      "citation_id": "C2"
+    },
+    {
+      "chunk_id": "c99be4c7445ad37c1fac8fd78a5d273377ed3883868b237a18f138d362283a98",
+      "document_id": "a27d72dbb35b3e66c9637642f096f40cd24c2a514e026db2d50ceb4c72f4bdb9",
+      "source": "esterni/01_ISTAT_Rapporto_annuale_2025.pdf",
+      "text": "CAPITOLO 2\nPOPOLAZIONE E SOCIETÀ\nINTRODUZIONE E PRINCIPALI RISULTATI\n\nNel mercato del lavoro, nonostante l'occupazione abbia raggiunto il massimo storico di quasi 23,9 milioni di occupati, l'Italia presenta ancora tassi di partecipazione tra i più bassi d'Europa, in particolare per giovani e donne. Il tasso di occupazione è salito al 62,2 per cento, ma l'inattività resta elevata, soprattutto per la componente femminile e tra i giovani. L'inattività giovanile è l'unica in Europa a essere aumentata dal 2019, principalmente per effetto del calo della partecipazione delle giovani donne.\n\nLa qualità dell'occupazione è migliorata in termini di stabilità: aumentano i contratti a tempo indeterminato e cala la quota di occupati a termine. Tuttavia, persistono forti vulnerabilità. Oltre un terzo dei giovani e quasi un quarto delle donne sperimenta forme di lavoro precario o part-time involontario. Quest'ultimo, diffuso soprattutto tra le donne, rappresenta ancora una criticità.",
+      "page": 64,
+      "section": "INTRODUZIONE E PRINCIPALI RISULTATI",
+      "modality": "text",
+      "path": "/documents/CORPUS_TESI/esterni/01_ISTAT_Rapporto_annuale_2025.pdf",
+      "bbox": [
+        0.210526,
+        0.523982,
+        0.789912,
+        0.748449
+      ],
+      "scores": {
+        "dense": 0.8553451299667358,
+        "rrf": 0.015151515151515152,
+        "reranker": -1.6112730503082275
+      },
+      "citation_id": "C3"
+    },
+    {
+      "chunk_id": "d7fc6173a4bc8aa01ac8c0cceda78c67515ef725770a9c426618098f509b135a",
+      "document_id": "a27d72dbb35b3e66c9637642f096f40cd24c2a514e026db2d50ceb4c72f4bdb9",
+      "source": "esterni/01_ISTAT_Rapporto_annuale_2025.pdf",
+      "text": "4.1.2 L'occupazione qualificata e il capitale umano\n\n. par. 1.5.2) (Figura 4.5, sinistra). Di conseguenza, le possibilità per le generazioni più giovani di progredire professionalmente rispetto a quelle precedenti sono migliorate, ma in maniera meno accentuata rispetto agli altri paesi. Tra gli occupati di età inferiore ai 40 anni, nel 2000 la quota di occupazione qualificata in Italia era inferiore di 3,4 punti percentuali rispetto a quelli più anziani, mentre nel 2024 è allo stesso livello; questo indicatore di progresso intergenerazionale nell'occupazione qualificata è invece cresciuto di quasi 5 punti in Francia, 7 in Spagna e oltre 9 in Germania (Figura 4.5, destra).",
+      "page": 169,
+      "section": "4.1.2 L'occupazione qualificata e il capitale umano",
+      "modality": "text",
+      "path": "/documents/CORPUS_TESI/esterni/01_ISTAT_Rapporto_annuale_2025.pdf",
+      "bbox": [
+        0.105263,
+        0.22314,
+        0.789573,
+        0.465619
+      ],
+      "scores": {
+        "dense": 0.8533473014831543,
+        "rrf": 0.014705882352941176,
+        "reranker": -2.0516645908355713
+      },
+      "citation_id": "C4"
+    }
+  ],
+  "sources": [
+    "esterni/01_ISTAT_Rapporto_annuale_2025.pdf"
+  ],
+  "contexts": [
+    "2.4 GLI OCCUPATI E I DISOCCUPATI\n2.4.1 La dinamica del mercato del lavoro italiano nel periodo 2019-2024\n\nIn generale, la bassa partecipazione al lavoro riguarda soprattutto la componente femminile: in Italia, nel 2024, il tasso di inattività delle donne è pari al 42,4 per cento, con una distanza dal valore medio europeo di 13,1 punti percentuali, che scende a 4,4 punti per gli uomini, soprattutto per quelli nelle classi di età 25-54 e 55-64 anni (rispettivamente 2,9 e 1,8 punti). L'Italia, infine, è l'unico paese in cui il tasso di inattività giovanile (15-24 anni) è aumentato nell'ultimo quinquennio (dal 74,1 per cento del 2019 al 75,3 per cento del 2024), esclusivamente per effetto dell'incremento per le donne, anche in ragione della loro maggiore partecipazione al sistema di istruzione.",
+    "2.4.3 I giovani e il mercato del lavoro\n\n. In Italia, i bassi tassi di partecipazione femminile si traducono in una maggiore quota di donne nella condizione di NEET (16,6 contro 13,8 per cento degli uomini). Il divario di genere aumenta con l'età, indicando l'influenza del ruolo in famiglia e delle responsabilità familiari nella condizione femminile di NEET. La condizione di NEET presenta, infine, un forte divario tra cittadini italiani e cittadini stranieri (rispettivamente 14,3 e 23,7 per cento), distanza dovuta quasi esclusivamente al segmento femminile (34,7 per cento tra le giovani straniere e 14,8 per cento tra le italiane).",
+    "CAPITOLO 2\nPOPOLAZIONE E SOCIETÀ\nINTRODUZIONE E PRINCIPALI RISULTATI\n\nNel mercato del lavoro, nonostante l'occupazione abbia raggiunto il massimo storico di quasi 23,9 milioni di occupati, l'Italia presenta ancora tassi di partecipazione tra i più bassi d'Europa, in particolare per giovani e donne. Il tasso di occupazione è salito al 62,2 per cento, ma l'inattività resta elevata, soprattutto per la componente femminile e tra i giovani. L'inattività giovanile è l'unica in Europa a essere aumentata dal 2019, principalmente per effetto del calo della partecipazione delle giovani donne.\n\nLa qualità dell'occupazione è migliorata in termini di stabilità: aumentano i contratti a tempo indeterminato e cala la quota di occupati a termine. Tuttavia, persistono forti vulnerabilità. Oltre un terzo dei giovani e quasi un quarto delle donne sperimenta forme di lavoro precario o part-time involontario. Quest'ultimo, diffuso soprattutto tra le donne, rappresenta ancora una criticità.",
+    "4.1.2 L'occupazione qualificata e il capitale umano\n\n. par. 1.5.2) (Figura 4.5, sinistra). Di conseguenza, le possibilità per le generazioni più giovani di progredire professionalmente rispetto a quelle precedenti sono migliorate, ma in maniera meno accentuata rispetto agli altri paesi. Tra gli occupati di età inferiore ai 40 anni, nel 2000 la quota di occupazione qualificata in Italia era inferiore di 3,4 punti percentuali rispetto a quelli più anziani, mentre nel 2024 è allo stesso livello; questo indicatore di progresso intergenerazionale nell'occupazione qualificata è invece cresciuto di quasi 5 punti in Francia, 7 in Spagna e oltre 9 in Germania (Figura 4.5, destra)."
+  ],
+  "citation_audit": {
+    "allowed": [
+      "C1",
+      "C2",
+      "C3",
+      "C4"
+    ],
+    "used": [
+      "C1"
+    ],
+    "invalid": [],
+    "unused": [
+      "C2",
+      "C3",
+      "C4"
+    ],
+    "valid": true
+  },
+  "warnings": [],
+  "benchmark": {
+    "request_id": "c158fdee-0db1-4e50-9814-891297218b99",
+    "pipeline_requested": "hybrid_reranked",
+    "pipeline_executed": "hybrid_reranked",
+    "routing_latency_sec": 0.0,
+    "rag_latency_sec": 1.175157,
+    "retrieval_latency_sec": 0.198671,
+    "reranking_latency_sec": 0.976486,
+    "visual_latency_sec": 0.0,
+    "generation_latency_sec": 8.282378,
+    "total_latency_sec": 9.544699,
+    "time_to_first_token_sec": null,
+    "generation_load_sec": 0.002065,
+    "generation_prompt_eval_sec": 5.184694,
+    "generation_eval_sec": 2.877275,
+    "generation_calls": 1,
+    "refusal_escalations": 0,
+    "input_tokens": 1657,
+    "output_tokens": 68,
+    "vision_calls": 0,
+    "vision_images": 0,
+    "vision_input_tokens": 0,
+    "vision_cached_input_tokens": 0,
+    "vision_output_tokens": 0,
+    "vision_reasoning_tokens": 0,
+    "vision_cache_write_tokens": null,
+    "vision_api_latency_sec": 0.0,
+    "vision_verdict": null,
+    "visual_discarded": false,
+    "retrieval_input_tokens": 0,
+    "retrieval_output_tokens": 0,
+    "retrieved_chunks": 4,
+    "rag_engine_cpu_percent": 83.4,
+    "ram_usage_mb": 1535.67
+  }
+}

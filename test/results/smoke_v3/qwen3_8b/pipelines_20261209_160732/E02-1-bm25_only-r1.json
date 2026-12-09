@@ -1,0 +1,157 @@
+{
+  "request_id": "45a259c9-6576-4684-b006-3722f60b1e27",
+  "answer": "Il PIL italiano è cresciuto dello 0,5 per cento nel 2025 [C3].",
+  "pipeline": "bm25_only",
+  "pipeline_requested": "bm25_only",
+  "route": {
+    "router": "static",
+    "selected": "bm25_only",
+    "read_gate": {
+      "passed": true,
+      "evidence_count": 4
+    }
+  },
+  "citations": [
+    {
+      "chunk_id": "44afbc7f724e0af01ae301a4adcafb5d3246382e1740e71dedff565e74da4b2f",
+      "document_id": "ff5adc7957238db0b0a45716e765375bb5c1c1719ca3f0d32a7f745e176e7e01",
+      "source": "esterni/02_BancaItalia_Relazione_annuale_2025.pdf",
+      "text": "L'ECONOMIA ITALIANA\n4. IL QUADRO DI INSIEME\nGli andamenti nel 2025\n\nFonte: elaborazioni su dati Istat.\n\n(1) Valori concatenati del PIL; tassi di crescita calcolati sulla base di dati trimestrali destagionalizzati e corretti per il numero di giornate lavorative. I contributi alle revisioni del PIL sono ricavati stimando gli effetti delle variazioni negli andamenti di ciascun fattore rispetto a quanto ipotizzato in Banca d'Italia, Proiezioni macroeconomiche per l'economia italiana (esercizio coordinato dell'Eurosistema), 13 dicembre 2024. - (2) Include le condizioni iniziali, i salari e la componente dell'errore di previsione non spiegata dagli andamenti delle principali determinanti incluse nel modello econometrico.",
+      "page": 58,
+      "section": "Gli andamenti nel 2025",
+      "modality": "text",
+      "path": "/documents/CORPUS_TESI/esterni/02_BancaItalia_Relazione_annuale_2025.pdf",
+      "bbox": [
+        0.547891,
+        0.371185,
+        0.866964,
+        0.467154
+      ],
+      "scores": {
+        "bm25": 19.68219620499209
+      },
+      "citation_id": "C1"
+    },
+    {
+      "chunk_id": "6bdbf3bde74b59ded1e5c44a436b8b79d4d6d85c94d13af5ec8b79700d2cf22a",
+      "document_id": "ff5adc7957238db0b0a45716e765375bb5c1c1719ca3f0d32a7f745e176e7e01",
+      "source": "esterni/02_BancaItalia_Relazione_annuale_2025.pdf",
+      "text": "Unità operative soggette ai rischi derivanti dai cambiamenti climatici (1) (valori percentuali)\n\n9 F. Cusano, D. Liberati, V. Michelangeli e F. Rinaldi, Euro-area physical risk indicators for climate-related financial stability analyses, Banca d'Italia, Questioni di economia e finanza, 949, 2025; cfr. anche Banca d'Italia, Rapporto sulla stabilità finanziaria, 1, 2025.\n\n10 G. Meucci e F. Rinaldi, Bank exposure to climate-related physical risk in Italy: an assessment based on AnaCredit data on loans to non-financial corporations, Banca d'Italia, Questioni di economia e finanza, 706, 2022; cfr. anche Banca d'Italia, Rapporto sulla stabilità finanziaria, 2, 2025.",
+      "page": 211,
+      "section": "Unità operative soggette ai rischi derivanti dai cambiamenti climatici (1) (valori percentuali)",
+      "modality": "footnote",
+      "path": "/documents/CORPUS_TESI/esterni/02_BancaItalia_Relazione_annuale_2025.pdf",
+      "bbox": [
+        0.133333,
+        0.802433,
+        0.800063,
+        0.878145
+      ],
+      "scores": {
+        "bm25": 18.604251796913477
+      },
+      "citation_id": "C2"
+    },
+    {
+      "chunk_id": "82bb8e1e822f64fef591f9486c5e72b73ff646aa76fd68304c4d3ac08b3c38af",
+      "document_id": "ff5adc7957238db0b0a45716e765375bb5c1c1719ca3f0d32a7f745e176e7e01",
+      "source": "esterni/02_BancaItalia_Relazione_annuale_2025.pdf",
+      "text": "L'ECONOMIA ITALIANA\n4. IL QUADRO DI INSIEME\nGli andamenti nel 2025\n\nNel 2025 il PIL italiano è cresciuto dello 0,5 per cento in termini reali (0,8 nel 2024; tav. 4.1). L'espansione dell'attività è stata trainata dalla domanda interna; vi hanno contribuito in misura pressoché uguale gli investimenti fissi lordi, in netto rialzo dopo il calo del 2024, e i consumi delle famiglie, aumentati in linea con i redditi lasciando stabile il tasso di risparmio. L'apporto della domanda estera netta è stato invece negativo, per effetto di un incremento delle importazioni superiore a quello delle esportazioni.",
+      "page": 57,
+      "section": "Gli andamenti nel 2025",
+      "modality": "text",
+      "path": "/documents/CORPUS_TESI/esterni/02_BancaItalia_Relazione_annuale_2025.pdf",
+      "bbox": [
+        0.133333,
+        0.290257,
+        0.800078,
+        0.394206
+      ],
+      "scores": {
+        "bm25": 18.282840126007773
+      },
+      "citation_id": "C3"
+    },
+    {
+      "chunk_id": "ec2e62a6d23349a36819c66c0c1dcdd93489b95a5335a0d841c5c82fab671298",
+      "document_id": "ff5adc7957238db0b0a45716e765375bb5c1c1719ca3f0d32a7f745e176e7e01",
+      "source": "esterni/02_BancaItalia_Relazione_annuale_2025.pdf",
+      "text": "La finanza pubblica nel 2025\n\nFonte: per le voci del conto economico delle Amministrazioni pubbliche e per il PIL, Istat; per il debito, Banca d'Italia. (1) Questi aiuti comprendono i prestiti ad altri paesi dell'area dell'euro, bilaterali e attraverso il Fondo europeo di stabilità finanziaria (European Financial Stability Facility, EFSF), nonché il contributo al capitale del Meccanismo europeo di stabilità (European Stability Mechanism, ESM).",
+      "page": 144,
+      "section": "La finanza pubblica nel 2025",
+      "modality": "text",
+      "path": "/documents/CORPUS_TESI/esterni/02_BancaItalia_Relazione_annuale_2025.pdf",
+      "bbox": [
+        0.2,
+        0.473273,
+        0.86671,
+        0.497973
+      ],
+      "scores": {
+        "bm25": 18.024126729284795
+      },
+      "citation_id": "C4"
+    }
+  ],
+  "sources": [
+    "esterni/02_BancaItalia_Relazione_annuale_2025.pdf"
+  ],
+  "contexts": [
+    "L'ECONOMIA ITALIANA\n4. IL QUADRO DI INSIEME\nGli andamenti nel 2025\n\nFonte: elaborazioni su dati Istat.\n\n(1) Valori concatenati del PIL; tassi di crescita calcolati sulla base di dati trimestrali destagionalizzati e corretti per il numero di giornate lavorative. I contributi alle revisioni del PIL sono ricavati stimando gli effetti delle variazioni negli andamenti di ciascun fattore rispetto a quanto ipotizzato in Banca d'Italia, Proiezioni macroeconomiche per l'economia italiana (esercizio coordinato dell'Eurosistema), 13 dicembre 2024. - (2) Include le condizioni iniziali, i salari e la componente dell'errore di previsione non spiegata dagli andamenti delle principali determinanti incluse nel modello econometrico.",
+    "Unità operative soggette ai rischi derivanti dai cambiamenti climatici (1) (valori percentuali)\n\n9 F. Cusano, D. Liberati, V. Michelangeli e F. Rinaldi, Euro-area physical risk indicators for climate-related financial stability analyses, Banca d'Italia, Questioni di economia e finanza, 949, 2025; cfr. anche Banca d'Italia, Rapporto sulla stabilità finanziaria, 1, 2025.\n\n10 G. Meucci e F. Rinaldi, Bank exposure to climate-related physical risk in Italy: an assessment based on AnaCredit data on loans to non-financial corporations, Banca d'Italia, Questioni di economia e finanza, 706, 2022; cfr. anche Banca d'Italia, Rapporto sulla stabilità finanziaria, 2, 2025.",
+    "L'ECONOMIA ITALIANA\n4. IL QUADRO DI INSIEME\nGli andamenti nel 2025\n\nNel 2025 il PIL italiano è cresciuto dello 0,5 per cento in termini reali (0,8 nel 2024; tav. 4.1). L'espansione dell'attività è stata trainata dalla domanda interna; vi hanno contribuito in misura pressoché uguale gli investimenti fissi lordi, in netto rialzo dopo il calo del 2024, e i consumi delle famiglie, aumentati in linea con i redditi lasciando stabile il tasso di risparmio. L'apporto della domanda estera netta è stato invece negativo, per effetto di un incremento delle importazioni superiore a quello delle esportazioni.",
+    "La finanza pubblica nel 2025\n\nFonte: per le voci del conto economico delle Amministrazioni pubbliche e per il PIL, Istat; per il debito, Banca d'Italia. (1) Questi aiuti comprendono i prestiti ad altri paesi dell'area dell'euro, bilaterali e attraverso il Fondo europeo di stabilità finanziaria (European Financial Stability Facility, EFSF), nonché il contributo al capitale del Meccanismo europeo di stabilità (European Stability Mechanism, ESM)."
+  ],
+  "citation_audit": {
+    "allowed": [
+      "C1",
+      "C2",
+      "C3",
+      "C4"
+    ],
+    "used": [
+      "C3"
+    ],
+    "invalid": [],
+    "unused": [
+      "C1",
+      "C2",
+      "C4"
+    ],
+    "valid": true
+  },
+  "warnings": [],
+  "benchmark": {
+    "request_id": "45a259c9-6576-4684-b006-3722f60b1e27",
+    "pipeline_requested": "bm25_only",
+    "pipeline_executed": "bm25_only",
+    "routing_latency_sec": 0.0,
+    "rag_latency_sec": 0.020787,
+    "retrieval_latency_sec": 0.020787,
+    "reranking_latency_sec": 0.0,
+    "visual_latency_sec": 0.0,
+    "generation_latency_sec": 5.444525,
+    "total_latency_sec": 5.527893,
+    "time_to_first_token_sec": null,
+    "generation_load_sec": 0.002586,
+    "generation_prompt_eval_sec": 4.223096,
+    "generation_eval_sec": 1.071435,
+    "input_tokens": 1416,
+    "output_tokens": 26,
+    "vision_calls": 0,
+    "vision_images": 0,
+    "vision_input_tokens": 0,
+    "vision_cached_input_tokens": 0,
+    "vision_output_tokens": 0,
+    "vision_reasoning_tokens": 0,
+    "vision_cache_write_tokens": null,
+    "vision_api_latency_sec": 0.0,
+    "vision_verdict": null,
+    "visual_discarded": false,
+    "retrieval_input_tokens": 0,
+    "retrieval_output_tokens": 0,
+    "retrieved_chunks": 4,
+    "rag_engine_cpu_percent": 2.17,
+    "ram_usage_mb": 1614.93
+  }
+}

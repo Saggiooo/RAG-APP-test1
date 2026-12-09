@@ -1,0 +1,159 @@
+{
+  "request_id": "7ca003a3-83c5-4663-b0ad-db36d53fcc55",
+  "answer": "Per avere la borsa DiSCo al secondo anno di una triennale si devono acquisire 25 crediti [C2]. Riguardo al valore di un anno di studio a tempo pieno, il regolamento di Brescia non fornisce informazioni specifiche nell'evidenza fornita.",
+  "pipeline": "bm25_only",
+  "pipeline_requested": "bm25_only",
+  "route": {
+    "router": "static",
+    "selected": "bm25_only",
+    "read_gate": {
+      "passed": true,
+      "evidence_count": 4
+    }
+  },
+  "citations": [
+    {
+      "chunk_id": "a998e199a1d224746a14329b84f827cbf6a5dc7dc433ae43c497369d06f05980",
+      "document_id": "34de30d0b16e57a686e52a8475130fb5bbc1500e1f3a1fa23fd20792246ed617",
+      "source": "esterni/09_LazioDisco_Bando_DSU_2026_27.pdf",
+      "text": "[TABELLA]\nSezione: 45.4 Bonus\n| PUNTI DI BONUS DISPONIBILI | ANNO DI CORSO FREQUENTATO |\n|---|---|\n| 5 crediti | Se utilizzato per la prima volta per il conseguimento dei benefici nel secondo anno di corso di laurea triennale o magistrale a ciclo unico |\n| 12 crediti | • Se utilizzato per la prima volta per il conseguimento dei benefici nel terzo anno di corso triennale o magistrale a ciclo unico • Se utilizzato per la prima volta per il conseguimento dei benefici nel corso della laurea magistrale |\n| 15 crediti | Se utilizzato per la prima volta per il conseguimento dei benefici negli anni di corso successivi al terzo, per corsi di laurea a ciclo unico, oppure da studenti iscritti ad un primo anno fuori corso di laurea triennale |",
+      "page": 68,
+      "section": "45.4 Bonus",
+      "modality": "table",
+      "path": "/documents/CORPUS_TESI/esterni/09_LazioDisco_Bando_DSU_2026_27.pdf",
+      "bbox": [
+        0.071418,
+        0.615112,
+        0.929744,
+        0.865607
+      ],
+      "scores": {
+        "bm25": 34.20633260896454
+      },
+      "citation_id": "C1"
+    },
+    {
+      "chunk_id": "582d7f06e5e964043ccd3d0e9f7db10aadcca89453c2065cb5972f2305813826",
+      "document_id": "34de30d0b16e57a686e52a8475130fb5bbc1500e1f3a1fa23fd20792246ed617",
+      "source": "esterni/09_LazioDisco_Bando_DSU_2026_27.pdf",
+      "text": "[TABELLA]\nTitolo: Tabella 2 - Numero di crediti da acquisire\nSezione: 45.3 Requisiti di merito\n\nTabella 2 - Numero di crediti da acquisire\n| Tabella 2 - Numero di ANNO DI CORSO 2026/2027 | crediti da acquisire CORSI DI LAUREA TRIENNALE | CORSI DI LAUREA SPECIALISTICA A CICLO UNICO | CORSI DI LAUREA SPECIALISTICA O MAGISTRALE BIENNALE |\n|---|---|---|---|\n| 2° | 25 | 25 | 30 |\n| 3° | 80 | 80 | - |\n| 4° | - | 135 | - |\n| 5° | - | 190 | - |\n| 1° Fuori corso | 135 | 245 | 80 |\n| 6° (Medicina) | - | 245 | - |\n| 1° Fuori corso (Medicina) | - | 300 | - |",
+      "page": 66,
+      "section": "Tabella 2 - Numero di crediti da acquisire",
+      "modality": "table",
+      "path": "/documents/CORPUS_TESI/esterni/09_LazioDisco_Bando_DSU_2026_27.pdf",
+      "bbox": [
+        0.070826,
+        0.083443,
+        0.930154,
+        0.391154
+      ],
+      "scores": {
+        "bm25": 26.749180934656774
+      },
+      "citation_id": "C2"
+    },
+    {
+      "chunk_id": "5b0add8a1c0db7529e963248ae2b8be4b23c50b5cd2c9095a9389f565e4405c7",
+      "document_id": "34de30d0b16e57a686e52a8475130fb5bbc1500e1f3a1fa23fd20792246ed617",
+      "source": "esterni/09_LazioDisco_Bando_DSU_2026_27.pdf",
+      "text": "Indicazione dell'anno di riconoscimento dei crediti\n\nIn presenza di crediti riconosciuti, lo studente deve indicare, nella sezione 'Anno di riconoscimento dei crediti' del modulo di domanda l'anno di immatricolazione alla carriera attuale.\n\nA titolo esemplificativo:\n\nstudente immatricolato nell'a.a. 2026/2027 con riconoscimento di crediti anno da indicare: a.a. 2026/2027.\n\nNon è ammessa l'indicazione di annualità diverse.",
+      "page": 31,
+      "section": "Indicazione dell'anno di riconoscimento dei crediti",
+      "modality": "text",
+      "path": "/documents/CORPUS_TESI/esterni/09_LazioDisco_Bando_DSU_2026_27.pdf",
+      "bbox": [
+        0.07127,
+        0.38149,
+        0.929737,
+        0.49974
+      ],
+      "scores": {
+        "bm25": 26.013061165419757
+      },
+      "citation_id": "C3"
+    },
+    {
+      "chunk_id": "c11938209ee63d0147c9c829174c5186fcc512fa60632fa1313096e449828ca0",
+      "document_id": "34de30d0b16e57a686e52a8475130fb5bbc1500e1f3a1fa23fd20792246ed617",
+      "source": "esterni/09_LazioDisco_Bando_DSU_2026_27.pdf",
+      "text": "Studenti esclusi dall'utilizzo del bonus\n\nNon possono utilizzare il bonus gli studenti:\n\nche abbiano ottenuto il riconoscimento di crediti/esami sostenuti all'estero, compresi quelli per l'avvenuto conseguimento di un titolo accademico estero;\n\niscritti ad un anno successivo al primo che possiedano già i crediti necessari per ottenere i benefici previsti dal bando;\n\nche abbiano ottenuto abbreviazioni di carriera a vario titolo;\n\ngià in possesso di titolo di laurea conseguito all'estero;\n\niscritti a corsi di laurea specialistica di 2° livello, con titolo accademico d'ingresso relativo a corsi del vecchio ordinamento;\n\niscritti ad un primo anno di corso di laurea triennale, laurea specialistica biennale, laurea specialistica a ciclo unico/magistrale;\n\niscritti a corsi di laurea specialistica di 2° livello, che hanno effettuato un passaggio dal vecchio ordinamento (il cui merito è espresso in esami) al nuovo ordinamento per il conseguimento della laurea triennale.",
+      "page": 69,
+      "section": "Studenti esclusi dall'utilizzo del bonus",
+      "modality": "text",
+      "path": "/documents/CORPUS_TESI/esterni/09_LazioDisco_Bando_DSU_2026_27.pdf",
+      "bbox": [
+        0.07127,
+        0.363401,
+        0.922232,
+        0.606728
+      ],
+      "scores": {
+        "bm25": 25.284709895306115
+      },
+      "citation_id": "C4"
+    }
+  ],
+  "sources": [
+    "esterni/09_LazioDisco_Bando_DSU_2026_27.pdf"
+  ],
+  "contexts": [
+    "[TABELLA]\nSezione: 45.4 Bonus\n| PUNTI DI BONUS DISPONIBILI | ANNO DI CORSO FREQUENTATO |\n|---|---|\n| 5 crediti | Se utilizzato per la prima volta per il conseguimento dei benefici nel secondo anno di corso di laurea triennale o magistrale a ciclo unico |\n| 12 crediti | • Se utilizzato per la prima volta per il conseguimento dei benefici nel terzo anno di corso triennale o magistrale a ciclo unico • Se utilizzato per la prima volta per il conseguimento dei benefici nel corso della laurea magistrale |\n| 15 crediti | Se utilizzato per la prima volta per il conseguimento dei benefici negli anni di corso successivi al terzo, per corsi di laurea a ciclo unico, oppure da studenti iscritti ad un primo anno fuori corso di laurea triennale |",
+    "[TABELLA]\nTitolo: Tabella 2 - Numero di crediti da acquisire\nSezione: 45.3 Requisiti di merito\n\nTabella 2 - Numero di crediti da acquisire\n| Tabella 2 - Numero di ANNO DI CORSO 2026/2027 | crediti da acquisire CORSI DI LAUREA TRIENNALE | CORSI DI LAUREA SPECIALISTICA A CICLO UNICO | CORSI DI LAUREA SPECIALISTICA O MAGISTRALE BIENNALE |\n|---|---|---|---|\n| 2° | 25 | 25 | 30 |\n| 3° | 80 | 80 | - |\n| 4° | - | 135 | - |\n| 5° | - | 190 | - |\n| 1° Fuori corso | 135 | 245 | 80 |\n| 6° (Medicina) | - | 245 | - |\n| 1° Fuori corso (Medicina) | - | 300 | - |",
+    "Indicazione dell'anno di riconoscimento dei crediti\n\nIn presenza di crediti riconosciuti, lo studente deve indicare, nella sezione 'Anno di riconoscimento dei crediti' del modulo di domanda l'anno di immatricolazione alla carriera attuale.\n\nA titolo esemplificativo:\n\nstudente immatricolato nell'a.a. 2026/2027 con riconoscimento di crediti anno da indicare: a.a. 2026/2027.\n\nNon è ammessa l'indicazione di annualità diverse.",
+    "Studenti esclusi dall'utilizzo del bonus\n\nNon possono utilizzare il bonus gli studenti:\n\nche abbiano ottenuto il riconoscimento di crediti/esami sostenuti all'estero, compresi quelli per l'avvenuto conseguimento di un titolo accademico estero;\n\niscritti ad un anno successivo al primo che possiedano già i crediti necessari per ottenere i benefici previsti dal bando;\n\nche abbiano ottenuto abbreviazioni di carriera a vario titolo;\n\ngià in possesso di titolo di laurea conseguito all'estero;\n\niscritti a corsi di laurea specialistica di 2° livello, con titolo accademico d'ingresso relativo a corsi del vecchio ordinamento;\n\niscritti ad un primo anno di corso di laurea triennale, laurea specialistica biennale, laurea specialistica a ciclo unico/magistrale;\n\niscritti a corsi di laurea specialistica di 2° livello, che hanno effettuato un passaggio dal vecchio ordinamento (il cui merito è espresso in esami) al nuovo ordinamento per il conseguimento della laurea triennale."
+  ],
+  "citation_audit": {
+    "allowed": [
+      "C1",
+      "C2",
+      "C3",
+      "C4"
+    ],
+    "used": [
+      "C2"
+    ],
+    "invalid": [],
+    "unused": [
+      "C1",
+      "C3",
+      "C4"
+    ],
+    "valid": true
+  },
+  "warnings": [],
+  "benchmark": {
+    "request_id": "7ca003a3-83c5-4663-b0ad-db36d53fcc55",
+    "pipeline_requested": "bm25_only",
+    "pipeline_executed": "bm25_only",
+    "routing_latency_sec": 0.0,
+    "rag_latency_sec": 0.025304,
+    "retrieval_latency_sec": 0.025304,
+    "reranking_latency_sec": 0.0,
+    "visual_latency_sec": 0.0,
+    "generation_latency_sec": 7.879921,
+    "total_latency_sec": 7.962889,
+    "time_to_first_token_sec": null,
+    "generation_load_sec": 0.002418,
+    "generation_prompt_eval_sec": 4.760004,
+    "generation_eval_sec": 2.966245,
+    "generation_calls": 1,
+    "refusal_escalations": 0,
+    "input_tokens": 1562,
+    "output_tokens": 70,
+    "vision_calls": 0,
+    "vision_images": 0,
+    "vision_input_tokens": 0,
+    "vision_cached_input_tokens": 0,
+    "vision_output_tokens": 0,
+    "vision_reasoning_tokens": 0,
+    "vision_cache_write_tokens": null,
+    "vision_api_latency_sec": 0.0,
+    "vision_verdict": null,
+    "visual_discarded": false,
+    "retrieval_input_tokens": 0,
+    "retrieval_output_tokens": 0,
+    "retrieved_chunks": 4,
+    "rag_engine_cpu_percent": 1.38,
+    "ram_usage_mb": 1460.6
+  }
+}

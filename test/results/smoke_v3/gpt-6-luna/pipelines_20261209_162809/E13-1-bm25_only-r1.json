@@ -1,0 +1,157 @@
+{
+  "request_id": "def206af-ec63-4297-b4d3-27cf82cb433d",
+  "answer": "Il secondo gruppo politico per numero di deputati era l’Alleanza progressista di Socialisti e Democratici, con 189 deputati. [C4]",
+  "pipeline": "bm25_only",
+  "pipeline_requested": "bm25_only",
+  "route": {
+    "router": "static",
+    "selected": "bm25_only",
+    "read_gate": {
+      "passed": true,
+      "evidence_count": 4
+    }
+  },
+  "citations": [
+    {
+      "chunk_id": "3f2642b9c91309dbd2e31994fe24ce17af0823a5e47784d541562c7aa2c733d7",
+      "document_id": "35db38acb5479ef4b82e20aefedee9ce19ec7bf53be0da401d58131f24bef5a8",
+      "source": "esterni/13_UE_Europa_in_12_lezioni_2017.pdf",
+      "text": "A. Il Parlamento europeo\n\nIl Parlamento europeo è l'organo eletto che rappresenta i cittadini dei paesi membri dell'Unione. Esercita un controllo sulle attività dell'UE e, insieme al Consiglio, produce la legislazione dell'Unione. Dal 1979 i deputati europei sono eletti a suffragio universale diretto ogni cinque anni.\n\nNel 2014 il tedesco Martin Schultz (Alleanza progressista di Socialisti e Democratici) è stato rieletto presidente del Parlamento europeo per un periodo di due anni e mezzo, a seguito di un accordo politico raggiunto tra i tre gruppi principali della maggioranza filoeuropea: il Partito popolare europeo, i Socialisti e i Liberali.",
+      "page": 28,
+      "section": "A. Il Parlamento europeo",
+      "modality": "text",
+      "path": "/documents/CORPUS_TESI/esterni/13_UE_Europa_in_12_lezioni_2017.pdf",
+      "bbox": [
+        0.10101,
+        0.353134,
+        0.915868,
+        0.81478
+      ],
+      "scores": {
+        "bm25": 21.928614764559565
+      },
+      "citation_id": "C1"
+    },
+    {
+      "chunk_id": "0702c6db7ce7dd89cb734a39d4ca9f1563a3ded19e7f417d5fcca60b5cbb0d00",
+      "document_id": "35db38acb5479ef4b82e20aefedee9ce19ec7bf53be0da401d58131f24bef5a8",
+      "source": "esterni/13_UE_Europa_in_12_lezioni_2017.pdf",
+      "text": "Numero di seggi nel Parlamento europeo attribuiti per paese\n\nIl Parlamento tiene i suoi principali dibattiti nel corso di riunioni mensili (conosciute come «sessioni plenarie») che vedono, in linea di principio, la partecipazione di tutti i deputati europei. Le sessioni plenarie si tengono normalmente a Strasburgo, mentre le eventuali sessioni aggiuntive si svolgono a Bruxelles. Anche i lavori preparatori sono generalmente condotti a Bruxelles: la «Conferenza dei presidenti», composta dai presidenti dei gruppi politici unitamente al presidente del Parlamento, stabilisce l'ordine del giorno delle sessioni plenarie, mentre le 20 commissioni parlamentari elaborano gli emendamenti legislativi che devono essere discussi. Il lavoro amministrativo giornaliero del Parlamento è svolto dal segretariato generale, con sedi a Lussemburgo e Bruxelles. Anche i gruppi politici hanno il proprio segretariato.\n\nIl Parlamento europeo esercita la funzione legislativa in base a due procedure:",
+      "page": 29,
+      "section": "Numero di seggi nel Parlamento europeo attribuiti per paese",
+      "modality": "text",
+      "path": "/documents/CORPUS_TESI/esterni/13_UE_Europa_in_12_lezioni_2017.pdf",
+      "bbox": [
+        0.513468,
+        0.282578,
+        0.899018,
+        0.579595
+      ],
+      "scores": {
+        "bm25": 17.2602973223117
+      },
+      "citation_id": "C2"
+    },
+    {
+      "chunk_id": "33926d94bff197a4cc97b01bfacef19fd5d6fc517c52ae398a92b7774133464c",
+      "document_id": "35db38acb5479ef4b82e20aefedee9ce19ec7bf53be0da401d58131f24bef5a8",
+      "source": "esterni/13_UE_Europa_in_12_lezioni_2017.pdf",
+      "text": "[FIGURA]\nDidascalia: Parlamento europeo: il luogo dove è possibile far sentire la propria voce.\nSezione: Numero di seggi nel Parlamento europeo attribuiti per paese",
+      "page": 30,
+      "section": "Parlamento europeo: il luogo dove è possibile far sentire la propria voce.",
+      "modality": "figure",
+      "path": "/documents/CORPUS_TESI/esterni/13_UE_Europa_in_12_lezioni_2017.pdf",
+      "bbox": [
+        0.09667,
+        0.278682,
+        0.596808,
+        0.675403
+      ],
+      "scores": {
+        "bm25": 16.12162205727387
+      },
+      "citation_id": "C3"
+    },
+    {
+      "chunk_id": "403e7dcc46f528463ee08f8bce2a4eb7a6ca4b144aec23e67f179ee32ec5466a",
+      "document_id": "35db38acb5479ef4b82e20aefedee9ce19ec7bf53be0da401d58131f24bef5a8",
+      "source": "esterni/13_UE_Europa_in_12_lezioni_2017.pdf",
+      "text": "[FIGURA]\nDidascalia: Totale 751 - Situazione a novembre del 2016\nTesto OCR: e A TA Pei SERA.\n\n69\n\nVerdi/Alleanza libera europea\n50\n\nPartito popolare europeo (Democratici Cristiani)\n216\n\nAlleanza progressista di Socialisti\ne Democratici\n189\n\nSinistra unitaria europea/\nSinistra verde nordica\n52\n\nConservatori e Riformisti europei\n74\n\nEuropa della Libertà\ne della Democrazia diretta\n44\n\nEuropa delle Nazioni e della Libertà\n39\n\nDeputati non iscritti\n18\nSezione: I gruppi politici nel Parlamento europeo",
+      "page": 31,
+      "section": "Totale 751 - Situazione a novembre del 2016",
+      "modality": "figure",
+      "path": "/documents/CORPUS_TESI/esterni/13_UE_Europa_in_12_lezioni_2017.pdf",
+      "bbox": [
+        0.082141,
+        0.492044,
+        0.900544,
+        0.820501
+      ],
+      "scores": {
+        "bm25": 15.26506277481617
+      },
+      "citation_id": "C4"
+    }
+  ],
+  "sources": [
+    "esterni/13_UE_Europa_in_12_lezioni_2017.pdf"
+  ],
+  "contexts": [
+    "A. Il Parlamento europeo\n\nIl Parlamento europeo è l'organo eletto che rappresenta i cittadini dei paesi membri dell'Unione. Esercita un controllo sulle attività dell'UE e, insieme al Consiglio, produce la legislazione dell'Unione. Dal 1979 i deputati europei sono eletti a suffragio universale diretto ogni cinque anni.\n\nNel 2014 il tedesco Martin Schultz (Alleanza progressista di Socialisti e Democratici) è stato rieletto presidente del Parlamento europeo per un periodo di due anni e mezzo, a seguito di un accordo politico raggiunto tra i tre gruppi principali della maggioranza filoeuropea: il Partito popolare europeo, i Socialisti e i Liberali.",
+    "Numero di seggi nel Parlamento europeo attribuiti per paese\n\nIl Parlamento tiene i suoi principali dibattiti nel corso di riunioni mensili (conosciute come «sessioni plenarie») che vedono, in linea di principio, la partecipazione di tutti i deputati europei. Le sessioni plenarie si tengono normalmente a Strasburgo, mentre le eventuali sessioni aggiuntive si svolgono a Bruxelles. Anche i lavori preparatori sono generalmente condotti a Bruxelles: la «Conferenza dei presidenti», composta dai presidenti dei gruppi politici unitamente al presidente del Parlamento, stabilisce l'ordine del giorno delle sessioni plenarie, mentre le 20 commissioni parlamentari elaborano gli emendamenti legislativi che devono essere discussi. Il lavoro amministrativo giornaliero del Parlamento è svolto dal segretariato generale, con sedi a Lussemburgo e Bruxelles. Anche i gruppi politici hanno il proprio segretariato.\n\nIl Parlamento europeo esercita la funzione legislativa in base a due procedure:",
+    "[FIGURA]\nDidascalia: Parlamento europeo: il luogo dove è possibile far sentire la propria voce.\nSezione: Numero di seggi nel Parlamento europeo attribuiti per paese",
+    "[FIGURA]\nDidascalia: Totale 751 - Situazione a novembre del 2016\nTesto OCR: e A TA Pei SERA.\n\n69\n\nVerdi/Alleanza libera europea\n50\n\nPartito popolare europeo (Democratici Cristiani)\n216\n\nAlleanza progressista di Socialisti\ne Democratici\n189\n\nSinistra unitaria europea/\nSinistra verde nordica\n52\n\nConservatori e Riformisti europei\n74\n\nEuropa della Libertà\ne della Democrazia diretta\n44\n\nEuropa delle Nazioni e della Libertà\n39\n\nDeputati non iscritti\n18\nSezione: I gruppi politici nel Parlamento europeo"
+  ],
+  "citation_audit": {
+    "allowed": [
+      "C1",
+      "C2",
+      "C3",
+      "C4"
+    ],
+    "used": [
+      "C4"
+    ],
+    "invalid": [],
+    "unused": [
+      "C1",
+      "C2",
+      "C3"
+    ],
+    "valid": true
+  },
+  "warnings": [],
+  "benchmark": {
+    "request_id": "def206af-ec63-4297-b4d3-27cf82cb433d",
+    "pipeline_requested": "bm25_only",
+    "pipeline_executed": "bm25_only",
+    "routing_latency_sec": 0.0,
+    "rag_latency_sec": 0.022485,
+    "retrieval_latency_sec": 0.022485,
+    "reranking_latency_sec": 0.0,
+    "visual_latency_sec": 0.0,
+    "generation_latency_sec": 1.265579,
+    "total_latency_sec": 1.342953,
+    "time_to_first_token_sec": null,
+    "generation_load_sec": null,
+    "generation_prompt_eval_sec": null,
+    "generation_eval_sec": null,
+    "input_tokens": 1147,
+    "output_tokens": 91,
+    "vision_calls": 0,
+    "vision_images": 0,
+    "vision_input_tokens": 0,
+    "vision_cached_input_tokens": 0,
+    "vision_output_tokens": 0,
+    "vision_reasoning_tokens": 0,
+    "vision_cache_write_tokens": null,
+    "vision_api_latency_sec": 0.0,
+    "vision_verdict": null,
+    "visual_discarded": false,
+    "retrieval_input_tokens": 0,
+    "retrieval_output_tokens": 0,
+    "retrieved_chunks": 4,
+    "rag_engine_cpu_percent": 6.7,
+    "ram_usage_mb": 1618.07
+  }
+}

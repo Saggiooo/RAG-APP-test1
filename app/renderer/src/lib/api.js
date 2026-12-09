@@ -109,10 +109,11 @@ export const api = {
 
   /**
    * Query RAG in streaming (NDJSON).
-   * callbacks: { onMeta(meta), onDelta(text), onDone(benchmark), onError(err) }
+   * callbacks: { onMeta(meta), onDelta(text), onReset(event), onDone(benchmark), onError(err) }
+   * "reset": la cascata ha scartato una risposta di rifiuto e rigenera dal livello successivo.
    */
   async ragQueryStream(pipeline_id, project_id, question, model, history = [], openai_api_key = '', callbacks = {}) {
-    const { onMeta, onDelta, onDone, onError } = callbacks
+    const { onMeta, onDelta, onReset, onDone, onError } = callbacks
     try {
       const res = await fetch(`${await baseURL()}/rag/query/stream`, {
         method: 'POST',
@@ -137,6 +138,7 @@ export const api = {
           try { ev = JSON.parse(line) } catch { continue }
           if (ev.type === 'meta') onMeta?.(ev)
           else if (ev.type === 'delta') onDelta?.(ev.text)
+          else if (ev.type === 'reset') onReset?.(ev)
           else if (ev.type === 'done') onDone?.(ev.benchmark)
           else if (ev.type === 'error') throw new Error(ev.message || ev.code || 'Errore pipeline RAG')
         }
@@ -146,6 +148,7 @@ export const api = {
         const ev = JSON.parse(tail)
         if (ev.type === 'meta') onMeta?.(ev)
         else if (ev.type === 'delta') onDelta?.(ev.text)
+        else if (ev.type === 'reset') onReset?.(ev)
         else if (ev.type === 'done') onDone?.(ev.benchmark)
         else if (ev.type === 'error') throw new Error(ev.message || ev.code || 'Errore pipeline RAG')
       }

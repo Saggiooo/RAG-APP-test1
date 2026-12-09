@@ -2,7 +2,7 @@
 
 Registro delle osservazioni emerse durante lo sviluppo e le prove. Ogni voce indica **cosa** è stato osservato, **come** (fonte o prova) e **dove usarlo** nella tesi. Le prove qualitative non sono risultati sperimentali: servono come motivazione e come ipotesi da verificare nel Capitolo 5.
 
-Ultimo aggiornamento: 26 novembre 2026.
+Ultimo aggiornamento: 9 dicembre 2026.
 
 ---
 
@@ -87,6 +87,46 @@ Stesse 12 domande del dataset (fact, table, multihop, calcolo, perché, compare,
 - *Limiti:* 12 domande, una ripetizione, giudizio non cieco di Claude; swap del Mac già alto all'avvio (4–5 GB). È un criterio di scelta, non un risultato. Le risposte grezze non sono state conservate (cancellate il 09/12).
 - *Dove usarlo:* Capitolo 5.3 (sistemi confrontati: perché quel generatore) e 5.6 (limiti hardware: con 16 GB il generatore locale deve stare sotto ~5 GB).
 
+**Evidenza E11 — prove brevi del 09/12: misure corrette prima del benchmark.**
+Tre prove su 14 domande × 8 pipeline (`test/results/smoke_v2/`, `smoke_v3/`). Correzioni emerse e applicate:
+- *Tempi:* il primo item di ogni pipeline pagava il caricamento del modello e la cache KV di Ollama faceva sembrare la cascata 2–3 volte più veloce (stesso prompt della pipeline precedente). Ora l'ordine è "pipeline per pipeline" con una domanda di riscaldamento non misurata per pipeline, e i tempi interni di Ollama sono registrati separati (caricamento, lettura del prompt, scrittura). Con un generatore cloud il riscaldamento si salta.
+- *Costo della visione:* token e costo di gpt-6-luna registrati per ogni chiamata. La prima stima (0,0024 $) non tornava con il pannello OpenAI (0,0027 $) perché mancavano le scritture in cache (0,125 $/M token); aggiunte, ora coincide (0,002728 $). Dopo le correzioni sotto: 8 chiamate e 11 immagini su 14 domande, ≈ 0,00015 $ a chiamata.
+- *Evidenza visiva inutile:* la visione mandava figure non pertinenti. Ora il VLM chiude con `ESITO: SUFFICIENTE|PARZIALE|INSUFFICIENTE`; con INSUFFICIENTE le immagini si scartano e si risponde con il testo (7 scarti su 8 nella terza prova). Le pagine CLIP si mandano solo con intento visivo esplicito; senza intento si mandano solo le figure delle pagine già trovate dal testo (immagini da 36 a 11 nella verifica senza chiave).
+- *Simulazione offline:* considerava la visione solo con intento esplicito, mentre il motore la usa anche dopo il fallimento dei livelli testuali (`intent_or_failure`, segnalato da Simone). Corretta; l'equivalenza per il livello visuale è dichiarata come approssimazione (4.1).
+- *Giudice:* la rubrica v2 valuta tre cose separate: correttezza, errori aggiuntivi (precisione) e fedeltà all'evidenza. Giudice finale Claude Sonnet 5.5 con Message Batches (−50 %), validato sulle 60 annotazioni di Simone.
+- *Dove usarlo:* 5.2–5.4 (protocollo di misura), 5.6 (limiti: una sola misura per prova breve).
+
+**Evidenza E12 — il generatore locale è il primo collo di bottiglia (terza prova, 09/12).**
+Stesso recupero, cambia solo il generatore: qwen3:8b (locale) contro gpt-6-luna (cloud, risultati separati). Valutazione manuale di Claude in `test/results/smoke_v3/*/valutazione_manuale.csv`.
+
+| | qwen3:8b | gpt-6-luna |
+|---|---:|---:|
+| Corrette (con rifiuti corretti) | 63/112 | 71/112 |
+| Errate | 31 | 6 |
+| Rifiuti su domanda con risposta | 0 | 17 |
+| Durata della run | ≈ 20 min | ≈ 7,6 min |
+| Generazione per risposta | 8,1 s | 2,8 s |
+
+- qwen sbaglia leggendo evidenza giusta (calcolo STEM in E09-2, primo e secondo gruppo invertiti in E13-1, regola del 100 % presentata come generale in E10-2); luna no.
+- Quando il dato manca, luna rifiuta (come chiede il prompt) e qwen inventa: i 17 rifiuti di luna sono fallimenti di recupero, non di lettura.
+- Con qwen la generazione è ≈ 80 % del tempo (≈ 3,5 s lettura del prompt a ≈ 450 token/s, ≈ 3,6 s scrittura a ≈ 32 token/s). Recupero, reranker e visione costano uguale con i due generatori → le latenze delle pipeline vanno riportate scomposte.
+- *Limiti:* 14 domande, una ripetizione, valutatore unico.
+- *Dove usarlo:* 5.5 (analisi di sensibilità al generatore), 5.6 (errori: lettura contro recupero).
+
+**Evidenza E13 — dove si perde il dato: il recupero, per pipeline (terza prova).**
+- Su 14 domande le 8 pipeline si riducono a 4 comportamenti di recupero: `adaptive_selective` sceglie sempre `dense_naive` (14/14), `escalation_cascade` si ferma sempre al livello 1 `hybrid_rrf` (14/14), `agentic_iterative` e `selective_multimodal` recuperano gli stessi chunk di `hybrid_reranked`.
+- Mancate comuni a tutte (E01-8, E02-2: chunk recall 0 ovunque): limite del corpus o della formulazione. Mancate specifiche: E04-4 (bm25 e denso no, ibrido sì), E13-3 (solo bm25; la fusione RRF perde il chunk), E10-2 (solo il denso), C04 (solo rrf). Nessun metodo vince sempre.
+- Chunk recall medio 0,56–0,60: circa il 40 % dei chunk giusti non arriva al generatore, qualunque sia il generatore.
+- *Dove usarlo:* 5.5–5.6 (analisi degli errori per tipo di recupero).
+
+**Evidenza E14 — il gate euristico satura; copertura e salita su rifiuto non bastano (09/12).**
+- `heuristic_v1` al livello 1 vale sempre ≥ 0,725 contro una soglia di 0,62: la similarità densa del nostro E5 sta tra 0,85 e 0,94 e satura la sua componente, reranker assente (+0,125 fisso) e 4 chunk (+0,15 fisso). Non separa i casi: E02-2 (recall 0) ha 0,884, E13-1 (recall 1) ha 0,849. Conferma E1 e H3 con il corpus vero.
+- Aggiunti due segnali: copertura lessicale dei termini della domanda (feature per la calibrazione) e salita su rifiuto (`CASCADE_REFUSAL_ESCALATION`). Sulle 14 domande la copertura separa poco (E01-8 copertura 1,00 con recall 0) e la salita su rifiuto non cambia le corrette (qwen 9 → 9, luna 8 → 8), aumentando la latenza (qwen da 8,4 a 13,5 s). Cause: le domande senza risposta salgono inutilmente fino alla visione; i livelli 1–3 condividono lo stesso insieme di candidati ibridi, quindi un livello più alto raramente trova ciò che il primo ha perso; luna rifiuta con parole diverse dalla frase imposta.
+- Limite alle salite per rifiuto (`CASCADE_REFUSAL_MAX_STEPS`, default 1): qwen 9/14 con latenza media 10,2 s (massima 21,6 s) contro 13,5 s (45,5 s) senza limite; luna 8/14, 4,3 s contro 5,8 s. Il controllo su numeri e citazioni peggiora qwen (8/14) per i falsi allarmi sui calcoli.
+- **Ritaratura heuristic_v2 (09/12):** la confidence satura con E5 e rende "sufficiente" il 100% delle evidenze in tutte le pipeline adattive. Ritarate su validation solo normalizzazione e soglie; AUROC rrf 0,51 → 0,63, dense 0,64 → 0,74, reranked 0,69 → 0,73. Il livello 2 della cascata non recupera ciò che il livello 1 perde (stesso insieme di candidati: gold in 8 di 22 domande per entrambi). *Dove usarlo:* 3.x (taratura sul validation, perché due soglie), 5.6 (limite dei livelli non diversi).
+- Quarta prova (dal vivo, con il limite a 1): qwen identico (110/112 risposte uguali, cascata 9/14 in entrambe); luna cambia il testo di 101 risposte su 112 con lo stesso recupero (non deterministico) ma il giudizio solo in 4. In C04 la salita su rifiuto parte da una risposta parziale e porta a una risposta errata: salire su un rifiuto parziale può peggiorare.
+- *Dove usarlo:* 4.3 (perché la regola va calibrata e perché i livelli devono essere diversi tra loro), 5.6 (limiti della cascata). Da validare sul benchmark completo.
+
 **Corpus della tesi (scaricato il 1/12/2026):** 12 PDF pubblici in `CORPUS_TESI/esterni/`, 1.982 pagine in totale: ISTAT Rapporto annuale 2025 (242), Banca d'Italia Relazione annuale 2025 (228), Costituzione (72), AI Act IT (144), Gazzetta Ufficiale 1945 n. 73 (16), AgID Linee guida open data (148), CREA Linee guida alimentazione 2018 (231), UniBS Regolamento didattico 2026 (28), LazioDisco Bando DSU 2026/27 (72), INPS Libretto Giovani (49), Piano protezione civile Piacenza 2024 (237), LibreOffice Guida Writer 3.6 (515); il 2/12 aggiunto L'Europa in 12 lezioni, Commissione europea, ed. 2017 (116), totale 13 PDF e 2.098 pagine. Più 7 documenti sintetici scritti da Simone con un LLM in `CORPUS_TESI/sintetici/` → riportare i risultati anche separati per origine.
 
 ---
@@ -142,6 +182,7 @@ Fonte: ricerca del 26/11/2026, dettagli in `TESI/ricerca/reports/Novità RAG ada
 - **H2:** la regola basata sull'evidenza batte un router solo-domanda e un router casuale con lo stesso tasso di arresto.
 - **H3:** `heuristic_v1` è mal calibrata (vedi E1): AUROC basso sulle domande senza risposta.
 - **H4:** il livello visuale migliora le domande visive senza aumentare il costo di quelle testuali.
+- **H5 (09/12):** a parità di recupero, un generatore più forte riduce soprattutto le risposte errate (E12); gli errori che restano dipendono dal recupero (E13).
 
 ---
 
@@ -149,8 +190,8 @@ Fonte: ricerca del 26/11/2026, dettagli in `TESI/ricerca/reports/Novità RAG ada
 
 - [x] Pipeline `escalation_cascade` con traccia per livello (feature, punteggio, decisione)
 - [ ] Dataset di 100 domande italiane (scritte, in `test/dataset_tesi.csv`) con chunk corretti, diviso in validation e test (mancano chunk gold e divisione)
-- [ ] Script di simulazione offline della cascata (curva qualità/costo, oracolo)
+- [x] Script di simulazione offline della cascata (curva qualità/costo, oracolo; politica visuale e salita su rifiuto come nel motore)
 - [ ] Gate logistico calibrato (`CASCADE_GATE_MODEL`)
-- [ ] Router di controllo: solo-domanda e casuale
-- [ ] Giudice LLM locale, validato su un campione annotato a mano
+- [x] Router di controllo: solo-domanda e casuale (in `simulate_cascade.py`)
+- [ ] Giudice LLM (Claude Sonnet 5.5 con Message Batches, rubrica v2), validato sulle 60 annotazioni di Simone (codice pronto, da lanciare)
 - [ ] Analisi statistica: intervalli bootstrap, McNemar/Wilcoxon, correzione Holm

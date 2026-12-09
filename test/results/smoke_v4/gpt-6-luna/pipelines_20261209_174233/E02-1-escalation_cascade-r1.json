@@ -1,0 +1,223 @@
+{
+  "request_id": "9c4ff7a5-1b34-40eb-b493-f39a5c9aa971",
+  "answer": "Secondo la Banca d’Italia, nel 2025 il PIL italiano è cresciuto dello 0,5 per cento in termini reali. [C1]",
+  "pipeline": "hybrid_rrf",
+  "pipeline_requested": "escalation_cascade",
+  "route": {
+    "router": "escalation_cascade_v1",
+    "gate": "heuristic_v1",
+    "gate_source": null,
+    "visual_policy": "intent_or_failure",
+    "visual_intent": false,
+    "query_features": {
+      "token_count": 13,
+      "complex_marker": false,
+      "visual_marker": false,
+      "quoted_or_code": true,
+      "multi_clause": false
+    },
+    "levels": [
+      {
+        "level": "hybrid_rrf",
+        "level_sec": 0.034195,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "evidence_ids": [
+          "82bb8e1e822f64fef591f9486c5e72b73ff646aa76fd68304c4d3ac08b3c38af",
+          "e6c8a3ed69d56bb942e507358f1e396d5bd6406242b056f1241492ce429ba0c5",
+          "543697a6b9a1491abc68f4e15e135d3b9800884a32386ce0fc45382acf3a6071",
+          "44afbc7f724e0af01ae301a4adcafb5d3246382e1740e71dedff565e74da4b2f"
+        ],
+        "features": {
+          "evidence_count": 4.0,
+          "source_count": 2.0,
+          "best_dense": 0.895497,
+          "dense_margin": 0.000459,
+          "mean_dense": 0.887611,
+          "bm25_hits": 3.0,
+          "has_reranker": 0.0,
+          "best_reranker": 0.0,
+          "reranker_margin": 0.0,
+          "heuristic_confidence": 0.725574,
+          "query_coverage": 1.0,
+          "best_chunk_coverage": 1.0,
+          "q_token_count": 13.0,
+          "q_complex_marker": 0.0,
+          "q_visual_marker": 0.0,
+          "q_quoted_or_code": 1.0,
+          "q_multi_clause": 0.0
+        },
+        "decision": {
+          "gate": "heuristic_v1",
+          "score": 0.7256,
+          "threshold": 0.62,
+          "sufficient": true,
+          "reason": "score_above_threshold"
+        }
+      }
+    ],
+    "stop_reason": "sufficient_evidence",
+    "selected": "hybrid_rrf",
+    "stopped_at": "hybrid_rrf",
+    "levels_executed": [
+      "hybrid_rrf"
+    ],
+    "escalations": 0,
+    "read_gate": {
+      "passed": true,
+      "evidence_count": 4
+    }
+  },
+  "citations": [
+    {
+      "chunk_id": "82bb8e1e822f64fef591f9486c5e72b73ff646aa76fd68304c4d3ac08b3c38af",
+      "document_id": "ff5adc7957238db0b0a45716e765375bb5c1c1719ca3f0d32a7f745e176e7e01",
+      "source": "esterni/02_BancaItalia_Relazione_annuale_2025.pdf",
+      "text": "L'ECONOMIA ITALIANA\n4. IL QUADRO DI INSIEME\nGli andamenti nel 2025\n\nNel 2025 il PIL italiano è cresciuto dello 0,5 per cento in termini reali (0,8 nel 2024; tav. 4.1). L'espansione dell'attività è stata trainata dalla domanda interna; vi hanno contribuito in misura pressoché uguale gli investimenti fissi lordi, in netto rialzo dopo il calo del 2024, e i consumi delle famiglie, aumentati in linea con i redditi lasciando stabile il tasso di risparmio. L'apporto della domanda estera netta è stato invece negativo, per effetto di un incremento delle importazioni superiore a quello delle esportazioni.",
+      "page": 57,
+      "section": "Gli andamenti nel 2025",
+      "modality": "text",
+      "path": "/documents/CORPUS_TESI/esterni/02_BancaItalia_Relazione_annuale_2025.pdf",
+      "bbox": [
+        0.133333,
+        0.290257,
+        0.800078,
+        0.394206
+      ],
+      "scores": {
+        "dense": 0.8950379490852356,
+        "bm25": 18.282840126007773,
+        "rrf": 0.03200204813108039
+      },
+      "citation_id": "C1"
+    },
+    {
+      "chunk_id": "e6c8a3ed69d56bb942e507358f1e396d5bd6406242b056f1241492ce429ba0c5",
+      "document_id": "ff5adc7957238db0b0a45716e765375bb5c1c1719ca3f0d32a7f745e176e7e01",
+      "source": "esterni/02_BancaItalia_Relazione_annuale_2025.pdf",
+      "text": "10. LA FINANZA PUBBLICA\n\nNel 2025 l'indebitamento netto delle Amministrazioni pubbliche è sceso per il quinto anno consecutivo, collocandosi al 3,1 per cento del PIL (dal 3,4 dell'anno precedente). L'avanzo primario ha raggiunto lo 0,8 per cento del prodotto (dallo 0,5); secondo le più recenti stime della Commissione europea, al netto degli effetti del ciclo economico, sarebbe cresciuto di quasi mezzo punto percentuale.\n\nL'incidenza sul PIL delle entrate è aumentata poco più di quella delle spese primarie. Gli investimenti pubblici hanno raggiunto il 3,8 per cento del prodotto - il valore più elevato dall'inizio del secolo - sospinti da quelli delle Amministrazioni locali, che si sono riportati sui livelli osservati prima della crisi dei debiti sovrani (2,1 per cento del PIL).",
+      "page": 142,
+      "section": "10. LA FINANZA PUBBLICA",
+      "modality": "text",
+      "path": "/documents/CORPUS_TESI/esterni/02_BancaItalia_Relazione_annuale_2025.pdf",
+      "bbox": [
+        0.2,
+        0.259954,
+        0.866749,
+        0.439576
+      ],
+      "scores": {
+        "dense": 0.8722976446151733,
+        "bm25": 15.834819396069644,
+        "rrf": 0.02782608695652174
+      },
+      "citation_id": "C2"
+    },
+    {
+      "chunk_id": "543697a6b9a1491abc68f4e15e135d3b9800884a32386ce0fc45382acf3a6071",
+      "document_id": "a27d72dbb35b3e66c9637642f096f40cd24c2a514e026db2d50ceb4c72f4bdb9",
+      "source": "esterni/01_ISTAT_Rapporto_annuale_2025.pdf",
+      "text": "1.1.2 La crescita economica e la domanda aggregata\nIl profilo ciclico\n\nLe previsioni più recenti per il 2025 sono di un rallentamento della crescita rispetto all'andamento già moderato del 2024, come conseguenza principalmente degli effetti dei dazi introdotti all'inizio di aprile dagli Stati Uniti e poi in parte sospesi o rimodulati, e dell'evoluzione delle politiche commerciali globali. La Banca d'Italia (Proiezioni macroeconomiche per l'economia italiana, 4 aprile 2025) e il MEF (Documento di Finanza Pubblica (DFP), Sezione I - Relazione annuale sui progressi compiuti nel 2024, deliberata in Consiglio dei Ministri il 9 aprile 2025) indicano una crescita del Pil pari allo 0,6 per cento per cento nel 2025, mentre il FMI prevede una crescita dello 0,4 per cento. Il quadro che caratterizza l'attuale situazione internazionale rende tuttavia ogni previsione soggetta ad ampi margini di incertezza.",
+      "page": 19,
+      "section": "Il profilo ciclico",
+      "modality": "text",
+      "path": "/documents/CORPUS_TESI/esterni/01_ISTAT_Rapporto_annuale_2025.pdf",
+      "bbox": [
+        0.105263,
+        0.387852,
+        0.789557,
+        0.531553
+      ],
+      "scores": {
+        "dense": 0.8954973816871643,
+        "rrf": 0.01639344262295082
+      },
+      "citation_id": "C3"
+    },
+    {
+      "chunk_id": "44afbc7f724e0af01ae301a4adcafb5d3246382e1740e71dedff565e74da4b2f",
+      "document_id": "ff5adc7957238db0b0a45716e765375bb5c1c1719ca3f0d32a7f745e176e7e01",
+      "source": "esterni/02_BancaItalia_Relazione_annuale_2025.pdf",
+      "text": "L'ECONOMIA ITALIANA\n4. IL QUADRO DI INSIEME\nGli andamenti nel 2025\n\nFonte: elaborazioni su dati Istat.\n\n(1) Valori concatenati del PIL; tassi di crescita calcolati sulla base di dati trimestrali destagionalizzati e corretti per il numero di giornate lavorative. I contributi alle revisioni del PIL sono ricavati stimando gli effetti delle variazioni negli andamenti di ciascun fattore rispetto a quanto ipotizzato in Banca d'Italia, Proiezioni macroeconomiche per l'economia italiana (esercizio coordinato dell'Eurosistema), 13 dicembre 2024. - (2) Include le condizioni iniziali, i salari e la componente dell'errore di previsione non spiegata dagli andamenti delle principali determinanti incluse nel modello econometrico.",
+      "page": 58,
+      "section": "Gli andamenti nel 2025",
+      "modality": "text",
+      "path": "/documents/CORPUS_TESI/esterni/02_BancaItalia_Relazione_annuale_2025.pdf",
+      "bbox": [
+        0.547891,
+        0.371185,
+        0.866964,
+        0.467154
+      ],
+      "scores": {
+        "bm25": 19.68219620499209,
+        "rrf": 0.01639344262295082
+      },
+      "citation_id": "C4"
+    }
+  ],
+  "sources": [
+    "esterni/01_ISTAT_Rapporto_annuale_2025.pdf",
+    "esterni/02_BancaItalia_Relazione_annuale_2025.pdf"
+  ],
+  "contexts": [
+    "L'ECONOMIA ITALIANA\n4. IL QUADRO DI INSIEME\nGli andamenti nel 2025\n\nNel 2025 il PIL italiano è cresciuto dello 0,5 per cento in termini reali (0,8 nel 2024; tav. 4.1). L'espansione dell'attività è stata trainata dalla domanda interna; vi hanno contribuito in misura pressoché uguale gli investimenti fissi lordi, in netto rialzo dopo il calo del 2024, e i consumi delle famiglie, aumentati in linea con i redditi lasciando stabile il tasso di risparmio. L'apporto della domanda estera netta è stato invece negativo, per effetto di un incremento delle importazioni superiore a quello delle esportazioni.",
+    "10. LA FINANZA PUBBLICA\n\nNel 2025 l'indebitamento netto delle Amministrazioni pubbliche è sceso per il quinto anno consecutivo, collocandosi al 3,1 per cento del PIL (dal 3,4 dell'anno precedente). L'avanzo primario ha raggiunto lo 0,8 per cento del prodotto (dallo 0,5); secondo le più recenti stime della Commissione europea, al netto degli effetti del ciclo economico, sarebbe cresciuto di quasi mezzo punto percentuale.\n\nL'incidenza sul PIL delle entrate è aumentata poco più di quella delle spese primarie. Gli investimenti pubblici hanno raggiunto il 3,8 per cento del prodotto - il valore più elevato dall'inizio del secolo - sospinti da quelli delle Amministrazioni locali, che si sono riportati sui livelli osservati prima della crisi dei debiti sovrani (2,1 per cento del PIL).",
+    "1.1.2 La crescita economica e la domanda aggregata\nIl profilo ciclico\n\nLe previsioni più recenti per il 2025 sono di un rallentamento della crescita rispetto all'andamento già moderato del 2024, come conseguenza principalmente degli effetti dei dazi introdotti all'inizio di aprile dagli Stati Uniti e poi in parte sospesi o rimodulati, e dell'evoluzione delle politiche commerciali globali. La Banca d'Italia (Proiezioni macroeconomiche per l'economia italiana, 4 aprile 2025) e il MEF (Documento di Finanza Pubblica (DFP), Sezione I - Relazione annuale sui progressi compiuti nel 2024, deliberata in Consiglio dei Ministri il 9 aprile 2025) indicano una crescita del Pil pari allo 0,6 per cento per cento nel 2025, mentre il FMI prevede una crescita dello 0,4 per cento. Il quadro che caratterizza l'attuale situazione internazionale rende tuttavia ogni previsione soggetta ad ampi margini di incertezza.",
+    "L'ECONOMIA ITALIANA\n4. IL QUADRO DI INSIEME\nGli andamenti nel 2025\n\nFonte: elaborazioni su dati Istat.\n\n(1) Valori concatenati del PIL; tassi di crescita calcolati sulla base di dati trimestrali destagionalizzati e corretti per il numero di giornate lavorative. I contributi alle revisioni del PIL sono ricavati stimando gli effetti delle variazioni negli andamenti di ciascun fattore rispetto a quanto ipotizzato in Banca d'Italia, Proiezioni macroeconomiche per l'economia italiana (esercizio coordinato dell'Eurosistema), 13 dicembre 2024. - (2) Include le condizioni iniziali, i salari e la componente dell'errore di previsione non spiegata dagli andamenti delle principali determinanti incluse nel modello econometrico."
+  ],
+  "citation_audit": {
+    "allowed": [
+      "C1",
+      "C2",
+      "C3",
+      "C4"
+    ],
+    "used": [
+      "C1"
+    ],
+    "invalid": [],
+    "unused": [
+      "C2",
+      "C3",
+      "C4"
+    ],
+    "valid": true
+  },
+  "warnings": [],
+  "benchmark": {
+    "request_id": "9c4ff7a5-1b34-40eb-b493-f39a5c9aa971",
+    "pipeline_requested": "escalation_cascade",
+    "pipeline_executed": "hybrid_rrf",
+    "routing_latency_sec": 0.0,
+    "rag_latency_sec": 0.034286,
+    "retrieval_latency_sec": 0.034286,
+    "reranking_latency_sec": 0.0,
+    "visual_latency_sec": 0.0,
+    "generation_latency_sec": 1.128415,
+    "total_latency_sec": 1.210547,
+    "time_to_first_token_sec": null,
+    "generation_load_sec": null,
+    "generation_prompt_eval_sec": null,
+    "generation_eval_sec": null,
+    "generation_calls": 1,
+    "refusal_escalations": 0,
+    "input_tokens": 1356,
+    "output_tokens": 89,
+    "vision_calls": 0,
+    "vision_images": 0,
+    "vision_input_tokens": 0,
+    "vision_cached_input_tokens": 0,
+    "vision_output_tokens": 0,
+    "vision_reasoning_tokens": 0,
+    "vision_cache_write_tokens": null,
+    "vision_api_latency_sec": 0.0,
+    "vision_verdict": null,
+    "visual_discarded": false,
+    "retrieval_input_tokens": 0,
+    "retrieval_output_tokens": 0,
+    "retrieved_chunks": 4,
+    "rag_engine_cpu_percent": 83.43,
+    "ram_usage_mb": 1551.66
+  }
+}

@@ -212,6 +212,23 @@ class PipelineCoreTest(unittest.TestCase):
         self.assertEqual(route["visual_anchored_figures"], 1)
         self.assertEqual(evidence[0].chunk_id, "c1")  # senza intento esplicito il testo resta primo
         self.assertIn("valore letto", evidence[1].text)
+        self.assertEqual([item["origin"] for item in route["vision_pages"]], ["anchored", "clip"])
+
+        # Senza intento visivo esplicito: niente CLIP, solo la figura ancorata al testo.
+        route = {}
+        with patch("rag_engine.pipelines.visual_search") as clip, patch(
+            "rag_engine.pipelines.inspect_visual_pages",
+            return_value={"text": "valore letto", "input_tokens": 10, "output_tokens": 5,
+                          "model": "gpt-6-luna", "provider": "openai", "image_detail": "high",
+                          "degraded": False},
+        ) as vlm:
+            runner._visual_escalation(
+                "Quanto vale?", [text], 4, "key", route, [], {}, visual_first=False, clip_candidates=False
+            )
+        clip.assert_not_called()
+        self.assertEqual([page["page_id"] for page in vlm.call_args.args[1]], ["figure-1"])
+        self.assertFalse(route["visual_clip_used"])
+        self.assertEqual(route["visual_backend"], "text-anchored-figures")
 
     def test_visual_level_discards_evidence_when_vlm_declares_it_insufficient(self):
         sync_corpus(self.store, self.root)

@@ -98,20 +98,52 @@ def _parse_thresholds(raw: str) -> dict[str, float]:
     return thresholds
 
 
-# Soglie della baseline euristica (heuristic_v1), NON calibrate: il livello senza
-# reranker usa una soglia piu' alta perche' la sua confidence e' meno informativa.
-CASCADE_THRESHOLDS = _parse_thresholds(
-    os.getenv(
-        "CASCADE_THRESHOLDS",
-        "bm25_only:0.62,dense_naive:0.62,hybrid_rrf:0.62,hybrid_reranked:0.52,agentic_iterative:0.52",
-    )
-)
+# Confidence di sufficienza dell'evidenza (heuristic_v2), condivisa da evidence_sufficiency
+# (adaptive, agentic, multimodale) e dal gate della cascata. Stessa forma e stessi pesi di
+# heuristic_v1; normalizzazione e soglie tarate sul solo validation (49 domande, etichetta:
+# l'evidenza contiene un chunk gold) da test/eval/calibrate_sufficiency.py, report in
+# test/results/calibrazione_sufficienza/sufficiency_calibration.json. Con E5 la similarita'
+# densa sta tra 0,80 e 0,94: la scala di v1 (0,45-0,80; margine 0,12) saturava e l'evidenza
+# era "sufficiente" nel 100% dei casi. Per riprodurre v1: DENSE_LOW=0.45, DENSE_SPAN=0.35,
+# MARGIN_SCALE=0.12, THRESHOLD_TEXT=0.62 (0.52 in evidence_sufficiency), THRESHOLD_RERANKED=0.52.
+SUFFICIENCY_DENSE_LOW = float(os.getenv("SUFFICIENCY_DENSE_LOW", "0.8494"))
+SUFFICIENCY_DENSE_SPAN = float(os.getenv("SUFFICIENCY_DENSE_SPAN", "0.0475"))
+SUFFICIENCY_MARGIN_SCALE = float(os.getenv("SUFFICIENCY_MARGIN_SCALE", "0.0221"))
+# Due soglie: la formula ha un'altra scala quando l'evidenza ha il punteggio del reranker.
+SUFFICIENCY_THRESHOLD_TEXT = float(os.getenv("SUFFICIENCY_THRESHOLD_TEXT", "0.5783"))
+SUFFICIENCY_THRESHOLD_RERANKED = float(os.getenv("SUFFICIENCY_THRESHOLD_RERANKED", "0.7688"))
+if SUFFICIENCY_DENSE_SPAN <= 0 or SUFFICIENCY_MARGIN_SCALE <= 0:
+    raise ValueError("SUFFICIENCY_DENSE_SPAN e SUFFICIENCY_MARGIN_SCALE devono essere > 0")
+SUFFICIENCY_VERSION = os.getenv("SUFFICIENCY_VERSION", "heuristic_v2").strip() or "heuristic_v2"
+
+# Soglie per livello del gate della cascata. Vuoto (default) = le soglie tarate sopra:
+# livelli con reranker -> soglia "reranked", gli altri -> soglia "text".
+_RERANKED_LEVELS = {"hybrid_reranked", "agentic_iterative"}
+CASCADE_THRESHOLDS = _parse_thresholds(os.getenv("CASCADE_THRESHOLDS", "").strip()) or {
+    level: (SUFFICIENCY_THRESHOLD_RERANKED if level in _RERANKED_LEVELS else SUFFICIENCY_THRESHOLD_TEXT)
+    for level in ("bm25_only", "dense_naive", "hybrid_rrf", "hybrid_reranked", "agentic_iterative")
+}
 # off: mai visuale | intent: solo con intento visivo esplicito |
 # intent_or_failure: anche quando tutti i livelli testuali risultano insufficienti.
 CASCADE_VISUAL = os.getenv("CASCADE_VISUAL", "intent_or_failure").strip().casefold()
 if CASCADE_VISUAL not in {"off", "intent", "intent_or_failure"}:
     raise ValueError("CASCADE_VISUAL deve essere 'off', 'intent' oppure 'intent_or_failure'")
-# Modello logistico calibrato opzionale (JSON). Se assente si usa heuristic_v1.
+# Salita su rifiuto: se la risposta generata con l'evidenza di un livello contiene la frase
+# di rifiuto del prompt ("Non posso rispondere"), la cascata riprende dal livello successivo
+# e rigenera. Il gate giudica i punteggi del recupero; questo segnale giudica la lettura.
+CASCADE_REFUSAL_ESCALATION = os.getenv("CASCADE_REFUSAL_ESCALATION", "1").strip().casefold() not in {
+    "0",
+    "false",
+    "no",
+    "off",
+}
+# Numero massimo di salite dovute a un rifiuto per domanda (0 = illimitato). Con 1 la
+# cascata sale per rifiuto solo dal livello 1 al 2; oltre decide solo il gate. Ogni salita
+# costa una generazione in piu' e sulle domande senza risposta non porta nulla.
+CASCADE_REFUSAL_MAX_STEPS = int(os.getenv("CASCADE_REFUSAL_MAX_STEPS", "1"))
+if CASCADE_REFUSAL_MAX_STEPS < 0:
+    raise ValueError("CASCADE_REFUSAL_MAX_STEPS deve essere >= 0 (0 = illimitato)")
+# Modello logistico calibrato opzionale (JSON). Se assente si usa la confidence euristica (heuristic_v2).
 CASCADE_GATE_MODEL = os.getenv("CASCADE_GATE_MODEL", "").strip()
 
 SCHEMA_VERSION = 2

@@ -1,0 +1,190 @@
+{
+  "request_id": "62ea5864-bec9-419c-b5e5-d40c4c19c6ee",
+  "answer": "Il secondo gruppo era l’Alleanza progressista di Socialisti e Democratici, con 189 deputati. [C2]",
+  "pipeline": "agentic_iterative",
+  "pipeline_requested": "agentic_iterative",
+  "route": {
+    "router": "llm_planner",
+    "selected": "agentic_iterative",
+    "plan": {
+      "complex": true,
+      "queries": [
+        "Nel Parlamento europeo descritto nel libretto, qual era il secondo gruppo politico per numero di deputati?",
+        "Quali gruppi politici e quanti deputati sono indicati nel libretto sul Parlamento europeo?"
+      ],
+      "reason": "Per individuare il secondo gruppo occorre confrontare il numero di deputati dei gruppi elencati.",
+      "input_tokens": 113,
+      "output_tokens": 143
+    },
+    "sufficiency": {
+      "sufficient": true,
+      "confidence": 0.7194,
+      "reason": "heuristic_v1",
+      "best_dense": 0.8618,
+      "dense_margin": 0.0022,
+      "best_reranker": -0.1328,
+      "source_count": 2
+    },
+    "read_gate": {
+      "passed": true,
+      "evidence_count": 4
+    }
+  },
+  "citations": [
+    {
+      "chunk_id": "9a218f8108f33339f499b821cf8501f0fc19c7f5aa2ec65d096fea87f1711114",
+      "document_id": "35db38acb5479ef4b82e20aefedee9ce19ec7bf53be0da401d58131f24bef5a8",
+      "source": "esterni/13_UE_Europa_in_12_lezioni_2017.pdf",
+      "text": "I gruppi politici nel Parlamento europeo\n\nAlleanza dei Democratici e dei Liberali per l'Europa",
+      "page": 31,
+      "section": "I gruppi politici nel Parlamento europeo",
+      "modality": "text",
+      "path": "/documents/CORPUS_TESI/esterni/13_UE_Europa_in_12_lezioni_2017.pdf",
+      "bbox": [
+        0.084175,
+        0.48615,
+        0.323391,
+        0.499814
+      ],
+      "scores": {
+        "dense": 0.8596454858779907,
+        "bm25": 24.639368357713273,
+        "rrf": 0.046176046176046176,
+        "reranker": -0.13284476101398468
+      },
+      "citation_id": "C1"
+    },
+    {
+      "chunk_id": "403e7dcc46f528463ee08f8bce2a4eb7a6ca4b144aec23e67f179ee32ec5466a",
+      "document_id": "35db38acb5479ef4b82e20aefedee9ce19ec7bf53be0da401d58131f24bef5a8",
+      "source": "esterni/13_UE_Europa_in_12_lezioni_2017.pdf",
+      "text": "[FIGURA]\nDidascalia: Totale 751 - Situazione a novembre del 2016\nTesto OCR: e A TA Pei SERA.\n\n69\n\nVerdi/Alleanza libera europea\n50\n\nPartito popolare europeo (Democratici Cristiani)\n216\n\nAlleanza progressista di Socialisti\ne Democratici\n189\n\nSinistra unitaria europea/\nSinistra verde nordica\n52\n\nConservatori e Riformisti europei\n74\n\nEuropa della Libertà\ne della Democrazia diretta\n44\n\nEuropa delle Nazioni e della Libertà\n39\n\nDeputati non iscritti\n18\nSezione: I gruppi politici nel Parlamento europeo",
+      "page": 31,
+      "section": "Totale 751 - Situazione a novembre del 2016",
+      "modality": "figure",
+      "path": "/documents/CORPUS_TESI/esterni/13_UE_Europa_in_12_lezioni_2017.pdf",
+      "bbox": [
+        0.082141,
+        0.492044,
+        0.900544,
+        0.820501
+      ],
+      "scores": {
+        "dense": 0.861817479133606,
+        "bm25": 24.975108052825934,
+        "rrf": 0.06301166351569577,
+        "reranker": -1.2780944108963013
+      },
+      "citation_id": "C2"
+    },
+    {
+      "chunk_id": "dde95d55d720799ed5e06925adbc4708c89681c49d8dc0d5d35403792f510a8f",
+      "document_id": "cc8a98b99eade18bb1b45b260511696146f9cc56051a09b9a62079a90ee22b74",
+      "source": "esterni/03_Costituzione_Repubblica_Italiana.pdf",
+      "text": "ART. 55\n\nIl Parlamento si compone della Camera dei deputati e del Senato della Repubblica.\n\nIl Parlamento si riunisce in seduta comune dei membri delle due Camere nei soli casi stabiliti dalla Costituzione.",
+      "page": 26,
+      "section": "ART. 55",
+      "modality": "text",
+      "path": "/documents/CORPUS_TESI/esterni/03_Costituzione_Repubblica_Italiana.pdf",
+      "bbox": [
+        0.200191,
+        0.3892,
+        0.843074,
+        0.489868
+      ],
+      "scores": {
+        "dense": 0.8364580273628235,
+        "bm25": 12.735781665044808,
+        "rrf": 0.05498992142827759,
+        "reranker": -2.364837169647217
+      },
+      "citation_id": "C3"
+    },
+    {
+      "chunk_id": "758671345d953a2db8659b671e6e585444212bb2a51f826c7ef2766f652ff120",
+      "document_id": "cc8a98b99eade18bb1b45b260511696146f9cc56051a09b9a62079a90ee22b74",
+      "source": "esterni/03_Costituzione_Repubblica_Italiana.pdf",
+      "text": "ART. 63\n\nQuando il Parlamento si riunisce in seduta comune, il Presidente e l'Ufficio di presidenza sono quelli della Camera dei deputati.",
+      "page": 29,
+      "section": "ART. 63",
+      "modality": "text",
+      "path": "/documents/CORPUS_TESI/esterni/03_Costituzione_Repubblica_Italiana.pdf",
+      "bbox": [
+        0.157333,
+        0.139075,
+        0.800209,
+        0.197457
+      ],
+      "scores": {
+        "bm25": 14.239785129853786,
+        "rrf": 0.0288981288981289,
+        "reranker": -2.527416706085205
+      },
+      "citation_id": "C4"
+    }
+  ],
+  "sources": [
+    "esterni/03_Costituzione_Repubblica_Italiana.pdf",
+    "esterni/13_UE_Europa_in_12_lezioni_2017.pdf"
+  ],
+  "contexts": [
+    "I gruppi politici nel Parlamento europeo\n\nAlleanza dei Democratici e dei Liberali per l'Europa",
+    "[FIGURA]\nDidascalia: Totale 751 - Situazione a novembre del 2016\nTesto OCR: e A TA Pei SERA.\n\n69\n\nVerdi/Alleanza libera europea\n50\n\nPartito popolare europeo (Democratici Cristiani)\n216\n\nAlleanza progressista di Socialisti\ne Democratici\n189\n\nSinistra unitaria europea/\nSinistra verde nordica\n52\n\nConservatori e Riformisti europei\n74\n\nEuropa della Libertà\ne della Democrazia diretta\n44\n\nEuropa delle Nazioni e della Libertà\n39\n\nDeputati non iscritti\n18\nSezione: I gruppi politici nel Parlamento europeo",
+    "ART. 55\n\nIl Parlamento si compone della Camera dei deputati e del Senato della Repubblica.\n\nIl Parlamento si riunisce in seduta comune dei membri delle due Camere nei soli casi stabiliti dalla Costituzione.",
+    "ART. 63\n\nQuando il Parlamento si riunisce in seduta comune, il Presidente e l'Ufficio di presidenza sono quelli della Camera dei deputati."
+  ],
+  "citation_audit": {
+    "allowed": [
+      "C1",
+      "C2",
+      "C3",
+      "C4"
+    ],
+    "used": [
+      "C2"
+    ],
+    "invalid": [],
+    "unused": [
+      "C1",
+      "C3",
+      "C4"
+    ],
+    "valid": true
+  },
+  "warnings": [],
+  "benchmark": {
+    "request_id": "62ea5864-bec9-419c-b5e5-d40c4c19c6ee",
+    "pipeline_requested": "agentic_iterative",
+    "pipeline_executed": "agentic_iterative",
+    "routing_latency_sec": 1.789725,
+    "rag_latency_sec": 2.832585,
+    "retrieval_latency_sec": 0.200821,
+    "reranking_latency_sec": 0.842039,
+    "visual_latency_sec": 0.0,
+    "generation_latency_sec": 2.237916,
+    "total_latency_sec": 5.125839,
+    "time_to_first_token_sec": null,
+    "generation_load_sec": null,
+    "generation_prompt_eval_sec": null,
+    "generation_eval_sec": null,
+    "generation_calls": 1,
+    "refusal_escalations": 0,
+    "input_tokens": 927,
+    "output_tokens": 374,
+    "vision_calls": 0,
+    "vision_images": 0,
+    "vision_input_tokens": 0,
+    "vision_cached_input_tokens": 0,
+    "vision_output_tokens": 0,
+    "vision_reasoning_tokens": 0,
+    "vision_cache_write_tokens": null,
+    "vision_api_latency_sec": 0.0,
+    "vision_verdict": null,
+    "visual_discarded": false,
+    "retrieval_input_tokens": 113,
+    "retrieval_output_tokens": 143,
+    "retrieved_chunks": 4,
+    "rag_engine_cpu_percent": 154.12,
+    "ram_usage_mb": 1645.12
+  }
+}

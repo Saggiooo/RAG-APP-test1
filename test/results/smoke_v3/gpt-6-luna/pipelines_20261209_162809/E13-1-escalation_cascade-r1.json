@@ -1,0 +1,220 @@
+{
+  "request_id": "18e670a4-8183-43db-807f-8172042628b3",
+  "answer": "Il secondo gruppo politico per numero di deputati era l’Alleanza progressista di Socialisti e Democratici, con 189 deputati [C3].",
+  "pipeline": "hybrid_rrf",
+  "pipeline_requested": "escalation_cascade",
+  "route": {
+    "router": "escalation_cascade_v1",
+    "gate": "heuristic_v1",
+    "gate_source": null,
+    "visual_policy": "intent_or_failure",
+    "visual_intent": false,
+    "query_features": {
+      "token_count": 16,
+      "complex_marker": false,
+      "visual_marker": false,
+      "quoted_or_code": false,
+      "multi_clause": false
+    },
+    "levels": [
+      {
+        "level": "hybrid_rrf",
+        "level_sec": 0.037798,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "evidence_ids": [
+          "3f2642b9c91309dbd2e31994fe24ce17af0823a5e47784d541562c7aa2c733d7",
+          "0702c6db7ce7dd89cb734a39d4ca9f1563a3ded19e7f417d5fcca60b5cbb0d00",
+          "403e7dcc46f528463ee08f8bce2a4eb7a6ca4b144aec23e67f179ee32ec5466a",
+          "99d501842ec5acbe9cd5bdfbbba44bef89413c872db2afdf25920fac3f2130e8"
+        ],
+        "features": {
+          "evidence_count": 4.0,
+          "source_count": 1.0,
+          "best_dense": 0.849406,
+          "dense_margin": 0.002654,
+          "mean_dense": 0.84661,
+          "bm25_hits": 4.0,
+          "has_reranker": 0.0,
+          "best_reranker": 0.0,
+          "reranker_margin": 0.0,
+          "heuristic_confidence": 0.728317,
+          "q_token_count": 16.0,
+          "q_complex_marker": 0.0,
+          "q_visual_marker": 0.0,
+          "q_quoted_or_code": 0.0,
+          "q_multi_clause": 0.0
+        },
+        "decision": {
+          "gate": "heuristic_v1",
+          "score": 0.7283,
+          "threshold": 0.62,
+          "sufficient": true,
+          "reason": "score_above_threshold"
+        }
+      }
+    ],
+    "stop_reason": "sufficient_evidence",
+    "selected": "hybrid_rrf",
+    "stopped_at": "hybrid_rrf",
+    "levels_executed": [
+      "hybrid_rrf"
+    ],
+    "escalations": 0,
+    "read_gate": {
+      "passed": true,
+      "evidence_count": 4
+    }
+  },
+  "citations": [
+    {
+      "chunk_id": "3f2642b9c91309dbd2e31994fe24ce17af0823a5e47784d541562c7aa2c733d7",
+      "document_id": "35db38acb5479ef4b82e20aefedee9ce19ec7bf53be0da401d58131f24bef5a8",
+      "source": "esterni/13_UE_Europa_in_12_lezioni_2017.pdf",
+      "text": "A. Il Parlamento europeo\n\nIl Parlamento europeo è l'organo eletto che rappresenta i cittadini dei paesi membri dell'Unione. Esercita un controllo sulle attività dell'UE e, insieme al Consiglio, produce la legislazione dell'Unione. Dal 1979 i deputati europei sono eletti a suffragio universale diretto ogni cinque anni.\n\nNel 2014 il tedesco Martin Schultz (Alleanza progressista di Socialisti e Democratici) è stato rieletto presidente del Parlamento europeo per un periodo di due anni e mezzo, a seguito di un accordo politico raggiunto tra i tre gruppi principali della maggioranza filoeuropea: il Partito popolare europeo, i Socialisti e i Liberali.",
+      "page": 28,
+      "section": "A. Il Parlamento europeo",
+      "modality": "text",
+      "path": "/documents/CORPUS_TESI/esterni/13_UE_Europa_in_12_lezioni_2017.pdf",
+      "bbox": [
+        0.10101,
+        0.353134,
+        0.915868,
+        0.81478
+      ],
+      "scores": {
+        "dense": 0.8494061231613159,
+        "bm25": 21.928614764559565,
+        "rrf": 0.03278688524590164
+      },
+      "citation_id": "C1"
+    },
+    {
+      "chunk_id": "0702c6db7ce7dd89cb734a39d4ca9f1563a3ded19e7f417d5fcca60b5cbb0d00",
+      "document_id": "35db38acb5479ef4b82e20aefedee9ce19ec7bf53be0da401d58131f24bef5a8",
+      "source": "esterni/13_UE_Europa_in_12_lezioni_2017.pdf",
+      "text": "Numero di seggi nel Parlamento europeo attribuiti per paese\n\nIl Parlamento tiene i suoi principali dibattiti nel corso di riunioni mensili (conosciute come «sessioni plenarie») che vedono, in linea di principio, la partecipazione di tutti i deputati europei. Le sessioni plenarie si tengono normalmente a Strasburgo, mentre le eventuali sessioni aggiuntive si svolgono a Bruxelles. Anche i lavori preparatori sono generalmente condotti a Bruxelles: la «Conferenza dei presidenti», composta dai presidenti dei gruppi politici unitamente al presidente del Parlamento, stabilisce l'ordine del giorno delle sessioni plenarie, mentre le 20 commissioni parlamentari elaborano gli emendamenti legislativi che devono essere discussi. Il lavoro amministrativo giornaliero del Parlamento è svolto dal segretariato generale, con sedi a Lussemburgo e Bruxelles. Anche i gruppi politici hanno il proprio segretariato.\n\nIl Parlamento europeo esercita la funzione legislativa in base a due procedure:",
+      "page": 29,
+      "section": "Numero di seggi nel Parlamento europeo attribuiti per paese",
+      "modality": "text",
+      "path": "/documents/CORPUS_TESI/esterni/13_UE_Europa_in_12_lezioni_2017.pdf",
+      "bbox": [
+        0.513468,
+        0.282578,
+        0.899018,
+        0.579595
+      ],
+      "scores": {
+        "dense": 0.846752405166626,
+        "bm25": 17.2602973223117,
+        "rrf": 0.03225806451612903
+      },
+      "citation_id": "C2"
+    },
+    {
+      "chunk_id": "403e7dcc46f528463ee08f8bce2a4eb7a6ca4b144aec23e67f179ee32ec5466a",
+      "document_id": "35db38acb5479ef4b82e20aefedee9ce19ec7bf53be0da401d58131f24bef5a8",
+      "source": "esterni/13_UE_Europa_in_12_lezioni_2017.pdf",
+      "text": "[FIGURA]\nDidascalia: Totale 751 - Situazione a novembre del 2016\nTesto OCR: e A TA Pei SERA.\n\n69\n\nVerdi/Alleanza libera europea\n50\n\nPartito popolare europeo (Democratici Cristiani)\n216\n\nAlleanza progressista di Socialisti\ne Democratici\n189\n\nSinistra unitaria europea/\nSinistra verde nordica\n52\n\nConservatori e Riformisti europei\n74\n\nEuropa della Libertà\ne della Democrazia diretta\n44\n\nEuropa delle Nazioni e della Libertà\n39\n\nDeputati non iscritti\n18\nSezione: I gruppi politici nel Parlamento europeo",
+      "page": 31,
+      "section": "Totale 751 - Situazione a novembre del 2016",
+      "modality": "figure",
+      "path": "/documents/CORPUS_TESI/esterni/13_UE_Europa_in_12_lezioni_2017.pdf",
+      "bbox": [
+        0.082141,
+        0.492044,
+        0.900544,
+        0.820501
+      ],
+      "scores": {
+        "dense": 0.8463774919509888,
+        "bm25": 15.26506277481617,
+        "rrf": 0.03149801587301587
+      },
+      "citation_id": "C3"
+    },
+    {
+      "chunk_id": "99d501842ec5acbe9cd5bdfbbba44bef89413c872db2afdf25920fac3f2130e8",
+      "document_id": "35db38acb5479ef4b82e20aefedee9ce19ec7bf53be0da401d58131f24bef5a8",
+      "source": "esterni/13_UE_Europa_in_12_lezioni_2017.pdf",
+      "text": "[TABELLA]\nSezione: Numero di seggi nel Parlamento europeo attribuiti per paese\n| Austria | 18 |\n|---|---|\n| Belgio | 21 |\n| Bulgaria | 17 |\n| Cipro | 6 |\n| Croazia | 11 |\n| Danimarca | 13 |\n| Estonia | 6 |\n| Finlandia | 13 |\n| Francia | 74 |\n| Germania | 96 |\n| Grecia | 21 |",
+      "page": 28,
+      "section": "Numero di seggi nel Parlamento europeo attribuiti per paese",
+      "modality": "table",
+      "path": "/documents/CORPUS_TESI/esterni/13_UE_Europa_in_12_lezioni_2017.pdf",
+      "bbox": [
+        0.528811,
+        0.52366,
+        0.915905,
+        0.844298
+      ],
+      "scores": {
+        "dense": 0.843903660774231,
+        "bm25": 13.666876499154558,
+        "rrf": 0.030536130536130537
+      },
+      "citation_id": "C4"
+    }
+  ],
+  "sources": [
+    "esterni/13_UE_Europa_in_12_lezioni_2017.pdf"
+  ],
+  "contexts": [
+    "A. Il Parlamento europeo\n\nIl Parlamento europeo è l'organo eletto che rappresenta i cittadini dei paesi membri dell'Unione. Esercita un controllo sulle attività dell'UE e, insieme al Consiglio, produce la legislazione dell'Unione. Dal 1979 i deputati europei sono eletti a suffragio universale diretto ogni cinque anni.\n\nNel 2014 il tedesco Martin Schultz (Alleanza progressista di Socialisti e Democratici) è stato rieletto presidente del Parlamento europeo per un periodo di due anni e mezzo, a seguito di un accordo politico raggiunto tra i tre gruppi principali della maggioranza filoeuropea: il Partito popolare europeo, i Socialisti e i Liberali.",
+    "Numero di seggi nel Parlamento europeo attribuiti per paese\n\nIl Parlamento tiene i suoi principali dibattiti nel corso di riunioni mensili (conosciute come «sessioni plenarie») che vedono, in linea di principio, la partecipazione di tutti i deputati europei. Le sessioni plenarie si tengono normalmente a Strasburgo, mentre le eventuali sessioni aggiuntive si svolgono a Bruxelles. Anche i lavori preparatori sono generalmente condotti a Bruxelles: la «Conferenza dei presidenti», composta dai presidenti dei gruppi politici unitamente al presidente del Parlamento, stabilisce l'ordine del giorno delle sessioni plenarie, mentre le 20 commissioni parlamentari elaborano gli emendamenti legislativi che devono essere discussi. Il lavoro amministrativo giornaliero del Parlamento è svolto dal segretariato generale, con sedi a Lussemburgo e Bruxelles. Anche i gruppi politici hanno il proprio segretariato.\n\nIl Parlamento europeo esercita la funzione legislativa in base a due procedure:",
+    "[FIGURA]\nDidascalia: Totale 751 - Situazione a novembre del 2016\nTesto OCR: e A TA Pei SERA.\n\n69\n\nVerdi/Alleanza libera europea\n50\n\nPartito popolare europeo (Democratici Cristiani)\n216\n\nAlleanza progressista di Socialisti\ne Democratici\n189\n\nSinistra unitaria europea/\nSinistra verde nordica\n52\n\nConservatori e Riformisti europei\n74\n\nEuropa della Libertà\ne della Democrazia diretta\n44\n\nEuropa delle Nazioni e della Libertà\n39\n\nDeputati non iscritti\n18\nSezione: I gruppi politici nel Parlamento europeo",
+    "[TABELLA]\nSezione: Numero di seggi nel Parlamento europeo attribuiti per paese\n| Austria | 18 |\n|---|---|\n| Belgio | 21 |\n| Bulgaria | 17 |\n| Cipro | 6 |\n| Croazia | 11 |\n| Danimarca | 13 |\n| Estonia | 6 |\n| Finlandia | 13 |\n| Francia | 74 |\n| Germania | 96 |\n| Grecia | 21 |"
+  ],
+  "citation_audit": {
+    "allowed": [
+      "C1",
+      "C2",
+      "C3",
+      "C4"
+    ],
+    "used": [
+      "C3"
+    ],
+    "invalid": [],
+    "unused": [
+      "C1",
+      "C2",
+      "C4"
+    ],
+    "valid": true
+  },
+  "warnings": [],
+  "benchmark": {
+    "request_id": "18e670a4-8183-43db-807f-8172042628b3",
+    "pipeline_requested": "escalation_cascade",
+    "pipeline_executed": "hybrid_rrf",
+    "routing_latency_sec": 0.0,
+    "rag_latency_sec": 0.037935,
+    "retrieval_latency_sec": 0.037935,
+    "reranking_latency_sec": 0.0,
+    "visual_latency_sec": 0.0,
+    "generation_latency_sec": 1.362172,
+    "total_latency_sec": 1.448638,
+    "time_to_first_token_sec": null,
+    "generation_load_sec": null,
+    "generation_prompt_eval_sec": null,
+    "generation_eval_sec": null,
+    "input_tokens": 1202,
+    "output_tokens": 78,
+    "vision_calls": 0,
+    "vision_images": 0,
+    "vision_input_tokens": 0,
+    "vision_cached_input_tokens": 0,
+    "vision_output_tokens": 0,
+    "vision_reasoning_tokens": 0,
+    "vision_cache_write_tokens": null,
+    "vision_api_latency_sec": 0.0,
+    "vision_verdict": null,
+    "visual_discarded": false,
+    "retrieval_input_tokens": 0,
+    "retrieval_output_tokens": 0,
+    "retrieved_chunks": 4,
+    "rag_engine_cpu_percent": 71.79,
+    "ram_usage_mb": 1550.89
+  }
+}

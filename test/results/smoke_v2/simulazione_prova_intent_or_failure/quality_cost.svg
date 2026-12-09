@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="480" font-family="Helvetica" font-size="11">
+<rect width="760" height="480" fill="white"/>
+<line x1="60" y1="420" x2="700" y2="420" stroke="#333"/>
+<line x1="60" y1="60" x2="60" y2="420" stroke="#333"/>
+<text x="380.0" y="462" text-anchor="middle">Latenza media per domanda (s)</text>
+<text x="18" y="240.0" transform="rotate(-90 18 240.0)" text-anchor="middle">Accuratezza</text>
+<text x="52" y="424.0" text-anchor="end">0.0</text>
+<line x1="60" y1="420.0" x2="700" y2="420.0" stroke="#eee"/>
+<text x="52" y="352.0" text-anchor="end">0.2</text>
+<line x1="60" y1="348.0" x2="700" y2="348.0" stroke="#eee"/>
+<text x="52" y="280.0" text-anchor="end">0.4</text>
+<line x1="60" y1="276.0" x2="700" y2="276.0" stroke="#eee"/>
+<text x="52" y="208.0" text-anchor="end">0.6</text>
+<line x1="60" y1="204.0" x2="700" y2="204.0" stroke="#eee"/>
+<text x="52" y="136.0" text-anchor="end">0.8</text>
+<line x1="60" y1="132.0" x2="700" y2="132.0" stroke="#eee"/>
+<text x="52" y="64.0" text-anchor="end">1.0</text>
+<line x1="60" y1="60.0" x2="700" y2="60.0" stroke="#eee"/>
+<text x="60.0" y="436" text-anchor="middle">0.0</text>
+<text x="188.0" y="436" text-anchor="middle">5.1</text>
+<text x="316.0" y="436" text-anchor="middle">10.3</text>
+<text x="444.0" y="436" text-anchor="middle">15.4</text>
+<text x="572.0" y="436" text-anchor="middle">20.6</text>
+<text x="700.0" y="436" text-anchor="middle">25.7</text>
+<polyline points="270.3,188.6 270.3,188.6 270.3,188.6 270.3,188.6 270.3,188.6 270.3,188.6 270.3,188.6 270.3,188.6 270.3,188.6 270.3,188.6 270.3,188.6 270.3,188.6 270.3,188.6 270.3,188.6 270.3,188.6 270.3,188.6 270.3,188.6 270.3,188.6 270.3,188.6 270.3,188.6 270.3,188.6 270.3,188.6 270.3,188.6 270.3,188.6 270.3,188.6 270.3,188.6 270.3,188.6 270.3,188.6 270.3,188.6 270.3,188.6 367.2,188.6 411.8,188.6 444.6,188.6 476.8,188.6 557.9,214.3 616.7,214.3 616.7,214.3 641.8,214.3 641.8,214.3 641.8,214.3 641.8,214.3" fill="none" stroke="#e0a800" stroke-width="1.5" stroke-dasharray="4 3"/>
+<circle cx="274.4" cy="188.6" r="4.5" fill="#444"/>
+<text x="281.4" y="182.6" fill="#444">hybrid_rrf</text>
+<circle cx="321.7" cy="214.3" r="4.5" fill="#444"/>
+<text x="328.7" y="208.3" fill="#444">hybrid_reranked</text>
+<circle cx="449.4" cy="214.3" r="4.5" fill="#444"/>
+<text x="456.4" y="208.3" fill="#444">agentic_iterative</text>
+<circle cx="392.4" cy="214.3" r="4.5" fill="#444"/>
+<text x="399.4" y="208.3" fill="#444">selective_multimodal</text>
+<circle cx="270.3" cy="188.6" r="4.5" fill="#444"/>
+<text x="277.3" y="182.6" fill="#444">cascade_heuristic</text>
+<circle cx="270.3" cy="188.6" r="4.5" fill="#444"/>
+<text x="277.3" y="182.6" fill="#444">router_random</text>
+<circle cx="309.6" cy="162.9" r="4.5" fill="#c0392b"/>
+<text x="316.6" y="156.9" fill="#c0392b">oracle</text>
+<text x="700" y="40" text-anchor="end" fill="#2f6fd6">--- curva gate calibrato</text>
+<text x="700" y="54" text-anchor="end" fill="#e0a800">--- curva gate euristico</text>
+</svg>

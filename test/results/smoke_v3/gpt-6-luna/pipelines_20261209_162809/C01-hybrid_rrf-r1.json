@@ -1,0 +1,165 @@
+{
+  "request_id": "0fd80b91-ccb6-44b6-bb5d-7505769f1a30",
+  "answer": "Secondo l’ISTAT, il Pil italiano è cresciuto del **+0,7 per cento** nel 2024 [C3]; secondo la Banca d’Italia, è cresciuto dello **0,8** [C2].",
+  "pipeline": "hybrid_rrf",
+  "pipeline_requested": "hybrid_rrf",
+  "route": {
+    "router": "static",
+    "selected": "hybrid_rrf",
+    "read_gate": {
+      "passed": true,
+      "evidence_count": 4
+    }
+  },
+  "citations": [
+    {
+      "chunk_id": "44afbc7f724e0af01ae301a4adcafb5d3246382e1740e71dedff565e74da4b2f",
+      "document_id": "ff5adc7957238db0b0a45716e765375bb5c1c1719ca3f0d32a7f745e176e7e01",
+      "source": "esterni/02_BancaItalia_Relazione_annuale_2025.pdf",
+      "text": "L'ECONOMIA ITALIANA\n4. IL QUADRO DI INSIEME\nGli andamenti nel 2025\n\nFonte: elaborazioni su dati Istat.\n\n(1) Valori concatenati del PIL; tassi di crescita calcolati sulla base di dati trimestrali destagionalizzati e corretti per il numero di giornate lavorative. I contributi alle revisioni del PIL sono ricavati stimando gli effetti delle variazioni negli andamenti di ciascun fattore rispetto a quanto ipotizzato in Banca d'Italia, Proiezioni macroeconomiche per l'economia italiana (esercizio coordinato dell'Eurosistema), 13 dicembre 2024. - (2) Include le condizioni iniziali, i salari e la componente dell'errore di previsione non spiegata dagli andamenti delle principali determinanti incluse nel modello econometrico.",
+      "page": 58,
+      "section": "Gli andamenti nel 2025",
+      "modality": "text",
+      "path": "/documents/CORPUS_TESI/esterni/02_BancaItalia_Relazione_annuale_2025.pdf",
+      "bbox": [
+        0.547891,
+        0.371185,
+        0.866964,
+        0.467154
+      ],
+      "scores": {
+        "dense": 0.8700776100158691,
+        "bm25": 22.32201864424914,
+        "rrf": 0.030886196246139225
+      },
+      "citation_id": "C1"
+    },
+    {
+      "chunk_id": "82bb8e1e822f64fef591f9486c5e72b73ff646aa76fd68304c4d3ac08b3c38af",
+      "document_id": "ff5adc7957238db0b0a45716e765375bb5c1c1719ca3f0d32a7f745e176e7e01",
+      "source": "esterni/02_BancaItalia_Relazione_annuale_2025.pdf",
+      "text": "L'ECONOMIA ITALIANA\n4. IL QUADRO DI INSIEME\nGli andamenti nel 2025\n\nNel 2025 il PIL italiano è cresciuto dello 0,5 per cento in termini reali (0,8 nel 2024; tav. 4.1). L'espansione dell'attività è stata trainata dalla domanda interna; vi hanno contribuito in misura pressoché uguale gli investimenti fissi lordi, in netto rialzo dopo il calo del 2024, e i consumi delle famiglie, aumentati in linea con i redditi lasciando stabile il tasso di risparmio. L'apporto della domanda estera netta è stato invece negativo, per effetto di un incremento delle importazioni superiore a quello delle esportazioni.",
+      "page": 57,
+      "section": "Gli andamenti nel 2025",
+      "modality": "text",
+      "path": "/documents/CORPUS_TESI/esterni/02_BancaItalia_Relazione_annuale_2025.pdf",
+      "bbox": [
+        0.133333,
+        0.290257,
+        0.800078,
+        0.394206
+      ],
+      "scores": {
+        "dense": 0.8871842622756958,
+        "bm25": 17.11308825836979,
+        "rrf": 0.029551337359792925
+      },
+      "citation_id": "C2"
+    },
+    {
+      "chunk_id": "7b1e42ff8af7686ca0e32df0bf12b1b02516b13acc4e401589d96425d66e9a19",
+      "document_id": "a27d72dbb35b3e66c9637642f096f40cd24c2a514e026db2d50ceb4c72f4bdb9",
+      "source": "esterni/01_ISTAT_Rapporto_annuale_2025.pdf",
+      "text": "La crescita del Pil e le componenti di domanda\n\nNel 2024, la crescita del Pil dell'Italia (+0,7 per cento) è stata inferiore rispetto a Francia e Spagna (rispettivamente l'1,2 e il 3,2 per cento), mentre la Germania ha sperimentato il secondo anno consecutivo di contrazione (-0,2 per cento, -0,3 nel 2023). Questi paesi hanno recuperato i livelli del Pil pre-Covid-19 misurato in termini reali già nel biennio 2021-2022, ma con andamenti diversificati: nel 2024, rispetto al 2019, il Pil è più elevato in Spagna del 6,9 per cento, in Italia del 5,6 per cento, in Francia del 3,6 e in Germania appena dello 0,3 per cento (Figura 1.1, sinistra).",
+      "page": 19,
+      "section": "La crescita del Pil e le componenti di domanda",
+      "modality": "text",
+      "path": "/documents/CORPUS_TESI/esterni/01_ISTAT_Rapporto_annuale_2025.pdf",
+      "bbox": [
+        0.105263,
+        0.593968,
+        0.789557,
+        0.704738
+      ],
+      "scores": {
+        "dense": 0.8777615427970886,
+        "bm25": 17.878393921360146,
+        "rrf": 0.029513888888888888
+      },
+      "citation_id": "C3"
+    },
+    {
+      "chunk_id": "de9fd3e58c3852224fbccdb33585903d5dfa598a614a0f22aaeea88030b8601b",
+      "document_id": "a27d72dbb35b3e66c9637642f096f40cd24c2a514e026db2d50ceb4c72f4bdb9",
+      "source": "esterni/01_ISTAT_Rapporto_annuale_2025.pdf",
+      "text": "La crescita del Pil e le componenti di domanda\n\nFonte: Istat, Conti Nazionali La dinamica in termini reali dei consumi delle famiglie nel 2024 è stata molto diversa tra le categorie di spesa. Rispetto al 2023 sono in aumento le spese per Informazione e comunicazione (+3,6 per cento), per i Trasporti (+3,5) e, con minore intensità, per Ristoranti e Alberghi (+2,0) e Abitazione (+1,8), mentre si sono ridotti i consumi relativi a Vestiario e calzature (-3,6) e Sanità (-3,7). Tra le quattro categorie di spesa che nel 2020 avevano sperimentato flessioni superiori al 10 per cento, nel 2024 l'unica ad avere significativamente superato il livello del 2019 è quella relativa a Ricreazione, sport e cultura; restano ancora su livelli molto inferiori le spese per Abbigliamento e Alloggio e ristorazione",
+      "page": 20,
+      "section": "La crescita del Pil e le componenti di domanda",
+      "modality": "text",
+      "path": "/documents/CORPUS_TESI/esterni/01_ISTAT_Rapporto_annuale_2025.pdf",
+      "bbox": [
+        0.077573,
+        0.930687,
+        0.237216,
+        0.939351
+      ],
+      "scores": {
+        "dense": 0.8810024261474609,
+        "rrf": 0.016129032258064516
+      },
+      "citation_id": "C4"
+    }
+  ],
+  "sources": [
+    "esterni/01_ISTAT_Rapporto_annuale_2025.pdf",
+    "esterni/02_BancaItalia_Relazione_annuale_2025.pdf"
+  ],
+  "contexts": [
+    "L'ECONOMIA ITALIANA\n4. IL QUADRO DI INSIEME\nGli andamenti nel 2025\n\nFonte: elaborazioni su dati Istat.\n\n(1) Valori concatenati del PIL; tassi di crescita calcolati sulla base di dati trimestrali destagionalizzati e corretti per il numero di giornate lavorative. I contributi alle revisioni del PIL sono ricavati stimando gli effetti delle variazioni negli andamenti di ciascun fattore rispetto a quanto ipotizzato in Banca d'Italia, Proiezioni macroeconomiche per l'economia italiana (esercizio coordinato dell'Eurosistema), 13 dicembre 2024. - (2) Include le condizioni iniziali, i salari e la componente dell'errore di previsione non spiegata dagli andamenti delle principali determinanti incluse nel modello econometrico.",
+    "L'ECONOMIA ITALIANA\n4. IL QUADRO DI INSIEME\nGli andamenti nel 2025\n\nNel 2025 il PIL italiano è cresciuto dello 0,5 per cento in termini reali (0,8 nel 2024; tav. 4.1). L'espansione dell'attività è stata trainata dalla domanda interna; vi hanno contribuito in misura pressoché uguale gli investimenti fissi lordi, in netto rialzo dopo il calo del 2024, e i consumi delle famiglie, aumentati in linea con i redditi lasciando stabile il tasso di risparmio. L'apporto della domanda estera netta è stato invece negativo, per effetto di un incremento delle importazioni superiore a quello delle esportazioni.",
+    "La crescita del Pil e le componenti di domanda\n\nNel 2024, la crescita del Pil dell'Italia (+0,7 per cento) è stata inferiore rispetto a Francia e Spagna (rispettivamente l'1,2 e il 3,2 per cento), mentre la Germania ha sperimentato il secondo anno consecutivo di contrazione (-0,2 per cento, -0,3 nel 2023). Questi paesi hanno recuperato i livelli del Pil pre-Covid-19 misurato in termini reali già nel biennio 2021-2022, ma con andamenti diversificati: nel 2024, rispetto al 2019, il Pil è più elevato in Spagna del 6,9 per cento, in Italia del 5,6 per cento, in Francia del 3,6 e in Germania appena dello 0,3 per cento (Figura 1.1, sinistra).",
+    "La crescita del Pil e le componenti di domanda\n\nFonte: Istat, Conti Nazionali La dinamica in termini reali dei consumi delle famiglie nel 2024 è stata molto diversa tra le categorie di spesa. Rispetto al 2023 sono in aumento le spese per Informazione e comunicazione (+3,6 per cento), per i Trasporti (+3,5) e, con minore intensità, per Ristoranti e Alberghi (+2,0) e Abitazione (+1,8), mentre si sono ridotti i consumi relativi a Vestiario e calzature (-3,6) e Sanità (-3,7). Tra le quattro categorie di spesa che nel 2020 avevano sperimentato flessioni superiori al 10 per cento, nel 2024 l'unica ad avere significativamente superato il livello del 2019 è quella relativa a Ricreazione, sport e cultura; restano ancora su livelli molto inferiori le spese per Abbigliamento e Alloggio e ristorazione"
+  ],
+  "citation_audit": {
+    "allowed": [
+      "C1",
+      "C2",
+      "C3",
+      "C4"
+    ],
+    "used": [
+      "C2",
+      "C3"
+    ],
+    "invalid": [],
+    "unused": [
+      "C1",
+      "C4"
+    ],
+    "valid": true
+  },
+  "warnings": [],
+  "benchmark": {
+    "request_id": "0fd80b91-ccb6-44b6-bb5d-7505769f1a30",
+    "pipeline_requested": "hybrid_rrf",
+    "pipeline_executed": "hybrid_rrf",
+    "routing_latency_sec": 0.0,
+    "rag_latency_sec": 0.142137,
+    "retrieval_latency_sec": 0.142137,
+    "reranking_latency_sec": 0.0,
+    "visual_latency_sec": 0.0,
+    "generation_latency_sec": 2.010536,
+    "total_latency_sec": 2.247698,
+    "time_to_first_token_sec": null,
+    "generation_load_sec": null,
+    "generation_prompt_eval_sec": null,
+    "generation_eval_sec": null,
+    "input_tokens": 1347,
+    "output_tokens": 138,
+    "vision_calls": 0,
+    "vision_images": 0,
+    "vision_input_tokens": 0,
+    "vision_cached_input_tokens": 0,
+    "vision_output_tokens": 0,
+    "vision_reasoning_tokens": 0,
+    "vision_cache_write_tokens": null,
+    "vision_api_latency_sec": 0.0,
+    "vision_verdict": null,
+    "visual_discarded": false,
+    "retrieval_input_tokens": 0,
+    "retrieval_output_tokens": 0,
+    "retrieved_chunks": 4,
+    "rag_engine_cpu_percent": 70.74,
+    "ram_usage_mb": 1596.12
+  }
+}

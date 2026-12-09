@@ -1,0 +1,545 @@
+{
+  "created_at": "2026-12-09T16:07:32.141615+00:00",
+  "dataset": "/repo/test/results/smoke/dataset_smoke.csv",
+  "dataset_sha256": "f073521cf1b0c04c65a4c2837abcd96d8d598ff5d998da3779be37e26f2b41bf",
+  "engine_url": "http://rag-engine:8906",
+  "project_id": 2,
+  "corpus_version": "bf72e0b91f4a1d0df6f2b217a6fcd875584161c56cefd3f045e87cb3ff79ba84",
+  "pipelines": [
+    "bm25_only",
+    "dense_naive",
+    "hybrid_rrf",
+    "hybrid_reranked",
+    "agentic_iterative",
+    "adaptive_selective",
+    "escalation_cascade",
+    "selective_multimodal"
+  ],
+  "model": "qwen3:8b",
+  "generator_model_info": {
+    "model": "qwen3:8b",
+    "digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+    "details": {
+      "parent_model": "",
+      "format": "gguf",
+      "family": "qwen3",
+      "families": [
+        "qwen3"
+      ],
+      "parameter_size": "8.2B",
+      "quantization_level": "Q4_K_M"
+    },
+    "capabilities": [
+      "completion",
+      "tools",
+      "thinking"
+    ]
+  },
+  "generator_provider": "ollama",
+  "results_class": "local-only",
+  "generator_prices_usd_per_mtok": null,
+  "top_k": 4,
+  "repetitions": 1,
+  "vision_credentials_available": true,
+  "execution_order": "pipeline-major (ripetizione > pipeline > domanda)",
+  "warmup": "1 domanda fuori dataset per blocco, senza chiave vision",
+  "vision_prices_usd_per_mtok": {
+    "input": 0.1,
+    "cached_input": 0.01,
+    "cache_write": 0.125,
+    "output": 0.5
+  },
+  "vision_prices_source": "https://developers.openai.com/docs/models/gpt-6-luna (letto 2026-12-09)",
+  "engine_status": {
+    "status": "ok",
+    "engine": "pipeline_rag",
+    "pipelines": [
+      {
+        "id": "bm25_only",
+        "label": "BM25 Only",
+        "description": "Baseline lessicale persistente, senza embedding vettoriali.",
+        "artifacts": [
+          "text",
+          "sparse"
+        ],
+        "stages": [
+          "bm25",
+          "generate"
+        ],
+        "experimental": false,
+        "benchmark_only": true
+      },
+      {
+        "id": "dense_naive",
+        "label": "Dense Naive",
+        "description": "E5 cosine retrieval con top-k fisso e generazione.",
+        "artifacts": [
+          "text",
+          "dense"
+        ],
+        "stages": [
+          "dense",
+          "generate"
+        ],
+        "experimental": false,
+        "benchmark_only": false
+      },
+      {
+        "id": "hybrid_rrf",
+        "label": "Hybrid RRF",
+        "description": "Dense + BM25 con Reciprocal Rank Fusion.",
+        "artifacts": [
+          "text",
+          "dense",
+          "sparse"
+        ],
+        "stages": [
+          "dense",
+          "bm25",
+          "rrf",
+          "generate"
+        ],
+        "experimental": false,
+        "benchmark_only": false
+      },
+      {
+        "id": "hybrid_reranked",
+        "label": "Hybrid + Reranker",
+        "description": "Hybrid RRF seguito da cross-encoder multilingue.",
+        "artifacts": [
+          "text",
+          "dense",
+          "sparse"
+        ],
+        "stages": [
+          "dense",
+          "bm25",
+          "rrf",
+          "cross_encoder",
+          "generate"
+        ],
+        "experimental": false,
+        "benchmark_only": false
+      },
+      {
+        "id": "agentic_iterative",
+        "label": "Agentic Iterative",
+        "description": "Decomposizione, hybrid retrieval, reranking e ciclo correttivo.",
+        "artifacts": [
+          "text",
+          "dense",
+          "sparse"
+        ],
+        "stages": [
+          "plan",
+          "decompose",
+          "hybrid",
+          "cross_encoder",
+          "correct",
+          "generate"
+        ],
+        "experimental": true,
+        "benchmark_only": false
+      },
+      {
+        "id": "adaptive_selective",
+        "label": "Adaptive Selective",
+        "description": "Router query/evidence-aware tra pipeline testuali a costo crescente.",
+        "artifacts": [
+          "text",
+          "dense",
+          "sparse"
+        ],
+        "stages": [
+          "probe",
+          "route",
+          "escalate",
+          "generate"
+        ],
+        "experimental": true,
+        "benchmark_only": false
+      },
+      {
+        "id": "escalation_cascade",
+        "label": "Escalation Cascade",
+        "description": "Parte dal livello piu' economico e sale (reranker, agente, visuale) solo se l'evidenza recuperata e' insufficiente.",
+        "artifacts": [
+          "text",
+          "dense",
+          "sparse"
+        ],
+        "stages": [
+          "level_retrieve",
+          "sufficiency_gate",
+          "escalate",
+          "generate"
+        ],
+        "experimental": true,
+        "benchmark_only": false
+      },
+      {
+        "id": "selective_multimodal",
+        "label": "Selective Multimodal Adaptive-k",
+        "description": "Text-first con escalation visuale, retrieval pagina-immagine e top-k adattivo.",
+        "artifacts": [
+          "text",
+          "dense",
+          "sparse",
+          "visual_pages",
+          "visual"
+        ],
+        "stages": [
+          "text_probe",
+          "evidence_check",
+          "visual_route",
+          "adaptive_k",
+          "vlm",
+          "generate"
+        ],
+        "experimental": true,
+        "benchmark_only": false
+      }
+    ],
+    "indexed_projects": [
+      1,
+      2,
+      900,
+      901,
+      902
+    ],
+    "embedding_model": "intfloat/multilingual-e5-small",
+    "embedding_model_revision": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+    "reranker_model": "cross-encoder/mmarco-mMiniLMv2-L12-H384-v1",
+    "reranker_model_revision": "1427fd652930e4ba29e8149678df786c240d8825",
+    "visual_embedding_model": "sentence-transformers/clip-ViT-B-32",
+    "visual_model_revision": "327ab6726d33c0e22f920c83f2ff9e4bd38ca37f",
+    "vision_provider": "openai",
+    "vision_model": "gpt-6-luna",
+    "vision_image_detail": "high",
+    "vision_max_output_tokens": 900,
+    "pdf_parser": "docling",
+    "ingestion_profile": "docling-structure-v5-merged-osdguard-adaptive-ocr-c1000-o200-docling2.125.0",
+    "answer_prompt_version": "grounded-citations-v2",
+    "default_llm": "qwen3:8b",
+    "ollama_think": false,
+    "ollama_options": {
+      "num_ctx": 8192,
+      "temperature": 0.0,
+      "seed": 2026,
+      "num_predict": 1024
+    },
+    "rrf_k": 60,
+    "cascade_levels": [
+      "hybrid_rrf",
+      "hybrid_reranked",
+      "agentic_iterative"
+    ],
+    "cascade_visual": "intent_or_failure"
+  },
+  "artifact_status": {
+    "project_id": 2,
+    "corpus_version": "bf72e0b91f4a1d0df6f2b217a6fcd875584161c56cefd3f045e87cb3ff79ba84",
+    "artifacts": {
+      "dense": {
+        "name": "dense",
+        "fingerprint": "cdb78f3f855f3fb63d3470e7a47a12deb73924f7a64c040e70b009d78d2d1da3",
+        "status": "ready",
+        "updated_at": 1796231466.5422807,
+        "metadata": {
+          "model": "intfloat/multilingual-e5-small",
+          "model_revision": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+          "vectors": 10319,
+          "dimensions": 384,
+          "reused": 0,
+          "embedded": 10319,
+          "memory_mapped": true,
+          "dtype": "float32",
+          "built_at": 1796231466.5405087
+        }
+      },
+      "sparse": {
+        "name": "sparse",
+        "fingerprint": "e99789f1d49f21d0d120ea138f8f96a96cf61d457f6f02d92b29e32fc90b06bc",
+        "status": "ready",
+        "updated_at": 1796817519.6941385,
+        "metadata": {
+          "backend": "sqlite-fts5",
+          "chunks": 10319
+        }
+      },
+      "text": {
+        "name": "text",
+        "fingerprint": "bf72e0b91f4a1d0df6f2b217a6fcd875584161c56cefd3f045e87cb3ff79ba84",
+        "status": "ready",
+        "updated_at": 1796817519.619104,
+        "metadata": {
+          "documents": 20,
+          "chunks": 10319,
+          "failed_documents": 0,
+          "profile": "docling-structure-v5-merged-osdguard-adaptive-ocr-c1000-o200-docling2.125.0"
+        }
+      },
+      "visual": {
+        "name": "visual",
+        "fingerprint": "4354454b264365174de43c9d555b31142b7cc5ec09ca674979efc8199cf073e4",
+        "status": "ready",
+        "updated_at": 1796231698.9372332,
+        "metadata": {
+          "model": "sentence-transformers/clip-ViT-B-32",
+          "model_revision": "327ab6726d33c0e22f920c83f2ff9e4bd38ca37f",
+          "elements": 4569,
+          "pages": 2213,
+          "regions": 2356,
+          "dimensions": 512,
+          "backend": "clip-single-vector",
+          "late_interaction": false,
+          "built_at": 1796231698.9343355
+        }
+      },
+      "visual_pages": {
+        "name": "visual_pages",
+        "fingerprint": "1b1543e7d03252d89c23936cb83544ed063bc3cd85e951f4b879e171f0aea750",
+        "status": "ready",
+        "updated_at": 1796231466.754229,
+        "metadata": {
+          "pages": 2213,
+          "regions": 2356,
+          "elements": 4569,
+          "snapshot": "bf72e0b91f4a1d0df6f2b217a6fcd875584161c56cefd3f045e87cb3ff79ba84",
+          "render_scale": 1.5,
+          "backend": "docling-regions+pdfium-pages",
+          "built_at": 1796231466.7537792
+        }
+      }
+    },
+    "pipelines": [
+      {
+        "id": "bm25_only",
+        "label": "BM25 Only",
+        "description": "Baseline lessicale persistente, senza embedding vettoriali.",
+        "artifacts": [
+          "text",
+          "sparse"
+        ],
+        "stages": [
+          "bm25",
+          "generate"
+        ],
+        "experimental": false,
+        "benchmark_only": true,
+        "ready": true,
+        "missing_artifacts": []
+      },
+      {
+        "id": "dense_naive",
+        "label": "Dense Naive",
+        "description": "E5 cosine retrieval con top-k fisso e generazione.",
+        "artifacts": [
+          "text",
+          "dense"
+        ],
+        "stages": [
+          "dense",
+          "generate"
+        ],
+        "experimental": false,
+        "benchmark_only": false,
+        "ready": true,
+        "missing_artifacts": []
+      },
+      {
+        "id": "hybrid_rrf",
+        "label": "Hybrid RRF",
+        "description": "Dense + BM25 con Reciprocal Rank Fusion.",
+        "artifacts": [
+          "text",
+          "dense",
+          "sparse"
+        ],
+        "stages": [
+          "dense",
+          "bm25",
+          "rrf",
+          "generate"
+        ],
+        "experimental": false,
+        "benchmark_only": false,
+        "ready": true,
+        "missing_artifacts": []
+      },
+      {
+        "id": "hybrid_reranked",
+        "label": "Hybrid + Reranker",
+        "description": "Hybrid RRF seguito da cross-encoder multilingue.",
+        "artifacts": [
+          "text",
+          "dense",
+          "sparse"
+        ],
+        "stages": [
+          "dense",
+          "bm25",
+          "rrf",
+          "cross_encoder",
+          "generate"
+        ],
+        "experimental": false,
+        "benchmark_only": false,
+        "ready": true,
+        "missing_artifacts": []
+      },
+      {
+        "id": "agentic_iterative",
+        "label": "Agentic Iterative",
+        "description": "Decomposizione, hybrid retrieval, reranking e ciclo correttivo.",
+        "artifacts": [
+          "text",
+          "dense",
+          "sparse"
+        ],
+        "stages": [
+          "plan",
+          "decompose",
+          "hybrid",
+          "cross_encoder",
+          "correct",
+          "generate"
+        ],
+        "experimental": true,
+        "benchmark_only": false,
+        "ready": true,
+        "missing_artifacts": []
+      },
+      {
+        "id": "adaptive_selective",
+        "label": "Adaptive Selective",
+        "description": "Router query/evidence-aware tra pipeline testuali a costo crescente.",
+        "artifacts": [
+          "text",
+          "dense",
+          "sparse"
+        ],
+        "stages": [
+          "probe",
+          "route",
+          "escalate",
+          "generate"
+        ],
+        "experimental": true,
+        "benchmark_only": false,
+        "ready": true,
+        "missing_artifacts": []
+      },
+      {
+        "id": "escalation_cascade",
+        "label": "Escalation Cascade",
+        "description": "Parte dal livello piu' economico e sale (reranker, agente, visuale) solo se l'evidenza recuperata e' insufficiente.",
+        "artifacts": [
+          "text",
+          "dense",
+          "sparse"
+        ],
+        "stages": [
+          "level_retrieve",
+          "sufficiency_gate",
+          "escalate",
+          "generate"
+        ],
+        "experimental": true,
+        "benchmark_only": false,
+        "ready": true,
+        "missing_artifacts": []
+      },
+      {
+        "id": "selective_multimodal",
+        "label": "Selective Multimodal Adaptive-k",
+        "description": "Text-first con escalation visuale, retrieval pagina-immagine e top-k adattivo.",
+        "artifacts": [
+          "text",
+          "dense",
+          "sparse",
+          "visual_pages",
+          "visual"
+        ],
+        "stages": [
+          "text_probe",
+          "evidence_check",
+          "visual_route",
+          "adaptive_k",
+          "vlm",
+          "generate"
+        ],
+        "experimental": true,
+        "benchmark_only": false,
+        "ready": true,
+        "missing_artifacts": []
+      }
+    ]
+  },
+  "warmups": [
+    {
+      "repetition": 1,
+      "pipeline": "bm25_only",
+      "elapsed_sec": 11.42359,
+      "generation_load_sec": 4.147705,
+      "vision_calls": 0,
+      "error": ""
+    },
+    {
+      "repetition": 1,
+      "pipeline": "dense_naive",
+      "elapsed_sec": 8.659681,
+      "generation_load_sec": 0.002105,
+      "vision_calls": 0,
+      "error": ""
+    },
+    {
+      "repetition": 1,
+      "pipeline": "hybrid_rrf",
+      "elapsed_sec": 9.574324,
+      "generation_load_sec": 0.00149,
+      "vision_calls": 0,
+      "error": ""
+    },
+    {
+      "repetition": 1,
+      "pipeline": "hybrid_reranked",
+      "elapsed_sec": 8.843056,
+      "generation_load_sec": 0.003622,
+      "vision_calls": 0,
+      "error": ""
+    },
+    {
+      "repetition": 1,
+      "pipeline": "agentic_iterative",
+      "elapsed_sec": 14.03617,
+      "generation_load_sec": 0.00278,
+      "vision_calls": 0,
+      "error": ""
+    },
+    {
+      "repetition": 1,
+      "pipeline": "adaptive_selective",
+      "elapsed_sec": 7.598597,
+      "generation_load_sec": 0.002476,
+      "vision_calls": 0,
+      "error": ""
+    },
+    {
+      "repetition": 1,
+      "pipeline": "escalation_cascade",
+      "elapsed_sec": 10.744971,
+      "generation_load_sec": 0.001617,
+      "vision_calls": 0,
+      "error": ""
+    },
+    {
+      "repetition": 1,
+      "pipeline": "selective_multimodal",
+      "elapsed_sec": 12.920202,
+      "generation_load_sec": 0.002595,
+      "vision_calls": 0,
+      "error": ""
+    }
+  ]
+}

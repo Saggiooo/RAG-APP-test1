@@ -33,6 +33,17 @@ COMPARISONS = [
 ]
 
 
+def as_number(value) -> float:
+    """per_question.csv salva la correttezza come "True"/"False" (statiche, cascate) o come
+    media (router casuale): to_float da solo trasformava "True" in 0 e azzerava l'IC."""
+    text = str(value).strip()
+    if text == "True":
+        return 1.0
+    if text == "False":
+        return 0.0
+    return to_float(value)
+
+
 def bootstrap_ci(values: list[float], draws: int, rng: random.Random) -> tuple[float, float] | None:
     if not values:
         return None
@@ -151,7 +162,7 @@ def main() -> None:
     # --- politiche con IC bootstrap
     policy_stats: dict[str, dict] = {}
     for policy, items in by_policy.items():
-        correct = [to_float(r["correct"]) for r in items.values() if r.get("correct") not in (None, "")]
+        correct = [as_number(r["correct"]) for r in items.values() if r.get("correct") not in (None, "")]
         latency = [to_float(r["latency"]) for r in items.values()]
         tokens = [to_float(r["tokens"]) for r in items.values()]
         policy_stats[policy] = {
@@ -170,8 +181,8 @@ def main() -> None:
         ra = [by_policy[a][q] for q in common_ids]
         rb = [by_policy[b][q] for q in common_ids]
         paired = [(x, y) for x, y in zip(ra, rb) if x.get("correct") not in (None, "") and y.get("correct") not in (None, "")]
-        acc_a = [x["correct"] == "True" for x, _ in paired]
-        acc_b = [y["correct"] == "True" for _, y in paired]
+        acc_a = [as_number(x["correct"]) >= 0.5 for x, _ in paired]
+        acc_b = [as_number(y["correct"]) >= 0.5 for _, y in paired]
         lat_a = [to_float(x["latency"]) for x in ra]
         lat_b = [to_float(y["latency"]) for y in rb]
         diffs = [float(x) - float(y) for x, y in zip(acc_a, acc_b)]
@@ -214,18 +225,23 @@ def main() -> None:
         "",
         "## Qualità e costo delle politiche",
         "",
-        "| Politica | Accuratezza [IC95%] | Latenza media s [IC95%] | p95 s | Token | Chiamate LLM | Immagini cloud | Escalation |",
-        "|---|---:|---:|---:|---:|---:|---:|---:|",
+        "| Politica | Accuratezza [IC95%] | Precisa | Fedele | Latenza media s [IC95%] | p95 s | Token | Chiamate LLM | Immagini cloud | Costo cloud $ | Escalation |",
+        "|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
     ]
     for policy, s in policy_stats.items():
         acc_ci = s.get("accuracy_ci95") or (None, None)
         lat_ci = s.get("latency_ci95") or (None, None)
         lines.append(
             f"| {policy} | {fmt(s.get('accuracy'), pct=True)} [{fmt(acc_ci[0], pct=True)}, {fmt(acc_ci[1], pct=True)}] "
+            f"| {fmt(s.get('precise_rate'), pct=True)} | {fmt(s.get('faithful_rate'), pct=True)} "
             f"| {fmt(s.get('latency_mean'), 2)} [{fmt(lat_ci[0], 2)}, {fmt(lat_ci[1], 2)}] | {fmt(s.get('latency_p95'), 2)} "
-            f"| {fmt(s.get('tokens_mean'), 0)} | {fmt(s.get('llm_calls_mean'), 2)} | {fmt(s.get('cloud_images_mean'), 2)} | {fmt(s.get('escalation_rate'), pct=True)} |"
+            f"| {fmt(s.get('tokens_mean'), 0)} | {fmt(s.get('llm_calls_mean'), 2)} | {fmt(s.get('cloud_images_mean'), 2)} "
+            f"| {fmt(s.get('cloud_cost_usd_mean'), 5)} | {fmt(s.get('escalation_rate'), pct=True)} |"
         )
     lines += [
+        "",
+        "Precisa = corretta e senza affermazioni sbagliate in piu'; Fedele = tutte le affermazioni "
+        "supportate dall'evidenza passata al generatore (rifiuti puri esclusi). Entrambe dal giudice, rubrica v2.",
         "",
         "## Confronti appaiati (stesse domande)",
         "",
@@ -251,6 +267,14 @@ def main() -> None:
     for category, values in sorted(categories.items()):
         cells = [fmt((values.get(p) or {}).get("accuracy"), pct=True) for p in policies]
         lines.append(f"| {category} | " + " | ".join(cells) + " |")
+    lines += ["", "## Accuratezza per origine dei documenti", "",
+              "`sintetici` = documenti scritti per la tesi; `esterni` = documenti pubblici reali.", ""]
+    lines.append("| Origine | n | " + " | ".join(p.replace("static:", "") for p in policies) + " |")
+    lines.append("|---|---:|" + "---:|" * len(policies))
+    for origin, values in sorted((summary.get("per_origin") or {}).items()):
+        n = next((v.get("n") for v in values.values() if v.get("n")), 0)
+        cells = [fmt((values.get(p) or {}).get("accuracy"), pct=True) for p in policies]
+        lines.append(f"| {origin} | {n} | " + " | ".join(cells) + " |")
     lines += ["", "![Qualità vs costo](quality_cost.svg)", ""]
     (sim / "report.md").write_text("\n".join(lines), encoding="utf-8")
     print(f"Scritti {sim / 'report.md'}, {sim / 'quality_cost.svg'}, {sim / 'stats.json'}")

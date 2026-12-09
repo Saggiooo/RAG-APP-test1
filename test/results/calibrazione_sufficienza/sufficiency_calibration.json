@@ -1,0 +1,87 @@
+{
+  "name": "heuristic_v2",
+  "created_at": "2026-12-09T21:38:58",
+  "signals": {
+    "dataset": "test/dataset_tesi_split.csv",
+    "dataset_sha256": "b69e6d235cf13dbc4f63513a518e1f258223ee856f669a3b14d13549d1b902be",
+    "project_id": 2,
+    "questions": 49,
+    "top_k": 4,
+    "label": "almeno un chunk gold nell'evidenza (0 per le domande senza risposta)"
+  },
+  "method": "stessa forma e stessi pesi di heuristic_v1; ritarate normalizzazione (p10-p90 della similarita' densa, p90 del margine) e soglie (Youden)",
+  "params": {
+    "dense_low": 0.8494,
+    "dense_span": 0.0475,
+    "margin_scale": 0.0221,
+    "threshold_text": 0.5783,
+    "threshold_reranked": 0.7688
+  },
+  "youden_j": {
+    "text": 0.3804,
+    "reranked": 0.4465
+  },
+  "per_retrieval": {
+    "hybrid_rrf": {
+      "heuristic_v1": {
+        "n": 49,
+        "auroc": 0.505,
+        "threshold": 0.62,
+        "sufficient_rate": 1.0,
+        "precision": 0.5102,
+        "recall": 1.0
+      },
+      "heuristic_v2": {
+        "n": 49,
+        "auroc": 0.6333,
+        "threshold": 0.5783,
+        "sufficient_rate": 0.5714,
+        "precision": 0.6429,
+        "recall": 0.72
+      }
+    },
+    "dense_naive": {
+      "heuristic_v1": {
+        "n": 49,
+        "auroc": 0.6364,
+        "threshold": 0.62,
+        "sufficient_rate": 1.0,
+        "precision": 0.551,
+        "recall": 1.0
+      },
+      "heuristic_v2": {
+        "n": 49,
+        "auroc": 0.7374,
+        "threshold": 0.5783,
+        "sufficient_rate": 0.5714,
+        "precision": 0.75,
+        "recall": 0.7778
+      }
+    },
+    "hybrid_reranked": {
+      "heuristic_v1": {
+        "n": 49,
+        "auroc": 0.6923,
+        "threshold": 0.52,
+        "sufficient_rate": 1.0,
+        "precision": 0.5306,
+        "recall": 1.0
+      },
+      "heuristic_v2": {
+        "n": 49,
+        "auroc": 0.7341,
+        "threshold": 0.7688,
+        "sufficient_rate": 0.3673,
+        "precision": 0.8333,
+        "recall": 0.5769
+      }
+    }
+  },
+  "adaptive_probe": {
+    "auroc_probe_vs_dense_has_gold": 0.7458,
+    "chooses_dense_rate": 0.5714,
+    "dense_has_gold_when_chosen": 0.75,
+    "dense_has_gold_otherwise": 0.2857
+  },
+  "caveat": "49 domande di validation: soglie ottimistiche sul campione di taratura; la verifica onesta e' il test."
+}
