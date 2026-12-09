@@ -331,6 +331,37 @@ def _assign_citations(evidence: list[Evidence]) -> list[Evidence]:
 class PipelineRunner:
     def __init__(self, store: ProjectStore):
         self.store = store
+        self._figures_by_page: dict[tuple[str, int], list[dict]] | None = None
+
+    def _evidence_figures(self, evidence: list[Evidence]) -> list[dict]:
+        """Figure (ritagli Docling) presenti nelle pagine dell'evidenza testuale, in ordine.
+
+        Segnale dal lato del documento: se il testo recuperato sta su una pagina con figure,
+        la risposta puo' trovarsi nella figura, di cui l'indice ha solo l'OCR (lossy).
+        Le stesse figure sono le candidate migliori per la visione: il retrieval testuale
+        localizza la pagina meglio di CLIP sull'intero corpus (validation: pagina gold
+        trovata dal testo in 3 domande visual su 6, da CLIP in 1 su 6).
+        """
+        if self._figures_by_page is None:
+            grouped: dict[tuple[str, int], list[dict]] = {}
+            try:
+                elements = self.store.visual_pages()
+            except Exception:  # indice visuale assente
+                elements = []
+            for element in elements:
+                if element.get("element_type") == "figure" and element.get("page") is not None:
+                    grouped.setdefault((element["document_id"], int(element["page"])), []).append(element)
+            self._figures_by_page = grouped
+        figures: list[dict] = []
+        seen: set[str] = set()
+        for item in evidence:
+            if item.page is None:
+                continue
+            for element in self._figures_by_page.get((item.document_id, int(item.page)), []):
+                if element["page_id"] not in seen:
+                    seen.add(element["page_id"])
+                    figures.append(element)
+        return figures
 
     def run(
         self,
@@ -429,19 +460,37 @@ class PipelineRunner:
             timings["reranking_sec"] = round(time.perf_counter() - rerank_started, 6)
             sufficiency = evidence_sufficiency(text_evidence)
             features = query_features(question)
-            should_escalate = features["visual_marker"] or not sufficiency["sufficient"]
+            evidence_figures = self._evidence_figures(text_evidence)
+            if features["visual_marker"]:
+                trigger = "visual_marker"
+            elif not sufficiency["sufficient"]:
+                trigger = "insufficient_text"
+            elif evidence_figures:
+                trigger = "figure_on_evidence_page"
+            else:
+                trigger = None
+            should_escalate = trigger is not None
             route = {
-                "router": "selective_multimodal_rules_v1",
+                "router": "selective_multimodal_rules_v2",
                 "selected": "hybrid_reranked",
                 "features": features,
                 "text_sufficiency": sufficiency,
                 "visual_escalation": should_escalate,
+                "visual_trigger": trigger,
+                "evidence_figure_count": len(evidence_figures),
             }
             evidence = text_evidence
             executed = "hybrid_reranked"
             if should_escalate:
                 evidence, used_visual, visual_in, visual_out = self._visual_escalation(
-                    question, text_evidence, top_k, openai_api_key, route, warnings, timings
+                    question,
+                    text_evidence,
+                    top_k,
+                    openai_api_key,
+                    route,
+                    warnings,
+                    timings,
+                    visual_first=bool(features["visual_marker"]),
                 )
                 input_tokens += visual_in
                 output_tokens += visual_out
@@ -482,12 +531,17 @@ class PipelineRunner:
         route: dict[str, Any],
         warnings: list[str],
         timings: dict[str, float],
+        visual_first: bool = True,
     ) -> tuple[list[Evidence], bool, int, int]:
         """Livello visuale condiviso da selective_multimodal ed escalation_cascade.
 
-        CLIP preseleziona le pagine in locale, il filtro source-aware restringe ai file
-        nominati, adaptive-k sceglie quante pagine tenere e solo queste vengono inviate al
-        VLM cloud. Restituisce (evidenza, livello_visuale_usato, token_in, token_out).
+        Candidate in due gruppi: prima le figure che stanno sulle pagine dell'evidenza
+        testuale (ancoraggio al testo), poi le pagine preselezionate da CLIP in locale,
+        di cui adaptive-k sceglie quante tenere; il filtro source-aware restringe ai file
+        nominati. Al VLM cloud vanno al massimo MAX_VISUAL_PAGES immagini.
+        ``visual_first``: con intento visivo esplicito l'evidenza visuale va in testa,
+        altrimenti resta dopo quella testuale per non distrarre il generatore.
+        Restituisce (evidenza, livello_visuale_usato, token_in, token_out).
         """
         visual_started = time.perf_counter()
         try:
@@ -508,14 +562,26 @@ class PipelineRunner:
             text_evidence = [item for item in text_evidence if item.source in focused_set]
             route["text_source_filter"] = focused_sources
             route["discarded_unrelated_text_evidence"] = previous_text_count - len(text_evidence)
-        selected_k = adaptive_k(
+        anchored = self._evidence_figures(text_evidence)
+        if focused_sources:
+            anchored = [page for page in anchored if page.get("relative_path") in set(focused_sources)]
+        clip_k = adaptive_k(
             [score for _, score in visual_candidates],
             minimum=1 if len(visual_candidates) == 1 else 2,
             maximum=MAX_VISUAL_PAGES,
         )
-        selected_pages = [page for page, _ in visual_candidates[:selected_k]]
-        route["visual_adaptive_k"] = selected_k
-        route["visual_backend"] = "clip-single-vector"
+        selected: list[tuple[dict, float | None]] = []
+        seen_ids: set[str] = set()
+        for page, score in [(page, None) for page in anchored] + visual_candidates[:clip_k]:
+            if page["page_id"] not in seen_ids and len(selected) < MAX_VISUAL_PAGES:
+                seen_ids.add(page["page_id"])
+                selected.append((page, score))
+        selected_pages = [page for page, _ in selected]
+        selected_k = len(selected_pages)
+        route["visual_adaptive_k"] = clip_k
+        route["visual_anchored_figures"] = sum(1 for _, score in selected if score is None)
+        route["visual_pages_selected"] = selected_k
+        route["visual_backend"] = "text-anchored-figures+clip-single-vector"
         if not selected_pages:
             warnings.append(
                 "Nessuna pagina visuale disponibile: fallback alla pipeline testuale reranked."
@@ -544,7 +610,7 @@ class PipelineRunner:
                 "Vision cloud disabilitata: retrieval visuale attivo, interpretazione basata su OCR/testo pagina."
             )
         visual_evidence: list[Evidence] = []
-        for index, (page, score) in enumerate(visual_candidates[:selected_k], start=1):
+        for index, (page, score) in enumerate(selected, start=1):
             element_type = str(page.get("element_type", "page"))
             page_text = str(page.get("text", "")).strip()
             if not page_text:
@@ -562,12 +628,14 @@ class PipelineRunner:
                     modality=f"visual_{element_type}",
                     path=str((self.store.root_path / page["relative_path"]).resolve()),
                     bbox=page.get("bbox"),
-                    scores={"visual": score},
+                    scores={"visual_anchor": 1.0} if score is None else {"visual": score},
                 )
             )
         # L'evidenza visuale e' primaria per una domanda esplicitamente visuale: tenerla
         # in testa evita che frammenti testuali generici distraggano un generatore piccolo.
-        dedup = {item.chunk_id: item for item in visual_evidence + text_evidence}
+        # Senza intento esplicito (es. figura sulla pagina del testo) il testo resta primo.
+        ordered = visual_evidence + text_evidence if visual_first else text_evidence + visual_evidence
+        dedup = {item.chunk_id: item for item in ordered}
         evidence = list(dedup.values())[: max(top_k, top_k + selected_k)]
         route["selected"] = "selective_multimodal"
         route["vision_provider"] = visual_result["provider"]
@@ -682,7 +750,14 @@ class PipelineRunner:
                 visual_started = time.perf_counter()
                 visual_route: dict[str, Any] = {}
                 visual_evidence, used_visual, visual_in, visual_out = self._visual_escalation(
-                    question, evidence, top_k, openai_api_key, visual_route, warnings, timings
+                    question,
+                    evidence,
+                    top_k,
+                    openai_api_key,
+                    visual_route,
+                    warnings,
+                    timings,
+                    visual_first=visual_intent,
                 )
                 input_tokens += visual_in
                 output_tokens += visual_out

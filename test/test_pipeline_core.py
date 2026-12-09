@@ -26,8 +26,9 @@ from rag_engine.docling_parser import _needs_adaptive_ocr, _quality_score, _text
 from rag_engine.indexes import ensure_dense_index, ensure_visual_index, load_dense_index  # noqa: E402
 from rag_engine.ingestion import build_visual_pages, sync_corpus  # noqa: E402
 from rag_engine.llm import generate, inspect_visual_pages, plan_queries  # noqa: E402
-from rag_engine.models import PageRecord  # noqa: E402
+from rag_engine.models import Evidence, PageRecord  # noqa: E402
 from rag_engine.pipelines import (  # noqa: E402
+    PipelineRunner,
     adaptive_k,
     choose_adaptive_route,
     focus_visual_candidates,
@@ -169,6 +170,48 @@ class PipelineCoreTest(unittest.TestCase):
         self.assertEqual([item["element_type"] for item in elements], ["page", "table"])
         self.assertEqual(elements[1]["bbox"], [0.1, 0.2, 0.8, 0.6])
         self.assertIn("[TABELLA]", elements[1]["text"])
+
+    def test_visual_level_anchors_figures_on_text_evidence_pages(self):
+        sync_corpus(self.store, self.root)
+        document = next(
+            item for item in self.store.documents() if item["relative_path"] == "intro.md"
+        )
+        common = {
+            "document_id": document["document_id"],
+            "image_path": str(self.root / "schema.png"),
+            "content_hash": "fixture-hash",
+            "width": 64,
+            "height": 48,
+        }
+        self.store.replace_visual_pages([
+            PageRecord(page_id="page-1", page=1, **common),
+            PageRecord(page_id="figure-1", page=1, element_type="figure", text="[FIGURA] OCR", **common),
+            PageRecord(page_id="figure-2", page=2, element_type="figure", text="[FIGURA] altra", **common),
+        ])
+        text = Evidence(
+            chunk_id="c1", document_id=document["document_id"], source="intro.md",
+            text="Testo della pagina 1", page=1, section="", modality="text", path="intro.md",
+        )
+        runner = PipelineRunner(self.store)
+        self.assertEqual([item["page_id"] for item in runner._evidence_figures([text])], ["figure-1"])
+
+        clip_page = dict(self.store.visual_pages()[0])  # "page-1", da CLIP
+        route: dict = {}
+        with patch("rag_engine.pipelines.visual_search", return_value=[(clip_page, 0.9)]), patch(
+            "rag_engine.pipelines.inspect_visual_pages",
+            return_value={"text": "valore letto", "input_tokens": 10, "output_tokens": 5,
+                          "model": "gpt-6-luna", "provider": "openai", "image_detail": "high",
+                          "degraded": False},
+        ) as vlm:
+            evidence, used, _, _ = runner._visual_escalation(
+                "Quanto vale?", [text], 4, "key", route, [], {}, visual_first=False
+            )
+        sent = [page["page_id"] for page in vlm.call_args.args[1]]
+        self.assertTrue(used)
+        self.assertEqual(sent, ["figure-1", "page-1"])  # prima la figura ancorata, poi CLIP
+        self.assertEqual(route["visual_anchored_figures"], 1)
+        self.assertEqual(evidence[0].chunk_id, "c1")  # senza intento esplicito il testo resta primo
+        self.assertIn("valore letto", evidence[1].text)
 
     def test_visual_inspection_uses_openai_responses_with_selected_images_only(self):
         image_path = self.root / "schema.png"

@@ -204,15 +204,22 @@ def adaptive_k(scores, minimum=2, maximum=6):
     return maximum
 ```
 
-Il livello visuale — `rag_engine/pipelines.py`, `_visual_escalation`:
+Il livello visuale — `rag_engine/pipelines.py`, `_visual_escalation` (revisione del 09/12, vedi sotto):
 ```python
 visual_candidates = visual_search(self.store, question, max(MAX_VISUAL_PAGES * 4, MAX_VISUAL_PAGES))  # 24
 visual_candidates, focused_sources = focus_visual_candidates(question, visual_candidates)
 visual_candidates = visual_candidates[:MAX_VISUAL_PAGES]                                             # 6
-selected_k = adaptive_k([score for _, score in visual_candidates], minimum=..., maximum=MAX_VISUAL_PAGES)
-selected_pages = [page for page, _ in visual_candidates[:selected_k]]
-visual_result = inspect_visual_pages(question, selected_pages, api_key=openai_api_key)
+anchored = self._evidence_figures(text_evidence)          # figure sulle pagine dell'evidenza testuale
+clip_k = adaptive_k([score for _, score in visual_candidates], minimum=..., maximum=MAX_VISUAL_PAGES)
+selected = dedup(anchored + visual_candidates[:clip_k])[:MAX_VISUAL_PAGES]                          # max 6
+visual_result = inspect_visual_pages(question, [page for page, _ in selected], api_key=openai_api_key)
 ```
+
+**Revisione del 09/12 (prima del benchmark), diagnosi sul solo validation.**
+- *Problema 1, quando si va alla visione.* La regola `heuristic_v1` giudicava "sufficiente" l'evidenza testuale per **tutte** le 49 domande del validation, comprese le 6 senza risposta; e nessuna delle domande visual contiene una parola visiva (sono parafrasate apposta). Risultato: solo 3 domande visual su 14 arrivavano alla visione.
+- *Problema 2, quali pagine.* CLIP sull'intero corpus metteva la pagina gold tra le 6 candidate in 1 domanda visual su 6; il retrieval testuale la trovava in 3 su 6.
+- *Correzione.* `selective_multimodal` (`selective_multimodal_rules_v2`) va alla visione anche quando una pagina dell'evidenza testuale contiene una **figura** (segnale dal lato del documento: dell'immagine l'indice ha solo l'OCR, che perde informazione). Al VLM vanno prima i ritagli di quelle figure, poi le pagine di CLIP; massimo 6 immagini. Senza intento visivo esplicito l'evidenza testuale resta in testa. La cascata usa lo stesso livello visuale (quindi le stesse pagine) ma mantiene la sua politica di accesso (`intent_or_failure`).
+- *Effetto (prova a secco senza chiave, 100 domande).* Domande visual mandate alla visione: 14/14 (prima 3/14); pagina gold tra le immagini inviate: 3/6 validation, 5/8 test. Costo: la visione scatta anche sul 54–70 % delle domande testuali (ISTAT e Banca d'Italia sono pieni di grafici), circa 5 immagini e 2.200 token di immagine per chiamata. `selective_multimodal` diventa quindi il riferimento "visione quando c'è una figura", la cascata resta la politica economica: è il confronto che la tesi deve misurare.
 
 ---
 
