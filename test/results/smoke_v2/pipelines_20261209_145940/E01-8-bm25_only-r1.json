@@ -1,0 +1,159 @@
+{
+  "request_id": "6e7bc122-18ee-484a-8ac6-1edb16ecbafc",
+  "answer": "In Italia, le donne lavorano di più nella fascia d'età 30 - 50 anni. [C4]",
+  "pipeline": "bm25_only",
+  "pipeline_requested": "bm25_only",
+  "route": {
+    "router": "static",
+    "selected": "bm25_only",
+    "read_gate": {
+      "passed": true,
+      "evidence_count": 4
+    }
+  },
+  "citations": [
+    {
+      "chunk_id": "747dce879ad05c25f2f47683200d0acbd17073fb284946e2557f0b7f53160ec5",
+      "document_id": "27dc49d819e3c9a5c643e9693c44d1140e7f4dee08724b69a1348f1a2533d53f",
+      "source": "sintetici/03_Bilancio_Sostenibilita_Verdeluce_2025.pdf",
+      "text": "Composizione dell'organico\n\nTabella 6 - Dipendenti per fascia d'età e genere.\n\n31%\n\nDonne sul totale\n\n▲ +2 p.p.\n\n82%\n\nEngagement index\n\n▲ +4 p.p.",
+      "page": 11,
+      "section": "Composizione dell'organico",
+      "modality": "text",
+      "path": "/documents/CORPUS_TESI/sintetici/03_Bilancio_Sostenibilita_Verdeluce_2025.pdf",
+      "bbox": [
+        0.105317,
+        0.281096,
+        0.805348,
+        0.866459
+      ],
+      "scores": {
+        "bm25": 20.58606016724603
+      },
+      "citation_id": "C1"
+    },
+    {
+      "chunk_id": "58ec68893a564a52e14910d22c5f83ecd5e46c77371df9f325fa18de49d69beb",
+      "document_id": "27dc49d819e3c9a5c643e9693c44d1140e7f4dee08724b69a1348f1a2533d53f",
+      "source": "sintetici/03_Bilancio_Sostenibilita_Verdeluce_2025.pdf",
+      "text": "[TABELLA]\nSezione: Composizione dell'organico\n| Fascia d'età | Uomini | Donne | Totale | % sul totale |\n|---|---|---|---|---|\n| Sotto i 30 anni | 142 | 71 | 213 | 19,2% |\n| 30 - 50 anni | 551 | 197 | 748 | 67,3% |\n| Oltre 50 anni | 113 | 38 | 151 | 13,6% |\n| Totale | 806 | 306 | 1.112 | 100% |",
+      "page": 11,
+      "section": "Composizione dell'organico",
+      "modality": "table",
+      "path": "/documents/CORPUS_TESI/sintetici/03_Bilancio_Sostenibilita_Verdeluce_2025.pdf",
+      "bbox": [
+        0.092842,
+        0.717828,
+        0.905742,
+        0.850358
+      ],
+      "scores": {
+        "bm25": 18.36472989249698
+      },
+      "citation_id": "C2"
+    },
+    {
+      "chunk_id": "06d5287633914dc56abf7099895acbe11c91cf4a6077129ee32aaf3e0791b620",
+      "document_id": "734f26cc52d330c6c4c9ca32a32dc15768414d43dc532f8f89810bad29616f71",
+      "source": "esterni/07_CREA_Linee_guida_sana_alimentazione_2018.pdf",
+      "text": "Bambini fino all'età scolare\nCOME COMPORTARSI\n\nLe abitudini alimentari acquisite in questa fascia di età spesso si mantengono nel tempo: è perciò importante insegnare le regole della sana alimentazione il prima possibile. Purtroppo, la realtà di oggi ci indica nei ragazzi in età scolare la frequente presenza di abitudini alimentari spesso scorrette che, insieme ad eccessiva sedentarietà, sono responsabili dell'altrettanto frequente eccedenza ponderale. L'eccesso ponderale in età infantile è un problema globale che rappresenta una delle più grandi sfide di sanità pubblica nel mondo occidentale: i bambini in sovrappeso o obesi, infatti, hanno un alto rischio di essere obesi in età adulta e di contrarre precocemente malattie cronico-degenerative, come il diabete e le malattie cardiovascolari, normalmente rare in questa fascia di età. In Italia, la percentuale di bambini in età scolare con eccesso di peso è tra le più elevate d'Europa e sono anche molto diffusi comportamenti che si discostano dalle raccomandazioni nutrizionali",
+      "page": 166,
+      "section": "COME COMPORTARSI",
+      "modality": "text",
+      "path": "/documents/CORPUS_TESI/esterni/07_CREA_Linee_guida_sana_alimentazione_2018.pdf",
+      "bbox": [
+        0.096398,
+        0.393715,
+        0.905776,
+        0.659396
+      ],
+      "scores": {
+        "bm25": 16.42342398185615
+      },
+      "citation_id": "C3"
+    },
+    {
+      "chunk_id": "1267d33cdc4d81e28b9868e4534ec61077960d31cac1baf0c1b3edb74e6e2326",
+      "document_id": "a27d72dbb35b3e66c9637642f096f40cd24c2a514e026db2d50ceb4c72f4bdb9",
+      "source": "esterni/01_ISTAT_Rapporto_annuale_2025.pdf",
+      "text": "2.4.2 Le caratteristiche dell'occupazione in Italia\n\nFonte: Istat, Rilevazione sulle forze di lavoro\n\n16 Tra le due categorie, lavoratori standard e lavoratori vulnerabili, si individuano i lavoratori quasi standard, ossia lavoratori autonomi senza dipendenti che lavorano a tempo pieno e occupati in part-time per scelta.\n\n17 Secondo la definizione accordata in sede europea (Eurostat), la classe di età 15-89 anni è quella per la quale un individuo può essere classificato come occupato.\n\n18 Lavoratori dipendenti o collaboratori.",
+      "page": 87,
+      "section": "2.4.2 Le caratteristiche dell'occupazione in Italia",
+      "modality": "text",
+      "path": "/documents/CORPUS_TESI/esterni/01_ISTAT_Rapporto_annuale_2025.pdf",
+      "bbox": [
+        0.105263,
+        0.845233,
+        0.789445,
+        0.935011
+      ],
+      "scores": {
+        "bm25": 16.241282721275724
+      },
+      "citation_id": "C4"
+    }
+  ],
+  "sources": [
+    "esterni/01_ISTAT_Rapporto_annuale_2025.pdf",
+    "esterni/07_CREA_Linee_guida_sana_alimentazione_2018.pdf",
+    "sintetici/03_Bilancio_Sostenibilita_Verdeluce_2025.pdf"
+  ],
+  "contexts": [
+    "Composizione dell'organico\n\nTabella 6 - Dipendenti per fascia d'età e genere.\n\n31%\n\nDonne sul totale\n\n▲ +2 p.p.\n\n82%\n\nEngagement index\n\n▲ +4 p.p.",
+    "[TABELLA]\nSezione: Composizione dell'organico\n| Fascia d'età | Uomini | Donne | Totale | % sul totale |\n|---|---|---|---|---|\n| Sotto i 30 anni | 142 | 71 | 213 | 19,2% |\n| 30 - 50 anni | 551 | 197 | 748 | 67,3% |\n| Oltre 50 anni | 113 | 38 | 151 | 13,6% |\n| Totale | 806 | 306 | 1.112 | 100% |",
+    "Bambini fino all'età scolare\nCOME COMPORTARSI\n\nLe abitudini alimentari acquisite in questa fascia di età spesso si mantengono nel tempo: è perciò importante insegnare le regole della sana alimentazione il prima possibile. Purtroppo, la realtà di oggi ci indica nei ragazzi in età scolare la frequente presenza di abitudini alimentari spesso scorrette che, insieme ad eccessiva sedentarietà, sono responsabili dell'altrettanto frequente eccedenza ponderale. L'eccesso ponderale in età infantile è un problema globale che rappresenta una delle più grandi sfide di sanità pubblica nel mondo occidentale: i bambini in sovrappeso o obesi, infatti, hanno un alto rischio di essere obesi in età adulta e di contrarre precocemente malattie cronico-degenerative, come il diabete e le malattie cardiovascolari, normalmente rare in questa fascia di età. In Italia, la percentuale di bambini in età scolare con eccesso di peso è tra le più elevate d'Europa e sono anche molto diffusi comportamenti che si discostano dalle raccomandazioni nutrizionali",
+    "2.4.2 Le caratteristiche dell'occupazione in Italia\n\nFonte: Istat, Rilevazione sulle forze di lavoro\n\n16 Tra le due categorie, lavoratori standard e lavoratori vulnerabili, si individuano i lavoratori quasi standard, ossia lavoratori autonomi senza dipendenti che lavorano a tempo pieno e occupati in part-time per scelta.\n\n17 Secondo la definizione accordata in sede europea (Eurostat), la classe di età 15-89 anni è quella per la quale un individuo può essere classificato come occupato.\n\n18 Lavoratori dipendenti o collaboratori."
+  ],
+  "citation_audit": {
+    "allowed": [
+      "C1",
+      "C2",
+      "C3",
+      "C4"
+    ],
+    "used": [
+      "C4"
+    ],
+    "invalid": [],
+    "unused": [
+      "C1",
+      "C2",
+      "C3"
+    ],
+    "valid": true
+  },
+  "warnings": [],
+  "benchmark": {
+    "request_id": "6e7bc122-18ee-484a-8ac6-1edb16ecbafc",
+    "pipeline_requested": "bm25_only",
+    "pipeline_executed": "bm25_only",
+    "routing_latency_sec": 0.0,
+    "rag_latency_sec": 0.029188,
+    "retrieval_latency_sec": 0.029188,
+    "reranking_latency_sec": 0.0,
+    "visual_latency_sec": 0.0,
+    "generation_latency_sec": 5.110829,
+    "total_latency_sec": 5.250959,
+    "time_to_first_token_sec": null,
+    "generation_load_sec": 0.001692,
+    "generation_prompt_eval_sec": 3.735289,
+    "generation_eval_sec": 1.251035,
+    "input_tokens": 1295,
+    "output_tokens": 29,
+    "vision_calls": 0,
+    "vision_images": 0,
+    "vision_input_tokens": 0,
+    "vision_cached_input_tokens": 0,
+    "vision_output_tokens": 0,
+    "vision_reasoning_tokens": 0,
+    "vision_cache_write_tokens": null,
+    "vision_api_latency_sec": 0.0,
+    "vision_verdict": null,
+    "visual_discarded": false,
+    "retrieval_input_tokens": 0,
+    "retrieval_output_tokens": 0,
+    "retrieved_chunks": 4,
+    "rag_engine_cpu_percent": 3.43,
+    "ram_usage_mb": 523.09
+  }
+}

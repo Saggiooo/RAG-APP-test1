@@ -1,0 +1,171 @@
+{
+  "request_id": "774e3c7c-136c-4adc-a9bf-71891a16d10f",
+  "answer": "Devi rigenerare l'addolcitore ogni 7 giorni [C1]. Questo si riferisce al consumo oltre 2 kg caffè/giorno e alla durezza dell'acqua tra 20 - 30 °f.",
+  "pipeline": "dense_naive",
+  "pipeline_requested": "adaptive_selective",
+  "route": {
+    "router": "rules_v1",
+    "selected": "dense_naive",
+    "reason": "high_dense_confidence",
+    "features": {
+      "token_count": 23,
+      "complex_marker": false,
+      "visual_marker": false,
+      "quoted_or_code": true,
+      "multi_clause": false
+    },
+    "probe_sufficiency": {
+      "sufficient": true,
+      "confidence": 0.8071,
+      "reason": "heuristic_v1",
+      "best_dense": 0.9375,
+      "dense_margin": 0.0657,
+      "best_reranker": null,
+      "source_count": 2
+    },
+    "final_sufficiency": {
+      "sufficient": true,
+      "confidence": 0.79,
+      "reason": "heuristic_v1",
+      "best_dense": 0.9375,
+      "dense_margin": 0.052,
+      "best_reranker": null,
+      "source_count": 2
+    },
+    "read_gate": {
+      "passed": true,
+      "evidence_count": 4
+    }
+  },
+  "citations": [
+    {
+      "chunk_id": "0e1bee071227361f372397d7d926669a3b6332b929b57434c60c60b64879bcc4",
+      "document_id": "1515e82da797820ea5fce78574e7219ba6d3ef92e8e8c36a00adf3270ec1f5af",
+      "source": "sintetici/01_Manuale_Ardesia_PRO.pdf",
+      "text": "[TABELLA]\nSezione: 9.3 Rigenerazione dell'addolcitore\n| Durezza acqua di rete | Consumo fino a 2 kg caffè/giorno | Consumo oltre 2 kg caffè/giorno |\n|---|---|---|\n| fino a 20 °f | Ogni 15 giorni | Ogni 10 giorni |\n| 20 - 30 °f | Ogni 10 giorni | Ogni 7 giorni |\n| 30 - 40 °f | Ogni 7 giorni | Ogni 4 giorni |\n| oltre 40 °f | Ogni 4 giorni | Ogni 2 giorni |",
+      "page": 11,
+      "section": "9.3 Rigenerazione dell'addolcitore",
+      "modality": "table",
+      "path": "/documents/CORPUS_TESI/sintetici/01_Manuale_Ardesia_PRO.pdf",
+      "bbox": [
+        0.083021,
+        0.347645,
+        0.915247,
+        0.474621
+      ],
+      "scores": {
+        "dense": 0.9374910593032837
+      },
+      "citation_id": "C1"
+    },
+    {
+      "chunk_id": "cbfed13296f2255911990c3ab6aaa2ea5552f36b2c210d2f9b184ac4c7f5f7f2",
+      "document_id": "1515e82da797820ea5fce78574e7219ba6d3ef92e8e8c36a00adf3270ec1f5af",
+      "source": "sintetici/01_Manuale_Ardesia_PRO.pdf",
+      "text": "9.3 Rigenerazione dell'addolcitore\n\nL'addolcitore a resine trattiene il calcio e il magnesio presenti nell'acqua, prevenendo la formazione di calcare nella caldaia e negli scambiatori. Le resine devono essere rigenerate periodicamente con sale da cucina grosso, con una frequenza che dipende dalla durezza dell'acqua di rete e dal consumo del locale.",
+      "page": 11,
+      "section": "9.3 Rigenerazione dell'addolcitore",
+      "modality": "text",
+      "path": "/documents/CORPUS_TESI/sintetici/01_Manuale_Ardesia_PRO.pdf",
+      "bbox": [
+        0.095794,
+        0.276705,
+        0.904206,
+        0.337726
+      ],
+      "scores": {
+        "dense": 0.8854653835296631
+      },
+      "citation_id": "C2"
+    },
+    {
+      "chunk_id": "c846993c940779be37c77bf063feb35e84ad3fa0ca67b84c3e3e00cfe7dc05a5",
+      "document_id": "734f26cc52d330c6c4c9ca32a32dc15768414d43dc532f8f89810bad29616f71",
+      "source": "esterni/07_CREA_Linee_guida_sana_alimentazione_2018.pdf",
+      "text": "° e\nLinee guida\nper una sana alimentazione\nARRE Patt Aah Khe\n\n==\n= a\nmye cite e rezza Ste: ut\nRevisione 2018",
+      "page": 1,
+      "section": "OCR pagina 1",
+      "modality": "ocr",
+      "path": "/documents/CORPUS_TESI/esterni/07_CREA_Linee_guida_sana_alimentazione_2018.pdf",
+      "bbox": [
+        0.0,
+        0.0,
+        1.0,
+        1.0
+      ],
+      "scores": {
+        "dense": 0.8788058757781982
+      },
+      "citation_id": "C3"
+    },
+    {
+      "chunk_id": "600ae8e85b9d397ea64351c2a3c9e968112231ecb7fbde289a3fb3d3036e2fe3",
+      "document_id": "1515e82da797820ea5fce78574e7219ba6d3ef92e8e8c36a00adf3270ec1f5af",
+      "source": "sintetici/01_Manuale_Ardesia_PRO.pdf",
+      "text": "8. Uso quotidiano\n8.1 Preparazione dell'espresso\n\nErogare per 2-3 secondi acqua dal gruppo (flush) per stabilizzare la temperatura e pulire la doccetta.\n\nRiempire il filtro con la dose di caffè macinato al momento e livellarla.\n\nPressare in modo uniforme con il pressino, esercitando una forza di circa 15-20 kg.\n\nPulire il bordo del filtro da eventuali residui e agganciare il portafiltro al gruppo.\n\nPosizionare la tazza preriscaldata e premere il tasto della dose desiderata.",
+      "page": 10,
+      "section": "8.1 Preparazione dell'espresso",
+      "modality": "text",
+      "path": "/documents/CORPUS_TESI/sintetici/01_Manuale_Ardesia_PRO.pdf",
+      "bbox": [
+        0.102513,
+        0.083957,
+        0.861184,
+        0.193532
+      ],
+      "scores": {
+        "dense": 0.8718026876449585
+      },
+      "citation_id": "C4"
+    }
+  ],
+  "sources": [
+    "esterni/07_CREA_Linee_guida_sana_alimentazione_2018.pdf",
+    "sintetici/01_Manuale_Ardesia_PRO.pdf"
+  ],
+  "contexts": [
+    "[TABELLA]\nSezione: 9.3 Rigenerazione dell'addolcitore\n| Durezza acqua di rete | Consumo fino a 2 kg caffè/giorno | Consumo oltre 2 kg caffè/giorno |\n|---|---|---|\n| fino a 20 °f | Ogni 15 giorni | Ogni 10 giorni |\n| 20 - 30 °f | Ogni 10 giorni | Ogni 7 giorni |\n| 30 - 40 °f | Ogni 7 giorni | Ogni 4 giorni |\n| oltre 40 °f | Ogni 4 giorni | Ogni 2 giorni |",
+    "9.3 Rigenerazione dell'addolcitore\n\nL'addolcitore a resine trattiene il calcio e il magnesio presenti nell'acqua, prevenendo la formazione di calcare nella caldaia e negli scambiatori. Le resine devono essere rigenerate periodicamente con sale da cucina grosso, con una frequenza che dipende dalla durezza dell'acqua di rete e dal consumo del locale.",
+    "° e\nLinee guida\nper una sana alimentazione\nARRE Patt Aah Khe\n\n==\n= a\nmye cite e rezza Ste: ut\nRevisione 2018",
+    "8. Uso quotidiano\n8.1 Preparazione dell'espresso\n\nErogare per 2-3 secondi acqua dal gruppo (flush) per stabilizzare la temperatura e pulire la doccetta.\n\nRiempire il filtro con la dose di caffè macinato al momento e livellarla.\n\nPressare in modo uniforme con il pressino, esercitando una forza di circa 15-20 kg.\n\nPulire il bordo del filtro da eventuali residui e agganciare il portafiltro al gruppo.\n\nPosizionare la tazza preriscaldata e premere il tasto della dose desiderata."
+  ],
+  "citation_audit": {
+    "allowed": [
+      "C1",
+      "C2",
+      "C3",
+      "C4"
+    ],
+    "used": [
+      "C1"
+    ],
+    "invalid": [],
+    "unused": [
+      "C2",
+      "C3",
+      "C4"
+    ],
+    "valid": true
+  },
+  "warnings": [],
+  "benchmark": {
+    "request_id": "774e3c7c-136c-4adc-a9bf-71891a16d10f",
+    "pipeline_requested": "adaptive_selective",
+    "pipeline_executed": "dense_naive",
+    "routing_latency_sec": 0.0,
+    "rag_latency_sec": 0.258821,
+    "retrieval_latency_sec": 0.258821,
+    "reranking_latency_sec": 0.0,
+    "visual_latency_sec": 0.0,
+    "generation_latency_sec": 3.936259,
+    "total_latency_sec": 4.264867,
+    "time_to_first_token_sec": null,
+    "input_tokens": 1098,
+    "output_tokens": 58,
+    "retrieval_input_tokens": 0,
+    "retrieval_output_tokens": 0,
+    "retrieved_chunks": 4,
+    "rag_engine_cpu_percent": 64.01,
+    "ram_usage_mb": 1547.27
+  }
+}

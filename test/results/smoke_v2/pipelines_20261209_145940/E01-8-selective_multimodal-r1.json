@@ -1,0 +1,226 @@
+{
+  "request_id": "fa75cc98-0d43-4c96-b344-53b69fde17f6",
+  "answer": "In Italia, le donne lavorano di più nelle classi di età 25-54 e 55-64 anni, dove il tasso di inattività degli uomini è rispettivamente 2,9 e 1,8 punti percentuali inferiore a quello delle donne [C1].",
+  "pipeline": "hybrid_reranked",
+  "pipeline_requested": "selective_multimodal",
+  "route": {
+    "router": "selective_multimodal_rules_v2",
+    "selected": "hybrid_reranked",
+    "features": {
+      "token_count": 12,
+      "complex_marker": false,
+      "visual_marker": false,
+      "quoted_or_code": true,
+      "multi_clause": false
+    },
+    "text_sufficiency": {
+      "sufficient": true,
+      "confidence": 0.7948,
+      "reason": "heuristic_v1",
+      "best_dense": 0.8581,
+      "dense_margin": 0.002,
+      "best_reranker": 1.2038,
+      "source_count": 1
+    },
+    "visual_escalation": true,
+    "visual_trigger": "figure_on_evidence_page",
+    "evidence_figure_count": 2,
+    "visual_source_filter": [],
+    "visual_adaptive_k": 2,
+    "visual_anchored_figures": 2,
+    "visual_pages_selected": 4,
+    "visual_backend": "text-anchored-figures+clip-single-vector",
+    "vision_provider": "openai",
+    "vision_model": "gpt-6-luna",
+    "vision_image_detail": "high",
+    "vision_max_output_tokens": 900,
+    "vision_prompt_version": "vision_v2_esito",
+    "visual_degraded": false,
+    "vision_images_sent": 4,
+    "vision_verdict": "insufficient",
+    "vision_usage": {
+      "calls": 1,
+      "images": 4,
+      "input_tokens": 1845,
+      "cached_input_tokens": 0,
+      "output_tokens": 628,
+      "reasoning_tokens": 453,
+      "cache_write_tokens": 1842,
+      "raw_usage": {
+        "input_tokens": 1845,
+        "input_tokens_details": {
+          "cache_write_tokens": 1842,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 1842
+          },
+          "cached_tokens": 0
+        },
+        "output_tokens": 628,
+        "output_tokens_details": {
+          "reasoning_tokens": 453
+        },
+        "total_tokens": 2473
+      },
+      "latency_sec": 7.512492,
+      "status": "completed"
+    },
+    "visual_discarded": true,
+    "fallback_reason": "vlm_insufficient",
+    "read_gate": {
+      "passed": true,
+      "evidence_count": 4
+    }
+  },
+  "citations": [
+    {
+      "chunk_id": "f24960e0f2d76224a6720809a3af8c6a3d71ef48e149ec30e3ac59280856c385",
+      "document_id": "a27d72dbb35b3e66c9637642f096f40cd24c2a514e026db2d50ceb4c72f4bdb9",
+      "source": "esterni/01_ISTAT_Rapporto_annuale_2025.pdf",
+      "text": "2.4 GLI OCCUPATI E I DISOCCUPATI\n2.4.1 La dinamica del mercato del lavoro italiano nel periodo 2019-2024\n\nIn generale, la bassa partecipazione al lavoro riguarda soprattutto la componente femminile: in Italia, nel 2024, il tasso di inattività delle donne è pari al 42,4 per cento, con una distanza dal valore medio europeo di 13,1 punti percentuali, che scende a 4,4 punti per gli uomini, soprattutto per quelli nelle classi di età 25-54 e 55-64 anni (rispettivamente 2,9 e 1,8 punti). L'Italia, infine, è l'unico paese in cui il tasso di inattività giovanile (15-24 anni) è aumentato nell'ultimo quinquennio (dal 74,1 per cento del 2019 al 75,3 per cento del 2024), esclusivamente per effetto dell'incremento per le donne, anche in ragione della loro maggiore partecipazione al sistema di istruzione.",
+      "page": 86,
+      "section": "2.4.1 La dinamica del mercato del lavoro italiano nel periodo 2019-2024",
+      "modality": "text",
+      "path": "/documents/CORPUS_TESI/esterni/01_ISTAT_Rapporto_annuale_2025.pdf",
+      "bbox": [
+        0.210526,
+        0.111111,
+        0.894818,
+        0.221886
+      ],
+      "scores": {
+        "dense": 0.8560330271720886,
+        "rrf": 0.015625,
+        "reranker": 1.2037606239318848
+      },
+      "citation_id": "C1"
+    },
+    {
+      "chunk_id": "39a9d5c2b01b0be1a736ea216584770355b1c6d33ce5558e111da974b5d89fe0",
+      "document_id": "a27d72dbb35b3e66c9637642f096f40cd24c2a514e026db2d50ceb4c72f4bdb9",
+      "source": "esterni/01_ISTAT_Rapporto_annuale_2025.pdf",
+      "text": "2.4.3 I giovani e il mercato del lavoro\n\n. In Italia, i bassi tassi di partecipazione femminile si traducono in una maggiore quota di donne nella condizione di NEET (16,6 contro 13,8 per cento degli uomini). Il divario di genere aumenta con l'età, indicando l'influenza del ruolo in famiglia e delle responsabilità familiari nella condizione femminile di NEET. La condizione di NEET presenta, infine, un forte divario tra cittadini italiani e cittadini stranieri (rispettivamente 14,3 e 23,7 per cento), distanza dovuta quasi esclusivamente al segmento femminile (34,7 per cento tra le giovani straniere e 14,8 per cento tra le italiane).",
+      "page": 89,
+      "section": "2.4.3 I giovani e il mercato del lavoro",
+      "modality": "text",
+      "path": "/documents/CORPUS_TESI/esterni/01_ISTAT_Rapporto_annuale_2025.pdf",
+      "bbox": [
+        0.105262,
+        0.52713,
+        0.789573,
+        0.802534
+      ],
+      "scores": {
+        "dense": 0.8580586314201355,
+        "rrf": 0.015873015873015872,
+        "reranker": -0.297237753868103
+      },
+      "citation_id": "C2"
+    },
+    {
+      "chunk_id": "c99be4c7445ad37c1fac8fd78a5d273377ed3883868b237a18f138d362283a98",
+      "document_id": "a27d72dbb35b3e66c9637642f096f40cd24c2a514e026db2d50ceb4c72f4bdb9",
+      "source": "esterni/01_ISTAT_Rapporto_annuale_2025.pdf",
+      "text": "CAPITOLO 2\nPOPOLAZIONE E SOCIETÀ\nINTRODUZIONE E PRINCIPALI RISULTATI\n\nNel mercato del lavoro, nonostante l'occupazione abbia raggiunto il massimo storico di quasi 23,9 milioni di occupati, l'Italia presenta ancora tassi di partecipazione tra i più bassi d'Europa, in particolare per giovani e donne. Il tasso di occupazione è salito al 62,2 per cento, ma l'inattività resta elevata, soprattutto per la componente femminile e tra i giovani. L'inattività giovanile è l'unica in Europa a essere aumentata dal 2019, principalmente per effetto del calo della partecipazione delle giovani donne.\n\nLa qualità dell'occupazione è migliorata in termini di stabilità: aumentano i contratti a tempo indeterminato e cala la quota di occupati a termine. Tuttavia, persistono forti vulnerabilità. Oltre un terzo dei giovani e quasi un quarto delle donne sperimenta forme di lavoro precario o part-time involontario. Quest'ultimo, diffuso soprattutto tra le donne, rappresenta ancora una criticità.",
+      "page": 64,
+      "section": "INTRODUZIONE E PRINCIPALI RISULTATI",
+      "modality": "text",
+      "path": "/documents/CORPUS_TESI/esterni/01_ISTAT_Rapporto_annuale_2025.pdf",
+      "bbox": [
+        0.210526,
+        0.523982,
+        0.789912,
+        0.748449
+      ],
+      "scores": {
+        "dense": 0.8553451299667358,
+        "rrf": 0.015151515151515152,
+        "reranker": -1.6112730503082275
+      },
+      "citation_id": "C3"
+    },
+    {
+      "chunk_id": "a3e127d595ea950b5f05b76edbfe43479d495b3a5cba54f21ad3e16844b2426d",
+      "document_id": "a27d72dbb35b3e66c9637642f096f40cd24c2a514e026db2d50ceb4c72f4bdb9",
+      "source": "esterni/01_ISTAT_Rapporto_annuale_2025.pdf",
+      "text": "2.1.1 La dinamica naturale\n\nUn altro tratto distintivo del nostro Paese è la più accentuata posticipazione della nascita dei figli a età sempre più mature (cfr. par. 3.1). Nel 2023, l'età media delle donne alla nascita del primo figlio è 31,8 anni in Italia e 29,8 nell' UE27 (Figura 2.2).",
+      "page": 68,
+      "section": "2.1.1 La dinamica naturale",
+      "modality": "text",
+      "path": "/documents/CORPUS_TESI/esterni/01_ISTAT_Rapporto_annuale_2025.pdf",
+      "bbox": [
+        0.210526,
+        0.19787,
+        0.894721,
+        0.242794
+      ],
+      "scores": {
+        "bm25": 14.022720836070562,
+        "rrf": 0.014492753623188406,
+        "reranker": -1.7892625331878662
+      },
+      "citation_id": "C4"
+    }
+  ],
+  "sources": [
+    "esterni/01_ISTAT_Rapporto_annuale_2025.pdf"
+  ],
+  "contexts": [
+    "2.4 GLI OCCUPATI E I DISOCCUPATI\n2.4.1 La dinamica del mercato del lavoro italiano nel periodo 2019-2024\n\nIn generale, la bassa partecipazione al lavoro riguarda soprattutto la componente femminile: in Italia, nel 2024, il tasso di inattività delle donne è pari al 42,4 per cento, con una distanza dal valore medio europeo di 13,1 punti percentuali, che scende a 4,4 punti per gli uomini, soprattutto per quelli nelle classi di età 25-54 e 55-64 anni (rispettivamente 2,9 e 1,8 punti). L'Italia, infine, è l'unico paese in cui il tasso di inattività giovanile (15-24 anni) è aumentato nell'ultimo quinquennio (dal 74,1 per cento del 2019 al 75,3 per cento del 2024), esclusivamente per effetto dell'incremento per le donne, anche in ragione della loro maggiore partecipazione al sistema di istruzione.",
+    "2.4.3 I giovani e il mercato del lavoro\n\n. In Italia, i bassi tassi di partecipazione femminile si traducono in una maggiore quota di donne nella condizione di NEET (16,6 contro 13,8 per cento degli uomini). Il divario di genere aumenta con l'età, indicando l'influenza del ruolo in famiglia e delle responsabilità familiari nella condizione femminile di NEET. La condizione di NEET presenta, infine, un forte divario tra cittadini italiani e cittadini stranieri (rispettivamente 14,3 e 23,7 per cento), distanza dovuta quasi esclusivamente al segmento femminile (34,7 per cento tra le giovani straniere e 14,8 per cento tra le italiane).",
+    "CAPITOLO 2\nPOPOLAZIONE E SOCIETÀ\nINTRODUZIONE E PRINCIPALI RISULTATI\n\nNel mercato del lavoro, nonostante l'occupazione abbia raggiunto il massimo storico di quasi 23,9 milioni di occupati, l'Italia presenta ancora tassi di partecipazione tra i più bassi d'Europa, in particolare per giovani e donne. Il tasso di occupazione è salito al 62,2 per cento, ma l'inattività resta elevata, soprattutto per la componente femminile e tra i giovani. L'inattività giovanile è l'unica in Europa a essere aumentata dal 2019, principalmente per effetto del calo della partecipazione delle giovani donne.\n\nLa qualità dell'occupazione è migliorata in termini di stabilità: aumentano i contratti a tempo indeterminato e cala la quota di occupati a termine. Tuttavia, persistono forti vulnerabilità. Oltre un terzo dei giovani e quasi un quarto delle donne sperimenta forme di lavoro precario o part-time involontario. Quest'ultimo, diffuso soprattutto tra le donne, rappresenta ancora una criticità.",
+    "2.1.1 La dinamica naturale\n\nUn altro tratto distintivo del nostro Paese è la più accentuata posticipazione della nascita dei figli a età sempre più mature (cfr. par. 3.1). Nel 2023, l'età media delle donne alla nascita del primo figlio è 31,8 anni in Italia e 29,8 nell' UE27 (Figura 2.2)."
+  ],
+  "citation_audit": {
+    "allowed": [
+      "C1",
+      "C2",
+      "C3",
+      "C4"
+    ],
+    "used": [
+      "C1"
+    ],
+    "invalid": [],
+    "unused": [
+      "C2",
+      "C3",
+      "C4"
+    ],
+    "valid": true
+  },
+  "warnings": [],
+  "benchmark": {
+    "request_id": "fa75cc98-0d43-4c96-b344-53b69fde17f6",
+    "pipeline_requested": "selective_multimodal",
+    "pipeline_executed": "hybrid_reranked",
+    "routing_latency_sec": 0.0,
+    "rag_latency_sec": 9.96105,
+    "retrieval_latency_sec": 1.153065,
+    "reranking_latency_sec": 1.067506,
+    "visual_latency_sec": 7.740479,
+    "generation_latency_sec": 5.593739,
+    "total_latency_sec": 15.636324,
+    "time_to_first_token_sec": null,
+    "generation_load_sec": 0.004844,
+    "generation_prompt_eval_sec": 0.936541,
+    "generation_eval_sec": 2.907357,
+    "input_tokens": 3393,
+    "output_tokens": 696,
+    "vision_calls": 1,
+    "vision_images": 4,
+    "vision_input_tokens": 1845,
+    "vision_cached_input_tokens": 0,
+    "vision_output_tokens": 628,
+    "vision_reasoning_tokens": 453,
+    "vision_cache_write_tokens": 1842,
+    "vision_api_latency_sec": 7.512492,
+    "vision_verdict": "insufficient",
+    "visual_discarded": true,
+    "retrieval_input_tokens": 1845,
+    "retrieval_output_tokens": 628,
+    "retrieved_chunks": 4,
+    "rag_engine_cpu_percent": 70.92,
+    "ram_usage_mb": 1762.48
+  }
+}

@@ -1,0 +1,734 @@
+diff --git a/README.md b/README.md
+index fc85d9e..45e74fb 100644
+--- a/README.md
++++ b/README.md
+@@ -29,7 +29,7 @@ Documenti principali:
+ 
+ Tutte e otto le pipeline consumano la stessa ingestion PDF strutturata di Docling: ordine di lettura, titoli, testo, OCR, tabelle ricostruite, didascalie e coordinate normalizzate. Un quality gate per pagina riconosce text layer mancanti o corrotti e li sostituisce con OCR completo `ita+eng` soltanto quando produce testo sensibilmente migliore; la decisione resta auditabile in `ocr_quality.json`. I paragrafi della stessa sezione e pagina vengono fusi in chunk di circa 1000 caratteri con il titolo della sezione in testa (profilo `structure-v5`, dettagli in [PIPELINE_ARCHITECTURE.md](PIPELINE_ARCHITECTURE.md)). Le tabelle diventano chunk Markdown interrogabili anche da BM25 e Dense, spezzati per righe con l'intestazione ripetuta; pagine e crop di tabelle/figure sono inoltre artifact visuali. Solo `selective_multimodal` costruisce l'indice CLIP; `selective_multimodal` ed `escalation_cascade` (come ultimo livello) lo interrogano e passa gli elementi recuperati al modello vision cloud OpenAI. Retrieval CLIP, OCR e preselezione restano locali; vengono trasmesse soltanto le immagini top-k selezionate.
+ 
+-`escalation_cascade` esegue i livelli testuali in ordine di costo (`CASCADE_LEVELS`, default `hybrid_rrf,hybrid_reranked,agentic_iterative`) e si ferma al primo la cui evidenza supera la regola di arresto. La regola di default `heuristic_v1` usa soglie per livello (`CASCADE_THRESHOLDS`) **non calibrate**; `CASCADE_GATE_MODEL` permette di caricare una regressione logistica calibrata (JSON). Il livello visuale cloud è l'ultimo e dipende da `CASCADE_VISUAL` (`off`, `intent`, `intent_or_failure`). Ogni livello salva feature, punteggio e decisione nel trace, per la calibrazione offline. La pipeline multimodale va alla visione per parola visiva nella domanda, evidenza testuale insufficiente o figura presente su una pagina dell'evidenza testuale; al VLM manda prima i ritagli di quelle figure e poi le pagine preselezionate da una baseline locale **CLIP single-vector** con adaptive-k euristico (al massimo `MAX_VISUAL_PAGES` immagini). Non è una riproduzione di ColPali o ViSAR.
++`escalation_cascade` esegue i livelli testuali in ordine di costo (`CASCADE_LEVELS`, default `hybrid_rrf,hybrid_reranked,agentic_iterative`) e si ferma al primo la cui evidenza supera la regola di arresto. La regola di default `heuristic_v1` usa soglie per livello (`CASCADE_THRESHOLDS`) **non calibrate**; `CASCADE_GATE_MODEL` permette di caricare una regressione logistica calibrata (JSON). Il livello visuale cloud è l'ultimo e dipende da `CASCADE_VISUAL` (`off`, `intent`, `intent_or_failure`). Ogni livello salva feature, punteggio e decisione nel trace, per la calibrazione offline. La pipeline multimodale va alla visione per parola visiva nella domanda, evidenza testuale insufficiente o figura presente su una pagina dell'evidenza testuale; al VLM manda prima i ritagli di quelle figure e poi le pagine preselezionate da una baseline locale **CLIP single-vector** con adaptive-k euristico (al massimo `MAX_VISUAL_PAGES` immagini). Se il VLM chiude con `ESITO: INSUFFICIENTE`, le immagini vengono scartate e la risposta usa solo l'evidenza testuale. Non è una riproduzione di ColPali o ViSAR.
+ 
+ ## Storage
+ 
+diff --git a/TESI/cascata-livelli.md b/TESI/cascata-livelli.md
+index 9f74d24..0358752 100644
+--- a/TESI/cascata-livelli.md
++++ b/TESI/cascata-livelli.md
+@@ -301,3 +301,10 @@ EVIDENZA: [C1] fonte=..., pagina ...; modalità=...  (un blocco per evidenza)
+ DOMANDA: ...
+ RISPOSTA:
+ ```
++
++### Scarto dell'evidenza visuale insufficiente (09/12, dopo la prova breve)
++
++Il VLM chiude la sua analisi con una riga `ESITO: SUFFICIENTE | PARZIALE | INSUFFICIENTE` (prompt `vision_v2_esito`). Se l'esito è `INSUFFICIENTE`, il livello visuale scarta tutte le immagini e passa al generatore la sola evidenza testuale; la route registra `visual_discarded` e la cascata chiude con `stop_reason = visual_insufficient`. Motivo: nella prova breve (E02-2) il VLM aveva detto "evidenza visuale insufficiente", ma le figure rimaste nell'evidenza hanno portato qwen3:8b a una risposta sbagliata, mentre le pipeline testuali rispondevano giusto. La chiamata resta pagata e contata nei costi.
++
++Costo misurato nella prova breve e verificato sul pannello OpenAI: 0,0027 $ per 8 chiamate, circa 0,00034 $ per domanda che va alla visione (gpt-6-luna, 3–6 immagini, ~440 token per immagine; la maggior parte dell'input è fatturata come scrittura in cache, 1,25× l'input).
++
+diff --git a/TESI/piano-lavoro.md b/TESI/piano-lavoro.md
+index bf01c02..f78a188 100644
+--- a/TESI/piano-lavoro.md
++++ b/TESI/piano-lavoro.md
+@@ -188,3 +188,6 @@ test/eval/run.sh test/eval/analyze_results.py --run <RUN> --sim <RUN>/simulation
+ - **09/12/2026** — **Verifica delle 12 `unanswerable` (N01–N12)**, su richiesta di Simone. Ricerca per espressioni regolari su tutti i 10.319 chunk del progetto 2 (testo, tabelle e OCR delle figure), con sinonimi e varianti per ogni domanda, poi lettura dei chunk trovati. Esito: **nessuna delle 12 ha risposta nel corpus**. Distrattori confermati, già annotati nelle bozze: N01 il manuale ha solo PRO 2G e 3G (p. 5-6); N02 "Piscina - corsia singola" 12/22/28 € all'ora (Allegato B, p. 16), tariffa di concessione e non biglietto, "nuoto libero" assente; N03 gli azionisti compaiono solo come 3,4 % del valore distribuito (p. 17), nessuna quotazione; N04 solo soglie (2.000 m², 5 ettari, 5.000 m²), nessuna superficie regionale; N05 Castelmare: solo cenni generici alla mortalità (p. 1) e un titolo in bibliografia (p. 11); N06 Art. 69 senza importo; N07 nessun nome di autorità italiana per l'AI Act fuori dal settore finanziario (Banca d'Italia p. 183), nessuna legge italiana sull'IA (le "legge n. 132" del corpus sono del 2014, 2016 e 2018 e non riguardano l'IA); N08 "lasagne" assente; N09 l'Art. 20 rimanda al portale, le "tasse universitarie" a p. 50 sono del bando DiSCo Lazio, non UniBS; N10 Banca d'Italia p. 69 dà famiglie (6,3 milioni) e figli (10 milioni) ma nessun importo né spesa totale, quindi non si ricava nemmeno per calcolo; N11 "EPUB" assente nella guida di Writer (solo "e-book" generico, p. 410); N12 solo il referendum del 23/6/2016 (p. 7 e 111) e "l'effetto Brexit" (ISTAT p. 70), nessuna data di uscita.
+ - **09/12/2026** — **Simone ha rivisto le 24 domande proposte da Claude** (C01–C12, N01–N12) senza modifiche. `origin` = `human_edited` per tutte le 100 domande (aggiornati `ORIGIN_BY_SECTION` in `domande_to_csv.py` e la colonna nel dataset). Riportata in `domande.md` anche la correzione di E02-1 e C02 (tolto lo 0,7 % corretto per il calendario), così la sorgente e il dataset coincidono: rigenerando da `domande.md` si ottiene lo stesso `test/dataset_tesi.csv`, a parte i `gold_chunk_ids` (che vengono da `apply`). Fonti e pagine invariate, quindi gold e divisione restano validi; `test/dataset_tesi_split.csv` rigenerato solo per la colonna `origin`, assegnazione validation/test identica. **Dataset pronto per il benchmark.**
+ - **09/12/2026** — **Correzione del livello visuale prima del benchmark** (su richiesta di Simone). Prova a secco senza chiave OpenAI (nessuna chiamata cloud): con la regola precedente solo 3 domande visual su 14 arrivavano alla visione. Diagnosi sul solo validation: `heuristic_v1` giudica sufficiente il testo per tutte le 49 domande (anche le 6 senza risposta), le domande visual non contengono parole visive, e CLIP sull'intero corpus trova la pagina gold in 1 domanda visual su 6 (il testo in 3 su 6). Modifica al motore (solo al momento della domanda: corpus, chunk e indici invariati): `selective_multimodal_rules_v2` va alla visione anche se una pagina dell'evidenza testuale contiene una figura; il livello visuale (condiviso con la cascata) manda prima i ritagli delle figure di quelle pagine, poi le pagine CLIP, max 6 immagini; senza intento esplicito il testo resta in testa. Nuovo test in `test/test_pipeline_core.py` (15/15, cascata 8/8), motore ricostruito. Prova a secco dopo la modifica: visual alla visione 14/14; pagina gold inviata 3/6 validation, 5/8 test; la visione scatta anche su 46/74 domande testuali e 7/12 senza risposta (≈ 5 immagini e 2.200 token di immagine per chiamata, ~200 chiamate per 3 ripetizioni). La cascata mantiene `intent_or_failure`. Dettagli in `TESI/cascata-livelli.md`. Da dichiarare nella tesi: regola decisa guardando il validation; sul test solo conteggi di instradamento, nessuna taratura.
++- **09/12/2026** — **Prova breve del benchmark** (su richiesta di Simone): 14 domande del validation (2 per categoria) × 8 pipeline × 1 ripetizione, progetto 2, qwen3:8b, visione cloud attiva (chiave incollata da Simone in un prompt nascosto, mai salvata; `test/eval/run.sh` ora passa le chiavi al container dall'ambiente e non più sulla riga di comando). 112/112 risposte, nessun errore; prima chiamata reale alla visione riuscita (8 domande, 36 immagini, 2–6 s). Tutto in `test/results/smoke/` con `ANALISI.md`. **Due difetti di misura trovati e corretti** in `test/benchmark_pipelines.py`: (1) latenze falsate dalla cache dei prompt di Ollama con l'ordine per domanda (cascata e adaptive 2–3 volte più veloci a parità di risposta) → ordine per pipeline, registrato nel manifest; (2) rilevatore di rifiuto che contava le risposte parziali (C04) → solo formula di rifiuto in apertura. Emerso anche: in E02-2 l'evidenza visuale non pertinente peggiora la risposta (proposta: scartarla quando il VLM la dichiara insufficiente); E01-8 è un errore di recupero; la cascata con la regola non tarata si ferma sempre al livello 1.
++- **09/12/2026** — **Correzioni dopo la prova breve** (su richiesta di Simone). (1) **Evidenza visuale scartata se il VLM la dichiara insufficiente**: il prompt del VLM (versione `vision_v2_esito`) chiude con una riga `ESITO: SUFFICIENTE | PARZIALE | INSUFFICIENTE`; con `INSUFFICIENTE` il livello visuale (condiviso da `selective_multimodal` e cascata) restituisce solo l'evidenza testuale (`visual_discarded`, `fallback_reason=vlm_insufficient`; nella cascata `stop_reason=visual_insufficient`), con `PARZIALE` la tiene; senza riga (`unknown`) la tiene. Risolve il caso E02-2. I token della chiamata restano contati. (2) **Tempi**: oltre all'ordine per pipeline, il benchmark fa una domanda di riscaldamento fuori dataset prima di ogni blocco di pipeline, senza chiave OpenAI (nessun costo), registrata nel manifest (`warmups`): nella verifica ha assorbito un caricamento del modello di 4,4 s che sarebbe finito sulla prima domanda. Ogni risposta registra ora i tempi interni di Ollama: caricamento modello (`generation_load_sec`), lettura del prompt (`generation_prompt_eval_sec`, quasi zero se il prompt è in cache: `prompt_eval_count` invece non cambia, verificato sulla prova breve) e generazione (`generation_eval_sec`); il riepilogo conta le righe con ricaricamento > 1 s (`generation_load_events`). Prima osservazione: la lettura del prompt pesa più della scrittura (4–12 s contro 2–3 s). (3) **Token e costo della visione** separati da quelli di qwen3:8b: per ogni chiamata input (immagini comprese), input in cache, output, token di ragionamento, latenza della sola API ed esito (`vision_*` nel CSV); costo in dollari con il listino ufficiale di gpt-6-luna (input 0,10 $, input in cache 0,01 $, output 0,50 $ per 1M token, letto il 09/12 su developers.openai.com e salvato nel manifest, modificabile da riga di comando); nel riepilogo totali, costo medio per chiamata e per domanda. Stima dalla prova breve (8 chiamate, 36 immagini, ~440 token per immagine): **0,0003 $ per domanda con visione** (0,00022–0,00045), 0,0024 $ in tutto; per il benchmark completo (~200–300 chiamate) **< 0,10 $**. Test: `test_pipeline_core.py` 17/17 (2 nuovi: scarto e lettura dell'esito), `test_cascade.py` 8/8; motore ricostruito; verifica end-to-end senza chiave (2 domande × 2 pipeline) in `test/results/smoke/verifica_senza_chiave/`. Lo scarto non è ancora provato con chiamate vere.
++- **09/12/2026** — **Costo della visione verificato sul pannello OpenAI** (Simone): token della prova breve identici a quelli misurati (input 15.994, output 1.510), costo 0,0027 $ invece dei 0,0024 $ stimati. Differenza spiegata: 14.961 token di input sono stati scritti in cache, fatturati a 1,25× l'input (0,125 $ per 1M, listino ufficiale); con questa voce il conto torna a 0,00273 $. Corretto `vision_cost_usd` in `test/benchmark_pipelines.py` (nuovo prezzo `cache_write`, colonna `vision_cost_basis`): usa le scritture riportate dall'API se presenti, altrimenti il limite alto (tutto l'input non letto dalla cache come scrittura, +0,9 % sulla prova breve). Il motore salva anche l'usage grezzo di ogni chiamata (`raw_usage`) e `vision_cache_write_tokens`. Costo per domanda con visione ≈ 0,00034 $; benchmark completo stimato < 0,10 $. Test 17/17 e 8/8, motore ricostruito.
+diff --git a/rag_providers/pipeline_rag/rag_engine/engine.py b/rag_providers/pipeline_rag/rag_engine/engine.py
+index 16d84d7..9083f2c 100644
+--- a/rag_providers/pipeline_rag/rag_engine/engine.py
++++ b/rag_providers/pipeline_rag/rag_engine/engine.py
+@@ -47,6 +47,38 @@ from .registry import PIPELINES, get_pipeline
+ from .store import ProjectStore, stable_hash
+ 
+ 
++
++def _generation_timings(generated: dict[str, Any]) -> dict[str, Any]:
++    """Tempi interni Ollama della generazione finale (None per OpenAI o risposta vuota)."""
++    return {
++        "generation_load_sec": generated.get("ollama_load_sec"),
++        "generation_prompt_eval_sec": generated.get("ollama_prompt_eval_sec"),
++        "generation_eval_sec": generated.get("ollama_eval_sec"),
++    }
++
++
++def _vision_metrics(route: dict[str, Any]) -> dict[str, Any]:
++    """Usage VLM separato dai token del generatore locale.
++
++    selective_multimodal scrive ``vision_usage`` nella route; la cascata lo annida in
++    ``route["visual"]``. Senza chiamata visuale i campi valgono zero.
++    """
++    visual = route.get("visual") if isinstance(route.get("visual"), dict) else route
++    usage = visual.get("vision_usage") or {}
++    return {
++        "vision_calls": int(usage.get("calls", 0) or 0),
++        "vision_images": int(usage.get("images", 0) or 0),
++        "vision_input_tokens": int(usage.get("input_tokens", 0) or 0),
++        "vision_cached_input_tokens": int(usage.get("cached_input_tokens", 0) or 0),
++        "vision_output_tokens": int(usage.get("output_tokens", 0) or 0),
++        "vision_reasoning_tokens": int(usage.get("reasoning_tokens", 0) or 0),
++        # None = l'API non ha riportato le scritture in cache (il costo usa il limite alto).
++        "vision_cache_write_tokens": usage.get("cache_write_tokens"),
++        "vision_api_latency_sec": float(usage.get("latency_sec", 0.0) or 0.0),
++        "vision_verdict": visual.get("vision_verdict"),
++        "visual_discarded": bool(visual.get("visual_discarded", False)),
++    }
++
+ class _ProcessResourceSampler:
+     """Sample CPU time and process-tree RSS for the lifetime of one operation."""
+ 
+@@ -480,8 +512,10 @@ RISPOSTA:
+             "generation_latency_sec": round(generation_sec, 6),
+             "total_latency_sec": round(total_sec, 6),
+             "time_to_first_token_sec": None,
++            **_generation_timings(generated),
+             "input_tokens": generated["input_tokens"] + retrieval.input_tokens,
+             "output_tokens": generated["output_tokens"] + retrieval.output_tokens,
++            **_vision_metrics(retrieval.route),
+             # Token spesi dal solo recupero (planner, correzione, VLM): servono a stimare il
+             # costo cumulativo dei livelli della cascata separandolo dalla generazione finale.
+             "retrieval_input_tokens": retrieval.input_tokens,
+@@ -550,6 +584,7 @@ RISPOSTA:
+         first_token_at: float | None = None
+         complete_answer: list[str] = []
+         generation_input_tokens = generation_output_tokens = 0
++        generation_done: dict[str, Any] = {}
+         generator = (
+             stream_generate(prompt, model, api_key=openai_api_key)
+             if citations
+@@ -566,6 +601,7 @@ RISPOSTA:
+             if event.get("done"):
+                 generation_input_tokens = event.get("input_tokens", 0)
+                 generation_output_tokens = event.get("output_tokens", 0)
++                generation_done = event
+ 
+         finished = time.perf_counter()
+         metrics = {
+@@ -582,8 +618,10 @@ RISPOSTA:
+             "time_to_first_token_sec": (
+                 round(first_token_at - started, 6) if first_token_at is not None else None
+             ),
++            **_generation_timings(generation_done),
+             "input_tokens": generation_input_tokens + retrieval.input_tokens,
+             "output_tokens": generation_output_tokens + retrieval.output_tokens,
++            **_vision_metrics(retrieval.route),
+             "retrieval_input_tokens": retrieval.input_tokens,
+             "retrieval_output_tokens": retrieval.output_tokens,
+             "retrieved_chunks": len(citations),
+diff --git a/rag_providers/pipeline_rag/rag_engine/llm.py b/rag_providers/pipeline_rag/rag_engine/llm.py
+index 6827374..0e6e428 100644
+--- a/rag_providers/pipeline_rag/rag_engine/llm.py
++++ b/rag_providers/pipeline_rag/rag_engine/llm.py
+@@ -3,6 +3,8 @@ from __future__ import annotations
+ import base64
+ import json
+ import os
++import re
++import time
+ from pathlib import Path
+ from typing import Iterator
+ 
+@@ -45,6 +47,26 @@ def _openai_output_text(data: dict) -> str:
+     return "".join(parts).strip()
+ 
+ 
++def ollama_timings(data: dict) -> dict:
++    """Durate interne di Ollama (ns -> s).
++
++    Servono a separare il caricamento del modello (``load_sec``), la lettura del prompt
++    (``prompt_eval_sec``, quasi nulla se il prefisso e' gia' nella cache KV) e la
++    generazione vera (``eval_sec``). ``prompt_eval_count`` non scende con la cache,
++    quindi la durata e' l'unico segnale affidabile di un riuso del prompt.
++    """
++    def seconds(key: str) -> float | None:
++        value = data.get(key)
++        return round(int(value) / 1e9, 6) if value is not None else None
++
++    return {
++        "ollama_load_sec": seconds("load_duration"),
++        "ollama_prompt_eval_sec": seconds("prompt_eval_duration"),
++        "ollama_eval_sec": seconds("eval_duration"),
++        "ollama_total_sec": seconds("total_duration"),
++    }
++
++
+ def generate(
+     prompt: str,
+     model: str,
+@@ -87,6 +109,7 @@ def generate(
+         "text": data.get("response", "").strip(),
+         "input_tokens": int(data.get("prompt_eval_count", 0) or 0),
+         "output_tokens": int(data.get("eval_count", 0) or 0),
++        **ollama_timings(data),
+     }
+ 
+ 
+@@ -153,6 +176,7 @@ def stream_generate(
+                     "done": True,
+                     "input_tokens": int(data.get("prompt_eval_count", 0) or 0),
+                     "output_tokens": int(data.get("eval_count", 0) or 0),
++                    **ollama_timings(data),
+                 }
+ 
+ 
+@@ -244,6 +268,51 @@ def _image_data_url(path: str | Path) -> str:
+     return f"data:{media_type};base64,{encoded}"
+ 
+ 
++VISION_PROMPT_VERSION = "vision_v2_esito"
++_VERDICT_RE = re.compile(r"ESITO\s*:\s*\**\s*(SUFFICIENTE|PARZIALE|INSUFFICIENTE)", re.IGNORECASE)
++_VERDICTS = {"SUFFICIENTE": "sufficient", "PARZIALE": "partial", "INSUFFICIENTE": "insufficient"}
++
++
++def parse_visual_verdict(text: str) -> tuple[str, str]:
++    """Estrae l'ultima riga ``ESITO: ...`` del VLM e la toglie dal testo.
++
++    Restituisce (verdetto, testo_pulito); verdetto in sufficient/partial/insufficient,
++    ``unknown`` se la riga manca (in quel caso l'evidenza visuale si tiene).
++    """
++    matches = list(_VERDICT_RE.finditer(text or ""))
++    if not matches:
++        return "unknown", (text or "").strip()
++    last = matches[-1]
++    line_start = text.rfind("\n", 0, last.start()) + 1
++    line_end = text.find("\n", last.end())
++    cleaned = (text[:line_start] + ("" if line_end == -1 else text[line_end + 1 :])).strip()
++    return _VERDICTS[last.group(1).upper()], cleaned
++
++
++def _cache_write_tokens(usage: dict) -> int | None:
++    """Token di input scritti in cache, se l'API li riporta; None se il campo manca."""
++    details = usage.get("input_tokens_details") or {}
++    for key in ("cache_write_tokens", "cache_creation_tokens", "cache_creation_input_tokens"):
++        if key in details:
++            return int(details.get(key) or 0)
++        if key in usage:
++            return int(usage.get(key) or 0)
++    return None
++
++
++def _empty_vision_usage() -> dict:
++    return {
++        "input_tokens": 0,
++        "cached_input_tokens": 0,
++        "output_tokens": 0,
++        "reasoning_tokens": 0,
++        "cache_write_tokens": None,
++        "raw_usage": {},
++        "latency_sec": 0.0,
++        "status": None,
++    }
++
++
+ def inspect_visual_pages(
+     question: str,
+     pages: list[dict],
+@@ -253,8 +322,9 @@ def inspect_visual_pages(
+     if VISION_PROVIDER == "disabled" or not VISION_MODEL or not pages:
+         return {
+             "text": "",
+-            "input_tokens": 0,
+-            "output_tokens": 0,
++            **_empty_vision_usage(),
++            "verdict": "unknown",
++            "prompt_version": VISION_PROMPT_VERSION,
+             "model": None,
+             "provider": None,
+             "image_detail": None,
+@@ -277,6 +347,11 @@ PAGINE:
+ 
+ Per ogni fatto indica il numero dell'immagine da cui proviene. Se le immagini non contengono
+ l'informazione richiesta, dichiara che l'evidenza visuale è insufficiente.
++
++Chiudi con UNA riga finale nel formato esatto:
++ESITO: SUFFICIENTE      (le immagini rispondono alla domanda)
++ESITO: PARZIALE         (contengono solo una parte dell'informazione)
++ESITO: INSUFFICIENTE    (non contengono l'informazione richiesta)
+ """
+     if VISION_PROVIDER != "openai":
+         raise RuntimeError(f"Provider vision cloud non supportato: {VISION_PROVIDER}")
+@@ -290,6 +365,7 @@ l'informazione richiesta, dichiara che l'evidenza visuale è insufficiente.
+                 "detail": VISION_IMAGE_DETAIL,
+             }
+         )
++    call_started = time.perf_counter()
+     response = requests.post(
+         OPENAI_RESPONSES_URL,
+         headers=_openai_headers(api_key),
+@@ -303,11 +379,29 @@ l'informazione richiesta, dichiara che l'evidenza visuale è insufficiente.
+     )
+     response.raise_for_status()
+     data = response.json()
++    latency = time.perf_counter() - call_started
+     usage = data.get("usage") or {}
++    verdict, text = parse_visual_verdict(_openai_output_text(data))
+     return {
+-        "text": _openai_output_text(data),
++        "text": text,
++        # Usage completo: input (immagini incluse), quota in cache, output e, dentro
++        # l'output, i token di ragionamento. Serve al costo per domanda visuale.
+         "input_tokens": int(usage.get("input_tokens", 0) or 0),
++        "cached_input_tokens": int(
++            (usage.get("input_tokens_details") or {}).get("cached_tokens", 0) or 0
++        ),
+         "output_tokens": int(usage.get("output_tokens", 0) or 0),
++        "reasoning_tokens": int(
++            (usage.get("output_tokens_details") or {}).get("reasoning_tokens", 0) or 0
++        ),
++        "cache_write_tokens": _cache_write_tokens(usage),
++        # Usage grezzo dell'API: conserva campi che il listino fattura a parte
++        # (es. scritture in cache a 1,25x l'input) anche se il nome cambia.
++        "raw_usage": usage,
++        "latency_sec": round(latency, 6),
++        "status": data.get("status"),
++        "verdict": verdict,
++        "prompt_version": VISION_PROMPT_VERSION,
+         "model": VISION_MODEL,
+         "provider": VISION_PROVIDER,
+         "image_detail": VISION_IMAGE_DETAIL,
+diff --git a/rag_providers/pipeline_rag/rag_engine/pipelines.py b/rag_providers/pipeline_rag/rag_engine/pipelines.py
+index f2e4599..472587b 100644
+--- a/rag_providers/pipeline_rag/rag_engine/pipelines.py
++++ b/rag_providers/pipeline_rag/rag_engine/pipelines.py
+@@ -541,6 +541,8 @@ class PipelineRunner:
+         nominati. Al VLM cloud vanno al massimo MAX_VISUAL_PAGES immagini.
+         ``visual_first``: con intento visivo esplicito l'evidenza visuale va in testa,
+         altrimenti resta dopo quella testuale per non distrarre il generatore.
++        Se il VLM chiude con ``ESITO: INSUFFICIENTE`` l'evidenza visuale si scarta e si
++        restituisce quella testuale (``visual_discarded``); i token VLM restano contati.
+         Restituisce (evidenza, livello_visuale_usato, token_in, token_out).
+         """
+         visual_started = time.perf_counter()
+@@ -598,7 +600,15 @@ class PipelineRunner:
+             visual_result = {
+                 "text": "",
+                 "input_tokens": 0,
++                "cached_input_tokens": 0,
+                 "output_tokens": 0,
++                "reasoning_tokens": 0,
++                "cache_write_tokens": None,
++                "raw_usage": {},
++                "latency_sec": 0.0,
++                "status": "error",
++                "verdict": "unknown",
++                "prompt_version": None,
+                 "model": VISION_MODEL or None,
+                 "provider": VISION_PROVIDER,
+                 "image_detail": VISION_IMAGE_DETAIL,
+@@ -609,6 +619,42 @@ class PipelineRunner:
+             warnings.append(
+                 "Vision cloud disabilitata: retrieval visuale attivo, interpretazione basata su OCR/testo pagina."
+             )
++        route["vision_provider"] = visual_result["provider"]
++        route["vision_model"] = visual_result["model"]
++        route["vision_image_detail"] = visual_result["image_detail"]
++        route["vision_max_output_tokens"] = VISION_MAX_OUTPUT_TOKENS
++        route["vision_prompt_version"] = visual_result.get("prompt_version")
++        route["visual_degraded"] = visual_result["degraded"]
++        route["vision_images_sent"] = 0 if visual_result["degraded"] else len(selected_pages)
++        route["vision_verdict"] = visual_result.get("verdict", "unknown")
++        # Usage della singola chiamata VLM, separato dai token del generatore locale:
++        # e' la base del costo per domanda visuale (i token restano spesi anche se
++        # l'evidenza viene poi scartata).
++        route["vision_usage"] = {
++            "calls": 0 if visual_result["degraded"] else 1,
++            "images": route["vision_images_sent"],
++            "input_tokens": int(visual_result.get("input_tokens", 0) or 0),
++            "cached_input_tokens": int(visual_result.get("cached_input_tokens", 0) or 0),
++            "output_tokens": int(visual_result.get("output_tokens", 0) or 0),
++            "reasoning_tokens": int(visual_result.get("reasoning_tokens", 0) or 0),
++            "cache_write_tokens": visual_result.get("cache_write_tokens"),
++            "raw_usage": visual_result.get("raw_usage") or {},
++            "latency_sec": float(visual_result.get("latency_sec", 0.0) or 0.0),
++            "status": visual_result.get("status"),
++        }
++        visual_in = int(visual_result["input_tokens"])
++        visual_out = int(visual_result["output_tokens"])
++        if not visual_result["degraded"] and route["vision_verdict"] == "insufficient":
++            # Il VLM dichiara che le immagini non rispondono: tenerle come evidenza
++            # distrae il generatore (prova breve 09/12, E02-2). Si risponde col solo testo.
++            route["visual_discarded"] = True
++            route["selected"] = "hybrid_reranked"
++            route["fallback_reason"] = "vlm_insufficient"
++            timings["visual_sec"] = timings.get("visual_sec", 0.0) + round(
++                time.perf_counter() - visual_started, 6
++            )
++            return text_evidence, False, visual_in, visual_out
++        route["visual_discarded"] = False
+         visual_evidence: list[Evidence] = []
+         for index, (page, score) in enumerate(selected, start=1):
+             element_type = str(page.get("element_type", "page"))
+@@ -638,16 +684,10 @@ class PipelineRunner:
+         dedup = {item.chunk_id: item for item in ordered}
+         evidence = list(dedup.values())[: max(top_k, top_k + selected_k)]
+         route["selected"] = "selective_multimodal"
+-        route["vision_provider"] = visual_result["provider"]
+-        route["vision_model"] = visual_result["model"]
+-        route["vision_image_detail"] = visual_result["image_detail"]
+-        route["vision_max_output_tokens"] = VISION_MAX_OUTPUT_TOKENS
+-        route["visual_degraded"] = visual_result["degraded"]
+-        route["vision_images_sent"] = 0 if visual_result["degraded"] else len(selected_pages)
+         timings["visual_sec"] = timings.get("visual_sec", 0.0) + round(
+             time.perf_counter() - visual_started, 6
+         )
+-        return evidence, True, int(visual_result["input_tokens"]), int(visual_result["output_tokens"])
++        return evidence, True, visual_in, visual_out
+ 
+ 
+     def _run_cascade(
+@@ -772,7 +812,12 @@ class PipelineRunner:
+                     }
+                 )
+                 route["visual"] = visual_route
+-                route["stop_reason"] = reason if used_visual else "no_visual_pages"
++                if used_visual:
++                    route["stop_reason"] = reason
++                elif visual_route.get("visual_discarded"):
++                    route["stop_reason"] = "visual_insufficient"
++                else:
++                    route["stop_reason"] = "no_visual_pages"
+                 evidence = visual_evidence
+                 if used_visual:
+                     executed = "selective_multimodal"
+diff --git a/test/benchmark_pipelines.py b/test/benchmark_pipelines.py
+index 10fa026..a76833c 100644
+--- a/test/benchmark_pipelines.py
++++ b/test/benchmark_pipelines.py
+@@ -139,7 +139,14 @@ def parse_bool(value: str | None, default: bool = True) -> bool:
+ 
+ 
+ def detected_abstention(answer: str) -> bool:
+-    normalized = " ".join(normalized_tokens(answer))
++    """Rifiuto = la risposta APRE con una formula di rifiuto.
++
++    Il prompt grounded-citations-v2 usa la frase fissa "Non posso rispondere: l'evidenza
++    non contiene questa informazione." e chiede di dichiarare le risposte parziali: una
++    risposta che risponde a una parte e scrive "l'evidenza non contiene" sull'altra non e'
++    un rifiuto (prova breve 09/12, C04). Si guardano quindi solo le prime 12 parole.
++    """
++    normalized = " ".join(normalized_tokens(answer)[:12])
+     markers = (
+         "non posso rispondere",
+         "evidenza insufficiente",
+@@ -233,6 +240,75 @@ def ollama_model_info(model: str) -> dict:
+     }
+ 
+ 
++# Listino OpenAI standard per gpt-6-luna, USD per 1M token (letto il 09/12/2026 da
++# https://developers.openai.com/docs/models/gpt-6-luna e /api/docs/pricing).
++# Le immagini sono fatturate come token di input; i token di ragionamento sono
++# gia' inclusi in output_tokens. Le scritture in cache costano 1,25x l'input: nella
++# prova breve 14.961 dei 15.994 token di input erano scritture (pannello OpenAI,
++# 0,0027 $ contro 0,0024 $ senza questa voce). Sovrascrivibile da riga di comando.
++VISION_PRICES_USD_PER_MTOK = {
++    "input": 0.10,
++    "cached_input": 0.01,
++    "cache_write": 0.125,
++    "output": 0.50,
++}
++VISION_PRICES_SOURCE = "https://developers.openai.com/docs/models/gpt-6-luna (letto 2026-12-09)"
++WARMUP_QUESTION = "Di che cosa tratta in generale il documento principale della raccolta?"
++
++
++def vision_cost_usd(metrics: dict, prices: dict[str, float]) -> tuple[float, str]:
++    """Costo della chiamata VLM e base del calcolo.
++
++    input = letto dalla cache + scritto in cache + resto; piu' output (ragionamento
++    compreso). Se l'API non riporta le scritture in cache, tutto l'input non letto
++    dalla cache si conta come scrittura: limite alto (prova breve: +0,9 % sul pannello).
++    """
++    input_tokens = int(metrics.get("vision_input_tokens", 0) or 0)
++    output_tokens = int(metrics.get("vision_output_tokens", 0) or 0)
++    if input_tokens == 0 and output_tokens == 0:
++        return 0.0, "no_call"
++    cached = min(int(metrics.get("vision_cached_input_tokens", 0) or 0), input_tokens)
++    reported_writes = metrics.get("vision_cache_write_tokens")
++    if reported_writes is None:
++        writes, basis = input_tokens - cached, "upper_bound_cache_write"
++    else:
++        writes, basis = min(int(reported_writes), input_tokens - cached), "reported_cache_write"
++    plain = input_tokens - cached - writes
++    cost = (
++        plain * prices["input"]
++        + cached * prices["cached_input"]
++        + writes * prices["cache_write"]
++        + output_tokens * prices["output"]
++    ) / 1_000_000
++    return cost, basis
++
++
++def warmup(engine_url: str, project_id: int, pipeline_id: str, model: str, top_k: int) -> dict:
++    """Una domanda fuori dataset prima di ogni blocco di pipeline, non misurata.
++
++    Carica generatore, reranker e CLIP cosi' che il primo item del blocco non paghi
++    il caricamento. Va senza chiave OpenAI: il livello visuale degrada a OCR e non
++    spende nulla.
++    """
++    started = time.perf_counter()
++    try:
++        result = query(engine_url, project_id, pipeline_id, WARMUP_QUESTION, model, top_k, "")
++        metrics = result.get("benchmark", {})
++        return {
++            "pipeline": pipeline_id,
++            "elapsed_sec": round(time.perf_counter() - started, 6),
++            "generation_load_sec": metrics.get("generation_load_sec"),
++            "vision_calls": metrics.get("vision_calls", 0),
++            "error": "",
++        }
++    except Exception as exc:
++        return {
++            "pipeline": pipeline_id,
++            "elapsed_sec": round(time.perf_counter() - started, 6),
++            "error": str(exc),
++        }
++
++
+ def main() -> None:
+     parser = argparse.ArgumentParser(description="Maxi confronto paired delle pipeline RAG")
+     parser.add_argument("--dataset", default="test/dataset_pipelines.csv")
+@@ -250,7 +326,22 @@ def main() -> None:
+         default="OPENAI_API_KEY",
+         help="Nome della variabile d'ambiente con la chiave per vision OpenAI; il valore non viene salvato.",
+     )
++    parser.add_argument("--no-warmup", action="store_true", help="Salta il riscaldamento per pipeline.")
++    parser.add_argument("--vision-price-input", type=float, default=VISION_PRICES_USD_PER_MTOK["input"])
++    parser.add_argument(
++        "--vision-price-cached-input", type=float, default=VISION_PRICES_USD_PER_MTOK["cached_input"]
++    )
++    parser.add_argument(
++        "--vision-price-cache-write", type=float, default=VISION_PRICES_USD_PER_MTOK["cache_write"]
++    )
++    parser.add_argument("--vision-price-output", type=float, default=VISION_PRICES_USD_PER_MTOK["output"])
+     args = parser.parse_args()
++    vision_prices = {
++        "input": args.vision_price_input,
++        "cached_input": args.vision_price_cached_input,
++        "cache_write": args.vision_price_cache_write,
++        "output": args.vision_price_output,
++    }
+     openai_api_key = os.getenv(args.openai_api_key_env, "").strip()
+ 
+     pipelines = [value.strip() for value in args.pipelines.split(",") if value.strip()]
+@@ -283,6 +374,10 @@ def main() -> None:
+         "top_k": args.top_k,
+         "repetitions": args.repetitions,
+         "vision_credentials_available": bool(openai_api_key),
++        "execution_order": "pipeline-major (ripetizione > pipeline > domanda)",
++        "warmup": "nessuno" if args.no_warmup else "1 domanda fuori dataset per blocco, senza chiave vision",
++        "vision_prices_usd_per_mtok": vision_prices,
++        "vision_prices_source": VISION_PRICES_SOURCE,
+         "engine_status": engine_status,
+         "artifact_status": artifact_status,
+     }
+@@ -290,16 +385,26 @@ def main() -> None:
+         json.dumps(manifest, ensure_ascii=False, indent=2), encoding="utf-8"
+     )
+     rows: list[dict[str, Any]] = []
++    warmups: list[dict[str, Any]] = []
+ 
++    # Ordine "pipeline-major": tutte le domande di una pipeline, poi la successiva.
++    # Con l'ordine per domanda, una pipeline che ricostruisce lo stesso prompt della
++    # precedente (es. la cascata ferma al livello 1 = hybrid_rrf) trova il prompt gia'
++    # nella cache KV di Ollama e risulta 2-3 volte piu' veloce (prova breve 09/12).
+     for repetition in range(1, args.repetitions + 1):
+-        for item_index, item in enumerate(dataset, start=1):
+-            question = item["question"].strip()
+-            gold_sources = parse_list(item.get("gold_sources", ""))
+-            gold_pages = parse_list(item.get("gold_pages", ""))
+-            gold_chunk_ids = parse_list(item.get("gold_chunk_ids", ""))
+-            ground_truth = item.get("ground_truth", "").strip()
+-            answerable = parse_bool(item.get("answerable", "true"))
+-            for pipeline_id in pipelines:
++        for pipeline_id in pipelines:
++            if not args.no_warmup:
++                print(f"[{repetition}/{args.repetitions}] riscaldamento {pipeline_id}")
++                warmups.append({"repetition": repetition, **warmup(
++                    engine_url, args.project_id, pipeline_id, args.model, args.top_k
++                )})
++            for item_index, item in enumerate(dataset, start=1):
++                question = item["question"].strip()
++                gold_sources = parse_list(item.get("gold_sources", ""))
++                gold_pages = parse_list(item.get("gold_pages", ""))
++                gold_chunk_ids = parse_list(item.get("gold_chunk_ids", ""))
++                ground_truth = item.get("ground_truth", "").strip()
++                answerable = parse_bool(item.get("answerable", "true"))
+                 print(
+                     f"[{repetition}/{args.repetitions}] "
+                     f"Q{item_index}/{len(dataset)} {pipeline_id}: {question[:65]}"
+@@ -364,6 +469,22 @@ def main() -> None:
+                             "reranking_latency_sec": metrics.get("reranking_latency_sec"),
+                             "visual_latency_sec": metrics.get("visual_latency_sec"),
+                             "generation_latency_sec": metrics.get("generation_latency_sec"),
++                            # Scomposizione Ollama: caricamento modello, lettura prompt
++                            # (~0 se il prefisso e' in cache KV), generazione.
++                            "generation_load_sec": metrics.get("generation_load_sec"),
++                            "generation_prompt_eval_sec": metrics.get("generation_prompt_eval_sec"),
++                            "generation_eval_sec": metrics.get("generation_eval_sec"),
++                            "vision_calls": metrics.get("vision_calls", 0),
++                            "vision_input_tokens": metrics.get("vision_input_tokens", 0),
++                            "vision_cached_input_tokens": metrics.get("vision_cached_input_tokens", 0),
++                            "vision_output_tokens": metrics.get("vision_output_tokens", 0),
++                            "vision_reasoning_tokens": metrics.get("vision_reasoning_tokens", 0),
++                            "vision_api_latency_sec": metrics.get("vision_api_latency_sec", 0.0),
++                            "vision_verdict": metrics.get("vision_verdict") or "",
++                            "visual_discarded": metrics.get("visual_discarded", False),
++                            "vision_cache_write_tokens": metrics.get("vision_cache_write_tokens"),
++                            "vision_cost_usd": round(vision_cost_usd(metrics, vision_prices)[0], 8),
++                            "vision_cost_basis": vision_cost_usd(metrics, vision_prices)[1],
+                             "input_tokens": metrics.get("input_tokens"),
+                             "output_tokens": metrics.get("output_tokens"),
+                             "retrieval_input_tokens": metrics.get("retrieval_input_tokens"),
+@@ -401,6 +522,11 @@ def main() -> None:
+         chunk_ndcgs = [float(row["chunk_ndcg"]) for row in successful if row.get("chunk_ndcg") is not None]
+         answer_f1s = [float(row["answer_token_f1"]) for row in successful if row.get("answer_token_f1") is not None]
+         answerability = [bool(row["answerability_correct"]) for row in successful if row.get("answerability_correct") is not None]
++        vision_rows = [row for row in successful if int(row.get("vision_calls") or 0) > 0]
++        vision_costs = [float(row["vision_cost_usd"]) for row in vision_rows]
++        load_events = [
++            row for row in successful if float(row.get("generation_load_sec") or 0.0) > 1.0
++        ]
+         summary[pipeline_id] = {
+             "runs": len(items),
+             "successes": len(successful),
+@@ -414,7 +540,29 @@ def main() -> None:
+             "chunk_ndcg_mean": statistics.fmean(chunk_ndcgs) if chunk_ndcgs else None,
+             "answer_token_f1_mean": statistics.fmean(answer_f1s) if answer_f1s else None,
+             "answerability_accuracy": statistics.fmean(answerability) if answerability else None,
++            # Righe in cui Ollama ha ricaricato il modello (>1 s): latenza da leggere a parte.
++            "generation_load_events": len(load_events),
++            "vision_calls": len(vision_rows),
++            "vision_images": sum(int(row.get("vision_images_sent") or 0) for row in vision_rows),
++            "vision_discarded": sum(1 for row in vision_rows if row.get("visual_discarded")),
++            "vision_input_tokens": sum(int(row.get("vision_input_tokens") or 0) for row in vision_rows),
++            "vision_cached_input_tokens": sum(
++                int(row.get("vision_cached_input_tokens") or 0) for row in vision_rows
++            ),
++            "vision_output_tokens": sum(int(row.get("vision_output_tokens") or 0) for row in vision_rows),
++            "vision_reasoning_tokens": sum(
++                int(row.get("vision_reasoning_tokens") or 0) for row in vision_rows
++            ),
++            "vision_cost_usd_total": round(sum(vision_costs), 6),
++            "vision_cost_usd_per_visual_call_mean": statistics.fmean(vision_costs) if vision_costs else None,
++            "vision_cost_usd_per_question_mean": (
++                sum(vision_costs) / len(successful) if successful else None
++            ),
+         }
++    manifest["warmups"] = warmups
++    (output_dir / "manifest.json").write_text(
++        json.dumps(manifest, ensure_ascii=False, indent=2), encoding="utf-8"
++    )
+     summary_path = output_dir / "summary.json"
+     summary_path.write_text(json.dumps(summary, ensure_ascii=False, indent=2), encoding="utf-8")
+     print(f"Risultati: {csv_path}")
+diff --git a/test/eval/run.sh b/test/eval/run.sh
+index c9ae27b..60a08b9 100755
+--- a/test/eval/run.sh
++++ b/test/eval/run.sh
+@@ -11,6 +11,6 @@ docker compose run --rm --no-deps -T \
+   -v "$PWD:/repo" -w /repo \
+   -e RAG_ENGINE_URL=http://rag-engine:8906 \
+   -e OLLAMA_BASE_URL=http://host.docker.internal:11434 \
+-  -e OPENAI_API_KEY="${OPENAI_API_KEY:-}" \
+-  -e ANTHROPIC_API_KEY="${ANTHROPIC_API_KEY:-}" \
++  -e OPENAI_API_KEY \
++  -e ANTHROPIC_API_KEY \
+   rag-engine sh -c 'pip install -q --disable-pip-version-check -r test/eval/requirements-eval.txt >/dev/null 2>&1 || echo "ATTENZIONE: installazione dipendenze di valutazione fallita" >&2; exec python "$@"' _ "$@"
+diff --git a/test/test_pipeline_core.py b/test/test_pipeline_core.py
+index c9ad651..7dbcf37 100644
+--- a/test/test_pipeline_core.py
++++ b/test/test_pipeline_core.py
+@@ -25,7 +25,7 @@ from rag_engine.engine import RagEngine  # noqa: E402
+ from rag_engine.docling_parser import _needs_adaptive_ocr, _quality_score, _text_quality  # noqa: E402
+ from rag_engine.indexes import ensure_dense_index, ensure_visual_index, load_dense_index  # noqa: E402
+ from rag_engine.ingestion import build_visual_pages, sync_corpus  # noqa: E402
+-from rag_engine.llm import generate, inspect_visual_pages, plan_queries  # noqa: E402
++from rag_engine.llm import generate, inspect_visual_pages, parse_visual_verdict, plan_queries  # noqa: E402
+ from rag_engine.models import Evidence, PageRecord  # noqa: E402
+ from rag_engine.pipelines import (  # noqa: E402
+     PipelineRunner,
+@@ -213,6 +213,51 @@ class PipelineCoreTest(unittest.TestCase):
+         self.assertEqual(evidence[0].chunk_id, "c1")  # senza intento esplicito il testo resta primo
+         self.assertIn("valore letto", evidence[1].text)
+ 
++    def test_visual_level_discards_evidence_when_vlm_declares_it_insufficient(self):
++        sync_corpus(self.store, self.root)
++        document = next(
++            item for item in self.store.documents() if item["relative_path"] == "intro.md"
++        )
++        self.store.replace_visual_pages([
++            PageRecord(
++                page_id="figure-1", page=1, element_type="figure", text="[FIGURA] OCR",
++                document_id=document["document_id"], image_path=str(self.root / "schema.png"),
++                content_hash="fixture-hash", width=64, height=48,
++            ),
++        ])
++        text = Evidence(
++            chunk_id="c1", document_id=document["document_id"], source="intro.md",
++            text="Testo della pagina 1", page=1, section="", modality="text", path="intro.md",
++        )
++        runner = PipelineRunner(self.store)
++        route: dict = {}
++        with patch("rag_engine.pipelines.visual_search", return_value=[]), patch(
++            "rag_engine.pipelines.inspect_visual_pages",
++            return_value={"text": "Nessun dato pertinente.", "input_tokens": 1200,
++                          "cached_input_tokens": 0, "output_tokens": 80, "reasoning_tokens": 40,
++                          "latency_sec": 2.5, "status": "completed", "verdict": "insufficient",
++                          "prompt_version": "vision_v2_esito", "model": "gpt-6-luna",
++                          "provider": "openai", "image_detail": "high", "degraded": False},
++        ):
++            evidence, used, tokens_in, tokens_out = runner._visual_escalation(
++                "Quanto vale?", [text], 4, "key", route, [], {}, visual_first=False
++            )
++        self.assertFalse(used)
++        self.assertEqual([item.chunk_id for item in evidence], ["c1"])  # solo testo
++        self.assertTrue(route["visual_discarded"])
++        self.assertEqual(route["fallback_reason"], "vlm_insufficient")
++        # la chiamata e' stata pagata: token e usage restano registrati
++        self.assertEqual((tokens_in, tokens_out), (1200, 80))
++        self.assertEqual(route["vision_usage"]["calls"], 1)
++        self.assertEqual(route["vision_usage"]["reasoning_tokens"], 40)
++
++    def test_visual_verdict_line_is_parsed_and_removed(self):
++        verdict, text = parse_visual_verdict("Immagine 1: Pil +0,5%.\nESITO: PARZIALE")
++        self.assertEqual((verdict, text), ("partial", "Immagine 1: Pil +0,5%."))
++        self.assertEqual(parse_visual_verdict("Niente.\n**ESITO: INSUFFICIENTE**")[0], "insufficient")
++        self.assertEqual(parse_visual_verdict("esito: sufficiente")[0], "sufficient")
++        self.assertEqual(parse_visual_verdict("Testo senza riga finale"), ("unknown", "Testo senza riga finale"))
++
+     def test_visual_inspection_uses_openai_responses_with_selected_images_only(self):
+         image_path = self.root / "schema.png"
+ 
+@@ -222,8 +267,14 @@ class PipelineCoreTest(unittest.TestCase):
+ 
+             def json(self):
+                 return {
+-                    "output_text": "La figura mostra uno schema RAG.",
+-                    "usage": {"input_tokens": 42, "output_tokens": 9},
++                    "output_text": "La figura mostra uno schema RAG.\nESITO: SUFFICIENTE",
++                    "status": "completed",
++                    "usage": {
++                        "input_tokens": 42,
++                        "input_tokens_details": {"cached_tokens": 2},
++                        "output_tokens": 9,
++                        "output_tokens_details": {"reasoning_tokens": 4},
++                    },
+                 }
+ 
+         with patch("rag_engine.llm.requests.post", return_value=FakeResponse()) as post:
+@@ -249,6 +300,13 @@ class PipelineCoreTest(unittest.TestCase):
+         self.assertEqual(image_blocks[0]["detail"], "high")
+         self.assertEqual(result["provider"], "openai")
+         self.assertEqual(result["input_tokens"], 42)
++        self.assertEqual(result["cached_input_tokens"], 2)
++        self.assertEqual(result["reasoning_tokens"], 4)
++        self.assertIsNone(result["cache_write_tokens"])  # campo non riportato -> None
++        self.assertEqual(result["raw_usage"]["input_tokens"], 42)
++        self.assertEqual(result["verdict"], "sufficient")
++        self.assertEqual(result["text"], "La figura mostra uno schema RAG.")
++        self.assertIn("ESITO: INSUFFICIENTE", payload["input"][0]["content"][0]["text"])
+         self.assertFalse(result["degraded"])
+ 
+     def test_every_ollama_call_sends_the_same_generation_options(self):

@@ -139,7 +139,14 @@ def parse_bool(value: str | None, default: bool = True) -> bool:
 
 
 def detected_abstention(answer: str) -> bool:
-    normalized = " ".join(normalized_tokens(answer))
+    """Rifiuto = la risposta APRE con una formula di rifiuto.
+
+    Il prompt grounded-citations-v2 usa la frase fissa "Non posso rispondere: l'evidenza
+    non contiene questa informazione." e chiede di dichiarare le risposte parziali: una
+    risposta che risponde a una parte e scrive "l'evidenza non contiene" sull'altra non e'
+    un rifiuto (prova breve 09/12, C04). Si guardano quindi solo le prime 12 parole.
+    """
+    normalized = " ".join(normalized_tokens(answer)[:12])
     markers = (
         "non posso rispondere",
         "evidenza insufficiente",
@@ -233,6 +240,75 @@ def ollama_model_info(model: str) -> dict:
     }
 
 
+# Listino OpenAI standard per gpt-6-luna, USD per 1M token (letto il 09/12/2026 da
+# https://developers.openai.com/docs/models/gpt-6-luna e /api/docs/pricing).
+# Le immagini sono fatturate come token di input; i token di ragionamento sono
+# gia' inclusi in output_tokens. Le scritture in cache costano 1,25x l'input: nella
+# prova breve 14.961 dei 15.994 token di input erano scritture (pannello OpenAI,
+# 0,0027 $ contro 0,0024 $ senza questa voce). Sovrascrivibile da riga di comando.
+VISION_PRICES_USD_PER_MTOK = {
+    "input": 0.10,
+    "cached_input": 0.01,
+    "cache_write": 0.125,
+    "output": 0.50,
+}
+VISION_PRICES_SOURCE = "https://developers.openai.com/docs/models/gpt-6-luna (letto 2026-12-09)"
+WARMUP_QUESTION = "Di che cosa tratta in generale il documento principale della raccolta?"
+
+
+def vision_cost_usd(metrics: dict, prices: dict[str, float]) -> tuple[float, str]:
+    """Costo della chiamata VLM e base del calcolo.
+
+    input = letto dalla cache + scritto in cache + resto; piu' output (ragionamento
+    compreso). Se l'API non riporta le scritture in cache, tutto l'input non letto
+    dalla cache si conta come scrittura: limite alto (prova breve: +0,9 % sul pannello).
+    """
+    input_tokens = int(metrics.get("vision_input_tokens", 0) or 0)
+    output_tokens = int(metrics.get("vision_output_tokens", 0) or 0)
+    if input_tokens == 0 and output_tokens == 0:
+        return 0.0, "no_call"
+    cached = min(int(metrics.get("vision_cached_input_tokens", 0) or 0), input_tokens)
+    reported_writes = metrics.get("vision_cache_write_tokens")
+    if reported_writes is None:
+        writes, basis = input_tokens - cached, "upper_bound_cache_write"
+    else:
+        writes, basis = min(int(reported_writes), input_tokens - cached), "reported_cache_write"
+    plain = input_tokens - cached - writes
+    cost = (
+        plain * prices["input"]
+        + cached * prices["cached_input"]
+        + writes * prices["cache_write"]
+        + output_tokens * prices["output"]
+    ) / 1_000_000
+    return cost, basis
+
+
+def warmup(engine_url: str, project_id: int, pipeline_id: str, model: str, top_k: int) -> dict:
+    """Una domanda fuori dataset prima di ogni blocco di pipeline, non misurata.
+
+    Carica generatore, reranker e CLIP cosi' che il primo item del blocco non paghi
+    il caricamento. Va senza chiave OpenAI: il livello visuale degrada a OCR e non
+    spende nulla.
+    """
+    started = time.perf_counter()
+    try:
+        result = query(engine_url, project_id, pipeline_id, WARMUP_QUESTION, model, top_k, "")
+        metrics = result.get("benchmark", {})
+        return {
+            "pipeline": pipeline_id,
+            "elapsed_sec": round(time.perf_counter() - started, 6),
+            "generation_load_sec": metrics.get("generation_load_sec"),
+            "vision_calls": metrics.get("vision_calls", 0),
+            "error": "",
+        }
+    except Exception as exc:
+        return {
+            "pipeline": pipeline_id,
+            "elapsed_sec": round(time.perf_counter() - started, 6),
+            "error": str(exc),
+        }
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description="Maxi confronto paired delle pipeline RAG")
     parser.add_argument("--dataset", default="test/dataset_pipelines.csv")
@@ -250,7 +326,22 @@ def main() -> None:
         default="OPENAI_API_KEY",
         help="Nome della variabile d'ambiente con la chiave per vision OpenAI; il valore non viene salvato.",
     )
+    parser.add_argument("--no-warmup", action="store_true", help="Salta il riscaldamento per pipeline.")
+    parser.add_argument("--vision-price-input", type=float, default=VISION_PRICES_USD_PER_MTOK["input"])
+    parser.add_argument(
+        "--vision-price-cached-input", type=float, default=VISION_PRICES_USD_PER_MTOK["cached_input"]
+    )
+    parser.add_argument(
+        "--vision-price-cache-write", type=float, default=VISION_PRICES_USD_PER_MTOK["cache_write"]
+    )
+    parser.add_argument("--vision-price-output", type=float, default=VISION_PRICES_USD_PER_MTOK["output"])
     args = parser.parse_args()
+    vision_prices = {
+        "input": args.vision_price_input,
+        "cached_input": args.vision_price_cached_input,
+        "cache_write": args.vision_price_cache_write,
+        "output": args.vision_price_output,
+    }
     openai_api_key = os.getenv(args.openai_api_key_env, "").strip()
 
     pipelines = [value.strip() for value in args.pipelines.split(",") if value.strip()]
@@ -283,6 +374,10 @@ def main() -> None:
         "top_k": args.top_k,
         "repetitions": args.repetitions,
         "vision_credentials_available": bool(openai_api_key),
+        "execution_order": "pipeline-major (ripetizione > pipeline > domanda)",
+        "warmup": "nessuno" if args.no_warmup else "1 domanda fuori dataset per blocco, senza chiave vision",
+        "vision_prices_usd_per_mtok": vision_prices,
+        "vision_prices_source": VISION_PRICES_SOURCE,
         "engine_status": engine_status,
         "artifact_status": artifact_status,
     }
@@ -290,16 +385,26 @@ def main() -> None:
         json.dumps(manifest, ensure_ascii=False, indent=2), encoding="utf-8"
     )
     rows: list[dict[str, Any]] = []
+    warmups: list[dict[str, Any]] = []
 
+    # Ordine "pipeline-major": tutte le domande di una pipeline, poi la successiva.
+    # Con l'ordine per domanda, una pipeline che ricostruisce lo stesso prompt della
+    # precedente (es. la cascata ferma al livello 1 = hybrid_rrf) trova il prompt gia'
+    # nella cache KV di Ollama e risulta 2-3 volte piu' veloce (prova breve 09/12).
     for repetition in range(1, args.repetitions + 1):
-        for item_index, item in enumerate(dataset, start=1):
-            question = item["question"].strip()
-            gold_sources = parse_list(item.get("gold_sources", ""))
-            gold_pages = parse_list(item.get("gold_pages", ""))
-            gold_chunk_ids = parse_list(item.get("gold_chunk_ids", ""))
-            ground_truth = item.get("ground_truth", "").strip()
-            answerable = parse_bool(item.get("answerable", "true"))
-            for pipeline_id in pipelines:
+        for pipeline_id in pipelines:
+            if not args.no_warmup:
+                print(f"[{repetition}/{args.repetitions}] riscaldamento {pipeline_id}")
+                warmups.append({"repetition": repetition, **warmup(
+                    engine_url, args.project_id, pipeline_id, args.model, args.top_k
+                )})
+            for item_index, item in enumerate(dataset, start=1):
+                question = item["question"].strip()
+                gold_sources = parse_list(item.get("gold_sources", ""))
+                gold_pages = parse_list(item.get("gold_pages", ""))
+                gold_chunk_ids = parse_list(item.get("gold_chunk_ids", ""))
+                ground_truth = item.get("ground_truth", "").strip()
+                answerable = parse_bool(item.get("answerable", "true"))
                 print(
                     f"[{repetition}/{args.repetitions}] "
                     f"Q{item_index}/{len(dataset)} {pipeline_id}: {question[:65]}"
@@ -364,6 +469,22 @@ def main() -> None:
                             "reranking_latency_sec": metrics.get("reranking_latency_sec"),
                             "visual_latency_sec": metrics.get("visual_latency_sec"),
                             "generation_latency_sec": metrics.get("generation_latency_sec"),
+                            # Scomposizione Ollama: caricamento modello, lettura prompt
+                            # (~0 se il prefisso e' in cache KV), generazione.
+                            "generation_load_sec": metrics.get("generation_load_sec"),
+                            "generation_prompt_eval_sec": metrics.get("generation_prompt_eval_sec"),
+                            "generation_eval_sec": metrics.get("generation_eval_sec"),
+                            "vision_calls": metrics.get("vision_calls", 0),
+                            "vision_input_tokens": metrics.get("vision_input_tokens", 0),
+                            "vision_cached_input_tokens": metrics.get("vision_cached_input_tokens", 0),
+                            "vision_output_tokens": metrics.get("vision_output_tokens", 0),
+                            "vision_reasoning_tokens": metrics.get("vision_reasoning_tokens", 0),
+                            "vision_api_latency_sec": metrics.get("vision_api_latency_sec", 0.0),
+                            "vision_verdict": metrics.get("vision_verdict") or "",
+                            "visual_discarded": metrics.get("visual_discarded", False),
+                            "vision_cache_write_tokens": metrics.get("vision_cache_write_tokens"),
+                            "vision_cost_usd": round(vision_cost_usd(metrics, vision_prices)[0], 8),
+                            "vision_cost_basis": vision_cost_usd(metrics, vision_prices)[1],
                             "input_tokens": metrics.get("input_tokens"),
                             "output_tokens": metrics.get("output_tokens"),
                             "retrieval_input_tokens": metrics.get("retrieval_input_tokens"),
@@ -401,6 +522,11 @@ def main() -> None:
         chunk_ndcgs = [float(row["chunk_ndcg"]) for row in successful if row.get("chunk_ndcg") is not None]
         answer_f1s = [float(row["answer_token_f1"]) for row in successful if row.get("answer_token_f1") is not None]
         answerability = [bool(row["answerability_correct"]) for row in successful if row.get("answerability_correct") is not None]
+        vision_rows = [row for row in successful if int(row.get("vision_calls") or 0) > 0]
+        vision_costs = [float(row["vision_cost_usd"]) for row in vision_rows]
+        load_events = [
+            row for row in successful if float(row.get("generation_load_sec") or 0.0) > 1.0
+        ]
         summary[pipeline_id] = {
             "runs": len(items),
             "successes": len(successful),
@@ -414,7 +540,29 @@ def main() -> None:
             "chunk_ndcg_mean": statistics.fmean(chunk_ndcgs) if chunk_ndcgs else None,
             "answer_token_f1_mean": statistics.fmean(answer_f1s) if answer_f1s else None,
             "answerability_accuracy": statistics.fmean(answerability) if answerability else None,
+            # Righe in cui Ollama ha ricaricato il modello (>1 s): latenza da leggere a parte.
+            "generation_load_events": len(load_events),
+            "vision_calls": len(vision_rows),
+            "vision_images": sum(int(row.get("vision_images_sent") or 0) for row in vision_rows),
+            "vision_discarded": sum(1 for row in vision_rows if row.get("visual_discarded")),
+            "vision_input_tokens": sum(int(row.get("vision_input_tokens") or 0) for row in vision_rows),
+            "vision_cached_input_tokens": sum(
+                int(row.get("vision_cached_input_tokens") or 0) for row in vision_rows
+            ),
+            "vision_output_tokens": sum(int(row.get("vision_output_tokens") or 0) for row in vision_rows),
+            "vision_reasoning_tokens": sum(
+                int(row.get("vision_reasoning_tokens") or 0) for row in vision_rows
+            ),
+            "vision_cost_usd_total": round(sum(vision_costs), 6),
+            "vision_cost_usd_per_visual_call_mean": statistics.fmean(vision_costs) if vision_costs else None,
+            "vision_cost_usd_per_question_mean": (
+                sum(vision_costs) / len(successful) if successful else None
+            ),
         }
+    manifest["warmups"] = warmups
+    (output_dir / "manifest.json").write_text(
+        json.dumps(manifest, ensure_ascii=False, indent=2), encoding="utf-8"
+    )
     summary_path = output_dir / "summary.json"
     summary_path.write_text(json.dumps(summary, ensure_ascii=False, indent=2), encoding="utf-8")
     print(f"Risultati: {csv_path}")

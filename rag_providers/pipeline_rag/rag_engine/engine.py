@@ -47,6 +47,38 @@ from .registry import PIPELINES, get_pipeline
 from .store import ProjectStore, stable_hash
 
 
+
+def _generation_timings(generated: dict[str, Any]) -> dict[str, Any]:
+    """Tempi interni Ollama della generazione finale (None per OpenAI o risposta vuota)."""
+    return {
+        "generation_load_sec": generated.get("ollama_load_sec"),
+        "generation_prompt_eval_sec": generated.get("ollama_prompt_eval_sec"),
+        "generation_eval_sec": generated.get("ollama_eval_sec"),
+    }
+
+
+def _vision_metrics(route: dict[str, Any]) -> dict[str, Any]:
+    """Usage VLM separato dai token del generatore locale.
+
+    selective_multimodal scrive ``vision_usage`` nella route; la cascata lo annida in
+    ``route["visual"]``. Senza chiamata visuale i campi valgono zero.
+    """
+    visual = route.get("visual") if isinstance(route.get("visual"), dict) else route
+    usage = visual.get("vision_usage") or {}
+    return {
+        "vision_calls": int(usage.get("calls", 0) or 0),
+        "vision_images": int(usage.get("images", 0) or 0),
+        "vision_input_tokens": int(usage.get("input_tokens", 0) or 0),
+        "vision_cached_input_tokens": int(usage.get("cached_input_tokens", 0) or 0),
+        "vision_output_tokens": int(usage.get("output_tokens", 0) or 0),
+        "vision_reasoning_tokens": int(usage.get("reasoning_tokens", 0) or 0),
+        # None = l'API non ha riportato le scritture in cache (il costo usa il limite alto).
+        "vision_cache_write_tokens": usage.get("cache_write_tokens"),
+        "vision_api_latency_sec": float(usage.get("latency_sec", 0.0) or 0.0),
+        "vision_verdict": visual.get("vision_verdict"),
+        "visual_discarded": bool(visual.get("visual_discarded", False)),
+    }
+
 class _ProcessResourceSampler:
     """Sample CPU time and process-tree RSS for the lifetime of one operation."""
 
@@ -480,8 +512,10 @@ RISPOSTA:
             "generation_latency_sec": round(generation_sec, 6),
             "total_latency_sec": round(total_sec, 6),
             "time_to_first_token_sec": None,
+            **_generation_timings(generated),
             "input_tokens": generated["input_tokens"] + retrieval.input_tokens,
             "output_tokens": generated["output_tokens"] + retrieval.output_tokens,
+            **_vision_metrics(retrieval.route),
             # Token spesi dal solo recupero (planner, correzione, VLM): servono a stimare il
             # costo cumulativo dei livelli della cascata separandolo dalla generazione finale.
             "retrieval_input_tokens": retrieval.input_tokens,
@@ -550,6 +584,7 @@ RISPOSTA:
         first_token_at: float | None = None
         complete_answer: list[str] = []
         generation_input_tokens = generation_output_tokens = 0
+        generation_done: dict[str, Any] = {}
         generator = (
             stream_generate(prompt, model, api_key=openai_api_key)
             if citations
@@ -566,6 +601,7 @@ RISPOSTA:
             if event.get("done"):
                 generation_input_tokens = event.get("input_tokens", 0)
                 generation_output_tokens = event.get("output_tokens", 0)
+                generation_done = event
 
         finished = time.perf_counter()
         metrics = {
@@ -582,8 +618,10 @@ RISPOSTA:
             "time_to_first_token_sec": (
                 round(first_token_at - started, 6) if first_token_at is not None else None
             ),
+            **_generation_timings(generation_done),
             "input_tokens": generation_input_tokens + retrieval.input_tokens,
             "output_tokens": generation_output_tokens + retrieval.output_tokens,
+            **_vision_metrics(retrieval.route),
             "retrieval_input_tokens": retrieval.input_tokens,
             "retrieval_output_tokens": retrieval.output_tokens,
             "retrieved_chunks": len(citations),

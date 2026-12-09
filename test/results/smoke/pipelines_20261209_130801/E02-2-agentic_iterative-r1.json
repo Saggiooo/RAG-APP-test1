@@ -1,0 +1,176 @@
+{
+  "request_id": "ae43d355-2248-4c81-85f4-15aedd23195c",
+  "answer": "Nel 2025 gli investimenti nelle costruzioni sono ripartiti dopo il calo dell'anno precedente, con un aumento del 3,3 per cento. Questo incremento è stato guidato da una crescita più marcata nel settore non residenziale, mentre il comparto residenziale ha continuato a ridursi [C3]. Il calo dell'anno prima è stato connesso con la riduzione delle agevolazioni fiscali per l'edilizia [C2].",
+  "pipeline": "agentic_iterative",
+  "pipeline_requested": "agentic_iterative",
+  "route": {
+    "router": "llm_planner",
+    "selected": "agentic_iterative",
+    "plan": {
+      "complex": true,
+      "queries": [
+        "Nel 2025 gli investimenti nelle costruzioni sono ripartiti dopo il calo dell'anno prima?",
+        "Qual è stato il volume degli investimenti nelle costruzioni nel 2024?",
+        "Qual è la distribuzione dei settori delle costruzioni nel 2025?"
+      ],
+      "reason": "La domanda richiede informazioni su dati precedenti e attuali per comprendere la ripartizione degli investimenti, necessitando di confronti e analisi di più fonti.",
+      "input_tokens": 139,
+      "output_tokens": 135
+    },
+    "sufficiency": {
+      "sufficient": true,
+      "confidence": 0.8497,
+      "reason": "heuristic_v1",
+      "best_dense": 0.8843,
+      "dense_margin": 0.0012,
+      "best_reranker": 4.9649,
+      "source_count": 1
+    },
+    "read_gate": {
+      "passed": true,
+      "evidence_count": 4
+    }
+  },
+  "citations": [
+    {
+      "chunk_id": "e29c6baef219db94aba149d60cc53ad36c4b7310535c33e9df56efc8d8b8da2d",
+      "document_id": "ff5adc7957238db0b0a45716e765375bb5c1c1719ca3f0d32a7f745e176e7e01",
+      "source": "esterni/02_BancaItalia_Relazione_annuale_2025.pdf",
+      "text": "Gli investimenti\n\nNel 2025 è ripresa l'accumulazione lorda di capitale dell'economia italiana (3,5 per cento, da -3,1 nel 2024; tav. 6.1), innalzando la quota di investimenti sul PIL. Tale dinamica è stata sostenuta da incentivi fiscali, come il piano Transizione 5.0, e dal PNRR, che hanno trainato in particolare gli investimenti in costruzioni non residenziali e quelli in macchinari e attrezzature, inclusi i mezzi di trasporto. All'aumento della spesa per beni strumentali avrebbero contribuito anche i maggiori investimenti in energie rinnovabili (cfr. il riquadro: La produzione di elettricità da fonti energetiche rinnovabili in Italia del capitolo 14). La spesa per immobili residenziali è invece ancora diminuita, dopo la forte contrazione dell'anno precedente connessa con il netto ridimensionamento del Superbonus. È infine proseguita la crescita degli investimenti in prodotti di proprietà intellettuale, in linea con una tendenza di lungo periodo 5 .",
+      "page": 92,
+      "section": "Gli investimenti",
+      "modality": "text",
+      "path": "/documents/CORPUS_TESI/esterni/02_BancaItalia_Relazione_annuale_2025.pdf",
+      "bbox": [
+        0.2,
+        0.396319,
+        0.866761,
+        0.560874
+      ],
+      "scores": {
+        "dense": 0.8831079006195068,
+        "bm25": 20.511534400285914,
+        "rrf": 0.07540411094581265,
+        "reranker": 4.96486234664917
+      },
+      "citation_id": "C1"
+    },
+    {
+      "chunk_id": "b4976ee6c959513bc1f60b0c46ae71ded6b0d153097778616f88c7bf4ee00f96",
+      "document_id": "ff5adc7957238db0b0a45716e765375bb5c1c1719ca3f0d32a7f745e176e7e01",
+      "source": "esterni/02_BancaItalia_Relazione_annuale_2025.pdf",
+      "text": "LA DIFESA IN ITALIA: STRUTTURA DELLA FILIERA E IMPATTI MACROECONOMICI DI UN INCREMENTO DELLA SPESA\n\nNelle costruzioni il valore aggiunto è aumentato dopo il calo del 2024 connesso con la riduzione delle agevolazioni fiscali per l'edilizia. Gli investimenti sono cresciuti in misura più accentuata nella componente non residenziale (cfr. il paragrafo: Gli investimenti), anche grazie ai finanziamenti del Piano nazionale di ripresa e resilienza (PNRR; cfr. il riquadro: L'attuazione del PNRR nelle sue fasi conclusive del capitolo 4). Sulla base dell'indagine Invind, condotta tra febbraio e maggio di quest'anno, il 47 per cento delle imprese con almeno dieci addetti prevede di ricevere nel 2026 ordini legati ai bandi del PNRR (dal 51 nel secondo semestre del 2025).",
+      "page": 90,
+      "section": "LA DIFESA IN ITALIA: STRUTTURA DELLA FILIERA E IMPATTI MACROECONOMICI DI UN INCREMENTO DELLA SPESA",
+      "modality": "text",
+      "path": "/documents/CORPUS_TESI/esterni/02_BancaItalia_Relazione_annuale_2025.pdf",
+      "bbox": [
+        0.2,
+        0.6842,
+        0.866709,
+        0.818452
+      ],
+      "scores": {
+        "dense": 0.8842669129371643,
+        "bm25": 27.977751024523172,
+        "rrf": 0.07963749024199844,
+        "reranker": 4.895660877227783
+      },
+      "citation_id": "C2"
+    },
+    {
+      "chunk_id": "9688b5aad1173df24b2cce6811efc8ec375b03bf39165d0f0c4162e52883b24d",
+      "document_id": "ff5adc7957238db0b0a45716e765375bb5c1c1719ca3f0d32a7f745e176e7e01",
+      "source": "esterni/02_BancaItalia_Relazione_annuale_2025.pdf",
+      "text": "L'ECONOMIA ITALIANA\n4. IL QUADRO DI INSIEME\nGli andamenti nel 2025\n\nLa spesa per macchinari e attrezzature è aumentata, anche per i maggiori investimenti in energie rinnovabili, così come gli acquisti in mezzi di trasporto. La spesa in proprietà intellettuale ha continuato a espandersi a ritmi sostenuti (4,0 per cento; 4,3 nel 2024). Gli investimenti in costruzioni sono cresciuti del 3,3 per cento: come nell'anno precedente si sono ridotti nel comparto residenziale e sono saliti in quello non residenziale, trainati dall'avanzamento dei progetti di investimento pubblico (cfr. il riquadro: L'attuazione del PNRR nelle sue fasi conclusive).",
+      "page": 59,
+      "section": "Gli andamenti nel 2025",
+      "modality": "text",
+      "path": "/documents/CORPUS_TESI/esterni/02_BancaItalia_Relazione_annuale_2025.pdf",
+      "bbox": [
+        0.133333,
+        0.12359,
+        0.800103,
+        0.227538
+      ],
+      "scores": {
+        "dense": 0.8737691044807434,
+        "bm25": 22.457234042665615,
+        "rrf": 0.0620789364169239,
+        "reranker": 2.8170013427734375
+      },
+      "citation_id": "C3"
+    },
+    {
+      "chunk_id": "738a8aa30737bc67b5d3108b93b5d3157164e4199cc0335860b3a66d28932ccf",
+      "document_id": "ff5adc7957238db0b0a45716e765375bb5c1c1719ca3f0d32a7f745e176e7e01",
+      "source": "esterni/02_BancaItalia_Relazione_annuale_2025.pdf",
+      "text": "6. LE IMPRESE\n\nNel 2025 il valore aggiunto in Italia ha continuato a crescere in misura moderata, riflettendo sia l'espansione marcata dell'attività nelle costruzioni e nel comparto energetico sia quella più contenuta nei servizi; si è contrapposta la lieve contrazione nella manifattura, con l'eccezione di alcuni settori tra cui la difesa. È ripresa l'accumulazione di capitale, sostenuta dagli incentivi alle transizioni digitale ed ecologica e dal progressivo allentamento della politica monetaria.\n\nLa produttività del lavoro nel settore privato non agricolo e al netto dei servizi finanziari e immobiliari è tornata a salire dopo due anni di calo; nel totale dell'economia è invece ancora diminuita. Il rapporto tra capitale e ore lavorate è cresciuto per la prima volta in oltre un decennio.",
+      "page": 86,
+      "section": "6. LE IMPRESE",
+      "modality": "text",
+      "path": "/documents/CORPUS_TESI/esterni/02_BancaItalia_Relazione_annuale_2025.pdf",
+      "bbox": [
+        0.2,
+        0.259954,
+        0.866749,
+        0.424509
+      ],
+      "scores": {
+        "dense": 0.8686856031417847,
+        "bm25": 19.825821524055034,
+        "rrf": 0.05830291032496915,
+        "reranker": 2.6481244564056396
+      },
+      "citation_id": "C4"
+    }
+  ],
+  "sources": [
+    "esterni/02_BancaItalia_Relazione_annuale_2025.pdf"
+  ],
+  "contexts": [
+    "Gli investimenti\n\nNel 2025 è ripresa l'accumulazione lorda di capitale dell'economia italiana (3,5 per cento, da -3,1 nel 2024; tav. 6.1), innalzando la quota di investimenti sul PIL. Tale dinamica è stata sostenuta da incentivi fiscali, come il piano Transizione 5.0, e dal PNRR, che hanno trainato in particolare gli investimenti in costruzioni non residenziali e quelli in macchinari e attrezzature, inclusi i mezzi di trasporto. All'aumento della spesa per beni strumentali avrebbero contribuito anche i maggiori investimenti in energie rinnovabili (cfr. il riquadro: La produzione di elettricità da fonti energetiche rinnovabili in Italia del capitolo 14). La spesa per immobili residenziali è invece ancora diminuita, dopo la forte contrazione dell'anno precedente connessa con il netto ridimensionamento del Superbonus. È infine proseguita la crescita degli investimenti in prodotti di proprietà intellettuale, in linea con una tendenza di lungo periodo 5 .",
+    "LA DIFESA IN ITALIA: STRUTTURA DELLA FILIERA E IMPATTI MACROECONOMICI DI UN INCREMENTO DELLA SPESA\n\nNelle costruzioni il valore aggiunto è aumentato dopo il calo del 2024 connesso con la riduzione delle agevolazioni fiscali per l'edilizia. Gli investimenti sono cresciuti in misura più accentuata nella componente non residenziale (cfr. il paragrafo: Gli investimenti), anche grazie ai finanziamenti del Piano nazionale di ripresa e resilienza (PNRR; cfr. il riquadro: L'attuazione del PNRR nelle sue fasi conclusive del capitolo 4). Sulla base dell'indagine Invind, condotta tra febbraio e maggio di quest'anno, il 47 per cento delle imprese con almeno dieci addetti prevede di ricevere nel 2026 ordini legati ai bandi del PNRR (dal 51 nel secondo semestre del 2025).",
+    "L'ECONOMIA ITALIANA\n4. IL QUADRO DI INSIEME\nGli andamenti nel 2025\n\nLa spesa per macchinari e attrezzature è aumentata, anche per i maggiori investimenti in energie rinnovabili, così come gli acquisti in mezzi di trasporto. La spesa in proprietà intellettuale ha continuato a espandersi a ritmi sostenuti (4,0 per cento; 4,3 nel 2024). Gli investimenti in costruzioni sono cresciuti del 3,3 per cento: come nell'anno precedente si sono ridotti nel comparto residenziale e sono saliti in quello non residenziale, trainati dall'avanzamento dei progetti di investimento pubblico (cfr. il riquadro: L'attuazione del PNRR nelle sue fasi conclusive).",
+    "6. LE IMPRESE\n\nNel 2025 il valore aggiunto in Italia ha continuato a crescere in misura moderata, riflettendo sia l'espansione marcata dell'attività nelle costruzioni e nel comparto energetico sia quella più contenuta nei servizi; si è contrapposta la lieve contrazione nella manifattura, con l'eccezione di alcuni settori tra cui la difesa. È ripresa l'accumulazione di capitale, sostenuta dagli incentivi alle transizioni digitale ed ecologica e dal progressivo allentamento della politica monetaria.\n\nLa produttività del lavoro nel settore privato non agricolo e al netto dei servizi finanziari e immobiliari è tornata a salire dopo due anni di calo; nel totale dell'economia è invece ancora diminuita. Il rapporto tra capitale e ore lavorate è cresciuto per la prima volta in oltre un decennio."
+  ],
+  "citation_audit": {
+    "allowed": [
+      "C1",
+      "C2",
+      "C3",
+      "C4"
+    ],
+    "used": [
+      "C2",
+      "C3"
+    ],
+    "invalid": [],
+    "unused": [
+      "C1",
+      "C4"
+    ],
+    "valid": true
+  },
+  "warnings": [],
+  "benchmark": {
+    "request_id": "ae43d355-2248-4c81-85f4-15aedd23195c",
+    "pipeline_requested": "agentic_iterative",
+    "pipeline_executed": "agentic_iterative",
+    "routing_latency_sec": 6.316624,
+    "rag_latency_sec": 8.638099,
+    "retrieval_latency_sec": 0.389078,
+    "reranking_latency_sec": 1.932397,
+    "visual_latency_sec": 0.0,
+    "generation_latency_sec": 7.468091,
+    "total_latency_sec": 16.185579,
+    "time_to_first_token_sec": null,
+    "input_tokens": 1771,
+    "output_tokens": 253,
+    "retrieval_input_tokens": 139,
+    "retrieval_output_tokens": 135,
+    "retrieved_chunks": 4,
+    "rag_engine_cpu_percent": 112.51,
+    "ram_usage_mb": 1813.93
+  }
+}

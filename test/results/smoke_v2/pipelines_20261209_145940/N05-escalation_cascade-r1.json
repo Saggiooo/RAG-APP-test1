@@ -1,0 +1,219 @@
+{
+  "request_id": "58ce61d0-ff38-407c-b8c0-c30136c006ca",
+  "answer": "Non posso rispondere: l'evidenza non contiene questa informazione. La domanda richiede dati sull'andamento mortale per il caldo, mentre l'evidenza fornisce informazioni sulle temperature, sull'impatto sul comfort termico e sulla popolazione esposta, ma non menziona decessi specifici.",
+  "pipeline": "hybrid_rrf",
+  "pipeline_requested": "escalation_cascade",
+  "route": {
+    "router": "escalation_cascade_v1",
+    "gate": "heuristic_v1",
+    "gate_source": null,
+    "visual_policy": "intent_or_failure",
+    "visual_intent": false,
+    "query_features": {
+      "token_count": 12,
+      "complex_marker": false,
+      "visual_marker": false,
+      "quoted_or_code": true,
+      "multi_clause": false
+    },
+    "levels": [
+      {
+        "level": "hybrid_rrf",
+        "level_sec": 0.130379,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "evidence_ids": [
+          "78f5e931b4c157897a850711bb332ee7352db52d0ad86a6df4aa2baf214480b4",
+          "1112dba595c1a02fac728b9da3d25bbbfb7b852af13933bed958b508f5e6ee39",
+          "4813144432953e68e817ab280bf68ba6851bfd7aafcd984f3cb9526f28d31d6b",
+          "bc1687bc1365dc0f6a18c47618e552e773593f17258b063d2e6727464c23e6c4"
+        ],
+        "features": {
+          "evidence_count": 4.0,
+          "source_count": 1.0,
+          "best_dense": 0.87675,
+          "dense_margin": 0.016569,
+          "mean_dense": 0.85779,
+          "bm25_hits": 4.0,
+          "has_reranker": 0.0,
+          "best_reranker": 0.0,
+          "reranker_margin": 0.0,
+          "heuristic_confidence": 0.745712,
+          "q_token_count": 12.0,
+          "q_complex_marker": 0.0,
+          "q_visual_marker": 0.0,
+          "q_quoted_or_code": 1.0,
+          "q_multi_clause": 0.0
+        },
+        "decision": {
+          "gate": "heuristic_v1",
+          "score": 0.7457,
+          "threshold": 0.62,
+          "sufficient": true,
+          "reason": "score_above_threshold"
+        }
+      }
+    ],
+    "stop_reason": "sufficient_evidence",
+    "selected": "hybrid_rrf",
+    "stopped_at": "hybrid_rrf",
+    "levels_executed": [
+      "hybrid_rrf"
+    ],
+    "escalations": 0,
+    "read_gate": {
+      "passed": true,
+      "evidence_count": 4
+    }
+  },
+  "citations": [
+    {
+      "chunk_id": "78f5e931b4c157897a850711bb332ee7352db52d0ad86a6df4aa2baf214480b4",
+      "document_id": "3a21ca7591136ec04b11f48ddfca471bc2815c66c94f91a539bee66e92a80884",
+      "source": "sintetici/05_Articolo_Isole_di_Calore_Castelmare.pdf",
+      "text": "3.3 Valutazione degli interventi di forestazione\n\nPer valutare l'effetto degli interventi del programma Castelmare Ombra è stato adottato un disegno before-after-control-impact (BACI). Otto stazioni situate entro 100 m da aree oggetto di nuovi impianti realizzati nell'inverno 2023-2024 (gruppo di trattamento) sono state confrontate con otto stazioni di controllo appaiate per classe LCZ, distanza dalla costa e copertura arborea iniziale. L'effetto è stimato come differenza nelle differenze tra l'estate 2023 (prima dell'intervento) e le estati 2024 e 2025:\n\nGli intervalli di confidenza sono stati ottenuti mediante bootstrap a blocchi giornalieri con 2.000 replicazioni. Tutte le analisi sono state svolte con software statistico open source.",
+      "page": 4,
+      "section": "3.3 Valutazione degli interventi di forestazione",
+      "modality": "text",
+      "path": "/documents/CORPUS_TESI/sintetici/05_Articolo_Isole_di_Calore_Castelmare.pdf",
+      "bbox": [
+        0.129127,
+        0.241574,
+        0.870873,
+        0.415442
+      ],
+      "scores": {
+        "dense": 0.8472838997840881,
+        "bm25": 17.847981534497844,
+        "rrf": 0.030679156908665108
+      },
+      "citation_id": "C1"
+    },
+    {
+      "chunk_id": "1112dba595c1a02fac728b9da3d25bbbfb7b852af13933bed958b508f5e6ee39",
+      "document_id": "3a21ca7591136ec04b11f48ddfca471bc2815c66c94f91a539bee66e92a80884",
+      "source": "sintetici/05_Articolo_Isole_di_Calore_Castelmare.pdf",
+      "text": "6. Conclusioni\n\nRingraziamenti. Gli autori ringraziano il personale del Servizio Verde Pubblico e dell'Ufficio Illuminazione del Comune di Castelmare per il supporto nell'installazione delle stazioni, e i due revisori anonimi per i commenti che hanno contribuito a migliorare il manoscritto.\n\nFinanziamento. La ricerca è stata finanziata dal programma regionale di ricerca sull'adattamento climatico (progetto CALORE, codice fittizio RA-2022-118).\n\nDisponibilità dei dati. I dati della rete di monitoraggio sono disponibili su richiesta motivata all'autrice corrispondente.\n\nConflitto di interessi. A. Baldini è dipendente del Comune di Castelmare. Gli altri autori dichiarano l'assenza di conflitti di interessi.",
+      "page": 10,
+      "section": "6. Conclusioni",
+      "modality": "text",
+      "path": "/documents/CORPUS_TESI/sintetici/05_Articolo_Isole_di_Calore_Castelmare.pdf",
+      "bbox": [
+        0.129127,
+        0.737838,
+        0.870873,
+        0.914083
+      ],
+      "scores": {
+        "dense": 0.860180139541626,
+        "bm25": 11.85240775191428,
+        "rrf": 0.030330882352941176
+      },
+      "citation_id": "C2"
+    },
+    {
+      "chunk_id": "4813144432953e68e817ab280bf68ba6851bfd7aafcd984f3cb9526f28d31d6b",
+      "document_id": "3a21ca7591136ec04b11f48ddfca471bc2815c66c94f91a539bee66e92a80884",
+      "source": "sintetici/05_Articolo_Isole_di_Calore_Castelmare.pdf",
+      "text": "Isole di calore urbane e infrastrutture verdi: evidenze da una campagna di monitoraggio ad alta risoluzione a Castelmare (2023-2025)\n\n. Gli interventi di forestazione urbana realizzati nel 2024 hanno determinato un raffrescamento misurabile già nella seconda estate successiva all'impianto. I risultati forniscono indicazioni quantitative per la pianificazione delle infrastrutture verdi e per i piani locali di adattamento.",
+      "page": 1,
+      "section": "Isole di calore urbane e infrastrutture verdi: evidenze da una campagna di monitoraggio ad alta risoluzione a Castelmare (2023-2025)",
+      "modality": "text",
+      "path": "/documents/CORPUS_TESI/sintetici/05_Articolo_Isole_di_Calore_Castelmare.pdf",
+      "bbox": [
+        0.135847,
+        0.302169,
+        0.864153,
+        0.504231
+      ],
+      "scores": {
+        "dense": 0.8469473123550415,
+        "bm25": 17.650191618984465,
+        "rrf": 0.03021353930031804
+      },
+      "citation_id": "C3"
+    },
+    {
+      "chunk_id": "bc1687bc1365dc0f6a18c47618e552e773593f17258b063d2e6727464c23e6c4",
+      "document_id": "3a21ca7591136ec04b11f48ddfca471bc2815c66c94f91a539bee66e92a80884",
+      "source": "sintetici/05_Articolo_Isole_di_Calore_Castelmare.pdf",
+      "text": "4.6 Popolazione esposta e comfort termico\n\nPer valutare le implicazioni sanitarie dei risultati, le temperature notturne stimate dal modello sono state interpolate su una griglia di 100 m e sovrapposte ai dati censuari sulla popolazione residente. Durante le notti di ondata di calore il 46% dei residenti di Castelmare, pari a circa 143.000 persone, vive in celle con temperatura minima superiore a 25 °C, soglia oltre la quale il riposo notturno risulta significativamente compromesso e aumenta il rischio di eventi cardiovascolari nella popolazione anziana. La quota sale al 71% tra i residenti del centro storico e dei quartieri di Borgo Marina e San Rocco.",
+      "page": 8,
+      "section": "4.6 Popolazione esposta e comfort termico",
+      "modality": "text",
+      "path": "/documents/CORPUS_TESI/sintetici/05_Articolo_Isole_di_Calore_Castelmare.pdf",
+      "bbox": [
+        0.129127,
+        0.402268,
+        0.870873,
+        0.527674
+      ],
+      "scores": {
+        "dense": 0.8767496347427368,
+        "bm25": 10.016905186064978,
+        "rrf": 0.029827662395050816
+      },
+      "citation_id": "C4"
+    }
+  ],
+  "sources": [
+    "sintetici/05_Articolo_Isole_di_Calore_Castelmare.pdf"
+  ],
+  "contexts": [
+    "3.3 Valutazione degli interventi di forestazione\n\nPer valutare l'effetto degli interventi del programma Castelmare Ombra è stato adottato un disegno before-after-control-impact (BACI). Otto stazioni situate entro 100 m da aree oggetto di nuovi impianti realizzati nell'inverno 2023-2024 (gruppo di trattamento) sono state confrontate con otto stazioni di controllo appaiate per classe LCZ, distanza dalla costa e copertura arborea iniziale. L'effetto è stimato come differenza nelle differenze tra l'estate 2023 (prima dell'intervento) e le estati 2024 e 2025:\n\nGli intervalli di confidenza sono stati ottenuti mediante bootstrap a blocchi giornalieri con 2.000 replicazioni. Tutte le analisi sono state svolte con software statistico open source.",
+    "6. Conclusioni\n\nRingraziamenti. Gli autori ringraziano il personale del Servizio Verde Pubblico e dell'Ufficio Illuminazione del Comune di Castelmare per il supporto nell'installazione delle stazioni, e i due revisori anonimi per i commenti che hanno contribuito a migliorare il manoscritto.\n\nFinanziamento. La ricerca è stata finanziata dal programma regionale di ricerca sull'adattamento climatico (progetto CALORE, codice fittizio RA-2022-118).\n\nDisponibilità dei dati. I dati della rete di monitoraggio sono disponibili su richiesta motivata all'autrice corrispondente.\n\nConflitto di interessi. A. Baldini è dipendente del Comune di Castelmare. Gli altri autori dichiarano l'assenza di conflitti di interessi.",
+    "Isole di calore urbane e infrastrutture verdi: evidenze da una campagna di monitoraggio ad alta risoluzione a Castelmare (2023-2025)\n\n. Gli interventi di forestazione urbana realizzati nel 2024 hanno determinato un raffrescamento misurabile già nella seconda estate successiva all'impianto. I risultati forniscono indicazioni quantitative per la pianificazione delle infrastrutture verdi e per i piani locali di adattamento.",
+    "4.6 Popolazione esposta e comfort termico\n\nPer valutare le implicazioni sanitarie dei risultati, le temperature notturne stimate dal modello sono state interpolate su una griglia di 100 m e sovrapposte ai dati censuari sulla popolazione residente. Durante le notti di ondata di calore il 46% dei residenti di Castelmare, pari a circa 143.000 persone, vive in celle con temperatura minima superiore a 25 °C, soglia oltre la quale il riposo notturno risulta significativamente compromesso e aumenta il rischio di eventi cardiovascolari nella popolazione anziana. La quota sale al 71% tra i residenti del centro storico e dei quartieri di Borgo Marina e San Rocco."
+  ],
+  "citation_audit": {
+    "allowed": [
+      "C1",
+      "C2",
+      "C3",
+      "C4"
+    ],
+    "used": [],
+    "invalid": [],
+    "unused": [
+      "C1",
+      "C2",
+      "C3",
+      "C4"
+    ],
+    "valid": true
+  },
+  "warnings": [],
+  "benchmark": {
+    "request_id": "58ce61d0-ff38-407c-b8c0-c30136c006ca",
+    "pipeline_requested": "escalation_cascade",
+    "pipeline_executed": "hybrid_rrf",
+    "routing_latency_sec": 0.0,
+    "rag_latency_sec": 0.130697,
+    "retrieval_latency_sec": 0.130697,
+    "reranking_latency_sec": 0.0,
+    "visual_latency_sec": 0.0,
+    "generation_latency_sec": 8.606185,
+    "total_latency_sec": 8.815467,
+    "time_to_first_token_sec": null,
+    "generation_load_sec": 0.002149,
+    "generation_prompt_eval_sec": 4.257477,
+    "generation_eval_sec": 3.348489,
+    "input_tokens": 1412,
+    "output_tokens": 79,
+    "vision_calls": 0,
+    "vision_images": 0,
+    "vision_input_tokens": 0,
+    "vision_cached_input_tokens": 0,
+    "vision_output_tokens": 0,
+    "vision_reasoning_tokens": 0,
+    "vision_cache_write_tokens": null,
+    "vision_api_latency_sec": 0.0,
+    "vision_verdict": null,
+    "visual_discarded": false,
+    "retrieval_input_tokens": 0,
+    "retrieval_output_tokens": 0,
+    "retrieved_chunks": 4,
+    "rag_engine_cpu_percent": 16.9,
+    "ram_usage_mb": 1532.84
+  }
+}

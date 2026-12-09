@@ -1,0 +1,165 @@
+{
+  "request_id": "43b1471f-7655-402e-a50c-dc825b651713",
+  "answer": "Il Partito popolare europeo aveva una quota di 326 seggi nel Parlamento europeo [C1]. Questo dato deriva dal fatto che il partito ha ottenuto la maggioranza dei seggi e il suo candidato, Jean-Claude Juncker, è stato eletto presidente della Commissione europea [C2].",
+  "pipeline": "hybrid_rrf",
+  "pipeline_requested": "hybrid_rrf",
+  "route": {
+    "router": "static",
+    "selected": "hybrid_rrf",
+    "read_gate": {
+      "passed": true,
+      "evidence_count": 4
+    }
+  },
+  "citations": [
+    {
+      "chunk_id": "3ff33e1dd8d01fbb7803f58a0f602a681d43d23e54559a1b8edadbcb632eaf60",
+      "document_id": "35db38acb5479ef4b82e20aefedee9ce19ec7bf53be0da401d58131f24bef5a8",
+      "source": "esterni/13_UE_Europa_in_12_lezioni_2017.pdf",
+      "text": "Numero di seggi nel Parlamento europeo attribuiti per paese\n\nDopo l'entrata in vigore del trattato di Lisbona e per la prima volta nel 2014 i partiti paneuropei hanno scelto ciascuno un proprio candidato di punta, peraltro candidato anche alla presidenza della Commissione europea. Il Partito popolare europeo ha ottenuto la maggioranza dei seggi e il suo candidato, Jean-Claude Juncker, già primo ministro del Lussemburgo, si è aggiudicato la carica di presidente con decisione a maggioranza qualificata del Consiglio europeo, ottenendo una forte maggioranza di voti (422 favorevoli, 250 contrari e 47 astenuti).",
+      "page": 30,
+      "section": "Numero di seggi nel Parlamento europeo attribuiti per paese",
+      "modality": "text",
+      "path": "/documents/CORPUS_TESI/esterni/13_UE_Europa_in_12_lezioni_2017.pdf",
+      "bbox": [
+        0.369343,
+        0.752948,
+        0.915894,
+        0.861817
+      ],
+      "scores": {
+        "dense": 0.8881945013999939,
+        "bm25": 33.60990330465,
+        "rrf": 0.03278688524590164
+      },
+      "citation_id": "C1"
+    },
+    {
+      "chunk_id": "047b2cf412c4c6e943b26faf1a6e1ed67f52b29683b7321b16b2a4eef16fa0e8",
+      "document_id": "35db38acb5479ef4b82e20aefedee9ce19ec7bf53be0da401d58131f24bef5a8",
+      "source": "esterni/13_UE_Europa_in_12_lezioni_2017.pdf",
+      "text": "Dodici tappe storiche\n\nLe elezioni europee del maggio 2014 segnano una svolta nelle prassi istituzionali dell'UE, in quanto i partiti politici propongono i loro candidati alla presidenza della Commissione europea. Il Consiglio europeo designa il candidato del partito che ha ottenuto il maggior numero di seggi, come previsto dal trattato di Lisbona: è Jean-Claude Juncker, lussemburghese, candidato del Partito popolare europeo, la",
+      "page": 16,
+      "section": "Dodici tappe storiche",
+      "modality": "text",
+      "path": "/documents/CORPUS_TESI/esterni/13_UE_Europa_in_12_lezioni_2017.pdf",
+      "bbox": [
+        0.597643,
+        0.704759,
+        0.915864,
+        0.861817
+      ],
+      "scores": {
+        "dense": 0.8536619544029236,
+        "bm25": 33.39511607919985,
+        "rrf": 0.03128054740957967
+      },
+      "citation_id": "C2"
+    },
+    {
+      "chunk_id": "99d501842ec5acbe9cd5bdfbbba44bef89413c872db2afdf25920fac3f2130e8",
+      "document_id": "35db38acb5479ef4b82e20aefedee9ce19ec7bf53be0da401d58131f24bef5a8",
+      "source": "esterni/13_UE_Europa_in_12_lezioni_2017.pdf",
+      "text": "[TABELLA]\nSezione: Numero di seggi nel Parlamento europeo attribuiti per paese\n| Austria | 18 |\n|---|---|\n| Belgio | 21 |\n| Bulgaria | 17 |\n| Cipro | 6 |\n| Croazia | 11 |\n| Danimarca | 13 |\n| Estonia | 6 |\n| Finlandia | 13 |\n| Francia | 74 |\n| Germania | 96 |\n| Grecia | 21 |",
+      "page": 28,
+      "section": "Numero di seggi nel Parlamento europeo attribuiti per paese",
+      "modality": "table",
+      "path": "/documents/CORPUS_TESI/esterni/13_UE_Europa_in_12_lezioni_2017.pdf",
+      "bbox": [
+        0.528811,
+        0.52366,
+        0.915905,
+        0.844298
+      ],
+      "scores": {
+        "dense": 0.8570707440376282,
+        "bm25": 19.876910588767856,
+        "rrf": 0.030776515151515152
+      },
+      "citation_id": "C3"
+    },
+    {
+      "chunk_id": "363367f57931fd8839236111bf567d4556538f9ede91309c0fa1cdaad0806a96",
+      "document_id": "35db38acb5479ef4b82e20aefedee9ce19ec7bf53be0da401d58131f24bef5a8",
+      "source": "esterni/13_UE_Europa_in_12_lezioni_2017.pdf",
+      "text": "[TABELLA]\nSezione: Numero di seggi nel Parlamento europeo attribuiti per paese\n| Irlanda | 11 |\n|---|---|\n| Italia | 73 |\n| Lettonia | 8 |\n| Lituania | 11 |\n| Lussemburgo | 6 |\n| Malta | 6 |\n| Paesi Bassi | 26 |\n| Polonia | 51 |\n| Portogallo | 21 |\n| Regno Unito | 73 |\n| Repubblica ceca | 21 |\n| Romania | 32 |\n| Slovacchia | 13 |\n| Slovenia | 8 |\n| Spagna | 54 |\n| Svezia | 20 |\n| Ungheria | 21 |\n| Totale | 751 |",
+      "page": 29,
+      "section": "Numero di seggi nel Parlamento europeo attribuiti per paese",
+      "modality": "table",
+      "path": "/documents/CORPUS_TESI/esterni/13_UE_Europa_in_12_lezioni_2017.pdf",
+      "bbox": [
+        0.082543,
+        0.278757,
+        0.471339,
+        0.863121
+      ],
+      "scores": {
+        "dense": 0.8710175156593323,
+        "bm25": 18.02110700783359,
+        "rrf": 0.0304147465437788
+      },
+      "citation_id": "C4"
+    }
+  ],
+  "sources": [
+    "esterni/13_UE_Europa_in_12_lezioni_2017.pdf"
+  ],
+  "contexts": [
+    "Numero di seggi nel Parlamento europeo attribuiti per paese\n\nDopo l'entrata in vigore del trattato di Lisbona e per la prima volta nel 2014 i partiti paneuropei hanno scelto ciascuno un proprio candidato di punta, peraltro candidato anche alla presidenza della Commissione europea. Il Partito popolare europeo ha ottenuto la maggioranza dei seggi e il suo candidato, Jean-Claude Juncker, già primo ministro del Lussemburgo, si è aggiudicato la carica di presidente con decisione a maggioranza qualificata del Consiglio europeo, ottenendo una forte maggioranza di voti (422 favorevoli, 250 contrari e 47 astenuti).",
+    "Dodici tappe storiche\n\nLe elezioni europee del maggio 2014 segnano una svolta nelle prassi istituzionali dell'UE, in quanto i partiti politici propongono i loro candidati alla presidenza della Commissione europea. Il Consiglio europeo designa il candidato del partito che ha ottenuto il maggior numero di seggi, come previsto dal trattato di Lisbona: è Jean-Claude Juncker, lussemburghese, candidato del Partito popolare europeo, la",
+    "[TABELLA]\nSezione: Numero di seggi nel Parlamento europeo attribuiti per paese\n| Austria | 18 |\n|---|---|\n| Belgio | 21 |\n| Bulgaria | 17 |\n| Cipro | 6 |\n| Croazia | 11 |\n| Danimarca | 13 |\n| Estonia | 6 |\n| Finlandia | 13 |\n| Francia | 74 |\n| Germania | 96 |\n| Grecia | 21 |",
+    "[TABELLA]\nSezione: Numero di seggi nel Parlamento europeo attribuiti per paese\n| Irlanda | 11 |\n|---|---|\n| Italia | 73 |\n| Lettonia | 8 |\n| Lituania | 11 |\n| Lussemburgo | 6 |\n| Malta | 6 |\n| Paesi Bassi | 26 |\n| Polonia | 51 |\n| Portogallo | 21 |\n| Regno Unito | 73 |\n| Repubblica ceca | 21 |\n| Romania | 32 |\n| Slovacchia | 13 |\n| Slovenia | 8 |\n| Spagna | 54 |\n| Svezia | 20 |\n| Ungheria | 21 |\n| Totale | 751 |"
+  ],
+  "citation_audit": {
+    "allowed": [
+      "C1",
+      "C2",
+      "C3",
+      "C4"
+    ],
+    "used": [
+      "C1",
+      "C2"
+    ],
+    "invalid": [],
+    "unused": [
+      "C3",
+      "C4"
+    ],
+    "valid": true
+  },
+  "warnings": [],
+  "benchmark": {
+    "request_id": "43b1471f-7655-402e-a50c-dc825b651713",
+    "pipeline_requested": "hybrid_rrf",
+    "pipeline_executed": "hybrid_rrf",
+    "routing_latency_sec": 0.0,
+    "rag_latency_sec": 0.137173,
+    "retrieval_latency_sec": 0.137173,
+    "reranking_latency_sec": 0.0,
+    "visual_latency_sec": 0.0,
+    "generation_latency_sec": 6.819743,
+    "total_latency_sec": 7.056395,
+    "time_to_first_token_sec": null,
+    "generation_load_sec": 0.00223,
+    "generation_prompt_eval_sec": 2.548881,
+    "generation_eval_sec": 3.291328,
+    "input_tokens": 1272,
+    "output_tokens": 78,
+    "vision_calls": 0,
+    "vision_images": 0,
+    "vision_input_tokens": 0,
+    "vision_cached_input_tokens": 0,
+    "vision_output_tokens": 0,
+    "vision_reasoning_tokens": 0,
+    "vision_cache_write_tokens": null,
+    "vision_api_latency_sec": 0.0,
+    "vision_verdict": null,
+    "visual_discarded": false,
+    "retrieval_input_tokens": 0,
+    "retrieval_output_tokens": 0,
+    "retrieved_chunks": 4,
+    "rag_engine_cpu_percent": 22.53,
+    "ram_usage_mb": 1005.23
+  }
+}

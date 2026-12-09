@@ -1,0 +1,300 @@
+{
+  "request_id": "54abb728-c405-4d6f-b7d9-a519399af1ae",
+  "answer": "Non posso rispondere: l'evidenza non contiene questa informazione. Manca la quota dei seggi del Partito popolare europeo nel Parlamento europeo.",
+  "pipeline": "selective_multimodal",
+  "pipeline_requested": "selective_multimodal",
+  "route": {
+    "router": "selective_multimodal_rules_v2",
+    "selected": "selective_multimodal",
+    "features": {
+      "token_count": 12,
+      "complex_marker": false,
+      "visual_marker": false,
+      "quoted_or_code": false,
+      "multi_clause": false
+    },
+    "text_sufficiency": {
+      "sufficient": true,
+      "confidence": 0.8647,
+      "reason": "heuristic_v1",
+      "best_dense": 0.8882,
+      "dense_margin": 0.0172,
+      "best_reranker": 3.587,
+      "source_count": 1
+    },
+    "visual_escalation": true,
+    "visual_trigger": "figure_on_evidence_page",
+    "evidence_figure_count": 1,
+    "visual_source_filter": [],
+    "visual_adaptive_k": 4,
+    "visual_anchored_figures": 1,
+    "visual_pages_selected": 5,
+    "visual_backend": "text-anchored-figures+clip-single-vector",
+    "vision_provider": "openai",
+    "vision_model": "gpt-6-luna",
+    "vision_image_detail": "high",
+    "vision_max_output_tokens": 900,
+    "visual_degraded": false,
+    "vision_images_sent": 5,
+    "read_gate": {
+      "passed": true,
+      "evidence_count": 9
+    }
+  },
+  "citations": [
+    {
+      "chunk_id": "3ff33e1dd8d01fbb7803f58a0f602a681d43d23e54559a1b8edadbcb632eaf60",
+      "document_id": "35db38acb5479ef4b82e20aefedee9ce19ec7bf53be0da401d58131f24bef5a8",
+      "source": "esterni/13_UE_Europa_in_12_lezioni_2017.pdf",
+      "text": "Numero di seggi nel Parlamento europeo attribuiti per paese\n\nDopo l'entrata in vigore del trattato di Lisbona e per la prima volta nel 2014 i partiti paneuropei hanno scelto ciascuno un proprio candidato di punta, peraltro candidato anche alla presidenza della Commissione europea. Il Partito popolare europeo ha ottenuto la maggioranza dei seggi e il suo candidato, Jean-Claude Juncker, già primo ministro del Lussemburgo, si è aggiudicato la carica di presidente con decisione a maggioranza qualificata del Consiglio europeo, ottenendo una forte maggioranza di voti (422 favorevoli, 250 contrari e 47 astenuti).",
+      "page": 30,
+      "section": "Numero di seggi nel Parlamento europeo attribuiti per paese",
+      "modality": "text",
+      "path": "/documents/CORPUS_TESI/esterni/13_UE_Europa_in_12_lezioni_2017.pdf",
+      "bbox": [
+        0.369343,
+        0.752948,
+        0.915894,
+        0.861817
+      ],
+      "scores": {
+        "dense": 0.8881945013999939,
+        "bm25": 33.60990330465,
+        "rrf": 0.03278688524590164,
+        "reranker": 3.587038993835449
+      },
+      "citation_id": "C1"
+    },
+    {
+      "chunk_id": "f6607f1ad287997d7c73879f828f60f5350b5a75af3541a430df7e5c03a6add1",
+      "document_id": "35db38acb5479ef4b82e20aefedee9ce19ec7bf53be0da401d58131f24bef5a8",
+      "source": "esterni/13_UE_Europa_in_12_lezioni_2017.pdf",
+      "text": "Dodici tappe storiche\n\ncui nomina è approvata da una vasta coalizione di parlamentari filoeuropei, di cui fanno parte i gruppi socialista e liberale.\n\nAlle elezioni del 2014 i partiti euroscettici guadagnano terreno, ottenendo circa un centinaio dei 751 seggi. Questi partiti spesso si oppongono strenuamente alla linea politica prevalente nelle istituzioni dell'Unione e di solito esprimono scetticismo nei confronti dell'integrazione dell'UE e usano toni veementi sul tema dell'immigrazione.",
+      "page": 17,
+      "section": "Dodici tappe storiche",
+      "modality": "text",
+      "path": "/documents/CORPUS_TESI/esterni/13_UE_Europa_in_12_lezioni_2017.pdf",
+      "bbox": [
+        0.111111,
+        0.282578,
+        0.469728,
+        0.462002
+      ],
+      "scores": {
+        "dense": 0.8588612079620361,
+        "rrf": 0.015873015873015872,
+        "reranker": 2.2189900875091553
+      },
+      "citation_id": "C2"
+    },
+    {
+      "chunk_id": "363367f57931fd8839236111bf567d4556538f9ede91309c0fa1cdaad0806a96",
+      "document_id": "35db38acb5479ef4b82e20aefedee9ce19ec7bf53be0da401d58131f24bef5a8",
+      "source": "esterni/13_UE_Europa_in_12_lezioni_2017.pdf",
+      "text": "[TABELLA]\nSezione: Numero di seggi nel Parlamento europeo attribuiti per paese\n| Irlanda | 11 |\n|---|---|\n| Italia | 73 |\n| Lettonia | 8 |\n| Lituania | 11 |\n| Lussemburgo | 6 |\n| Malta | 6 |\n| Paesi Bassi | 26 |\n| Polonia | 51 |\n| Portogallo | 21 |\n| Regno Unito | 73 |\n| Repubblica ceca | 21 |\n| Romania | 32 |\n| Slovacchia | 13 |\n| Slovenia | 8 |\n| Spagna | 54 |\n| Svezia | 20 |\n| Ungheria | 21 |\n| Totale | 751 |",
+      "page": 29,
+      "section": "Numero di seggi nel Parlamento europeo attribuiti per paese",
+      "modality": "table",
+      "path": "/documents/CORPUS_TESI/esterni/13_UE_Europa_in_12_lezioni_2017.pdf",
+      "bbox": [
+        0.082543,
+        0.278757,
+        0.471339,
+        0.863121
+      ],
+      "scores": {
+        "dense": 0.8710175156593323,
+        "bm25": 18.02110700783359,
+        "rrf": 0.0304147465437788,
+        "reranker": 0.9832035303115845
+      },
+      "citation_id": "C3"
+    },
+    {
+      "chunk_id": "99d501842ec5acbe9cd5bdfbbba44bef89413c872db2afdf25920fac3f2130e8",
+      "document_id": "35db38acb5479ef4b82e20aefedee9ce19ec7bf53be0da401d58131f24bef5a8",
+      "source": "esterni/13_UE_Europa_in_12_lezioni_2017.pdf",
+      "text": "[TABELLA]\nSezione: Numero di seggi nel Parlamento europeo attribuiti per paese\n| Austria | 18 |\n|---|---|\n| Belgio | 21 |\n| Bulgaria | 17 |\n| Cipro | 6 |\n| Croazia | 11 |\n| Danimarca | 13 |\n| Estonia | 6 |\n| Finlandia | 13 |\n| Francia | 74 |\n| Germania | 96 |\n| Grecia | 21 |",
+      "page": 28,
+      "section": "Numero di seggi nel Parlamento europeo attribuiti per paese",
+      "modality": "table",
+      "path": "/documents/CORPUS_TESI/esterni/13_UE_Europa_in_12_lezioni_2017.pdf",
+      "bbox": [
+        0.528811,
+        0.52366,
+        0.915905,
+        0.844298
+      ],
+      "scores": {
+        "dense": 0.8570707440376282,
+        "bm25": 19.876910588767856,
+        "rrf": 0.030776515151515152,
+        "reranker": 0.8864067792892456
+      },
+      "citation_id": "C4"
+    },
+    {
+      "chunk_id": "5cf056bf34beab48d41ee46f403c6104dabc9c4dc743dd740b0c7c067a2e4856",
+      "document_id": "35db38acb5479ef4b82e20aefedee9ce19ec7bf53be0da401d58131f24bef5a8",
+      "source": "esterni/13_UE_Europa_in_12_lezioni_2017.pdf",
+      "text": "Analisi VLM delle pagine selezionate:\nL’evidenza visuale è insufficiente: nessuna delle immagini indica la quota dei seggi del Parlamento europeo detenuta dal Partito popolare europeo.\n\n[FIGURA]\nDidascalia: Parlamento europeo: il luogo dove è possibile far sentire la propria voce.\nSezione: Numero di seggi nel Parlamento europeo attribuiti per paese",
+      "page": 30,
+      "section": "Parlamento europeo: il luogo dove è possibile far sentire la propria voce.",
+      "modality": "visual_figure",
+      "path": "/documents/CORPUS_TESI/esterni/13_UE_Europa_in_12_lezioni_2017.pdf",
+      "bbox": [
+        0.09667,
+        0.278682,
+        0.596808,
+        0.675403
+      ],
+      "scores": {
+        "visual_anchor": 1.0
+      },
+      "citation_id": "C5"
+    },
+    {
+      "chunk_id": "7b6f1ef35837525581b916b4805132cedd232aee369abb3a8060ee629d002f81",
+      "document_id": "35db38acb5479ef4b82e20aefedee9ce19ec7bf53be0da401d58131f24bef5a8",
+      "source": "esterni/13_UE_Europa_in_12_lezioni_2017.pdf",
+      "text": "ECONOMIA DIGITALE: INVESTIMENTI E CRESCITA\n\nSalute\n\nCultura Istruzione Diversità\n\nViaggiare Uguaglianza Libera circolazione",
+      "page": 74,
+      "section": "Elemento visuale: page",
+      "modality": "visual_page",
+      "path": "/documents/CORPUS_TESI/esterni/13_UE_Europa_in_12_lezioni_2017.pdf",
+      "bbox": [
+        0.0,
+        0.0,
+        1.0,
+        1.0
+      ],
+      "scores": {
+        "visual": 0.3192594349384308
+      },
+      "citation_id": "C6"
+    },
+    {
+      "chunk_id": "f5a41a9ccebf56906efe65e3760bcdde0e27aa6d79d3865dafdde29f660c45d6",
+      "document_id": "ff5adc7957238db0b0a45716e765375bb5c1c1719ca3f0d32a7f745e176e7e01",
+      "source": "esterni/02_BancaItalia_Relazione_annuale_2025.pdf",
+      "text": "[TABELLA]\nSezione: INDICE\n\n| AVVERTENZE                                                                                                                                             | AVVERTENZE                                                                                                                                             |\n|--------------------------------------------------------------------------------------------------------------------------------------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------|\n| Segni convenzionali:                                                                                                                                   | Segni convenzionali:                                                                                                                                   |\n| -                                                                                                                                                      | il fenomeno non esiste;                                                                                                                                |\n| ....                                                                                                                                                   | il fenomeno esiste, ma i dati non si conoscono;                                                                                                        |\n| ..                                                                                                                                                     | i dati non raggiungono la cifra significativa dell'ordine minimo considerato;                                                                          |\n| :: il Manuale (https://publications.europa.eu/code/it/it-5000600.htm).                                                                                 | i dati sono statisticamente non significativi. interistituzionale di convenzioni redazionali dell'Unione europea                                       |\n| Le elaborazioni dei dati, salvo diversa indicazione, sono eseguite dalla Banca d'Italia; per i dati dell'Istituto si omette l'indicazione della fonte. | Le elaborazioni dei dati, salvo diversa indicazione, sono eseguite dalla Banca d'Italia; per i dati dell'Istituto si omette l'indicazione della fonte. |\n| Nelle figure con differenti scale di destra e di sinistra viene richiamata in nota la sola scala di destra.                                            | Nelle figure con differenti scale di destra e di sinistra viene richiamata in nota la sola scala di destra.                                            |\n| Per la denominazione dei paesi indicati in sigla all'interno della pubblicazione,                                                                      | Per la denominazione dei paesi indicati in sigla all'interno della pubblicazione,                                                                      |",
+      "page": 8,
+      "section": "INDICE",
+      "modality": "visual_table",
+      "path": "/documents/CORPUS_TESI/esterni/02_BancaItalia_Relazione_annuale_2025.pdf",
+      "bbox": [
+        0.198784,
+        0.62054,
+        0.867928,
+        0.845736
+      ],
+      "scores": {
+        "visual": 0.3152236342430115
+      },
+      "citation_id": "C7"
+    },
+    {
+      "chunk_id": "e6e2f20de6457624acd210cfc68eb044b8ca959e1ca34586d09239e00cdd7e82",
+      "document_id": "ff5adc7957238db0b0a45716e765375bb5c1c1719ca3f0d32a7f745e176e7e01",
+      "source": "esterni/02_BancaItalia_Relazione_annuale_2025.pdf",
+      "text": "[FIGURA]\nTesto OCR: Aiuti di Stato alle imprese nei principali paesi europei\n\n(valori percentuali)\n(a) in rapporto al PIL (b) per obiettivo nel 2024 (1)\n\n4\n\n\\ ‘Spagna\n3\n\nItalia\n2\n\nGermania\n1\n\nFrancia\n0\n\n'40'11'12'13'14\"15'16'17'18'19'20 21 '22'23 '24\n\n— Francia\n\n— Spagna\n\n— Italia —Germania\n— media dei 27 paesi UE\n\n20 40 60 80 100\nsm politiche per l'ambiente e l'energia\n\ntm ricerca, sviluppo e innovazione\n\nmm incentivi settoriali e territoriali\n\n= altro\nSezione: REGOLAMENTAZIONE, REGIMI FISCALI E DIMENSIONE DI IMPRESA",
+      "page": 178,
+      "section": "REGOLAMENTAZIONE, REGIMI FISCALI E DIMENSIONE DI IMPRESA",
+      "modality": "visual_figure",
+      "path": "/documents/CORPUS_TESI/esterni/02_BancaItalia_Relazione_annuale_2025.pdf",
+      "bbox": [
+        0.198446,
+        0.135733,
+        0.8679,
+        0.413831
+      ],
+      "scores": {
+        "visual": 0.31431400775909424
+      },
+      "citation_id": "C8"
+    },
+    {
+      "chunk_id": "7a3bbb0f1f2504bc5ad37ea63faeb910c6d9c2fc619d887c2838673d2b38a536",
+      "document_id": "35db38acb5479ef4b82e20aefedee9ce19ec7bf53be0da401d58131f24bef5a8",
+      "source": "esterni/13_UE_Europa_in_12_lezioni_2017.pdf",
+      "text": "[FIGURA]\nTesto OCR: Commissione\neuropea",
+      "page": 1,
+      "section": "Elemento visuale: figure",
+      "modality": "visual_figure",
+      "path": "/documents/CORPUS_TESI/esterni/13_UE_Europa_in_12_lezioni_2017.pdf",
+      "bbox": [
+        0.428466,
+        0.043511,
+        0.600268,
+        0.203246
+      ],
+      "scores": {
+        "visual": 0.3134861886501312
+      },
+      "citation_id": "C9"
+    }
+  ],
+  "sources": [
+    "esterni/02_BancaItalia_Relazione_annuale_2025.pdf",
+    "esterni/13_UE_Europa_in_12_lezioni_2017.pdf"
+  ],
+  "contexts": [
+    "Numero di seggi nel Parlamento europeo attribuiti per paese\n\nDopo l'entrata in vigore del trattato di Lisbona e per la prima volta nel 2014 i partiti paneuropei hanno scelto ciascuno un proprio candidato di punta, peraltro candidato anche alla presidenza della Commissione europea. Il Partito popolare europeo ha ottenuto la maggioranza dei seggi e il suo candidato, Jean-Claude Juncker, già primo ministro del Lussemburgo, si è aggiudicato la carica di presidente con decisione a maggioranza qualificata del Consiglio europeo, ottenendo una forte maggioranza di voti (422 favorevoli, 250 contrari e 47 astenuti).",
+    "Dodici tappe storiche\n\ncui nomina è approvata da una vasta coalizione di parlamentari filoeuropei, di cui fanno parte i gruppi socialista e liberale.\n\nAlle elezioni del 2014 i partiti euroscettici guadagnano terreno, ottenendo circa un centinaio dei 751 seggi. Questi partiti spesso si oppongono strenuamente alla linea politica prevalente nelle istituzioni dell'Unione e di solito esprimono scetticismo nei confronti dell'integrazione dell'UE e usano toni veementi sul tema dell'immigrazione.",
+    "[TABELLA]\nSezione: Numero di seggi nel Parlamento europeo attribuiti per paese\n| Irlanda | 11 |\n|---|---|\n| Italia | 73 |\n| Lettonia | 8 |\n| Lituania | 11 |\n| Lussemburgo | 6 |\n| Malta | 6 |\n| Paesi Bassi | 26 |\n| Polonia | 51 |\n| Portogallo | 21 |\n| Regno Unito | 73 |\n| Repubblica ceca | 21 |\n| Romania | 32 |\n| Slovacchia | 13 |\n| Slovenia | 8 |\n| Spagna | 54 |\n| Svezia | 20 |\n| Ungheria | 21 |\n| Totale | 751 |",
+    "[TABELLA]\nSezione: Numero di seggi nel Parlamento europeo attribuiti per paese\n| Austria | 18 |\n|---|---|\n| Belgio | 21 |\n| Bulgaria | 17 |\n| Cipro | 6 |\n| Croazia | 11 |\n| Danimarca | 13 |\n| Estonia | 6 |\n| Finlandia | 13 |\n| Francia | 74 |\n| Germania | 96 |\n| Grecia | 21 |",
+    "Analisi VLM delle pagine selezionate:\nL’evidenza visuale è insufficiente: nessuna delle immagini indica la quota dei seggi del Parlamento europeo detenuta dal Partito popolare europeo.\n\n[FIGURA]\nDidascalia: Parlamento europeo: il luogo dove è possibile far sentire la propria voce.\nSezione: Numero di seggi nel Parlamento europeo attribuiti per paese",
+    "ECONOMIA DIGITALE: INVESTIMENTI E CRESCITA\n\nSalute\n\nCultura Istruzione Diversità\n\nViaggiare Uguaglianza Libera circolazione",
+    "[TABELLA]\nSezione: INDICE\n\n| AVVERTENZE                                                                                                                                             | AVVERTENZE                                                                                                                                             |\n|--------------------------------------------------------------------------------------------------------------------------------------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------|\n| Segni convenzionali:                                                                                                                                   | Segni convenzionali:                                                                                                                                   |\n| -                                                                                                                                                      | il fenomeno non esiste;                                                                                                                                |\n| ....                                                                                                                                                   | il fenomeno esiste, ma i dati non si conoscono;                                                                                                        |\n| ..                                                                                                                                                     | i dati non raggiungono la cifra significativa dell'ordine minimo considerato;                                                                          |\n| :: il Manuale (https://publications.europa.eu/code/it/it-5000600.htm).                                                                                 | i dati sono statisticamente non significativi. interistituzionale di convenzioni redazionali dell'Unione europea                                       |\n| Le elaborazioni dei dati, salvo diversa indicazione, sono eseguite dalla Banca d'Italia; per i dati dell'Istituto si omette l'indicazione della fonte. | Le elaborazioni dei dati, salvo diversa indicazione, sono eseguite dalla Banca d'Italia; per i dati dell'Istituto si omette l'indicazione della fonte. |\n| Nelle figure con differenti scale di destra e di sinistra viene richiamata in nota la sola scala di destra.                                            | Nelle figure con differenti scale di destra e di sinistra viene richiamata in nota la sola scala di destra.                                            |\n| Per la denominazione dei paesi indicati in sigla all'interno della pubblicazione,                                                                      | Per la denominazione dei paesi indicati in sigla all'interno della pubblicazione,                                                                      |",
+    "[FIGURA]\nTesto OCR: Aiuti di Stato alle imprese nei principali paesi europei\n\n(valori percentuali)\n(a) in rapporto al PIL (b) per obiettivo nel 2024 (1)\n\n4\n\n\\ ‘Spagna\n3\n\nItalia\n2\n\nGermania\n1\n\nFrancia\n0\n\n'40'11'12'13'14\"15'16'17'18'19'20 21 '22'23 '24\n\n— Francia\n\n— Spagna\n\n— Italia —Germania\n— media dei 27 paesi UE\n\n20 40 60 80 100\nsm politiche per l'ambiente e l'energia\n\ntm ricerca, sviluppo e innovazione\n\nmm incentivi settoriali e territoriali\n\n= altro\nSezione: REGOLAMENTAZIONE, REGIMI FISCALI E DIMENSIONE DI IMPRESA",
+    "[FIGURA]\nTesto OCR: Commissione\neuropea"
+  ],
+  "citation_audit": {
+    "allowed": [
+      "C1",
+      "C2",
+      "C3",
+      "C4",
+      "C5",
+      "C6",
+      "C7",
+      "C8",
+      "C9"
+    ],
+    "used": [],
+    "invalid": [],
+    "unused": [
+      "C1",
+      "C2",
+      "C3",
+      "C4",
+      "C5",
+      "C6",
+      "C7",
+      "C8",
+      "C9"
+    ],
+    "valid": true
+  },
+  "warnings": [],
+  "benchmark": {
+    "request_id": "54abb728-c405-4d6f-b7d9-a519399af1ae",
+    "pipeline_requested": "selective_multimodal",
+    "pipeline_executed": "selective_multimodal",
+    "routing_latency_sec": 0.0,
+    "rag_latency_sec": 4.196841,
+    "retrieval_latency_sec": 0.361522,
+    "reranking_latency_sec": 0.973853,
+    "visual_latency_sec": 2.861466,
+    "generation_latency_sec": 8.830983,
+    "total_latency_sec": 13.087641,
+    "time_to_first_token_sec": null,
+    "input_tokens": 6373,
+    "output_tokens": 131,
+    "retrieval_input_tokens": 4054,
+    "retrieval_output_tokens": 93,
+    "retrieved_chunks": 9,
+    "rag_engine_cpu_percent": 69.45,
+    "ram_usage_mb": 1721.93
+  }
+}

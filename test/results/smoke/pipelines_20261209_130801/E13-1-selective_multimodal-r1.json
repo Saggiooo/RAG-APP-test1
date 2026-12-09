@@ -1,0 +1,327 @@
+{
+  "request_id": "17c2b2fb-20a6-4e26-a0a7-c2f8ff971149",
+  "answer": "Il secondo gruppo politico per numero di deputati nel Parlamento europeo descritto nel libretto era l’Alleanza progressista di Socialisti e Democratici, con 189 deputati [C5].",
+  "pipeline": "selective_multimodal",
+  "pipeline_requested": "selective_multimodal",
+  "route": {
+    "router": "selective_multimodal_rules_v2",
+    "selected": "selective_multimodal",
+    "features": {
+      "token_count": 16,
+      "complex_marker": false,
+      "visual_marker": false,
+      "quoted_or_code": false,
+      "multi_clause": false
+    },
+    "text_sufficiency": {
+      "sufficient": true,
+      "confidence": 0.7196,
+      "reason": "heuristic_v1",
+      "best_dense": 0.8464,
+      "dense_margin": 0.0023,
+      "best_reranker": -0.1328,
+      "source_count": 2
+    },
+    "visual_escalation": true,
+    "visual_trigger": "figure_on_evidence_page",
+    "evidence_figure_count": 1,
+    "visual_source_filter": [],
+    "visual_adaptive_k": 6,
+    "visual_anchored_figures": 1,
+    "visual_pages_selected": 6,
+    "visual_backend": "text-anchored-figures+clip-single-vector",
+    "vision_provider": "openai",
+    "vision_model": "gpt-6-luna",
+    "vision_image_detail": "high",
+    "vision_max_output_tokens": 900,
+    "visual_degraded": false,
+    "vision_images_sent": 6,
+    "read_gate": {
+      "passed": true,
+      "evidence_count": 10
+    }
+  },
+  "citations": [
+    {
+      "chunk_id": "9a218f8108f33339f499b821cf8501f0fc19c7f5aa2ec65d096fea87f1711114",
+      "document_id": "35db38acb5479ef4b82e20aefedee9ce19ec7bf53be0da401d58131f24bef5a8",
+      "source": "esterni/13_UE_Europa_in_12_lezioni_2017.pdf",
+      "text": "I gruppi politici nel Parlamento europeo\n\nAlleanza dei Democratici e dei Liberali per l'Europa",
+      "page": 31,
+      "section": "I gruppi politici nel Parlamento europeo",
+      "modality": "text",
+      "path": "/documents/CORPUS_TESI/esterni/13_UE_Europa_in_12_lezioni_2017.pdf",
+      "bbox": [
+        0.084175,
+        0.48615,
+        0.323391,
+        0.499814
+      ],
+      "scores": {
+        "dense": 0.8418281078338623,
+        "rrf": 0.015151515151515152,
+        "reranker": -0.13284476101398468
+      },
+      "citation_id": "C1"
+    },
+    {
+      "chunk_id": "403e7dcc46f528463ee08f8bce2a4eb7a6ca4b144aec23e67f179ee32ec5466a",
+      "document_id": "35db38acb5479ef4b82e20aefedee9ce19ec7bf53be0da401d58131f24bef5a8",
+      "source": "esterni/13_UE_Europa_in_12_lezioni_2017.pdf",
+      "text": "[FIGURA]\nDidascalia: Totale 751 - Situazione a novembre del 2016\nTesto OCR: e A TA Pei SERA.\n\n69\n\nVerdi/Alleanza libera europea\n50\n\nPartito popolare europeo (Democratici Cristiani)\n216\n\nAlleanza progressista di Socialisti\ne Democratici\n189\n\nSinistra unitaria europea/\nSinistra verde nordica\n52\n\nConservatori e Riformisti europei\n74\n\nEuropa della Libertà\ne della Democrazia diretta\n44\n\nEuropa delle Nazioni e della Libertà\n39\n\nDeputati non iscritti\n18\nSezione: I gruppi politici nel Parlamento europeo",
+      "page": 31,
+      "section": "Totale 751 - Situazione a novembre del 2016",
+      "modality": "figure",
+      "path": "/documents/CORPUS_TESI/esterni/13_UE_Europa_in_12_lezioni_2017.pdf",
+      "bbox": [
+        0.082141,
+        0.492044,
+        0.900544,
+        0.820501
+      ],
+      "scores": {
+        "dense": 0.8463774919509888,
+        "bm25": 15.26506277481617,
+        "rrf": 0.03149801587301587,
+        "reranker": -1.2780944108963013
+      },
+      "citation_id": "C2"
+    },
+    {
+      "chunk_id": "dde95d55d720799ed5e06925adbc4708c89681c49d8dc0d5d35403792f510a8f",
+      "document_id": "cc8a98b99eade18bb1b45b260511696146f9cc56051a09b9a62079a90ee22b74",
+      "source": "esterni/03_Costituzione_Repubblica_Italiana.pdf",
+      "text": "ART. 55\n\nIl Parlamento si compone della Camera dei deputati e del Senato della Repubblica.\n\nIl Parlamento si riunisce in seduta comune dei membri delle due Camere nei soli casi stabiliti dalla Costituzione.",
+      "page": 26,
+      "section": "ART. 55",
+      "modality": "text",
+      "path": "/documents/CORPUS_TESI/esterni/03_Costituzione_Repubblica_Italiana.pdf",
+      "bbox": [
+        0.200191,
+        0.3892,
+        0.843074,
+        0.489868
+      ],
+      "scores": {
+        "dense": 0.8243201971054077,
+        "bm25": 12.735781665044808,
+        "rrf": 0.02758751902587519,
+        "reranker": -2.364837169647217
+      },
+      "citation_id": "C3"
+    },
+    {
+      "chunk_id": "363367f57931fd8839236111bf567d4556538f9ede91309c0fa1cdaad0806a96",
+      "document_id": "35db38acb5479ef4b82e20aefedee9ce19ec7bf53be0da401d58131f24bef5a8",
+      "source": "esterni/13_UE_Europa_in_12_lezioni_2017.pdf",
+      "text": "[TABELLA]\nSezione: Numero di seggi nel Parlamento europeo attribuiti per paese\n| Irlanda | 11 |\n|---|---|\n| Italia | 73 |\n| Lettonia | 8 |\n| Lituania | 11 |\n| Lussemburgo | 6 |\n| Malta | 6 |\n| Paesi Bassi | 26 |\n| Polonia | 51 |\n| Portogallo | 21 |\n| Regno Unito | 73 |\n| Repubblica ceca | 21 |\n| Romania | 32 |\n| Slovacchia | 13 |\n| Slovenia | 8 |\n| Spagna | 54 |\n| Svezia | 20 |\n| Ungheria | 21 |\n| Totale | 751 |",
+      "page": 29,
+      "section": "Numero di seggi nel Parlamento europeo attribuiti per paese",
+      "modality": "table",
+      "path": "/documents/CORPUS_TESI/esterni/13_UE_Europa_in_12_lezioni_2017.pdf",
+      "bbox": [
+        0.082543,
+        0.278757,
+        0.471339,
+        0.863121
+      ],
+      "scores": {
+        "dense": 0.8440550565719604,
+        "bm25": 12.39087144625415,
+        "rrf": 0.028782894736842105,
+        "reranker": -2.7189462184906006
+      },
+      "citation_id": "C4"
+    },
+    {
+      "chunk_id": "9666ec83992634cdf66dc1481a77c6e8e2b183c1e4fda0c5e816655bb0214e9e",
+      "document_id": "35db38acb5479ef4b82e20aefedee9ce19ec7bf53be0da401d58131f24bef5a8",
+      "source": "esterni/13_UE_Europa_in_12_lezioni_2017.pdf",
+      "text": "Analisi VLM delle pagine selezionate:\nIl secondo gruppo politico per numero di deputati era l’Alleanza progressista di Socialisti e Democratici, con 189 deputati (immagine 1).\n\n[FIGURA]\nDidascalia: Totale 751 - Situazione a novembre del 2016\nTesto OCR: e A TA Pei SERA.\n\n69\n\nVerdi/Alleanza libera europea\n50\n\nPartito popolare europeo (Democratici Cristiani)\n216\n\nAlleanza progressista di Socialisti\ne Democratici\n189\n\nSinistra unitaria europea/\nSinistra verde nordica\n52\n\nConservatori e Riformisti europei\n74\n\nEuropa della Libertà\ne della Democrazia diretta\n44\n\nEuropa delle Nazioni e della Libertà\n39\n\nDeputati non iscritti\n18\nSezione: I gruppi politici nel Parlamento europeo",
+      "page": 31,
+      "section": "Totale 751 - Situazione a novembre del 2016",
+      "modality": "visual_figure",
+      "path": "/documents/CORPUS_TESI/esterni/13_UE_Europa_in_12_lezioni_2017.pdf",
+      "bbox": [
+        0.082141,
+        0.492044,
+        0.900544,
+        0.820501
+      ],
+      "scores": {
+        "visual_anchor": 1.0
+      },
+      "citation_id": "C5"
+    },
+    {
+      "chunk_id": "1479837e7190eaec4988e68ff466355578e88274985b023b89ba068717c03a28",
+      "document_id": "13c3b1a9512157fdc8ffff50dd6b5d3cd11d4073f3ab2f4b467f071aed0bbf57",
+      "source": "esterni/11_Piacenza_Piano_protezione_civile_2024.pdf",
+      "text": "[TABELLA]\nSezione: STRUTTURA DEL CENTRO OPERATIVO COMUNALE\n\n|   n. | FUNZIONE                                                                                           | STRUTTURA ORGANIZZATIVA COMPETENTE E REFERENTE                                     | C.O.C.   |\n|------|----------------------------------------------------------------------------------------------------|------------------------------------------------------------------------------------|----------|\n|      | Responsabile della Protezione Civile - Coordinatore del C.O.C.                                     | Sindaco: Katia Tarasconi Vice Sindaco: Matteo Bongiorni                            | RIDOTTO  |\n|    1 | Funzione tecnica scientifica e di programmazione pianificazione e monitoraggio                     | Responsabile di Protezione civile. Settore Prevenzione e Sicurezza. Elena Vezzulli | RIDOTTO  |\n|    2 | Funzione Rapporti con il Volontariato - Sistema di Protezione Civile                               | Servizio Protezione Civile                                                         | RIDOTTO  |\n|    3 | Funzione di Vigilanza, Sicurezza e Viabilità Corpo di Polizia Locale                               | Settore Corpo di Polizia Locale                                                    | RIDOTTO  |\n|    4 | Funzione infrastrutture, viabilità e segnaletica stradale                                          | Settore Infrastrutture e Smart City                                                | RIDOTTO  |\n|    5 | Funzione assistenza alla popolazione                                                               | Settore Promozione collettività. Servizio Sociale                                  |          |\n|    6 | Funzione materiali - mezzi e fornitori                                                             | Settore Indirizzo e Controllo Settore Programmazione Economica                     |          |\n|    7 | Funzione censimento danni a persone e cose                                                         | Settore Pianificazione strategica. Settore Sviluppo del Patrimonio                 |          |\n|    8 | Funzione erogazione dei servizi essenziali rapporti con le aziende dei servizi di Pubblica Utilità | Settore Infrastrutture e Smart City                                                |          |\n|    9 | Funzione attività scolastica                                                                       | Servizi educativi                                                                  |          |\n|   10 | Funzione attività Amministrativa                                                                   | Settore Indirizzo e Controllo                                                      |          |\n|   11 | Funzione mass-media ed informazione alla popolazione                                               | Settore Indirizzo e Controllo. Settore Piacenza per il cittadino                   |          |",
+      "page": 173,
+      "section": "STRUTTURA DEL CENTRO OPERATIVO COMUNALE",
+      "modality": "visual_table",
+      "path": "/documents/CORPUS_TESI/esterni/11_Piacenza_Piano_protezione_civile_2024.pdf",
+      "bbox": [
+        0.093682,
+        0.207498,
+        0.905468,
+        0.65115
+      ],
+      "scores": {
+        "visual": 0.3225708603858948
+      },
+      "citation_id": "C6"
+    },
+    {
+      "chunk_id": "e40a3056f04c59370de9255b70dad877bde21579867e8e487a4474f24ab660da",
+      "document_id": "cc8a98b99eade18bb1b45b260511696146f9cc56051a09b9a62079a90ee22b74",
+      "source": "esterni/03_Costituzione_Repubblica_Italiana.pdf",
+      "text": "[TABELLA]\nSezione: INDICE\n\n| PRINCIPI FONDAMENTALI (artt. 1-12)    | PRINCIPI FONDAMENTALI (artt. 1-12)    | PRINCIPI FONDAMENTALI (artt. 1-12)                           | 2                                     |\n|---------------------------------------|---------------------------------------|--------------------------------------------------------------|---------------------------------------|\n| PARTE I TITOLO                        | I                                     | DIRITTI E DOVERI DEI CITTADINI Rapporti civili (artt. 13-28) | 5                                     |\n| TITOLO                                | II                                    | Rapporti etico-sociali (artt. 29-34)                         | 9                                     |\n| TITOLO                                | III                                   | Rapporti economici (artt. 35-47)                             | 11                                    |\n| TITOLO                                | IV                                    | Rapporti politici (artt. 48-54)                              | 16                                    |\n| PARTE II ORDINAMENTO DELLA REPUBBLICA | PARTE II ORDINAMENTO DELLA REPUBBLICA | PARTE II ORDINAMENTO DELLA REPUBBLICA                        | PARTE II ORDINAMENTO DELLA REPUBBLICA |\n| TITOLO                                | I                                     | Il Parlamento                                                | 18                                    |\n| Sezione                               | I                                     | Le Camere (artt. 55-69)                                      | 18                                    |\n| Sezione                               | II                                    | La formazione delle leggi (artt. 70-82)                      | 22                                    |\n| TITOLO                                | II                                    | Il Presidente della Repubblica (artt. 83-91)                 | 27                                    |",
+      "page": 7,
+      "section": "INDICE",
+      "modality": "visual_table",
+      "path": "/documents/CORPUS_TESI/esterni/03_Costituzione_Repubblica_Italiana.pdf",
+      "bbox": [
+        0.153162,
+        0.371725,
+        0.805231,
+        0.877433
+      ],
+      "scores": {
+        "visual": 0.3204619884490967
+      },
+      "citation_id": "C7"
+    },
+    {
+      "chunk_id": "8fb7f5b685cc512ee5acb6b9d1c0782dbb4e2a87b7572d77c9780466cbe19c74",
+      "document_id": "27dc49d819e3c9a5c643e9693c44d1140e7f4dee08724b69a1348f1a2533d53f",
+      "source": "sintetici/03_Bilancio_Sostenibilita_Verdeluce_2025.pdf",
+      "text": "[TABELLA]\nTitolo: Tabella 1 - Capacità installata per paese e tecnologia (MW).\nSezione: Il portafoglio impianti\n\nTabella 1 - Capacità installata per paese e tecnologia (MW).\n\n| Paese      | Fotovoltaico   |   Eolico | Idroelettrico   | Agrivoltaico   |   Totale MW |\n|------------|----------------|----------|-----------------|----------------|-------------|\n| Italia     | 468            |      212 | 121             | 63             |         864 |\n| Spagna     | 126            |       98 | -               | -              |         224 |\n| Portogallo | 48             |       52 | -               | -              |         100 |\n| Grecia     | -              |       26 | -               | -              |          26 |\n| Totale     | 642            |      388 | 121             | 63             |       1.214 |",
+      "page": 5,
+      "section": "Tabella 1 - Capacità installata per paese e tecnologia (MW).",
+      "modality": "visual_table",
+      "path": "/documents/CORPUS_TESI/sintetici/03_Bilancio_Sostenibilita_Verdeluce_2025.pdf",
+      "bbox": [
+        0.093356,
+        0.3087,
+        0.905303,
+        0.466995
+      ],
+      "scores": {
+        "visual": 0.32008010149002075
+      },
+      "citation_id": "C8"
+    },
+    {
+      "chunk_id": "a40fdd76d7f7c06abe00afbb5c068a4169fc8dd1f88ce147b089f5a6bc6a621a",
+      "document_id": "35db38acb5479ef4b82e20aefedee9ce19ec7bf53be0da401d58131f24bef5a8",
+      "source": "esterni/13_UE_Europa_in_12_lezioni_2017.pdf",
+      "text": "[TABELLA]\nSezione: Presidenze del Consiglio dei ministri\n\n|   Anno | Gennaio-giugno   | Luglio-dicembre   |\n|--------|------------------|-------------------|\n|   2016 | Paesi Bassi      | Slovacchia        |\n|   2017 | Malta            | Estonia           |\n|   2018 | Bulgaria         | Austria           |\n|   2019 | Romania          | Finlandia         |\n|   2020 | Croazia          | Germania          |",
+      "page": 33,
+      "section": "Presidenze del Consiglio dei ministri",
+      "modality": "visual_table",
+      "path": "/documents/CORPUS_TESI/esterni/13_UE_Europa_in_12_lezioni_2017.pdf",
+      "bbox": [
+        0.082483,
+        0.311851,
+        0.470758,
+        0.510171
+      ],
+      "scores": {
+        "visual": 0.3194616436958313
+      },
+      "citation_id": "C9"
+    },
+    {
+      "chunk_id": "b338c93c9bd90bdf89de4ad53f6352d6bf6964187ff6e1ff35bc532e7797346d",
+      "document_id": "ff5adc7957238db0b0a45716e765375bb5c1c1719ca3f0d32a7f745e176e7e01",
+      "source": "esterni/02_BancaItalia_Relazione_annuale_2025.pdf",
+      "text": "[FIGURA]\nTesto OCR: Imprese a partecipazione pubblica\n\n8.000\n\n6.000\n\n4.000\n\n2.000\n\n(a) imprese partecipate\nda Amministrazioni pubbliche\n\n(b) inefficienza operativa e qualità\ndella governance (1)\n\n(unità) (punti percentuali)\n8000 12\n10\n6.000\n8\n4.000 6\n4\n2.000\n2\nCIO)\n‘15 ‘16 ‘17 ‘18 ‘19 '20 '21 '22 '23 '24 bassa media-bassa — media-alta alta\nmE locali mmcentral mm partecipate midi cul: controlate\n\n12\n\n10\nSezione: REGOLAMENTAZIONE, REGIMI FISCALI E DIMENSIONE DI IMPRESA",
+      "page": 176,
+      "section": "REGOLAMENTAZIONE, REGIMI FISCALI E DIMENSIONE DI IMPRESA",
+      "modality": "visual_figure",
+      "path": "/documents/CORPUS_TESI/esterni/02_BancaItalia_Relazione_annuale_2025.pdf",
+      "bbox": [
+        0.198348,
+        0.132733,
+        0.868093,
+        0.396441
+      ],
+      "scores": {
+        "visual": 0.31895899772644043
+      },
+      "citation_id": "C10"
+    }
+  ],
+  "sources": [
+    "esterni/02_BancaItalia_Relazione_annuale_2025.pdf",
+    "esterni/03_Costituzione_Repubblica_Italiana.pdf",
+    "esterni/11_Piacenza_Piano_protezione_civile_2024.pdf",
+    "esterni/13_UE_Europa_in_12_lezioni_2017.pdf",
+    "sintetici/03_Bilancio_Sostenibilita_Verdeluce_2025.pdf"
+  ],
+  "contexts": [
+    "I gruppi politici nel Parlamento europeo\n\nAlleanza dei Democratici e dei Liberali per l'Europa",
+    "[FIGURA]\nDidascalia: Totale 751 - Situazione a novembre del 2016\nTesto OCR: e A TA Pei SERA.\n\n69\n\nVerdi/Alleanza libera europea\n50\n\nPartito popolare europeo (Democratici Cristiani)\n216\n\nAlleanza progressista di Socialisti\ne Democratici\n189\n\nSinistra unitaria europea/\nSinistra verde nordica\n52\n\nConservatori e Riformisti europei\n74\n\nEuropa della Libertà\ne della Democrazia diretta\n44\n\nEuropa delle Nazioni e della Libertà\n39\n\nDeputati non iscritti\n18\nSezione: I gruppi politici nel Parlamento europeo",
+    "ART. 55\n\nIl Parlamento si compone della Camera dei deputati e del Senato della Repubblica.\n\nIl Parlamento si riunisce in seduta comune dei membri delle due Camere nei soli casi stabiliti dalla Costituzione.",
+    "[TABELLA]\nSezione: Numero di seggi nel Parlamento europeo attribuiti per paese\n| Irlanda | 11 |\n|---|---|\n| Italia | 73 |\n| Lettonia | 8 |\n| Lituania | 11 |\n| Lussemburgo | 6 |\n| Malta | 6 |\n| Paesi Bassi | 26 |\n| Polonia | 51 |\n| Portogallo | 21 |\n| Regno Unito | 73 |\n| Repubblica ceca | 21 |\n| Romania | 32 |\n| Slovacchia | 13 |\n| Slovenia | 8 |\n| Spagna | 54 |\n| Svezia | 20 |\n| Ungheria | 21 |\n| Totale | 751 |",
+    "Analisi VLM delle pagine selezionate:\nIl secondo gruppo politico per numero di deputati era l’Alleanza progressista di Socialisti e Democratici, con 189 deputati (immagine 1).\n\n[FIGURA]\nDidascalia: Totale 751 - Situazione a novembre del 2016\nTesto OCR: e A TA Pei SERA.\n\n69\n\nVerdi/Alleanza libera europea\n50\n\nPartito popolare europeo (Democratici Cristiani)\n216\n\nAlleanza progressista di Socialisti\ne Democratici\n189\n\nSinistra unitaria europea/\nSinistra verde nordica\n52\n\nConservatori e Riformisti europei\n74\n\nEuropa della Libertà\ne della Democrazia diretta\n44\n\nEuropa delle Nazioni e della Libertà\n39\n\nDeputati non iscritti\n18\nSezione: I gruppi politici nel Parlamento europeo",
+    "[TABELLA]\nSezione: STRUTTURA DEL CENTRO OPERATIVO COMUNALE\n\n|   n. | FUNZIONE                                                                                           | STRUTTURA ORGANIZZATIVA COMPETENTE E REFERENTE                                     | C.O.C.   |\n|------|----------------------------------------------------------------------------------------------------|------------------------------------------------------------------------------------|----------|\n|      | Responsabile della Protezione Civile - Coordinatore del C.O.C.                                     | Sindaco: Katia Tarasconi Vice Sindaco: Matteo Bongiorni                            | RIDOTTO  |\n|    1 | Funzione tecnica scientifica e di programmazione pianificazione e monitoraggio                     | Responsabile di Protezione civile. Settore Prevenzione e Sicurezza. Elena Vezzulli | RIDOTTO  |\n|    2 | Funzione Rapporti con il Volontariato - Sistema di Protezione Civile                               | Servizio Protezione Civile                                                         | RIDOTTO  |\n|    3 | Funzione di Vigilanza, Sicurezza e Viabilità Corpo di Polizia Locale                               | Settore Corpo di Polizia Locale                                                    | RIDOTTO  |\n|    4 | Funzione infrastrutture, viabilità e segnaletica stradale                                          | Settore Infrastrutture e Smart City                                                | RIDOTTO  |\n|    5 | Funzione assistenza alla popolazione                                                               | Settore Promozione collettività. Servizio Sociale                                  |          |\n|    6 | Funzione materiali - mezzi e fornitori                                                             | Settore Indirizzo e Controllo Settore Programmazione Economica                     |          |\n|    7 | Funzione censimento danni a persone e cose                                                         | Settore Pianificazione strategica. Settore Sviluppo del Patrimonio                 |          |\n|    8 | Funzione erogazione dei servizi essenziali rapporti con le aziende dei servizi di Pubblica Utilità | Settore Infrastrutture e Smart City                                                |          |\n|    9 | Funzione attività scolastica                                                                       | Servizi educativi                                                                  |          |\n|   10 | Funzione attività Amministrativa                                                                   | Settore Indirizzo e Controllo                                                      |          |\n|   11 | Funzione mass-media ed informazione alla popolazione                                               | Settore Indirizzo e Controllo. Settore Piacenza per il cittadino                   |          |",
+    "[TABELLA]\nSezione: INDICE\n\n| PRINCIPI FONDAMENTALI (artt. 1-12)    | PRINCIPI FONDAMENTALI (artt. 1-12)    | PRINCIPI FONDAMENTALI (artt. 1-12)                           | 2                                     |\n|---------------------------------------|---------------------------------------|--------------------------------------------------------------|---------------------------------------|\n| PARTE I TITOLO                        | I                                     | DIRITTI E DOVERI DEI CITTADINI Rapporti civili (artt. 13-28) | 5                                     |\n| TITOLO                                | II                                    | Rapporti etico-sociali (artt. 29-34)                         | 9                                     |\n| TITOLO                                | III                                   | Rapporti economici (artt. 35-47)                             | 11                                    |\n| TITOLO                                | IV                                    | Rapporti politici (artt. 48-54)                              | 16                                    |\n| PARTE II ORDINAMENTO DELLA REPUBBLICA | PARTE II ORDINAMENTO DELLA REPUBBLICA | PARTE II ORDINAMENTO DELLA REPUBBLICA                        | PARTE II ORDINAMENTO DELLA REPUBBLICA |\n| TITOLO                                | I                                     | Il Parlamento                                                | 18                                    |\n| Sezione                               | I                                     | Le Camere (artt. 55-69)                                      | 18                                    |\n| Sezione                               | II                                    | La formazione delle leggi (artt. 70-82)                      | 22                                    |\n| TITOLO                                | II                                    | Il Presidente della Repubblica (artt. 83-91)                 | 27                                    |",
+    "[TABELLA]\nTitolo: Tabella 1 - Capacità installata per paese e tecnologia (MW).\nSezione: Il portafoglio impianti\n\nTabella 1 - Capacità installata per paese e tecnologia (MW).\n\n| Paese      | Fotovoltaico   |   Eolico | Idroelettrico   | Agrivoltaico   |   Totale MW |\n|------------|----------------|----------|-----------------|----------------|-------------|\n| Italia     | 468            |      212 | 121             | 63             |         864 |\n| Spagna     | 126            |       98 | -               | -              |         224 |\n| Portogallo | 48             |       52 | -               | -              |         100 |\n| Grecia     | -              |       26 | -               | -              |          26 |\n| Totale     | 642            |      388 | 121             | 63             |       1.214 |",
+    "[TABELLA]\nSezione: Presidenze del Consiglio dei ministri\n\n|   Anno | Gennaio-giugno   | Luglio-dicembre   |\n|--------|------------------|-------------------|\n|   2016 | Paesi Bassi      | Slovacchia        |\n|   2017 | Malta            | Estonia           |\n|   2018 | Bulgaria         | Austria           |\n|   2019 | Romania          | Finlandia         |\n|   2020 | Croazia          | Germania          |",
+    "[FIGURA]\nTesto OCR: Imprese a partecipazione pubblica\n\n8.000\n\n6.000\n\n4.000\n\n2.000\n\n(a) imprese partecipate\nda Amministrazioni pubbliche\n\n(b) inefficienza operativa e qualità\ndella governance (1)\n\n(unità) (punti percentuali)\n8000 12\n10\n6.000\n8\n4.000 6\n4\n2.000\n2\nCIO)\n‘15 ‘16 ‘17 ‘18 ‘19 '20 '21 '22 '23 '24 bassa media-bassa — media-alta alta\nmE locali mmcentral mm partecipate midi cul: controlate\n\n12\n\n10\nSezione: REGOLAMENTAZIONE, REGIMI FISCALI E DIMENSIONE DI IMPRESA"
+  ],
+  "citation_audit": {
+    "allowed": [
+      "C1",
+      "C10",
+      "C2",
+      "C3",
+      "C4",
+      "C5",
+      "C6",
+      "C7",
+      "C8",
+      "C9"
+    ],
+    "used": [
+      "C5"
+    ],
+    "invalid": [],
+    "unused": [
+      "C1",
+      "C10",
+      "C2",
+      "C3",
+      "C4",
+      "C6",
+      "C7",
+      "C8",
+      "C9"
+    ],
+    "valid": true
+  },
+  "warnings": [],
+  "benchmark": {
+    "request_id": "17c2b2fb-20a6-4e26-a0a7-c2f8ff971149",
+    "pipeline_requested": "selective_multimodal",
+    "pipeline_executed": "selective_multimodal",
+    "routing_latency_sec": 0.0,
+    "rag_latency_sec": 4.017956,
+    "retrieval_latency_sec": 0.091033,
+    "reranking_latency_sec": 1.103026,
+    "visual_latency_sec": 2.823897,
+    "generation_latency_sec": 12.128577,
+    "total_latency_sec": 16.200622,
+    "time_to_first_token_sec": null,
+    "input_tokens": 6455,
+    "output_tokens": 137,
+    "retrieval_input_tokens": 3231,
+    "retrieval_output_tokens": 85,
+    "retrieved_chunks": 10,
+    "rag_engine_cpu_percent": 58.82,
+    "ram_usage_mb": 1721.38
+  }
+}

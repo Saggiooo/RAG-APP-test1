@@ -1,0 +1,165 @@
+{
+  "request_id": "50aa854a-abac-47bd-b0a8-a3e8cc359ea5",
+  "answer": "L'importo della borsa di studio per una studentessa di ingegneria fuori sede con un ISEE di € 16.000,00 è di € 6.571,11 più 2 pasti giornalieri gratuiti (corrispondente a € 600 complessivi) [C4]. Inoltre, poiché è iscritta a un corso di studio in materia STEM, l'importo base è incrementato del 20%, portando a un importo totale di € 7.885,33 [C1].",
+  "pipeline": "hybrid_rrf",
+  "pipeline_requested": "hybrid_rrf",
+  "route": {
+    "router": "static",
+    "selected": "hybrid_rrf",
+    "read_gate": {
+      "passed": true,
+      "evidence_count": 4
+    }
+  },
+  "citations": [
+    {
+      "chunk_id": "fced844f99f57f03729d1822502e25eb6b7052801f83959b45d9fd21e990dd20",
+      "document_id": "34de30d0b16e57a686e52a8475130fb5bbc1500e1f3a1fa23fd20792246ed617",
+      "source": "esterni/09_LazioDisco_Bando_DSU_2026_27.pdf",
+      "text": "Art.8 Importi delle borse di studio\n\nTali importi risultano maggiorati nei seguenti casi 3 :\n\nagli studenti con indicatore ISEE inferiore o uguale € 14.169,94 l'importo della borsa di studio spettante è incrementato del 15%;\n\nalle studentesse iscritte ai corsi di studio in materie S.T.E.M. (Scienze, tecnologia, ingegneria e matematica ) l'importo base della borsa di studio spettante è incrementato del 20%;\n\nagli studenti indipendenti con redditi da lavoro dipendente o assimilati fiscalmente dichiarati non inferiori a € 9.000,00 che risultino non residenti, da almeno due anni rispetto alla data di presentazione della domanda, nell'unità abitativa della famiglia di origine, né in alloggio di proprietà di un suo membro solo ove siano altresì titolari di un contratto a titolo oneroso documentabile, relativo all'unità abitativa in cui stabilmente dimorano, viene attribuito l'importo della borsa di studio spettante agli studenti fuori sede;",
+      "page": 19,
+      "section": "Art.8 Importi delle borse di studio",
+      "modality": "text",
+      "path": "/documents/CORPUS_TESI/esterni/09_LazioDisco_Bando_DSU_2026_27.pdf",
+      "bbox": [
+        0.07127,
+        0.299509,
+        0.929639,
+        0.49333
+      ],
+      "scores": {
+        "dense": 0.886028528213501,
+        "bm25": 27.27351576605321,
+        "rrf": 0.03278688524590164
+      },
+      "citation_id": "C1"
+    },
+    {
+      "chunk_id": "220829c0077889a8694113e020fef62d39acbe48b05f14be6e4aa983ed779126",
+      "document_id": "34de30d0b16e57a686e52a8475130fb5bbc1500e1f3a1fa23fd20792246ed617",
+      "source": "esterni/09_LazioDisco_Bando_DSU_2026_27.pdf",
+      "text": "[TABELLA]\nSezione: Art.12 Requisiti economici\n| BENEFICIO/SERVIZIO | LIMITE REDDITO |\n|---|---|\n| Borsa di studio | • Indicatore Situazione Economica Equivalente - ISEE /ISEEUP: € 28.339,88 • Indicatore Situazione Patrimoniale Equivalente - ISPE/ISPEUP: € 61.608,48 |\n| Posto alloggio | • Indicatore Situazione Economica Equivalente - ISEE /ISEEUP: € 28.339,88 • Indicatore Situazione Patrimoniale Equivalente - ISPE/ISPEUP: € 61.608,48 |\n| Contributo Mobilità internazionale | • Indicatore Situazione Economica Equivalente - ISEE /ISEEUP: € 28.339,88 • Indicatore Situazione Patrimoniale Equivalente - ISPE/ISPEUP: € 61.608,48 |\n| Premi di laurea | • Indicatore Situazione Economica Equivalente - ISEE /ISEEUP: € 28.339,88 • Indicatore Situazione Patrimoniale Equivalente - ISPE/ISPEUP: € 61.608,48 |\n| Posto alloggio a tariffa agevolata | • Indicatore Situazione Economica Equivalente - ISEE /ISEEUP: € 40.000,00 • Indicatore Situazione Patrimoniale Equivalente - ISPE/ISPEUP: € 86.956,58 |",
+      "page": 33,
+      "section": "Art.12 Requisiti economici",
+      "modality": "table",
+      "path": "/documents/CORPUS_TESI/esterni/09_LazioDisco_Bando_DSU_2026_27.pdf",
+      "bbox": [
+        0.070671,
+        0.177729,
+        0.929194,
+        0.40222
+      ],
+      "scores": {
+        "dense": 0.8698552846908569,
+        "bm25": 17.779898471045488,
+        "rrf": 0.03125763125763126
+      },
+      "citation_id": "C2"
+    },
+    {
+      "chunk_id": "da2e80899793f6e7e02e13e582749aca9eb030d3bbcdd927d9a309131f95698e",
+      "document_id": "34de30d0b16e57a686e52a8475130fb5bbc1500e1f3a1fa23fd20792246ed617",
+      "source": "esterni/09_LazioDisco_Bando_DSU_2026_27.pdf",
+      "text": "Art.8 Importi delle borse di studio\n\nLa tabella 6 riporta il valore delle borse di studio a seconda della fascia ISEE di riferimento Gli studenti vincitori di borsa di studio semestrale (1° Fuori Corso ovvero 2° Fuori Corso per gli studenti con disabilità pari o superiore al 66%) hanno diritto ad una quota monetaria di importo pari al 50% di quello indicato e al relativo servizio mensa per la durata di sei mesi (corrispondente a € 300).\n\n2 MUR-Decreto Direttoriale 10 febbraio 2026, n. 175.\n\n3 Decreto Ministeriale 17 dicembre 2021, n 1320.",
+      "page": 19,
+      "section": "Art.8 Importi delle borse di studio",
+      "modality": "text",
+      "path": "/documents/CORPUS_TESI/esterni/09_LazioDisco_Bando_DSU_2026_27.pdf",
+      "bbox": [
+        0.07127,
+        0.836613,
+        0.826512,
+        0.929051
+      ],
+      "scores": {
+        "dense": 0.8712328672409058,
+        "bm25": 17.532930027587437,
+        "rrf": 0.03125
+      },
+      "citation_id": "C3"
+    },
+    {
+      "chunk_id": "1aa2e039845f5969da901714c453813037c483c262fb683f499c14546dbd1b87",
+      "document_id": "34de30d0b16e57a686e52a8475130fb5bbc1500e1f3a1fa23fd20792246ed617",
+      "source": "esterni/09_LazioDisco_Bando_DSU_2026_27.pdf",
+      "text": "[TABELLA]\nSezione: Art.8 Importi delle borse di studio\n| TIPOLOGIA STUDENTE | IMPORTO BORSA DI STUDIO |\n|---|---|\n| In sede | € 2.290,16 + 2 pasti giornalieri gratuiti (corrispondente a € 600 complessivi) |\n| Pendolare | € 3.590,71 + 2 pasti giornalieri gratuiti (corrispondente a € 600 complessivi) |\n| Fuori sede | € 6.571,11 + 2 pasti giornalieri gratuiti (corrispondente a € 600 complessivi) |",
+      "page": 19,
+      "section": "Art.8 Importi delle borse di studio",
+      "modality": "table",
+      "path": "/documents/CORPUS_TESI/esterni/09_LazioDisco_Bando_DSU_2026_27.pdf",
+      "bbox": [
+        0.071311,
+        0.112798,
+        0.929589,
+        0.285661
+      ],
+      "scores": {
+        "dense": 0.8616018891334534,
+        "bm25": 21.44684118129844,
+        "rrf": 0.031054405392392875
+      },
+      "citation_id": "C4"
+    }
+  ],
+  "sources": [
+    "esterni/09_LazioDisco_Bando_DSU_2026_27.pdf"
+  ],
+  "contexts": [
+    "Art.8 Importi delle borse di studio\n\nTali importi risultano maggiorati nei seguenti casi 3 :\n\nagli studenti con indicatore ISEE inferiore o uguale € 14.169,94 l'importo della borsa di studio spettante è incrementato del 15%;\n\nalle studentesse iscritte ai corsi di studio in materie S.T.E.M. (Scienze, tecnologia, ingegneria e matematica ) l'importo base della borsa di studio spettante è incrementato del 20%;\n\nagli studenti indipendenti con redditi da lavoro dipendente o assimilati fiscalmente dichiarati non inferiori a € 9.000,00 che risultino non residenti, da almeno due anni rispetto alla data di presentazione della domanda, nell'unità abitativa della famiglia di origine, né in alloggio di proprietà di un suo membro solo ove siano altresì titolari di un contratto a titolo oneroso documentabile, relativo all'unità abitativa in cui stabilmente dimorano, viene attribuito l'importo della borsa di studio spettante agli studenti fuori sede;",
+    "[TABELLA]\nSezione: Art.12 Requisiti economici\n| BENEFICIO/SERVIZIO | LIMITE REDDITO |\n|---|---|\n| Borsa di studio | • Indicatore Situazione Economica Equivalente - ISEE /ISEEUP: € 28.339,88 • Indicatore Situazione Patrimoniale Equivalente - ISPE/ISPEUP: € 61.608,48 |\n| Posto alloggio | • Indicatore Situazione Economica Equivalente - ISEE /ISEEUP: € 28.339,88 • Indicatore Situazione Patrimoniale Equivalente - ISPE/ISPEUP: € 61.608,48 |\n| Contributo Mobilità internazionale | • Indicatore Situazione Economica Equivalente - ISEE /ISEEUP: € 28.339,88 • Indicatore Situazione Patrimoniale Equivalente - ISPE/ISPEUP: € 61.608,48 |\n| Premi di laurea | • Indicatore Situazione Economica Equivalente - ISEE /ISEEUP: € 28.339,88 • Indicatore Situazione Patrimoniale Equivalente - ISPE/ISPEUP: € 61.608,48 |\n| Posto alloggio a tariffa agevolata | • Indicatore Situazione Economica Equivalente - ISEE /ISEEUP: € 40.000,00 • Indicatore Situazione Patrimoniale Equivalente - ISPE/ISPEUP: € 86.956,58 |",
+    "Art.8 Importi delle borse di studio\n\nLa tabella 6 riporta il valore delle borse di studio a seconda della fascia ISEE di riferimento Gli studenti vincitori di borsa di studio semestrale (1° Fuori Corso ovvero 2° Fuori Corso per gli studenti con disabilità pari o superiore al 66%) hanno diritto ad una quota monetaria di importo pari al 50% di quello indicato e al relativo servizio mensa per la durata di sei mesi (corrispondente a € 300).\n\n2 MUR-Decreto Direttoriale 10 febbraio 2026, n. 175.\n\n3 Decreto Ministeriale 17 dicembre 2021, n 1320.",
+    "[TABELLA]\nSezione: Art.8 Importi delle borse di studio\n| TIPOLOGIA STUDENTE | IMPORTO BORSA DI STUDIO |\n|---|---|\n| In sede | € 2.290,16 + 2 pasti giornalieri gratuiti (corrispondente a € 600 complessivi) |\n| Pendolare | € 3.590,71 + 2 pasti giornalieri gratuiti (corrispondente a € 600 complessivi) |\n| Fuori sede | € 6.571,11 + 2 pasti giornalieri gratuiti (corrispondente a € 600 complessivi) |"
+  ],
+  "citation_audit": {
+    "allowed": [
+      "C1",
+      "C2",
+      "C3",
+      "C4"
+    ],
+    "used": [
+      "C1",
+      "C4"
+    ],
+    "invalid": [],
+    "unused": [
+      "C2",
+      "C3"
+    ],
+    "valid": true
+  },
+  "warnings": [],
+  "benchmark": {
+    "request_id": "50aa854a-abac-47bd-b0a8-a3e8cc359ea5",
+    "pipeline_requested": "hybrid_rrf",
+    "pipeline_executed": "hybrid_rrf",
+    "routing_latency_sec": 0.0,
+    "rag_latency_sec": 0.200767,
+    "retrieval_latency_sec": 0.200767,
+    "reranking_latency_sec": 0.0,
+    "visual_latency_sec": 0.0,
+    "generation_latency_sec": 11.15155,
+    "total_latency_sec": 11.442628,
+    "time_to_first_token_sec": null,
+    "generation_load_sec": 0.004885,
+    "generation_prompt_eval_sec": 3.929934,
+    "generation_eval_sec": 5.956116,
+    "input_tokens": 1697,
+    "output_tokens": 136,
+    "vision_calls": 0,
+    "vision_images": 0,
+    "vision_input_tokens": 0,
+    "vision_cached_input_tokens": 0,
+    "vision_output_tokens": 0,
+    "vision_reasoning_tokens": 0,
+    "vision_cache_write_tokens": null,
+    "vision_api_latency_sec": 0.0,
+    "vision_verdict": null,
+    "visual_discarded": false,
+    "retrieval_input_tokens": 0,
+    "retrieval_output_tokens": 0,
+    "retrieved_chunks": 4,
+    "rag_engine_cpu_percent": 15.56,
+    "ram_usage_mb": 1005.23
+  }
+}

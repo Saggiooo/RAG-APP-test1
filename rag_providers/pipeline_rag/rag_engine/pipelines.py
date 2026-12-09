@@ -541,6 +541,8 @@ class PipelineRunner:
         nominati. Al VLM cloud vanno al massimo MAX_VISUAL_PAGES immagini.
         ``visual_first``: con intento visivo esplicito l'evidenza visuale va in testa,
         altrimenti resta dopo quella testuale per non distrarre il generatore.
+        Se il VLM chiude con ``ESITO: INSUFFICIENTE`` l'evidenza visuale si scarta e si
+        restituisce quella testuale (``visual_discarded``); i token VLM restano contati.
         Restituisce (evidenza, livello_visuale_usato, token_in, token_out).
         """
         visual_started = time.perf_counter()
@@ -598,7 +600,15 @@ class PipelineRunner:
             visual_result = {
                 "text": "",
                 "input_tokens": 0,
+                "cached_input_tokens": 0,
                 "output_tokens": 0,
+                "reasoning_tokens": 0,
+                "cache_write_tokens": None,
+                "raw_usage": {},
+                "latency_sec": 0.0,
+                "status": "error",
+                "verdict": "unknown",
+                "prompt_version": None,
                 "model": VISION_MODEL or None,
                 "provider": VISION_PROVIDER,
                 "image_detail": VISION_IMAGE_DETAIL,
@@ -609,6 +619,42 @@ class PipelineRunner:
             warnings.append(
                 "Vision cloud disabilitata: retrieval visuale attivo, interpretazione basata su OCR/testo pagina."
             )
+        route["vision_provider"] = visual_result["provider"]
+        route["vision_model"] = visual_result["model"]
+        route["vision_image_detail"] = visual_result["image_detail"]
+        route["vision_max_output_tokens"] = VISION_MAX_OUTPUT_TOKENS
+        route["vision_prompt_version"] = visual_result.get("prompt_version")
+        route["visual_degraded"] = visual_result["degraded"]
+        route["vision_images_sent"] = 0 if visual_result["degraded"] else len(selected_pages)
+        route["vision_verdict"] = visual_result.get("verdict", "unknown")
+        # Usage della singola chiamata VLM, separato dai token del generatore locale:
+        # e' la base del costo per domanda visuale (i token restano spesi anche se
+        # l'evidenza viene poi scartata).
+        route["vision_usage"] = {
+            "calls": 0 if visual_result["degraded"] else 1,
+            "images": route["vision_images_sent"],
+            "input_tokens": int(visual_result.get("input_tokens", 0) or 0),
+            "cached_input_tokens": int(visual_result.get("cached_input_tokens", 0) or 0),
+            "output_tokens": int(visual_result.get("output_tokens", 0) or 0),
+            "reasoning_tokens": int(visual_result.get("reasoning_tokens", 0) or 0),
+            "cache_write_tokens": visual_result.get("cache_write_tokens"),
+            "raw_usage": visual_result.get("raw_usage") or {},
+            "latency_sec": float(visual_result.get("latency_sec", 0.0) or 0.0),
+            "status": visual_result.get("status"),
+        }
+        visual_in = int(visual_result["input_tokens"])
+        visual_out = int(visual_result["output_tokens"])
+        if not visual_result["degraded"] and route["vision_verdict"] == "insufficient":
+            # Il VLM dichiara che le immagini non rispondono: tenerle come evidenza
+            # distrae il generatore (prova breve 09/12, E02-2). Si risponde col solo testo.
+            route["visual_discarded"] = True
+            route["selected"] = "hybrid_reranked"
+            route["fallback_reason"] = "vlm_insufficient"
+            timings["visual_sec"] = timings.get("visual_sec", 0.0) + round(
+                time.perf_counter() - visual_started, 6
+            )
+            return text_evidence, False, visual_in, visual_out
+        route["visual_discarded"] = False
         visual_evidence: list[Evidence] = []
         for index, (page, score) in enumerate(selected, start=1):
             element_type = str(page.get("element_type", "page"))
@@ -638,16 +684,10 @@ class PipelineRunner:
         dedup = {item.chunk_id: item for item in ordered}
         evidence = list(dedup.values())[: max(top_k, top_k + selected_k)]
         route["selected"] = "selective_multimodal"
-        route["vision_provider"] = visual_result["provider"]
-        route["vision_model"] = visual_result["model"]
-        route["vision_image_detail"] = visual_result["image_detail"]
-        route["vision_max_output_tokens"] = VISION_MAX_OUTPUT_TOKENS
-        route["visual_degraded"] = visual_result["degraded"]
-        route["vision_images_sent"] = 0 if visual_result["degraded"] else len(selected_pages)
         timings["visual_sec"] = timings.get("visual_sec", 0.0) + round(
             time.perf_counter() - visual_started, 6
         )
-        return evidence, True, int(visual_result["input_tokens"]), int(visual_result["output_tokens"])
+        return evidence, True, visual_in, visual_out
 
 
     def _run_cascade(
@@ -772,7 +812,12 @@ class PipelineRunner:
                     }
                 )
                 route["visual"] = visual_route
-                route["stop_reason"] = reason if used_visual else "no_visual_pages"
+                if used_visual:
+                    route["stop_reason"] = reason
+                elif visual_route.get("visual_discarded"):
+                    route["stop_reason"] = "visual_insufficient"
+                else:
+                    route["stop_reason"] = "no_visual_pages"
                 evidence = visual_evidence
                 if used_visual:
                     executed = "selective_multimodal"

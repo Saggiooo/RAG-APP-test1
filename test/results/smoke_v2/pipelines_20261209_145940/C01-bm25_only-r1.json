@@ -1,0 +1,158 @@
+{
+  "request_id": "3efdb0c2-3fdf-4813-9a6c-8d0c70133a4d",
+  "answer": "L'Italia ha registrato una crescita del Pil del 0,7 per cento nel 2024, secondo l'ISTAT [C3]. La Banca d'Italia non fornisce un dato specifico per il 2024 nel testo estratto, ma si riferisce a previsioni e stime per il 2025 [C1], [C2].",
+  "pipeline": "bm25_only",
+  "pipeline_requested": "bm25_only",
+  "route": {
+    "router": "static",
+    "selected": "bm25_only",
+    "read_gate": {
+      "passed": true,
+      "evidence_count": 4
+    }
+  },
+  "citations": [
+    {
+      "chunk_id": "44afbc7f724e0af01ae301a4adcafb5d3246382e1740e71dedff565e74da4b2f",
+      "document_id": "ff5adc7957238db0b0a45716e765375bb5c1c1719ca3f0d32a7f745e176e7e01",
+      "source": "esterni/02_BancaItalia_Relazione_annuale_2025.pdf",
+      "text": "L'ECONOMIA ITALIANA\n4. IL QUADRO DI INSIEME\nGli andamenti nel 2025\n\nFonte: elaborazioni su dati Istat.\n\n(1) Valori concatenati del PIL; tassi di crescita calcolati sulla base di dati trimestrali destagionalizzati e corretti per il numero di giornate lavorative. I contributi alle revisioni del PIL sono ricavati stimando gli effetti delle variazioni negli andamenti di ciascun fattore rispetto a quanto ipotizzato in Banca d'Italia, Proiezioni macroeconomiche per l'economia italiana (esercizio coordinato dell'Eurosistema), 13 dicembre 2024. - (2) Include le condizioni iniziali, i salari e la componente dell'errore di previsione non spiegata dagli andamenti delle principali determinanti incluse nel modello econometrico.",
+      "page": 58,
+      "section": "Gli andamenti nel 2025",
+      "modality": "text",
+      "path": "/documents/CORPUS_TESI/esterni/02_BancaItalia_Relazione_annuale_2025.pdf",
+      "bbox": [
+        0.547891,
+        0.371185,
+        0.866964,
+        0.467154
+      ],
+      "scores": {
+        "bm25": 22.32201864424914
+      },
+      "citation_id": "C1"
+    },
+    {
+      "chunk_id": "69c5408f3fd276759c5f17881c7f878ab05f873a5cddd5269c4adbf56f38615a",
+      "document_id": "ff5adc7957238db0b0a45716e765375bb5c1c1719ca3f0d32a7f745e176e7e01",
+      "source": "esterni/02_BancaItalia_Relazione_annuale_2025.pdf",
+      "text": "La redditività e il saldo finanziario\n\n(1) Indice: 2008=100. Il MOL è deflazionato con il deflatore del valore aggiunto a prezzi base, riferito al settore privato non finanziario. - (2) L'autofinanziamento e gli oneri finanziari netti sono stimati sulla base di dati Banca d'Italia e Istat. - (3) Il dato per il 2025 è stimato estrapolando la serie MOL/attivo disponibile fino al 2024 derivata dai dati Cerved e sulla base della variazione nell'anno del rapporto tra MOL e passività finanziarie, al netto dell'effetto dei prezzi di mercato, secondo dati Banca d'Italia (Conti finanziari) e Istat. - (4) Scala di destra. - (5) Dati riferiti a un campione di società di capitali. Il grafico rappresenta gli episodi in cui gli investimenti annui sono superiori al 20 per cento dell'attivo dell'anno precedente, nel periodo 2019-24",
+      "page": 104,
+      "section": "La redditività e il saldo finanziario",
+      "modality": "text",
+      "path": "/documents/CORPUS_TESI/esterni/02_BancaItalia_Relazione_annuale_2025.pdf",
+      "bbox": [
+        0.2,
+        0.504987,
+        0.866754,
+        0.618773
+      ],
+      "scores": {
+        "bm25": 21.638668996107956
+      },
+      "citation_id": "C2"
+    },
+    {
+      "chunk_id": "f31d13ce1533a67fd9a0f86eadc8728cce2e7d314caef607e4a962235b130876",
+      "document_id": "a27d72dbb35b3e66c9637642f096f40cd24c2a514e026db2d50ceb4c72f4bdb9",
+      "source": "esterni/01_ISTAT_Rapporto_annuale_2025.pdf",
+      "text": "CAPITOLO 1\nECONOMIA E AMBIENTE\nINTRODUZIONE E PRINCIPALI RISULTATI\n\nNel 2024 il Pil mondiale è cresciuto a un ritmo lievemente superiore rispetto al 2023. La crescita è stata robusta negli Stati Uniti (+2,8 per cento) e in Cina (+5,0 per cento), mentre l'UE27 ha segnato un modesto recupero (dallo 0,4 all'1,0 per cento). Per molti paesi, tra cui l'Italia, un importante fattore di traino della crescita è rappresentato dalla domanda estera, la cui evoluzione è al momento molto incerta.\n\nL'Italia ha mantenuto, per il secondo anno consecutivo, un ritmo di crescita dello 0,7 per cento, che riflette un debole contributo positivo della domanda estera netta e un rallentamento della spesa per consumi e, soprattutto, per investimenti. La crescita del Pil dell'Italia è risultata inferiore a Francia e Spagna, mentre la Germania ha sperimentato il secondo anno di contrazione.",
+      "page": 13,
+      "section": "INTRODUZIONE E PRINCIPALI RISULTATI",
+      "modality": "text",
+      "path": "/documents/CORPUS_TESI/esterni/01_ISTAT_Rapporto_annuale_2025.pdf",
+      "bbox": [
+        0.210526,
+        0.762552,
+        0.78995,
+        0.919083
+      ],
+      "scores": {
+        "bm25": 21.127081509426628
+      },
+      "citation_id": "C3"
+    },
+    {
+      "chunk_id": "7c85f50e7d2ff51468877ef2aa705b0558ddc7ef28d25a5f964d9516e14e76b4",
+      "document_id": "ff5adc7957238db0b0a45716e765375bb5c1c1719ca3f0d32a7f745e176e7e01",
+      "source": "esterni/02_BancaItalia_Relazione_annuale_2025.pdf",
+      "text": "Investimenti fissi lordi delle imprese secondo le indagini della Banca d'Italia, per classe dimensionale, grado di utilizzo e variazione del fatturato (1)\n\nFonte: Banca d'Italia, Invind; cfr. nella sezione Note metodologiche dell'Appendice la voce Imprese: Indagine sulle imprese industriali e dei servizi (Invind).",
+      "page": 93,
+      "section": "Investimenti fissi lordi delle imprese secondo le indagini della Banca d'Italia, per classe dimensionale, grado di utilizzo e variazione del fatturato (1)",
+      "modality": "text",
+      "path": "/documents/CORPUS_TESI/esterni/02_BancaItalia_Relazione_annuale_2025.pdf",
+      "bbox": [
+        0.142857,
+        0.801018,
+        0.790475,
+        0.816809
+      ],
+      "scores": {
+        "bm25": 20.809321163373436
+      },
+      "citation_id": "C4"
+    }
+  ],
+  "sources": [
+    "esterni/01_ISTAT_Rapporto_annuale_2025.pdf",
+    "esterni/02_BancaItalia_Relazione_annuale_2025.pdf"
+  ],
+  "contexts": [
+    "L'ECONOMIA ITALIANA\n4. IL QUADRO DI INSIEME\nGli andamenti nel 2025\n\nFonte: elaborazioni su dati Istat.\n\n(1) Valori concatenati del PIL; tassi di crescita calcolati sulla base di dati trimestrali destagionalizzati e corretti per il numero di giornate lavorative. I contributi alle revisioni del PIL sono ricavati stimando gli effetti delle variazioni negli andamenti di ciascun fattore rispetto a quanto ipotizzato in Banca d'Italia, Proiezioni macroeconomiche per l'economia italiana (esercizio coordinato dell'Eurosistema), 13 dicembre 2024. - (2) Include le condizioni iniziali, i salari e la componente dell'errore di previsione non spiegata dagli andamenti delle principali determinanti incluse nel modello econometrico.",
+    "La redditività e il saldo finanziario\n\n(1) Indice: 2008=100. Il MOL è deflazionato con il deflatore del valore aggiunto a prezzi base, riferito al settore privato non finanziario. - (2) L'autofinanziamento e gli oneri finanziari netti sono stimati sulla base di dati Banca d'Italia e Istat. - (3) Il dato per il 2025 è stimato estrapolando la serie MOL/attivo disponibile fino al 2024 derivata dai dati Cerved e sulla base della variazione nell'anno del rapporto tra MOL e passività finanziarie, al netto dell'effetto dei prezzi di mercato, secondo dati Banca d'Italia (Conti finanziari) e Istat. - (4) Scala di destra. - (5) Dati riferiti a un campione di società di capitali. Il grafico rappresenta gli episodi in cui gli investimenti annui sono superiori al 20 per cento dell'attivo dell'anno precedente, nel periodo 2019-24",
+    "CAPITOLO 1\nECONOMIA E AMBIENTE\nINTRODUZIONE E PRINCIPALI RISULTATI\n\nNel 2024 il Pil mondiale è cresciuto a un ritmo lievemente superiore rispetto al 2023. La crescita è stata robusta negli Stati Uniti (+2,8 per cento) e in Cina (+5,0 per cento), mentre l'UE27 ha segnato un modesto recupero (dallo 0,4 all'1,0 per cento). Per molti paesi, tra cui l'Italia, un importante fattore di traino della crescita è rappresentato dalla domanda estera, la cui evoluzione è al momento molto incerta.\n\nL'Italia ha mantenuto, per il secondo anno consecutivo, un ritmo di crescita dello 0,7 per cento, che riflette un debole contributo positivo della domanda estera netta e un rallentamento della spesa per consumi e, soprattutto, per investimenti. La crescita del Pil dell'Italia è risultata inferiore a Francia e Spagna, mentre la Germania ha sperimentato il secondo anno di contrazione.",
+    "Investimenti fissi lordi delle imprese secondo le indagini della Banca d'Italia, per classe dimensionale, grado di utilizzo e variazione del fatturato (1)\n\nFonte: Banca d'Italia, Invind; cfr. nella sezione Note metodologiche dell'Appendice la voce Imprese: Indagine sulle imprese industriali e dei servizi (Invind)."
+  ],
+  "citation_audit": {
+    "allowed": [
+      "C1",
+      "C2",
+      "C3",
+      "C4"
+    ],
+    "used": [
+      "C1",
+      "C2",
+      "C3"
+    ],
+    "invalid": [],
+    "unused": [
+      "C4"
+    ],
+    "valid": true
+  },
+  "warnings": [],
+  "benchmark": {
+    "request_id": "3efdb0c2-3fdf-4813-9a6c-8d0c70133a4d",
+    "pipeline_requested": "bm25_only",
+    "pipeline_executed": "bm25_only",
+    "routing_latency_sec": 0.0,
+    "rag_latency_sec": 0.022038,
+    "retrieval_latency_sec": 0.022038,
+    "reranking_latency_sec": 0.0,
+    "visual_latency_sec": 0.0,
+    "generation_latency_sec": 8.668408,
+    "total_latency_sec": 8.772534,
+    "time_to_first_token_sec": null,
+    "generation_load_sec": 0.003936,
+    "generation_prompt_eval_sec": 4.691191,
+    "generation_eval_sec": 3.863972,
+    "input_tokens": 1530,
+    "output_tokens": 90,
+    "vision_calls": 0,
+    "vision_images": 0,
+    "vision_input_tokens": 0,
+    "vision_cached_input_tokens": 0,
+    "vision_output_tokens": 0,
+    "vision_reasoning_tokens": 0,
+    "vision_cache_write_tokens": null,
+    "vision_api_latency_sec": 0.0,
+    "vision_verdict": null,
+    "visual_discarded": false,
+    "retrieval_input_tokens": 0,
+    "retrieval_output_tokens": 0,
+    "retrieved_chunks": 4,
+    "rag_engine_cpu_percent": 1.71,
+    "ram_usage_mb": 523.46
+  }
+}

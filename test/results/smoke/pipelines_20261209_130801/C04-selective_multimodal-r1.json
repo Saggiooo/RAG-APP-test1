@@ -1,0 +1,254 @@
+{
+  "request_id": "2736ca9e-b1c5-43f5-818f-700c48c4f01b",
+  "answer": "Per avere la borsa DiSCo al secondo anno di una triennale si richiedono 20 crediti, che devono derivare da esami sostenuti e riconosciuti dall'università [C1]. Riguardo al valore in crediti di un anno di studio a tempo pieno secondo il regolamento di Brescia, l'evidenza non contiene questa informazione.",
+  "pipeline": "selective_multimodal",
+  "pipeline_requested": "selective_multimodal",
+  "route": {
+    "router": "selective_multimodal_rules_v2",
+    "selected": "selective_multimodal",
+    "features": {
+      "token_count": 30,
+      "complex_marker": false,
+      "visual_marker": false,
+      "quoted_or_code": false,
+      "multi_clause": false
+    },
+    "text_sufficiency": {
+      "sufficient": true,
+      "confidence": 0.7338,
+      "reason": "heuristic_v1",
+      "best_dense": 0.8858,
+      "dense_margin": 0.0106,
+      "best_reranker": -0.0701,
+      "source_count": 1
+    },
+    "visual_escalation": true,
+    "visual_trigger": "figure_on_evidence_page",
+    "evidence_figure_count": 1,
+    "visual_source_filter": [],
+    "visual_adaptive_k": 2,
+    "visual_anchored_figures": 1,
+    "visual_pages_selected": 3,
+    "visual_backend": "text-anchored-figures+clip-single-vector",
+    "vision_provider": "openai",
+    "vision_model": "gpt-6-luna",
+    "vision_image_detail": "high",
+    "vision_max_output_tokens": 900,
+    "visual_degraded": false,
+    "vision_images_sent": 3,
+    "read_gate": {
+      "passed": true,
+      "evidence_count": 7
+    }
+  },
+  "citations": [
+    {
+      "chunk_id": "db04fccec78c6eac306f2dfeb75492dd51f38cc86852f0875893e5973816aff0",
+      "document_id": "34de30d0b16e57a686e52a8475130fb5bbc1500e1f3a1fa23fd20792246ed617",
+      "source": "esterni/09_LazioDisco_Bando_DSU_2026_27.pdf",
+      "text": "41.4 Modalità di erogazione\n\nLa borsa di studio è erogata per intero solo a coloro che abbiano verbalizzato presso la segreteria dell'università di appartenenza 20 crediti entro il 10 agosto 2027.\n\nLa verifica viene effettuata d'ufficio da DiSCo e, in merito, non sono richiesti adempimenti da parte dello studente.\n\nI 20 crediti richiesti devono derivare da esami effettivamente sostenuti dallo studente e riconosciuti dall'università ai fini del conseguimento del titolo. Concorrono inoltre al raggiungimento del requisito di merito i crediti indicati nella tabella 5 dell'allegato H .\n\nPer il raggiungimento del requisito minimo di merito non può essere utilizzato il bonus (successivo art.45.4).\n\nIn caso di riconoscimento di crediti derivanti da convalide si fa riferimento all'art. 6 del DPCM 9 aprile 2001.",
+      "page": 61,
+      "section": "41.4 Modalità di erogazione",
+      "modality": "text",
+      "path": "/documents/CORPUS_TESI/esterni/09_LazioDisco_Bando_DSU_2026_27.pdf",
+      "bbox": [
+        0.07127,
+        0.174931,
+        0.921757,
+        0.329821
+      ],
+      "scores": {
+        "dense": 0.8857676982879639,
+        "bm25": 22.906106217649732,
+        "rrf": 0.030886196246139225,
+        "reranker": -0.07008592784404755
+      },
+      "citation_id": "C1"
+    },
+    {
+      "chunk_id": "a998e199a1d224746a14329b84f827cbf6a5dc7dc433ae43c497369d06f05980",
+      "document_id": "34de30d0b16e57a686e52a8475130fb5bbc1500e1f3a1fa23fd20792246ed617",
+      "source": "esterni/09_LazioDisco_Bando_DSU_2026_27.pdf",
+      "text": "[TABELLA]\nSezione: 45.4 Bonus\n| PUNTI DI BONUS DISPONIBILI | ANNO DI CORSO FREQUENTATO |\n|---|---|\n| 5 crediti | Se utilizzato per la prima volta per il conseguimento dei benefici nel secondo anno di corso di laurea triennale o magistrale a ciclo unico |\n| 12 crediti | • Se utilizzato per la prima volta per il conseguimento dei benefici nel terzo anno di corso triennale o magistrale a ciclo unico • Se utilizzato per la prima volta per il conseguimento dei benefici nel corso della laurea magistrale |\n| 15 crediti | Se utilizzato per la prima volta per il conseguimento dei benefici negli anni di corso successivi al terzo, per corsi di laurea a ciclo unico, oppure da studenti iscritti ad un primo anno fuori corso di laurea triennale |",
+      "page": 68,
+      "section": "45.4 Bonus",
+      "modality": "table",
+      "path": "/documents/CORPUS_TESI/esterni/09_LazioDisco_Bando_DSU_2026_27.pdf",
+      "bbox": [
+        0.071418,
+        0.615112,
+        0.929744,
+        0.865607
+      ],
+      "scores": {
+        "dense": 0.8595995903015137,
+        "bm25": 34.20633260896454,
+        "rrf": 0.03028233151183971,
+        "reranker": -1.3061912059783936
+      },
+      "citation_id": "C2"
+    },
+    {
+      "chunk_id": "829cd399ef3d4127de73242eaae7635d1e3d64aa54dd72185196991cf3c70bab",
+      "document_id": "34de30d0b16e57a686e52a8475130fb5bbc1500e1f3a1fa23fd20792246ed617",
+      "source": "esterni/09_LazioDisco_Bando_DSU_2026_27.pdf",
+      "text": "Art.35 Importo del contributo\n\nGli studenti beneficiari di borsa di studio DiSCo iscritti presso le università del Lazio, compresi gli iscritti ai corsi di dottorato, hanno diritto nei limiti della disponibilità dei fondi, ad una integrazione alla borsa di studio, fino ad un massimo di € 510,00 su base mensile, per la partecipazione ai programmi di mobilità internazionale promossi dall'Unione Europea o non comunitari.",
+      "page": 58,
+      "section": "Art.35 Importo del contributo",
+      "modality": "text",
+      "path": "/documents/CORPUS_TESI/esterni/09_LazioDisco_Bando_DSU_2026_27.pdf",
+      "bbox": [
+        0.07127,
+        0.650279,
+        0.92948,
+        0.715545
+      ],
+      "scores": {
+        "dense": 0.8751928806304932,
+        "rrf": 0.015873015873015872,
+        "reranker": -1.8343119621276855
+      },
+      "citation_id": "C3"
+    },
+    {
+      "chunk_id": "b250b8f6d0a6a1f128740733b6cc373b8521be76db08512d8b5b07bd5a651c8b",
+      "document_id": "34de30d0b16e57a686e52a8475130fb5bbc1500e1f3a1fa23fd20792246ed617",
+      "source": "esterni/09_LazioDisco_Bando_DSU_2026_27.pdf",
+      "text": "Art.36 Modalità di erogazione del contributo\n\nLa corresponsione del contributo viene effettuata in un'unica soluzione tramite accredito sul conto indicato dallo studente nella sezione 'Profilo' all'interno della sua Area riservata.\n\nL'integrazione, pari ad un massimo di € 510,00 su base mensile, viene erogata unicamente per i mesi autorizzati e finanziati dall'università (ad esclusione quindi di eventuali periodi di prolungamento del soggiorno), fino a un massimo di dieci mesi.\n\nDa detto importo è detratto l'ammontare di un'eventuale borsa concessa a valere sui fondi dell'Unione Europea o su altro eventuale accordo bilaterale specifico che lo studente è tenuto a comunicare a DiSCo, pena la decadenza dal beneficio.",
+      "page": 58,
+      "section": "Art.36 Modalità di erogazione del contributo",
+      "modality": "text",
+      "path": "/documents/CORPUS_TESI/esterni/09_LazioDisco_Bando_DSU_2026_27.pdf",
+      "bbox": [
+        0.07127,
+        0.756852,
+        0.929143,
+        0.928793
+      ],
+      "scores": {
+        "dense": 0.8672710657119751,
+        "rrf": 0.015151515151515152,
+        "reranker": -1.8619017601013184
+      },
+      "citation_id": "C4"
+    },
+    {
+      "chunk_id": "9f90b1082234fc9389d0715091bf02a971124063d6b323484d6f9ed33bebe63c",
+      "document_id": "34de30d0b16e57a686e52a8475130fb5bbc1500e1f3a1fa23fd20792246ed617",
+      "source": "esterni/09_LazioDisco_Bando_DSU_2026_27.pdf",
+      "text": "Analisi VLM delle pagine selezionate:\nL’evidenza visuale è insufficiente per rispondere: nessuna delle immagini mostra i crediti richiesti. L’immagine 3 riporta gli importi della borsa, non i requisiti in crediti; le immagini 1 e 2 non forniscono informazioni pertinenti.\n\n[FIGURA]\nSezione: 45.4 Bonus",
+      "page": 68,
+      "section": "45.4 Bonus",
+      "modality": "visual_figure",
+      "path": "/documents/CORPUS_TESI/esterni/09_LazioDisco_Bando_DSU_2026_27.pdf",
+      "bbox": [
+        0.069012,
+        0.946401,
+        0.148243,
+        0.957362
+      ],
+      "scores": {
+        "visual_anchor": 1.0
+      },
+      "citation_id": "C5"
+    },
+    {
+      "chunk_id": "d1418e608beafaa3fa996563e405112ceb07038b03dc5b8d07586cfabdcf361f",
+      "document_id": "ff5adc7957238db0b0a45716e765375bb5c1c1719ca3f0d32a7f745e176e7e01",
+      "source": "esterni/02_BancaItalia_Relazione_annuale_2025.pdf",
+      "text": "[FIGURA]\nTesto OCR: : scostamenti dal 2019 e proiezioni per classe di età (1)\n\n(variazioni assolute rispetto al 2019)\n\n2.000\n1.500\n1.000\n\n500\n\n-500\n-1.000\n-1.500\n-2.000\n\n2019\n\n2020\n\n2021\n\n2022 2023 2024 2025 2026 2027\n\n15-34 935-49 50-74 —15-74\n\n2028\n\n2029\n\n2030\n\n2.000\n1.500\n1.000\n\n500\n\n-500\n-1.000\n-1.500\n-2.000\nSezione: L'offerta di lavoro",
+      "page": 118,
+      "section": "L'offerta di lavoro",
+      "modality": "visual_figure",
+      "path": "/documents/CORPUS_TESI/esterni/02_BancaItalia_Relazione_annuale_2025.pdf",
+      "bbox": [
+        0.198176,
+        0.130543,
+        0.868003,
+        0.360941
+      ],
+      "scores": {
+        "visual": 0.3303642272949219
+      },
+      "citation_id": "C6"
+    },
+    {
+      "chunk_id": "d87d72d8188288952bc100611d380ee4d2ba07ecf33df08743992410fe455d31",
+      "document_id": "34de30d0b16e57a686e52a8475130fb5bbc1500e1f3a1fa23fd20792246ed617",
+      "source": "esterni/09_LazioDisco_Bando_DSU_2026_27.pdf",
+      "text": "[TABELLA]\nSezione: Art.8 Importi delle borse di studio\n\n| TIPOLOGIA STUDENTE   | IMPORTO BORSA DI STUDIO                                                        |\n|----------------------|--------------------------------------------------------------------------------|\n| In sede              | € 2.290,16 + 2 pasti giornalieri gratuiti (corrispondente a € 600 complessivi) |\n| Pendolare            | € 3.590,71 + 2 pasti giornalieri gratuiti (corrispondente a € 600 complessivi) |\n| Fuori sede           | € 6.571,11 + 2 pasti giornalieri gratuiti (corrispondente a € 600 complessivi) |",
+      "page": 19,
+      "section": "Art.8 Importi delle borse di studio",
+      "modality": "visual_table",
+      "path": "/documents/CORPUS_TESI/esterni/09_LazioDisco_Bando_DSU_2026_27.pdf",
+      "bbox": [
+        0.071311,
+        0.112798,
+        0.929589,
+        0.285661
+      ],
+      "scores": {
+        "visual": 0.3278147578239441
+      },
+      "citation_id": "C7"
+    }
+  ],
+  "sources": [
+    "esterni/02_BancaItalia_Relazione_annuale_2025.pdf",
+    "esterni/09_LazioDisco_Bando_DSU_2026_27.pdf"
+  ],
+  "contexts": [
+    "41.4 Modalità di erogazione\n\nLa borsa di studio è erogata per intero solo a coloro che abbiano verbalizzato presso la segreteria dell'università di appartenenza 20 crediti entro il 10 agosto 2027.\n\nLa verifica viene effettuata d'ufficio da DiSCo e, in merito, non sono richiesti adempimenti da parte dello studente.\n\nI 20 crediti richiesti devono derivare da esami effettivamente sostenuti dallo studente e riconosciuti dall'università ai fini del conseguimento del titolo. Concorrono inoltre al raggiungimento del requisito di merito i crediti indicati nella tabella 5 dell'allegato H .\n\nPer il raggiungimento del requisito minimo di merito non può essere utilizzato il bonus (successivo art.45.4).\n\nIn caso di riconoscimento di crediti derivanti da convalide si fa riferimento all'art. 6 del DPCM 9 aprile 2001.",
+    "[TABELLA]\nSezione: 45.4 Bonus\n| PUNTI DI BONUS DISPONIBILI | ANNO DI CORSO FREQUENTATO |\n|---|---|\n| 5 crediti | Se utilizzato per la prima volta per il conseguimento dei benefici nel secondo anno di corso di laurea triennale o magistrale a ciclo unico |\n| 12 crediti | • Se utilizzato per la prima volta per il conseguimento dei benefici nel terzo anno di corso triennale o magistrale a ciclo unico • Se utilizzato per la prima volta per il conseguimento dei benefici nel corso della laurea magistrale |\n| 15 crediti | Se utilizzato per la prima volta per il conseguimento dei benefici negli anni di corso successivi al terzo, per corsi di laurea a ciclo unico, oppure da studenti iscritti ad un primo anno fuori corso di laurea triennale |",
+    "Art.35 Importo del contributo\n\nGli studenti beneficiari di borsa di studio DiSCo iscritti presso le università del Lazio, compresi gli iscritti ai corsi di dottorato, hanno diritto nei limiti della disponibilità dei fondi, ad una integrazione alla borsa di studio, fino ad un massimo di € 510,00 su base mensile, per la partecipazione ai programmi di mobilità internazionale promossi dall'Unione Europea o non comunitari.",
+    "Art.36 Modalità di erogazione del contributo\n\nLa corresponsione del contributo viene effettuata in un'unica soluzione tramite accredito sul conto indicato dallo studente nella sezione 'Profilo' all'interno della sua Area riservata.\n\nL'integrazione, pari ad un massimo di € 510,00 su base mensile, viene erogata unicamente per i mesi autorizzati e finanziati dall'università (ad esclusione quindi di eventuali periodi di prolungamento del soggiorno), fino a un massimo di dieci mesi.\n\nDa detto importo è detratto l'ammontare di un'eventuale borsa concessa a valere sui fondi dell'Unione Europea o su altro eventuale accordo bilaterale specifico che lo studente è tenuto a comunicare a DiSCo, pena la decadenza dal beneficio.",
+    "Analisi VLM delle pagine selezionate:\nL’evidenza visuale è insufficiente per rispondere: nessuna delle immagini mostra i crediti richiesti. L’immagine 3 riporta gli importi della borsa, non i requisiti in crediti; le immagini 1 e 2 non forniscono informazioni pertinenti.\n\n[FIGURA]\nSezione: 45.4 Bonus",
+    "[FIGURA]\nTesto OCR: : scostamenti dal 2019 e proiezioni per classe di età (1)\n\n(variazioni assolute rispetto al 2019)\n\n2.000\n1.500\n1.000\n\n500\n\n-500\n-1.000\n-1.500\n-2.000\n\n2019\n\n2020\n\n2021\n\n2022 2023 2024 2025 2026 2027\n\n15-34 935-49 50-74 —15-74\n\n2028\n\n2029\n\n2030\n\n2.000\n1.500\n1.000\n\n500\n\n-500\n-1.000\n-1.500\n-2.000\nSezione: L'offerta di lavoro",
+    "[TABELLA]\nSezione: Art.8 Importi delle borse di studio\n\n| TIPOLOGIA STUDENTE   | IMPORTO BORSA DI STUDIO                                                        |\n|----------------------|--------------------------------------------------------------------------------|\n| In sede              | € 2.290,16 + 2 pasti giornalieri gratuiti (corrispondente a € 600 complessivi) |\n| Pendolare            | € 3.590,71 + 2 pasti giornalieri gratuiti (corrispondente a € 600 complessivi) |\n| Fuori sede           | € 6.571,11 + 2 pasti giornalieri gratuiti (corrispondente a € 600 complessivi) |"
+  ],
+  "citation_audit": {
+    "allowed": [
+      "C1",
+      "C2",
+      "C3",
+      "C4",
+      "C5",
+      "C6",
+      "C7"
+    ],
+    "used": [
+      "C1"
+    ],
+    "invalid": [],
+    "unused": [
+      "C2",
+      "C3",
+      "C4",
+      "C5",
+      "C6",
+      "C7"
+    ],
+    "valid": true
+  },
+  "warnings": [],
+  "benchmark": {
+    "request_id": "2736ca9e-b1c5-43f5-818f-700c48c4f01b",
+    "pipeline_requested": "selective_multimodal",
+    "pipeline_executed": "selective_multimodal",
+    "routing_latency_sec": 0.0,
+    "rag_latency_sec": 5.649194,
+    "retrieval_latency_sec": 0.173266,
+    "reranking_latency_sec": 1.51462,
+    "visual_latency_sec": 3.961308,
+    "generation_latency_sec": 8.797783,
+    "total_latency_sec": 14.527153,
+    "time_to_first_token_sec": null,
+    "input_tokens": 3135,
+    "output_tokens": 475,
+    "retrieval_input_tokens": 1012,
+    "retrieval_output_tokens": 387,
+    "retrieved_chunks": 7,
+    "rag_engine_cpu_percent": 95.75,
+    "ram_usage_mb": 1713.48
+  }
+}

@@ -1,0 +1,158 @@
+{
+  "request_id": "7ec925a1-0419-4049-9438-3ab3c7303ee7",
+  "answer": "Il datore di lavoro non può utilizzare un'IA per capire le emozioni dei dipendenti, salvo che il sistema sia autorizzato dalla legge per accertare, prevenire o indagare reati [C1]. Tali sistemi sono soggetti a obblighi di trasparenza e devono trattare i dati personali in conformità con il regolamento (UE) 2016/679 e la direttiva (UE) 2016/680 [C1]. Inoltre, l'uso di sistemi di IA per identificare emozioni presenta limiti scientifici e rischi di discriminazione [C3].",
+  "pipeline": "dense_naive",
+  "pipeline_requested": "dense_naive",
+  "route": {
+    "router": "static",
+    "selected": "dense_naive",
+    "read_gate": {
+      "passed": true,
+      "evidence_count": 4
+    }
+  },
+  "citations": [
+    {
+      "chunk_id": "1921e17915d8d203485a160b0b7493bd60d9b7a41867712d2eea060823a83c2d",
+      "document_id": "e0ffaf3f6766fb7b78cd67d59b49c6e525fe09b0191dbc4dec277aa920fdae7a",
+      "source": "esterni/04_AI_Act_Regolamento_UE_2024_1689.pdf",
+      "text": "OBBLIGHI DI TRASPARENZA PER I FORNITORI E I DEPLOYER DI DETERMINATI SISTEMI DI IA\nArticolo 50\nObblighi di trasparenza per i fornitori e i deployers di determinati sistemi di IA\n\nI deployer di un sistema di riconoscimento delle emozioni o di un sistema di categorizzazione biometrica informano le persone fisiche che vi sono esposte in merito al funzionamento del sistema e trattano i dati personali in conformità dei regolamenti (UE) 2016/679 e (UE) 2018/1725 e della direttiva (UE) 2016/680, a seconda dei casi. Tale obbligo non si applica ai sistemi di IA utilizzati per la categorizzazione biometrica e il riconoscimento delle emozioni autorizzati dalla legge per accertare, prevenire o indagare reati, fatte salve le tutele adeguate per i diritti e le libertà dei terzi e conformemente al diritto dell'Unione.",
+      "page": 82,
+      "section": "Obblighi di trasparenza per i fornitori e i deployers di determinati sistemi di IA",
+      "modality": "text",
+      "path": "/documents/CORPUS_TESI/esterni/04_AI_Act_Regolamento_UE_2024_1689.pdf",
+      "bbox": [
+        0.113241,
+        0.702666,
+        0.886862,
+        0.775
+      ],
+      "scores": {
+        "dense": 0.8526785373687744
+      },
+      "citation_id": "C1"
+    },
+    {
+      "chunk_id": "53a29500a079331cb8ccc90d6e2589fddd687a4fcaf7d39a62d0e862c7d441c2",
+      "document_id": "a27d72dbb35b3e66c9637642f096f40cd24c2a514e026db2d50ceb4c72f4bdb9",
+      "source": "esterni/01_ISTAT_Rapporto_annuale_2025.pdf",
+      "text": "[TABELLA]\nSezione: Grave deprivazione materiale e sociale (Indicatore Europa 2030)\n| Intelligenza Artificiale (IA) | Si riferisce a sistemi che utilizzano tecnologie per: l'elaborazione di informazioni tratte da un testo non strutturato (text mining); il riconoscimento di immagini (computer vision); il rico- noscimento vocale; la generazione del linguaggio naturale (natural language generation); il miglioramento delle prestazioni attraverso l'apprendimento automatico dai dati (machine le- arning, deep learning, neural network); la raccolta e/o l'uso di dati per predire, raccomandare, decidere con diversi gradi di autonomia, circa l'azione migliore da adottare per raggiungere obiettivi specifici. I sistemi di IA possono essere basati esclusivamente su: software, come ad esempio nei casi di chatbot e assistenti virtuali aziendali basati sull'elaborazione del linguag- gio naturale; su sistemi di riconoscimento facciale basati su visione artificiale o su sistemi di riconoscimento vocale; su software di traduzione automatica; su analisi dei dati basata sul machine learning, eccetera. I sistemi di IA possono essere anche incorporati in dispositivi, come ad esempio robot au- tonomi per la gestione automatizzata dei magazzini o lavori di assemblaggio della produzio- ne; droni autonomi per la sorveglianza della produzione o movimentazione pacchi, eccetera. Sono esclusi: le linee di produzione tradizionali e i sistemi di automazione generale che non includono componenti di intelligenza artificiale (ad esempio, robot meccanici industriali); le previsioni econometriche; i sistemi di editing; i generatori di testi basati su template; la pub- blicità automatica via email; il chatbot tradizionale con risposte preprogrammate, eccetera. |\n|---|---|\n| Intensità della povertà | Media delle distanze percentuali delle spese delle famiglie povere dalle loro soglie di povertà. |\n| Intensità di emissione di CO2 dei consumi energetici | Rapporto tra la quantità di CO2 emessa e i consumi energetici rappresentati dal Consu- mo di energia delle unità residenti (Net Domestic Energy Use) a fini energetici. |",
+      "page": 222,
+      "section": "Grave deprivazione materiale e sociale (Indicatore Europa 2030)",
+      "modality": "table",
+      "path": "/documents/CORPUS_TESI/esterni/01_ISTAT_Rapporto_annuale_2025.pdf",
+      "bbox": [
+        0.068118,
+        0.109006,
+        0.896248,
+        0.826212
+      ],
+      "scores": {
+        "dense": 0.8514293432235718
+      },
+      "citation_id": "C2"
+    },
+    {
+      "chunk_id": "b66e40c96503b04c86c229818face00eac52dcc540f1df9fc55b9ac19d097ab9",
+      "document_id": "e0ffaf3f6766fb7b78cd67d59b49c6e525fe09b0191dbc4dec277aa920fdae7a",
+      "source": "esterni/04_AI_Act_Regolamento_UE_2024_1689.pdf",
+      "text": "2024/1689\nREGOLAMENTO (UE) 2024/1689 DEL PARLAMENTO EUROPEO E DEL CONSIGLIO\ndel 13 giugno 2024\n\nSussistono serie preoccupazioni in merito alla base scientifica dei sistemi di IA volti a identificare o inferire emozioni, in particolare perché l'espressione delle emozioni varia notevolmente in base alle culture e alle situazioni e persino in relazione a una stessa persona. Tra le principali carenze di tali sistemi figurano la limitata affidabilità, la mancanza di specificità e la limitata generalizzabilità. Pertanto, i sistemi di IA che identificano o inferiscono emozioni o intenzioni di persone fisiche sulla base dei loro dati biometrici possono portare a risultati discriminatori e possono essere invasivi dei diritti e delle libertà delle persone interessate. Considerando lo squilibrio di potere nel contesto del lavoro o dell'istruzione, combinato con la natura invasiva di tali sistemi, questi ultimi potrebbero determinare un trattamento pregiudizievole o sfavorevole di talune persone fisiche o di interi gruppi di persone fisiche",
+      "page": 12,
+      "section": "del 13 giugno 2024",
+      "modality": "text",
+      "path": "/documents/CORPUS_TESI/esterni/04_AI_Act_Regolamento_UE_2024_1689.pdf",
+      "bbox": [
+        0.113238,
+        0.469806,
+        0.886796,
+        0.617089
+      ],
+      "scores": {
+        "dense": 0.8508574962615967
+      },
+      "citation_id": "C3"
+    },
+    {
+      "chunk_id": "5c5e94fd5a1efd6b743c60e6a4fe0c6b6ec542fbd3267380efa537b7e5c4f34d",
+      "document_id": "a27d72dbb35b3e66c9637642f096f40cd24c2a514e026db2d50ceb4c72f4bdb9",
+      "source": "esterni/01_ISTAT_Rapporto_annuale_2025.pdf",
+      "text": "[TABELLA]\nSezione: Grave deprivazione materiale e sociale (Indicatore Europa 2030)\n| Intelligenza Artificiale (IA) | Si riferisce a sistemi che utilizzano tecnologie per: l'elaborazione di informazioni tratte da un testo non strutturato (text mining); il riconoscimento di immagini (computer vision); il rico- noscimento vocale; la generazione del linguaggio naturale (natural language generation); il miglioramento delle prestazioni attraverso l'apprendimento automatico dai dati (machine le- arning, deep learning, neural network); la raccolta e/o l'uso di dati per predire, raccomandare, decidere con diversi gradi di autonomia, circa l'azione migliore da adottare per raggiungere obiettivi specifici. I sistemi di IA possono essere basati esclusivamente su: software, come ad esempio nei casi di chatbot e assistenti virtuali aziendali basati sull'elaborazione del linguag- gio naturale; su sistemi di riconoscimento facciale basati su visione artificiale o su sistemi di riconoscimento vocale; su software di traduzione automatica; su analisi dei dati basata sul machine learning, eccetera. I sistemi di IA possono essere anche incorporati in dispositivi, come ad esempio robot au- tonomi per la gestione automatizzata dei magazzini o lavori di assemblaggio della produzio- ne; droni autonomi per la sorveglianza della produzione o movimentazione pacchi, eccetera. Sono esclusi: le linee di produzione tradizionali e i sistemi di automazione generale che non includono componenti di intelligenza artificiale (ad esempio, robot meccanici industriali); le previsioni econometriche; i sistemi di editing; i generatori di testi basati su template; la pub- blicità automatica via email; il chatbot tradizionale con risposte preprogrammate, eccetera. |\n|---|---|\n| Intensità energetica | Misura che rapporta il Consumo di energia delle unità residenti (Net Domestic Energy Use) al Pil. |",
+      "page": 222,
+      "section": "Grave deprivazione materiale e sociale (Indicatore Europa 2030)",
+      "modality": "table",
+      "path": "/documents/CORPUS_TESI/esterni/01_ISTAT_Rapporto_annuale_2025.pdf",
+      "bbox": [
+        0.068118,
+        0.109006,
+        0.896248,
+        0.826212
+      ],
+      "scores": {
+        "dense": 0.8494037389755249
+      },
+      "citation_id": "C4"
+    }
+  ],
+  "sources": [
+    "esterni/01_ISTAT_Rapporto_annuale_2025.pdf",
+    "esterni/04_AI_Act_Regolamento_UE_2024_1689.pdf"
+  ],
+  "contexts": [
+    "OBBLIGHI DI TRASPARENZA PER I FORNITORI E I DEPLOYER DI DETERMINATI SISTEMI DI IA\nArticolo 50\nObblighi di trasparenza per i fornitori e i deployers di determinati sistemi di IA\n\nI deployer di un sistema di riconoscimento delle emozioni o di un sistema di categorizzazione biometrica informano le persone fisiche che vi sono esposte in merito al funzionamento del sistema e trattano i dati personali in conformità dei regolamenti (UE) 2016/679 e (UE) 2018/1725 e della direttiva (UE) 2016/680, a seconda dei casi. Tale obbligo non si applica ai sistemi di IA utilizzati per la categorizzazione biometrica e il riconoscimento delle emozioni autorizzati dalla legge per accertare, prevenire o indagare reati, fatte salve le tutele adeguate per i diritti e le libertà dei terzi e conformemente al diritto dell'Unione.",
+    "[TABELLA]\nSezione: Grave deprivazione materiale e sociale (Indicatore Europa 2030)\n| Intelligenza Artificiale (IA) | Si riferisce a sistemi che utilizzano tecnologie per: l'elaborazione di informazioni tratte da un testo non strutturato (text mining); il riconoscimento di immagini (computer vision); il rico- noscimento vocale; la generazione del linguaggio naturale (natural language generation); il miglioramento delle prestazioni attraverso l'apprendimento automatico dai dati (machine le- arning, deep learning, neural network); la raccolta e/o l'uso di dati per predire, raccomandare, decidere con diversi gradi di autonomia, circa l'azione migliore da adottare per raggiungere obiettivi specifici. I sistemi di IA possono essere basati esclusivamente su: software, come ad esempio nei casi di chatbot e assistenti virtuali aziendali basati sull'elaborazione del linguag- gio naturale; su sistemi di riconoscimento facciale basati su visione artificiale o su sistemi di riconoscimento vocale; su software di traduzione automatica; su analisi dei dati basata sul machine learning, eccetera. I sistemi di IA possono essere anche incorporati in dispositivi, come ad esempio robot au- tonomi per la gestione automatizzata dei magazzini o lavori di assemblaggio della produzio- ne; droni autonomi per la sorveglianza della produzione o movimentazione pacchi, eccetera. Sono esclusi: le linee di produzione tradizionali e i sistemi di automazione generale che non includono componenti di intelligenza artificiale (ad esempio, robot meccanici industriali); le previsioni econometriche; i sistemi di editing; i generatori di testi basati su template; la pub- blicità automatica via email; il chatbot tradizionale con risposte preprogrammate, eccetera. |\n|---|---|\n| Intensità della povertà | Media delle distanze percentuali delle spese delle famiglie povere dalle loro soglie di povertà. |\n| Intensità di emissione di CO2 dei consumi energetici | Rapporto tra la quantità di CO2 emessa e i consumi energetici rappresentati dal Consu- mo di energia delle unità residenti (Net Domestic Energy Use) a fini energetici. |",
+    "2024/1689\nREGOLAMENTO (UE) 2024/1689 DEL PARLAMENTO EUROPEO E DEL CONSIGLIO\ndel 13 giugno 2024\n\nSussistono serie preoccupazioni in merito alla base scientifica dei sistemi di IA volti a identificare o inferire emozioni, in particolare perché l'espressione delle emozioni varia notevolmente in base alle culture e alle situazioni e persino in relazione a una stessa persona. Tra le principali carenze di tali sistemi figurano la limitata affidabilità, la mancanza di specificità e la limitata generalizzabilità. Pertanto, i sistemi di IA che identificano o inferiscono emozioni o intenzioni di persone fisiche sulla base dei loro dati biometrici possono portare a risultati discriminatori e possono essere invasivi dei diritti e delle libertà delle persone interessate. Considerando lo squilibrio di potere nel contesto del lavoro o dell'istruzione, combinato con la natura invasiva di tali sistemi, questi ultimi potrebbero determinare un trattamento pregiudizievole o sfavorevole di talune persone fisiche o di interi gruppi di persone fisiche",
+    "[TABELLA]\nSezione: Grave deprivazione materiale e sociale (Indicatore Europa 2030)\n| Intelligenza Artificiale (IA) | Si riferisce a sistemi che utilizzano tecnologie per: l'elaborazione di informazioni tratte da un testo non strutturato (text mining); il riconoscimento di immagini (computer vision); il rico- noscimento vocale; la generazione del linguaggio naturale (natural language generation); il miglioramento delle prestazioni attraverso l'apprendimento automatico dai dati (machine le- arning, deep learning, neural network); la raccolta e/o l'uso di dati per predire, raccomandare, decidere con diversi gradi di autonomia, circa l'azione migliore da adottare per raggiungere obiettivi specifici. I sistemi di IA possono essere basati esclusivamente su: software, come ad esempio nei casi di chatbot e assistenti virtuali aziendali basati sull'elaborazione del linguag- gio naturale; su sistemi di riconoscimento facciale basati su visione artificiale o su sistemi di riconoscimento vocale; su software di traduzione automatica; su analisi dei dati basata sul machine learning, eccetera. I sistemi di IA possono essere anche incorporati in dispositivi, come ad esempio robot au- tonomi per la gestione automatizzata dei magazzini o lavori di assemblaggio della produzio- ne; droni autonomi per la sorveglianza della produzione o movimentazione pacchi, eccetera. Sono esclusi: le linee di produzione tradizionali e i sistemi di automazione generale che non includono componenti di intelligenza artificiale (ad esempio, robot meccanici industriali); le previsioni econometriche; i sistemi di editing; i generatori di testi basati su template; la pub- blicità automatica via email; il chatbot tradizionale con risposte preprogrammate, eccetera. |\n|---|---|\n| Intensità energetica | Misura che rapporta il Consumo di energia delle unità residenti (Net Domestic Energy Use) al Pil. |"
+  ],
+  "citation_audit": {
+    "allowed": [
+      "C1",
+      "C2",
+      "C3",
+      "C4"
+    ],
+    "used": [
+      "C1",
+      "C3"
+    ],
+    "invalid": [],
+    "unused": [
+      "C2",
+      "C4"
+    ],
+    "valid": true
+  },
+  "warnings": [],
+  "benchmark": {
+    "request_id": "7ec925a1-0419-4049-9438-3ab3c7303ee7",
+    "pipeline_requested": "dense_naive",
+    "pipeline_executed": "dense_naive",
+    "routing_latency_sec": 0.0,
+    "rag_latency_sec": 0.1171,
+    "retrieval_latency_sec": 0.1171,
+    "reranking_latency_sec": 0.0,
+    "visual_latency_sec": 0.0,
+    "generation_latency_sec": 15.145577,
+    "total_latency_sec": 15.331939,
+    "time_to_first_token_sec": null,
+    "generation_load_sec": 0.00148,
+    "generation_prompt_eval_sec": 8.109485,
+    "generation_eval_sec": 6.826116,
+    "input_tokens": 2344,
+    "output_tokens": 154,
+    "vision_calls": 0,
+    "vision_images": 0,
+    "vision_input_tokens": 0,
+    "vision_cached_input_tokens": 0,
+    "vision_output_tokens": 0,
+    "vision_reasoning_tokens": 0,
+    "vision_cache_write_tokens": null,
+    "vision_api_latency_sec": 0.0,
+    "vision_verdict": null,
+    "visual_discarded": false,
+    "retrieval_input_tokens": 0,
+    "retrieval_output_tokens": 0,
+    "retrieved_chunks": 4,
+    "rag_engine_cpu_percent": 10.5,
+    "ram_usage_mb": 1000.88
+  }
+}

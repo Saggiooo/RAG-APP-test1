@@ -25,7 +25,7 @@ from rag_engine.engine import RagEngine  # noqa: E402
 from rag_engine.docling_parser import _needs_adaptive_ocr, _quality_score, _text_quality  # noqa: E402
 from rag_engine.indexes import ensure_dense_index, ensure_visual_index, load_dense_index  # noqa: E402
 from rag_engine.ingestion import build_visual_pages, sync_corpus  # noqa: E402
-from rag_engine.llm import generate, inspect_visual_pages, plan_queries  # noqa: E402
+from rag_engine.llm import generate, inspect_visual_pages, parse_visual_verdict, plan_queries  # noqa: E402
 from rag_engine.models import Evidence, PageRecord  # noqa: E402
 from rag_engine.pipelines import (  # noqa: E402
     PipelineRunner,
@@ -213,6 +213,51 @@ class PipelineCoreTest(unittest.TestCase):
         self.assertEqual(evidence[0].chunk_id, "c1")  # senza intento esplicito il testo resta primo
         self.assertIn("valore letto", evidence[1].text)
 
+    def test_visual_level_discards_evidence_when_vlm_declares_it_insufficient(self):
+        sync_corpus(self.store, self.root)
+        document = next(
+            item for item in self.store.documents() if item["relative_path"] == "intro.md"
+        )
+        self.store.replace_visual_pages([
+            PageRecord(
+                page_id="figure-1", page=1, element_type="figure", text="[FIGURA] OCR",
+                document_id=document["document_id"], image_path=str(self.root / "schema.png"),
+                content_hash="fixture-hash", width=64, height=48,
+            ),
+        ])
+        text = Evidence(
+            chunk_id="c1", document_id=document["document_id"], source="intro.md",
+            text="Testo della pagina 1", page=1, section="", modality="text", path="intro.md",
+        )
+        runner = PipelineRunner(self.store)
+        route: dict = {}
+        with patch("rag_engine.pipelines.visual_search", return_value=[]), patch(
+            "rag_engine.pipelines.inspect_visual_pages",
+            return_value={"text": "Nessun dato pertinente.", "input_tokens": 1200,
+                          "cached_input_tokens": 0, "output_tokens": 80, "reasoning_tokens": 40,
+                          "latency_sec": 2.5, "status": "completed", "verdict": "insufficient",
+                          "prompt_version": "vision_v2_esito", "model": "gpt-6-luna",
+                          "provider": "openai", "image_detail": "high", "degraded": False},
+        ):
+            evidence, used, tokens_in, tokens_out = runner._visual_escalation(
+                "Quanto vale?", [text], 4, "key", route, [], {}, visual_first=False
+            )
+        self.assertFalse(used)
+        self.assertEqual([item.chunk_id for item in evidence], ["c1"])  # solo testo
+        self.assertTrue(route["visual_discarded"])
+        self.assertEqual(route["fallback_reason"], "vlm_insufficient")
+        # la chiamata e' stata pagata: token e usage restano registrati
+        self.assertEqual((tokens_in, tokens_out), (1200, 80))
+        self.assertEqual(route["vision_usage"]["calls"], 1)
+        self.assertEqual(route["vision_usage"]["reasoning_tokens"], 40)
+
+    def test_visual_verdict_line_is_parsed_and_removed(self):
+        verdict, text = parse_visual_verdict("Immagine 1: Pil +0,5%.\nESITO: PARZIALE")
+        self.assertEqual((verdict, text), ("partial", "Immagine 1: Pil +0,5%."))
+        self.assertEqual(parse_visual_verdict("Niente.\n**ESITO: INSUFFICIENTE**")[0], "insufficient")
+        self.assertEqual(parse_visual_verdict("esito: sufficiente")[0], "sufficient")
+        self.assertEqual(parse_visual_verdict("Testo senza riga finale"), ("unknown", "Testo senza riga finale"))
+
     def test_visual_inspection_uses_openai_responses_with_selected_images_only(self):
         image_path = self.root / "schema.png"
 
@@ -222,8 +267,14 @@ class PipelineCoreTest(unittest.TestCase):
 
             def json(self):
                 return {
-                    "output_text": "La figura mostra uno schema RAG.",
-                    "usage": {"input_tokens": 42, "output_tokens": 9},
+                    "output_text": "La figura mostra uno schema RAG.\nESITO: SUFFICIENTE",
+                    "status": "completed",
+                    "usage": {
+                        "input_tokens": 42,
+                        "input_tokens_details": {"cached_tokens": 2},
+                        "output_tokens": 9,
+                        "output_tokens_details": {"reasoning_tokens": 4},
+                    },
                 }
 
         with patch("rag_engine.llm.requests.post", return_value=FakeResponse()) as post:
@@ -249,6 +300,13 @@ class PipelineCoreTest(unittest.TestCase):
         self.assertEqual(image_blocks[0]["detail"], "high")
         self.assertEqual(result["provider"], "openai")
         self.assertEqual(result["input_tokens"], 42)
+        self.assertEqual(result["cached_input_tokens"], 2)
+        self.assertEqual(result["reasoning_tokens"], 4)
+        self.assertIsNone(result["cache_write_tokens"])  # campo non riportato -> None
+        self.assertEqual(result["raw_usage"]["input_tokens"], 42)
+        self.assertEqual(result["verdict"], "sufficient")
+        self.assertEqual(result["text"], "La figura mostra uno schema RAG.")
+        self.assertIn("ESITO: INSUFFICIENTE", payload["input"][0]["content"][0]["text"])
         self.assertFalse(result["degraded"])
 
     def test_every_ollama_call_sends_the_same_generation_options(self):

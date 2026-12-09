@@ -1,0 +1,221 @@
+{
+  "request_id": "e9944348-fce6-4891-92bc-7ae437de24f8",
+  "answer": "Devi rigenerare l'addolcitore ogni 7 giorni [C1]. Questo si riferisce al consumo oltre 2 kg caffè/giorno e alla durezza acqua di rete compresa tra 20 - 30 °f.",
+  "pipeline": "hybrid_rrf",
+  "pipeline_requested": "escalation_cascade",
+  "route": {
+    "router": "escalation_cascade_v1",
+    "gate": "heuristic_v1",
+    "gate_source": null,
+    "visual_policy": "intent_or_failure",
+    "visual_intent": false,
+    "query_features": {
+      "token_count": 23,
+      "complex_marker": false,
+      "visual_marker": false,
+      "quoted_or_code": true,
+      "multi_clause": false
+    },
+    "levels": [
+      {
+        "level": "hybrid_rrf",
+        "level_sec": 0.144598,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "evidence_ids": [
+          "0e1bee071227361f372397d7d926669a3b6332b929b57434c60c60b64879bcc4",
+          "600ae8e85b9d397ea64351c2a3c9e968112231ecb7fbde289a3fb3d3036e2fe3",
+          "31bba84c63176e0cdf4806aea8c9e690b85c0837fbd15eeb9b96fddbb11312da",
+          "c65a7a19bb475913d7a761ebd52b3ea3f4147235e99298fcf3565c2bf4f12894"
+        ],
+        "features": {
+          "evidence_count": 4.0,
+          "source_count": 2.0,
+          "best_dense": 0.937491,
+          "dense_margin": 0.065688,
+          "mean_dense": 0.886508,
+          "bm25_hits": 4.0,
+          "has_reranker": 0.0,
+          "best_reranker": 0.0,
+          "reranker_margin": 0.0,
+          "heuristic_confidence": 0.80711,
+          "q_token_count": 23.0,
+          "q_complex_marker": 0.0,
+          "q_visual_marker": 0.0,
+          "q_quoted_or_code": 1.0,
+          "q_multi_clause": 0.0
+        },
+        "decision": {
+          "gate": "heuristic_v1",
+          "score": 0.8071,
+          "threshold": 0.62,
+          "sufficient": true,
+          "reason": "score_above_threshold"
+        }
+      }
+    ],
+    "stop_reason": "sufficient_evidence",
+    "selected": "hybrid_rrf",
+    "stopped_at": "hybrid_rrf",
+    "levels_executed": [
+      "hybrid_rrf"
+    ],
+    "escalations": 0,
+    "read_gate": {
+      "passed": true,
+      "evidence_count": 4
+    }
+  },
+  "citations": [
+    {
+      "chunk_id": "0e1bee071227361f372397d7d926669a3b6332b929b57434c60c60b64879bcc4",
+      "document_id": "1515e82da797820ea5fce78574e7219ba6d3ef92e8e8c36a00adf3270ec1f5af",
+      "source": "sintetici/01_Manuale_Ardesia_PRO.pdf",
+      "text": "[TABELLA]\nSezione: 9.3 Rigenerazione dell'addolcitore\n| Durezza acqua di rete | Consumo fino a 2 kg caffè/giorno | Consumo oltre 2 kg caffè/giorno |\n|---|---|---|\n| fino a 20 °f | Ogni 15 giorni | Ogni 10 giorni |\n| 20 - 30 °f | Ogni 10 giorni | Ogni 7 giorni |\n| 30 - 40 °f | Ogni 7 giorni | Ogni 4 giorni |\n| oltre 40 °f | Ogni 4 giorni | Ogni 2 giorni |",
+      "page": 11,
+      "section": "9.3 Rigenerazione dell'addolcitore",
+      "modality": "table",
+      "path": "/documents/CORPUS_TESI/sintetici/01_Manuale_Ardesia_PRO.pdf",
+      "bbox": [
+        0.083021,
+        0.347645,
+        0.915247,
+        0.474621
+      ],
+      "scores": {
+        "dense": 0.9374910593032837,
+        "bm25": 54.08221130368973,
+        "rrf": 0.03278688524590164
+      },
+      "citation_id": "C1"
+    },
+    {
+      "chunk_id": "600ae8e85b9d397ea64351c2a3c9e968112231ecb7fbde289a3fb3d3036e2fe3",
+      "document_id": "1515e82da797820ea5fce78574e7219ba6d3ef92e8e8c36a00adf3270ec1f5af",
+      "source": "sintetici/01_Manuale_Ardesia_PRO.pdf",
+      "text": "8. Uso quotidiano\n8.1 Preparazione dell'espresso\n\nErogare per 2-3 secondi acqua dal gruppo (flush) per stabilizzare la temperatura e pulire la doccetta.\n\nRiempire il filtro con la dose di caffè macinato al momento e livellarla.\n\nPressare in modo uniforme con il pressino, esercitando una forza di circa 15-20 kg.\n\nPulire il bordo del filtro da eventuali residui e agganciare il portafiltro al gruppo.\n\nPosizionare la tazza preriscaldata e premere il tasto della dose desiderata.",
+      "page": 10,
+      "section": "8.1 Preparazione dell'espresso",
+      "modality": "text",
+      "path": "/documents/CORPUS_TESI/sintetici/01_Manuale_Ardesia_PRO.pdf",
+      "bbox": [
+        0.102513,
+        0.083957,
+        0.861184,
+        0.193532
+      ],
+      "scores": {
+        "dense": 0.8718026876449585,
+        "bm25": 22.944269870137845,
+        "rrf": 0.031754032258064516
+      },
+      "citation_id": "C2"
+    },
+    {
+      "chunk_id": "31bba84c63176e0cdf4806aea8c9e690b85c0837fbd15eeb9b96fddbb11312da",
+      "document_id": "734f26cc52d330c6c4c9ca32a32dc15768414d43dc532f8f89810bad29616f71",
+      "source": "esterni/07_CREA_Linee_guida_sana_alimentazione_2018.pdf",
+      "text": "ϰ. BEVI OGNI GIORNO ACQUA IN ABBONDANZA\n\nCome tutte le sostanze chimiche che compongono il nostro corpo, l'acqua viene persa e consumata continuamente, e quindi deve essere di continuo reintegrata dall'esterno. Ogni giorno un adulto sedentario perde e reintegra circa due litri di acqua.\n\nL'organismo ottiene la maggiore quantità di acqua dalle bevande e dagli alimenti (acqua esogena), ma una piccola parte anche dal metabolismo dei macronutrienti (acqua endogena). Mediamente dagli alimenti assumiamo circa 650-700ml/die mentre dalle bevande circa 700-1500ml/die. L'acqua endogena varia da circa 250-350ml al giorno nelle persone sedentarie a 600ml in caso di attività fisica intensa. Questo deriva dalla maggiore trasformazione dei substrati a scopo energetico, con conseguente produzione di acqua e anidride carbonica.",
+      "page": 63,
+      "section": "ϰ. BEVI OGNI GIORNO ACQUA IN ABBONDANZA",
+      "modality": "text",
+      "path": "/documents/CORPUS_TESI/esterni/07_CREA_Linee_guida_sana_alimentazione_2018.pdf",
+      "bbox": [
+        0.084819,
+        0.499487,
+        0.894388,
+        0.637873
+      ],
+      "scores": {
+        "dense": 0.8680310845375061,
+        "bm25": 22.386879284378665,
+        "rrf": 0.029910714285714284
+      },
+      "citation_id": "C3"
+    },
+    {
+      "chunk_id": "c65a7a19bb475913d7a761ebd52b3ea3f4147235e99298fcf3565c2bf4f12894",
+      "document_id": "1515e82da797820ea5fce78574e7219ba6d3ef92e8e8c36a00adf3270ec1f5af",
+      "source": "sintetici/01_Manuale_Ardesia_PRO.pdf",
+      "text": "3.2 Principio di funzionamento\n\nL'acqua di rete, dopo essere stata trattata dall'addolcitore esterno, viene spinta dalla pompa volumetrica attraverso gli scambiatori di calore immersi nella caldaia. Qui l'acqua destinata al caffè si riscalda senza mai entrare in contatto con l'acqua della caldaia, che viene invece impiegata per la produzione di vapore e di acqua calda. La circolazione a termosifone tra scambiatore e gruppo garantisce una temperatura stabile del gruppo erogatore anche durante i periodi di inattività.\n\nIl flussometro volumetrico installato su ciascun gruppo misura la quantità d'acqua erogata e permette alla centralina di interrompere l'erogazione al raggiungimento della dose programmata. La pre-infusione, regolabile da 0 a 4 secondi, bagna in modo uniforme la pastiglia di caffè prima dell'estrazione vera e propria.",
+      "page": 5,
+      "section": "3.2 Principio di funzionamento",
+      "modality": "text",
+      "path": "/documents/CORPUS_TESI/sintetici/01_Manuale_Ardesia_PRO.pdf",
+      "bbox": [
+        0.095794,
+        0.627107,
+        0.904206,
+        0.779589
+      ],
+      "scores": {
+        "dense": 0.8687081933021545,
+        "bm25": 18.969337583160165,
+        "rrf": 0.02919863597612958
+      },
+      "citation_id": "C4"
+    }
+  ],
+  "sources": [
+    "esterni/07_CREA_Linee_guida_sana_alimentazione_2018.pdf",
+    "sintetici/01_Manuale_Ardesia_PRO.pdf"
+  ],
+  "contexts": [
+    "[TABELLA]\nSezione: 9.3 Rigenerazione dell'addolcitore\n| Durezza acqua di rete | Consumo fino a 2 kg caffè/giorno | Consumo oltre 2 kg caffè/giorno |\n|---|---|---|\n| fino a 20 °f | Ogni 15 giorni | Ogni 10 giorni |\n| 20 - 30 °f | Ogni 10 giorni | Ogni 7 giorni |\n| 30 - 40 °f | Ogni 7 giorni | Ogni 4 giorni |\n| oltre 40 °f | Ogni 4 giorni | Ogni 2 giorni |",
+    "8. Uso quotidiano\n8.1 Preparazione dell'espresso\n\nErogare per 2-3 secondi acqua dal gruppo (flush) per stabilizzare la temperatura e pulire la doccetta.\n\nRiempire il filtro con la dose di caffè macinato al momento e livellarla.\n\nPressare in modo uniforme con il pressino, esercitando una forza di circa 15-20 kg.\n\nPulire il bordo del filtro da eventuali residui e agganciare il portafiltro al gruppo.\n\nPosizionare la tazza preriscaldata e premere il tasto della dose desiderata.",
+    "ϰ. BEVI OGNI GIORNO ACQUA IN ABBONDANZA\n\nCome tutte le sostanze chimiche che compongono il nostro corpo, l'acqua viene persa e consumata continuamente, e quindi deve essere di continuo reintegrata dall'esterno. Ogni giorno un adulto sedentario perde e reintegra circa due litri di acqua.\n\nL'organismo ottiene la maggiore quantità di acqua dalle bevande e dagli alimenti (acqua esogena), ma una piccola parte anche dal metabolismo dei macronutrienti (acqua endogena). Mediamente dagli alimenti assumiamo circa 650-700ml/die mentre dalle bevande circa 700-1500ml/die. L'acqua endogena varia da circa 250-350ml al giorno nelle persone sedentarie a 600ml in caso di attività fisica intensa. Questo deriva dalla maggiore trasformazione dei substrati a scopo energetico, con conseguente produzione di acqua e anidride carbonica.",
+    "3.2 Principio di funzionamento\n\nL'acqua di rete, dopo essere stata trattata dall'addolcitore esterno, viene spinta dalla pompa volumetrica attraverso gli scambiatori di calore immersi nella caldaia. Qui l'acqua destinata al caffè si riscalda senza mai entrare in contatto con l'acqua della caldaia, che viene invece impiegata per la produzione di vapore e di acqua calda. La circolazione a termosifone tra scambiatore e gruppo garantisce una temperatura stabile del gruppo erogatore anche durante i periodi di inattività.\n\nIl flussometro volumetrico installato su ciascun gruppo misura la quantità d'acqua erogata e permette alla centralina di interrompere l'erogazione al raggiungimento della dose programmata. La pre-infusione, regolabile da 0 a 4 secondi, bagna in modo uniforme la pastiglia di caffè prima dell'estrazione vera e propria."
+  ],
+  "citation_audit": {
+    "allowed": [
+      "C1",
+      "C2",
+      "C3",
+      "C4"
+    ],
+    "used": [
+      "C1"
+    ],
+    "invalid": [],
+    "unused": [
+      "C2",
+      "C3",
+      "C4"
+    ],
+    "valid": true
+  },
+  "warnings": [],
+  "benchmark": {
+    "request_id": "e9944348-fce6-4891-92bc-7ae437de24f8",
+    "pipeline_requested": "escalation_cascade",
+    "pipeline_executed": "hybrid_rrf",
+    "routing_latency_sec": 0.0,
+    "rag_latency_sec": 0.144933,
+    "retrieval_latency_sec": 0.144933,
+    "reranking_latency_sec": 0.0,
+    "visual_latency_sec": 0.0,
+    "generation_latency_sec": 6.839659,
+    "total_latency_sec": 7.068199,
+    "time_to_first_token_sec": null,
+    "generation_load_sec": 0.001849,
+    "generation_prompt_eval_sec": 3.472885,
+    "generation_eval_sec": 2.585516,
+    "input_tokens": 1457,
+    "output_tokens": 61,
+    "vision_calls": 0,
+    "vision_images": 0,
+    "vision_input_tokens": 0,
+    "vision_cached_input_tokens": 0,
+    "vision_output_tokens": 0,
+    "vision_reasoning_tokens": 0,
+    "vision_cache_write_tokens": null,
+    "vision_api_latency_sec": 0.0,
+    "vision_verdict": null,
+    "visual_discarded": false,
+    "retrieval_input_tokens": 0,
+    "retrieval_output_tokens": 0,
+    "retrieved_chunks": 4,
+    "rag_engine_cpu_percent": 23.06,
+    "ram_usage_mb": 1530.82
+  }
+}

@@ -301,3 +301,10 @@ EVIDENZA: [C1] fonte=..., pagina ...; modalità=...  (un blocco per evidenza)
 DOMANDA: ...
 RISPOSTA:
 ```
+
+### Scarto dell'evidenza visuale insufficiente (09/12, dopo la prova breve)
+
+Il VLM chiude la sua analisi con una riga `ESITO: SUFFICIENTE | PARZIALE | INSUFFICIENTE` (prompt `vision_v2_esito`). Se l'esito è `INSUFFICIENTE`, il livello visuale scarta tutte le immagini e passa al generatore la sola evidenza testuale; la route registra `visual_discarded` e la cascata chiude con `stop_reason = visual_insufficient`. Motivo: nella prova breve (E02-2) il VLM aveva detto "evidenza visuale insufficiente", ma le figure rimaste nell'evidenza hanno portato qwen3:8b a una risposta sbagliata, mentre le pipeline testuali rispondevano giusto. La chiamata resta pagata e contata nei costi.
+
+Costo misurato nella prova breve e verificato sul pannello OpenAI: 0,0027 $ per 8 chiamate, circa 0,00034 $ per domanda che va alla visione (gpt-6-luna, 3–6 immagini, ~440 token per immagine; la maggior parte dell'input è fatturata come scrittura in cache, 1,25× l'input).
+

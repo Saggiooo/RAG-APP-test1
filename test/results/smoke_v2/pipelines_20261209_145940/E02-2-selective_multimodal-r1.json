@@ -1,0 +1,298 @@
+{
+  "request_id": "a8cc86d7-802f-439c-a733-fe6d2e9a8fd8",
+  "answer": "Nel 2025 gli investimenti nelle costruzioni sono cresciuti del 3,3 per cento, in linea con la tendenza degli anni precedenti, ma il calo dell'anno prima è stato compensato solo in parte. Gli investimenti residenziali sono rimasti in diminuzione, mentre quelli non residenziali hanno registrato un aumento, trainati dai progetti di investimento pubblico e dai finanziamenti del PNRR [C4]. L'evidenza visuale non permette di confermare se gli investimenti nelle costruzioni siano ripartiti dopo il calo dell'anno precedente [C5].",
+  "pipeline": "selective_multimodal",
+  "pipeline_requested": "selective_multimodal",
+  "route": {
+    "router": "selective_multimodal_rules_v2",
+    "selected": "selective_multimodal",
+    "features": {
+      "token_count": 14,
+      "complex_marker": false,
+      "visual_marker": false,
+      "quoted_or_code": true,
+      "multi_clause": false
+    },
+    "text_sufficiency": {
+      "sufficient": true,
+      "confidence": 0.8497,
+      "reason": "heuristic_v1",
+      "best_dense": 0.8843,
+      "dense_margin": 0.0012,
+      "best_reranker": 4.9649,
+      "source_count": 1
+    },
+    "visual_escalation": true,
+    "visual_trigger": "figure_on_evidence_page",
+    "evidence_figure_count": 1,
+    "visual_source_filter": [],
+    "visual_adaptive_k": 2,
+    "visual_anchored_figures": 1,
+    "visual_pages_selected": 3,
+    "visual_backend": "text-anchored-figures+clip-single-vector",
+    "vision_provider": "openai",
+    "vision_model": "gpt-6-luna",
+    "vision_image_detail": "high",
+    "vision_max_output_tokens": 900,
+    "vision_prompt_version": "vision_v2_esito",
+    "visual_degraded": false,
+    "vision_images_sent": 3,
+    "vision_verdict": "partial",
+    "vision_usage": {
+      "calls": 1,
+      "images": 3,
+      "input_tokens": 1230,
+      "cached_input_tokens": 0,
+      "output_tokens": 401,
+      "reasoning_tokens": 264,
+      "cache_write_tokens": 1227,
+      "raw_usage": {
+        "input_tokens": 1230,
+        "input_tokens_details": {
+          "cache_write_tokens": 1227,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 1227
+          },
+          "cached_tokens": 0
+        },
+        "output_tokens": 401,
+        "output_tokens_details": {
+          "reasoning_tokens": 264
+        },
+        "total_tokens": 1631
+      },
+      "latency_sec": 6.415642,
+      "status": "completed"
+    },
+    "visual_discarded": false,
+    "read_gate": {
+      "passed": true,
+      "evidence_count": 7
+    }
+  },
+  "citations": [
+    {
+      "chunk_id": "e29c6baef219db94aba149d60cc53ad36c4b7310535c33e9df56efc8d8b8da2d",
+      "document_id": "ff5adc7957238db0b0a45716e765375bb5c1c1719ca3f0d32a7f745e176e7e01",
+      "source": "esterni/02_BancaItalia_Relazione_annuale_2025.pdf",
+      "text": "Gli investimenti\n\nNel 2025 è ripresa l'accumulazione lorda di capitale dell'economia italiana (3,5 per cento, da -3,1 nel 2024; tav. 6.1), innalzando la quota di investimenti sul PIL. Tale dinamica è stata sostenuta da incentivi fiscali, come il piano Transizione 5.0, e dal PNRR, che hanno trainato in particolare gli investimenti in costruzioni non residenziali e quelli in macchinari e attrezzature, inclusi i mezzi di trasporto. All'aumento della spesa per beni strumentali avrebbero contribuito anche i maggiori investimenti in energie rinnovabili (cfr. il riquadro: La produzione di elettricità da fonti energetiche rinnovabili in Italia del capitolo 14). La spesa per immobili residenziali è invece ancora diminuita, dopo la forte contrazione dell'anno precedente connessa con il netto ridimensionamento del Superbonus. È infine proseguita la crescita degli investimenti in prodotti di proprietà intellettuale, in linea con una tendenza di lungo periodo 5 .",
+      "page": 92,
+      "section": "Gli investimenti",
+      "modality": "text",
+      "path": "/documents/CORPUS_TESI/esterni/02_BancaItalia_Relazione_annuale_2025.pdf",
+      "bbox": [
+        0.2,
+        0.396319,
+        0.866761,
+        0.560874
+      ],
+      "scores": {
+        "dense": 0.8831079006195068,
+        "bm25": 20.511534400285914,
+        "rrf": 0.031009615384615385,
+        "reranker": 4.96486234664917
+      },
+      "citation_id": "C1"
+    },
+    {
+      "chunk_id": "b4976ee6c959513bc1f60b0c46ae71ded6b0d153097778616f88c7bf4ee00f96",
+      "document_id": "ff5adc7957238db0b0a45716e765375bb5c1c1719ca3f0d32a7f745e176e7e01",
+      "source": "esterni/02_BancaItalia_Relazione_annuale_2025.pdf",
+      "text": "LA DIFESA IN ITALIA: STRUTTURA DELLA FILIERA E IMPATTI MACROECONOMICI DI UN INCREMENTO DELLA SPESA\n\nNelle costruzioni il valore aggiunto è aumentato dopo il calo del 2024 connesso con la riduzione delle agevolazioni fiscali per l'edilizia. Gli investimenti sono cresciuti in misura più accentuata nella componente non residenziale (cfr. il paragrafo: Gli investimenti), anche grazie ai finanziamenti del Piano nazionale di ripresa e resilienza (PNRR; cfr. il riquadro: L'attuazione del PNRR nelle sue fasi conclusive del capitolo 4). Sulla base dell'indagine Invind, condotta tra febbraio e maggio di quest'anno, il 47 per cento delle imprese con almeno dieci addetti prevede di ricevere nel 2026 ordini legati ai bandi del PNRR (dal 51 nel secondo semestre del 2025).",
+      "page": 90,
+      "section": "LA DIFESA IN ITALIA: STRUTTURA DELLA FILIERA E IMPATTI MACROECONOMICI DI UN INCREMENTO DELLA SPESA",
+      "modality": "text",
+      "path": "/documents/CORPUS_TESI/esterni/02_BancaItalia_Relazione_annuale_2025.pdf",
+      "bbox": [
+        0.2,
+        0.6842,
+        0.866709,
+        0.818452
+      ],
+      "scores": {
+        "dense": 0.8842669129371643,
+        "bm25": 27.977751024523172,
+        "rrf": 0.032266458495966696,
+        "reranker": 4.895660877227783
+      },
+      "citation_id": "C2"
+    },
+    {
+      "chunk_id": "dc8e02c277e163510378affc410cbaf320008d08742ad8a9ca3d0a672eeff6a9",
+      "document_id": "ff5adc7957238db0b0a45716e765375bb5c1c1719ca3f0d32a7f745e176e7e01",
+      "source": "esterni/02_BancaItalia_Relazione_annuale_2025.pdf",
+      "text": "LA QUALITÀ E LA QUANTITÀ DELLA PRODUZIONE LEGISLATIVA IN ITALIA\n\nLe procedure giudiziali ed extragiudiziali per la gestione delle crisi di impresa. - Nel 2025 è proseguita la crescita del numero delle liquidazioni giudiziali per la gestione delle crisi di impresa, che si sono attestate a circa 8.750, un livello comunque contenuto nel confronto storico (fig. 11.2.a). L'incremento è stato più accentuato per le imprese del settore delle costruzioni, in particolare per quelle più esposte alla domanda privata, che ha risentito della flessione degli investimenti in edilizia residenziale.\n\nLa quota di imprese avviate a liquidazione giudiziale che risultavano inattive da almeno due anni è stata circa del 40 per cento nel 2025, in calo rispetto a tre anni prima. La riduzione è coincisa con l'entrata in vigore, nel 2022, dei meccanismi di allerta previsti dal Codice della crisi di impresa e dell'insolvenza (CCII), volti a favorire un'emersione più tempestiva delle crisi.",
+      "page": 164,
+      "section": "LA QUALITÀ E LA QUANTITÀ DELLA PRODUZIONE LEGISLATIVA IN ITALIA",
+      "modality": "text",
+      "path": "/documents/CORPUS_TESI/esterni/02_BancaItalia_Relazione_annuale_2025.pdf",
+      "bbox": [
+        0.2,
+        0.547835,
+        0.86681,
+        0.727542
+      ],
+      "scores": {
+        "bm25": 18.151933920268334,
+        "rrf": 0.014492753623188406,
+        "reranker": 2.846012830734253
+      },
+      "citation_id": "C3"
+    },
+    {
+      "chunk_id": "9688b5aad1173df24b2cce6811efc8ec375b03bf39165d0f0c4162e52883b24d",
+      "document_id": "ff5adc7957238db0b0a45716e765375bb5c1c1719ca3f0d32a7f745e176e7e01",
+      "source": "esterni/02_BancaItalia_Relazione_annuale_2025.pdf",
+      "text": "L'ECONOMIA ITALIANA\n4. IL QUADRO DI INSIEME\nGli andamenti nel 2025\n\nLa spesa per macchinari e attrezzature è aumentata, anche per i maggiori investimenti in energie rinnovabili, così come gli acquisti in mezzi di trasporto. La spesa in proprietà intellettuale ha continuato a espandersi a ritmi sostenuti (4,0 per cento; 4,3 nel 2024). Gli investimenti in costruzioni sono cresciuti del 3,3 per cento: come nell'anno precedente si sono ridotti nel comparto residenziale e sono saliti in quello non residenziale, trainati dall'avanzamento dei progetti di investimento pubblico (cfr. il riquadro: L'attuazione del PNRR nelle sue fasi conclusive).",
+      "page": 59,
+      "section": "Gli andamenti nel 2025",
+      "modality": "text",
+      "path": "/documents/CORPUS_TESI/esterni/02_BancaItalia_Relazione_annuale_2025.pdf",
+      "bbox": [
+        0.133333,
+        0.12359,
+        0.800103,
+        0.227538
+      ],
+      "scores": {
+        "dense": 0.8694536089897156,
+        "bm25": 22.457234042665615,
+        "rrf": 0.031054405392392875,
+        "reranker": 2.8170013427734375
+      },
+      "citation_id": "C4"
+    },
+    {
+      "chunk_id": "56e260f1b0350719f1a7f377dcdca5af67c67449674f84ee062ddc6a2fa81d7a",
+      "document_id": "ff5adc7957238db0b0a45716e765375bb5c1c1719ca3f0d32a7f745e176e7e01",
+      "source": "esterni/02_BancaItalia_Relazione_annuale_2025.pdf",
+      "text": "Analisi VLM delle pagine selezionate:\n- **Immagine 3:** gli investimenti fissi lordi delle Amministrazioni pubbliche aumentano in percentuale del PIL dal 2024 al 2025. Il grafico non riguarda però specificamente gli investimenti nelle costruzioni.\n- **Immagini 1 e 2:** non mostrano dati sugli investimenti nelle costruzioni.\n\nL’evidenza visuale è quindi insufficiente per stabilire se nel 2025 gli investimenti nelle costruzioni siano ripartiti dopo il calo dell’anno prima.\n\n[FIGURA]\nTesto OCR: Figura 11.1\n\nPrincipali indicatori della giustizia civile\n\n(a) arretrato e disposition time (1) (b) procedimenti iscritti, definiti e pendenti\n(migliaia di unità © giorni) (migliaia di unità)\n800 800 2.500\n700 700\n2.000\n600 600\n500 500 1.500\n400 400\n300 300 Ue\n200 200\n500\n100 100\n0 o 0\n‘15°16 17 ‘18 ‘19 120 ‘21 '22 123 124 25 115 ‘16 ‘17 ‘18 ‘19 ‘20 ‘21 '22 '23 ‘24 125\n— disposition time (giorni) — iscritii —definiti | mmpendenti\n\n— arretrato (migliaia di unità)\nSezione: LA QUALITÀ E LA QUANTITÀ DELLA PRODUZIONE LEGISLATIVA IN ITALIA",
+      "page": 164,
+      "section": "LA QUALITÀ E LA QUANTITÀ DELLA PRODUZIONE LEGISLATIVA IN ITALIA",
+      "modality": "visual_figure",
+      "path": "/documents/CORPUS_TESI/esterni/02_BancaItalia_Relazione_annuale_2025.pdf",
+      "bbox": [
+        0.198298,
+        0.184136,
+        0.867807,
+        0.447136
+      ],
+      "scores": {
+        "visual_anchor": 1.0
+      },
+      "citation_id": "C5"
+    },
+    {
+      "chunk_id": "6d9f0056eb58cd7c625425091b2a9ad4b841885d84c3dd3024a39e1be543d319",
+      "document_id": "a27d72dbb35b3e66c9637642f096f40cd24c2a514e026db2d50ceb4c72f4bdb9",
+      "source": "esterni/01_ISTAT_Rapporto_annuale_2025.pdf",
+      "text": "[FIGURA]\nDidascalia: Figura 1.32 Pil, Consumo di energia delle unità residenti, Emissioni di gas climalteranti, Consumo materiale interno in Italia (sinistra) e intensità di emissione del Pil in Italia, Francia, Germania e Spagna (destra). Anni 2008-2023 e 2022-2023 (indice 2008=100 e tonnellate equivalenti CO 2 per milione di euro) (a)\nTesto OCR: —i\n\nEriesion Ghnaltrantibe teqco, “aa \"2023\n\nHo Consumo materiale interno mne\n100 250\n\n90 200\n\n80 150\n\no 100\n\n60 so\n\n50\n\n0\nanne Cali Bui Avi ares 2023 Italia Francia Germania Spagna\nSezione: 1.6.3 L'economia e le pressioni sull'ambiente",
+      "page": 59,
+      "section": "Figura 1.32 Pil, Consumo di energia delle unità residenti, Emissioni di gas climalteranti, Consumo materiale interno in Italia (sinistra) e intensità di emissione del Pil in Italia, Francia, Germania e Spagna (destra). Anni 2008-2023 e 2022-2023 (indice 2008=100 e tonnellate equivalenti CO 2 per milione di euro) (a)",
+      "modality": "visual_figure",
+      "path": "/documents/CORPUS_TESI/esterni/01_ISTAT_Rapporto_annuale_2025.pdf",
+      "bbox": [
+        0.102985,
+        0.263887,
+        0.789493,
+        0.508777
+      ],
+      "scores": {
+        "visual": 0.3553926944732666
+      },
+      "citation_id": "C6"
+    },
+    {
+      "chunk_id": "671aac2caf586dd470fe7d165fef7b83e1be07eb557dfe5bee3ecdde5986a290",
+      "document_id": "ff5adc7957238db0b0a45716e765375bb5c1c1719ca3f0d32a7f745e176e7e01",
+      "source": "esterni/02_BancaItalia_Relazione_annuale_2025.pdf",
+      "text": "[FIGURA]\nTesto OCR: Figura 10.2\n\nInvestimenti fissi lordi\ndelle Amministrazioni pubbliche\n\n(in percentuale del PIL)\n4,0 40\n3,5 35\n30 30\n25 25\n20 20\n15 15.\n10 10\n08 05\n\n00\n2018 2019 2020 2021 2022 2023 2024 2025\n\nsanon finanziati dal DR. ssafinanziati dal DRR\nSezione: L'IMPATTO DELLE POLITICHE DISCREZIONALI E DEL CICLO ECONOMICO SUL SALDO PRIMARIO DAL 2014",
+      "page": 148,
+      "section": "L'IMPATTO DELLE POLITICHE DISCREZIONALI E DEL CICLO ECONOMICO SUL SALDO PRIMARIO DAL 2014",
+      "modality": "visual_figure",
+      "path": "/documents/CORPUS_TESI/esterni/02_BancaItalia_Relazione_annuale_2025.pdf",
+      "bbox": [
+        0.545283,
+        0.469522,
+        0.867689,
+        0.712313
+      ],
+      "scores": {
+        "visual": 0.34449467062950134
+      },
+      "citation_id": "C7"
+    }
+  ],
+  "sources": [
+    "esterni/01_ISTAT_Rapporto_annuale_2025.pdf",
+    "esterni/02_BancaItalia_Relazione_annuale_2025.pdf"
+  ],
+  "contexts": [
+    "Gli investimenti\n\nNel 2025 è ripresa l'accumulazione lorda di capitale dell'economia italiana (3,5 per cento, da -3,1 nel 2024; tav. 6.1), innalzando la quota di investimenti sul PIL. Tale dinamica è stata sostenuta da incentivi fiscali, come il piano Transizione 5.0, e dal PNRR, che hanno trainato in particolare gli investimenti in costruzioni non residenziali e quelli in macchinari e attrezzature, inclusi i mezzi di trasporto. All'aumento della spesa per beni strumentali avrebbero contribuito anche i maggiori investimenti in energie rinnovabili (cfr. il riquadro: La produzione di elettricità da fonti energetiche rinnovabili in Italia del capitolo 14). La spesa per immobili residenziali è invece ancora diminuita, dopo la forte contrazione dell'anno precedente connessa con il netto ridimensionamento del Superbonus. È infine proseguita la crescita degli investimenti in prodotti di proprietà intellettuale, in linea con una tendenza di lungo periodo 5 .",
+    "LA DIFESA IN ITALIA: STRUTTURA DELLA FILIERA E IMPATTI MACROECONOMICI DI UN INCREMENTO DELLA SPESA\n\nNelle costruzioni il valore aggiunto è aumentato dopo il calo del 2024 connesso con la riduzione delle agevolazioni fiscali per l'edilizia. Gli investimenti sono cresciuti in misura più accentuata nella componente non residenziale (cfr. il paragrafo: Gli investimenti), anche grazie ai finanziamenti del Piano nazionale di ripresa e resilienza (PNRR; cfr. il riquadro: L'attuazione del PNRR nelle sue fasi conclusive del capitolo 4). Sulla base dell'indagine Invind, condotta tra febbraio e maggio di quest'anno, il 47 per cento delle imprese con almeno dieci addetti prevede di ricevere nel 2026 ordini legati ai bandi del PNRR (dal 51 nel secondo semestre del 2025).",
+    "LA QUALITÀ E LA QUANTITÀ DELLA PRODUZIONE LEGISLATIVA IN ITALIA\n\nLe procedure giudiziali ed extragiudiziali per la gestione delle crisi di impresa. - Nel 2025 è proseguita la crescita del numero delle liquidazioni giudiziali per la gestione delle crisi di impresa, che si sono attestate a circa 8.750, un livello comunque contenuto nel confronto storico (fig. 11.2.a). L'incremento è stato più accentuato per le imprese del settore delle costruzioni, in particolare per quelle più esposte alla domanda privata, che ha risentito della flessione degli investimenti in edilizia residenziale.\n\nLa quota di imprese avviate a liquidazione giudiziale che risultavano inattive da almeno due anni è stata circa del 40 per cento nel 2025, in calo rispetto a tre anni prima. La riduzione è coincisa con l'entrata in vigore, nel 2022, dei meccanismi di allerta previsti dal Codice della crisi di impresa e dell'insolvenza (CCII), volti a favorire un'emersione più tempestiva delle crisi.",
+    "L'ECONOMIA ITALIANA\n4. IL QUADRO DI INSIEME\nGli andamenti nel 2025\n\nLa spesa per macchinari e attrezzature è aumentata, anche per i maggiori investimenti in energie rinnovabili, così come gli acquisti in mezzi di trasporto. La spesa in proprietà intellettuale ha continuato a espandersi a ritmi sostenuti (4,0 per cento; 4,3 nel 2024). Gli investimenti in costruzioni sono cresciuti del 3,3 per cento: come nell'anno precedente si sono ridotti nel comparto residenziale e sono saliti in quello non residenziale, trainati dall'avanzamento dei progetti di investimento pubblico (cfr. il riquadro: L'attuazione del PNRR nelle sue fasi conclusive).",
+    "Analisi VLM delle pagine selezionate:\n- **Immagine 3:** gli investimenti fissi lordi delle Amministrazioni pubbliche aumentano in percentuale del PIL dal 2024 al 2025. Il grafico non riguarda però specificamente gli investimenti nelle costruzioni.\n- **Immagini 1 e 2:** non mostrano dati sugli investimenti nelle costruzioni.\n\nL’evidenza visuale è quindi insufficiente per stabilire se nel 2025 gli investimenti nelle costruzioni siano ripartiti dopo il calo dell’anno prima.\n\n[FIGURA]\nTesto OCR: Figura 11.1\n\nPrincipali indicatori della giustizia civile\n\n(a) arretrato e disposition time (1) (b) procedimenti iscritti, definiti e pendenti\n(migliaia di unità © giorni) (migliaia di unità)\n800 800 2.500\n700 700\n2.000\n600 600\n500 500 1.500\n400 400\n300 300 Ue\n200 200\n500\n100 100\n0 o 0\n‘15°16 17 ‘18 ‘19 120 ‘21 '22 123 124 25 115 ‘16 ‘17 ‘18 ‘19 ‘20 ‘21 '22 '23 ‘24 125\n— disposition time (giorni) — iscritii —definiti | mmpendenti\n\n— arretrato (migliaia di unità)\nSezione: LA QUALITÀ E LA QUANTITÀ DELLA PRODUZIONE LEGISLATIVA IN ITALIA",
+    "[FIGURA]\nDidascalia: Figura 1.32 Pil, Consumo di energia delle unità residenti, Emissioni di gas climalteranti, Consumo materiale interno in Italia (sinistra) e intensità di emissione del Pil in Italia, Francia, Germania e Spagna (destra). Anni 2008-2023 e 2022-2023 (indice 2008=100 e tonnellate equivalenti CO 2 per milione di euro) (a)\nTesto OCR: —i\n\nEriesion Ghnaltrantibe teqco, “aa \"2023\n\nHo Consumo materiale interno mne\n100 250\n\n90 200\n\n80 150\n\no 100\n\n60 so\n\n50\n\n0\nanne Cali Bui Avi ares 2023 Italia Francia Germania Spagna\nSezione: 1.6.3 L'economia e le pressioni sull'ambiente",
+    "[FIGURA]\nTesto OCR: Figura 10.2\n\nInvestimenti fissi lordi\ndelle Amministrazioni pubbliche\n\n(in percentuale del PIL)\n4,0 40\n3,5 35\n30 30\n25 25\n20 20\n15 15.\n10 10\n08 05\n\n00\n2018 2019 2020 2021 2022 2023 2024 2025\n\nsanon finanziati dal DR. ssafinanziati dal DRR\nSezione: L'IMPATTO DELLE POLITICHE DISCREZIONALI E DEL CICLO ECONOMICO SUL SALDO PRIMARIO DAL 2014"
+  ],
+  "citation_audit": {
+    "allowed": [
+      "C1",
+      "C2",
+      "C3",
+      "C4",
+      "C5",
+      "C6",
+      "C7"
+    ],
+    "used": [
+      "C4",
+      "C5"
+    ],
+    "invalid": [],
+    "unused": [
+      "C1",
+      "C2",
+      "C3",
+      "C6",
+      "C7"
+    ],
+    "valid": true
+  },
+  "warnings": [],
+  "benchmark": {
+    "request_id": "a8cc86d7-802f-439c-a733-fe6d2e9a8fd8",
+    "pipeline_requested": "selective_multimodal",
+    "pipeline_executed": "selective_multimodal",
+    "routing_latency_sec": 0.0,
+    "rag_latency_sec": 8.959781,
+    "retrieval_latency_sec": 0.202271,
+    "reranking_latency_sec": 2.099428,
+    "visual_latency_sec": 6.658082,
+    "generation_latency_sec": 16.26065,
+    "total_latency_sec": 25.327438,
+    "time_to_first_token_sec": null,
+    "generation_load_sec": 0.002218,
+    "generation_prompt_eval_sec": 8.142139,
+    "generation_eval_sec": 6.46239,
+    "input_tokens": 4140,
+    "output_tokens": 546,
+    "vision_calls": 1,
+    "vision_images": 3,
+    "vision_input_tokens": 1230,
+    "vision_cached_input_tokens": 0,
+    "vision_output_tokens": 401,
+    "vision_reasoning_tokens": 264,
+    "vision_cache_write_tokens": 1227,
+    "vision_api_latency_sec": 6.415642,
+    "vision_verdict": "partial",
+    "visual_discarded": false,
+    "retrieval_input_tokens": 1230,
+    "retrieval_output_tokens": 401,
+    "retrieved_chunks": 7,
+    "rag_engine_cpu_percent": 75.06,
+    "ram_usage_mb": 1776.23
+  }
+}

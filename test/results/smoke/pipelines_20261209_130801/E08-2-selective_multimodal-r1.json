@@ -1,0 +1,174 @@
+{
+  "request_id": "93558fad-57a3-491f-9055-4502b8fd5cbc",
+  "answer": "Il voto minimo per superare l'esame di laurea è di sessantasei centodecimi [C2].",
+  "pipeline": "hybrid_reranked",
+  "pipeline_requested": "selective_multimodal",
+  "route": {
+    "router": "selective_multimodal_rules_v2",
+    "selected": "hybrid_reranked",
+    "features": {
+      "token_count": 11,
+      "complex_marker": false,
+      "visual_marker": false,
+      "quoted_or_code": true,
+      "multi_clause": false
+    },
+    "text_sufficiency": {
+      "sufficient": true,
+      "confidence": 0.7843,
+      "reason": "heuristic_v1",
+      "best_dense": 0.8568,
+      "dense_margin": 0.0052,
+      "best_reranker": 0.9011,
+      "source_count": 2
+    },
+    "visual_escalation": false,
+    "visual_trigger": null,
+    "evidence_figure_count": 0,
+    "read_gate": {
+      "passed": true,
+      "evidence_count": 4
+    }
+  },
+  "citations": [
+    {
+      "chunk_id": "3b81612594ba020bba985f3edc199255be7354ac23267cd18ef7b7b12c7c60d5",
+      "document_id": "ed5b60b9947e74a8dd6a1de2d11f0d1da4c5e72c5dcd948de3850791d7da935f",
+      "source": "esterni/08_UniBS_Regolamento_didattico_2026.pdf",
+      "text": "Art. 25 - Esami di profitto\n\nLa valutazione dell'esame è espressa in trentesimi. Ai fini del superamento dell'esame è necessario conseguire il punteggio minimo di 18. L'eventuale attribuzione della lode, in aggiunta al punteggio massimo di 30, è subordinata alla valutazione unanime della commissione o sottocommissione esaminatrice. La valutazione di insufficienza non è corredata da votazione. Nel caso di prove scritte, è consentito allo o alla studente per tutta la durata delle stesse di ritirarsi. Nel caso di prove orali con esito positivo, è consentito allo o alla studente di ritirarsi, secondo le modalità definite dai regolamenti di corso di studio, e comunque almeno fino al momento antecedente la verbalizzazione della valutazione finale di profitto.\n\nQualora lo o la studente non abbia conseguito una valutazione di sufficienza, l'esito insufficiente deve essere verbalizzato e registrato nella sua carriera, ma non viene riportato nella certificazione della carriera stessa.",
+      "page": 21,
+      "section": "Art. 25 - Esami di profitto",
+      "modality": "text",
+      "path": "/documents/CORPUS_TESI/esterni/08_UniBS_Regolamento_didattico_2026.pdf",
+      "bbox": [
+        0.059336,
+        0.459174,
+        0.917031,
+        0.613609
+      ],
+      "scores": {
+        "dense": 0.8568198680877686,
+        "bm25": 9.715173792482286,
+        "rrf": 0.03028233151183971,
+        "reranker": 0.9011445641517639
+      },
+      "citation_id": "C1"
+    },
+    {
+      "chunk_id": "f919cdc197e0d1fcf737966d85a618ba2d007cb4b09fe2382df0cf954e67ea42",
+      "document_id": "ed5b60b9947e74a8dd6a1de2d11f0d1da4c5e72c5dcd948de3850791d7da935f",
+      "source": "esterni/08_UniBS_Regolamento_didattico_2026.pdf",
+      "text": "Art. 27 - Prova finale e conseguimento dei titoli di studio\n\nIn deroga a quanto sopra, per i corsi di laurea abilitanti, in conformità alle norme specifiche a livello nazionale, le commissioni sono nominate dal Rettore o dalla Rettrice su proposta del Consiglio di corso di studio.\n\nIl voto finale è espresso in centodecimi a prescindere dal numero di componenti facenti parte delle commissioni e la lode è attribuita all'unanimità. L'esame è superato con il conseguimento di almeno sessantasei centodecimi. I regolamenti didattici dei corsi di studio stabiliscono le modalità di assegnazione della votazione finale in base all'intero curriculum di studi nonché alla valutazione espressa dalla commissione sulla prova finale.\n\nPuò essere relatore il personale docente titolare di insegnamento del corso di studio, nonché il personale docente di ruolo e il personale ricercatore dell'Ateneo. Sono fatte salve eventuali restrizioni deliberate dal Consiglio di corso di studio.",
+      "page": 23,
+      "section": "Art. 27 - Prova finale e conseguimento dei titoli di studio",
+      "modality": "text",
+      "path": "/documents/CORPUS_TESI/esterni/08_UniBS_Regolamento_didattico_2026.pdf",
+      "bbox": [
+        0.059392,
+        0.167948,
+        0.916998,
+        0.344606
+      ],
+      "scores": {
+        "dense": 0.8515853881835938,
+        "bm25": 12.432998273970497,
+        "rrf": 0.03200204813108039,
+        "reranker": 0.17635956406593323
+      },
+      "citation_id": "C2"
+    },
+    {
+      "chunk_id": "ec42031237242e63750563605ebd0e8d30d167825772d80afaf15dbe1dda670e",
+      "document_id": "34de30d0b16e57a686e52a8475130fb5bbc1500e1f3a1fa23fd20792246ed617",
+      "source": "esterni/09_LazioDisco_Bando_DSU_2026_27.pdf",
+      "text": "43.2 Requisiti di merito\n\nAgli studenti con disabilità pari o superiore al 66% non è richiesto il raggiungimento di un requisito minimo di merito. La borsa di studio è erogata per l'intero importo previa la sola verifica dell'ammissione al secondo anno.",
+      "page": 64,
+      "section": "43.2 Requisiti di merito",
+      "modality": "text",
+      "path": "/documents/CORPUS_TESI/esterni/09_LazioDisco_Bando_DSU_2026_27.pdf",
+      "bbox": [
+        0.07127,
+        0.068227,
+        0.927795,
+        0.115713
+      ],
+      "scores": {
+        "dense": 0.8376413583755493,
+        "rrf": 0.014705882352941176,
+        "reranker": -3.101684331893921
+      },
+      "citation_id": "C3"
+    },
+    {
+      "chunk_id": "620c7f76ab6fe74dda577a2e578e9829d318340aecbc50b77746d262f77be916",
+      "document_id": "ed5b60b9947e74a8dd6a1de2d11f0d1da4c5e72c5dcd948de3850791d7da935f",
+      "source": "esterni/08_UniBS_Regolamento_didattico_2026.pdf",
+      "text": "Art. 16 - Attività formative dei corsi di laurea magistrale e di laurea magistrale a ciclo unico\n\nPer le attività di cui alla lettera d) del comma 1, il numero minimo di crediti attribuibili è pari a 8. Agli e alle studenti deve essere garantita, secondo quanto previsto alla lettera d) del comma 1, la libertà di scelta tra tutti gli insegnamenti attivati nell'Ateneo o in altre istituzioni universitarie, sulla base di apposite convenzioni, consentendo anche l'acquisizione di ulteriori crediti formativi nelle discipline di base e caratterizzanti.",
+      "page": 14,
+      "section": "Art. 16 - Attività formative dei corsi di laurea magistrale e di laurea magistrale a ciclo unico",
+      "modality": "text",
+      "path": "/documents/CORPUS_TESI/esterni/08_UniBS_Regolamento_didattico_2026.pdf",
+      "bbox": [
+        0.059429,
+        0.77211,
+        0.90484,
+        0.844372
+      ],
+      "scores": {
+        "bm25": 10.823037876810574,
+        "rrf": 0.015151515151515152,
+        "reranker": -3.398040771484375
+      },
+      "citation_id": "C4"
+    }
+  ],
+  "sources": [
+    "esterni/08_UniBS_Regolamento_didattico_2026.pdf",
+    "esterni/09_LazioDisco_Bando_DSU_2026_27.pdf"
+  ],
+  "contexts": [
+    "Art. 25 - Esami di profitto\n\nLa valutazione dell'esame è espressa in trentesimi. Ai fini del superamento dell'esame è necessario conseguire il punteggio minimo di 18. L'eventuale attribuzione della lode, in aggiunta al punteggio massimo di 30, è subordinata alla valutazione unanime della commissione o sottocommissione esaminatrice. La valutazione di insufficienza non è corredata da votazione. Nel caso di prove scritte, è consentito allo o alla studente per tutta la durata delle stesse di ritirarsi. Nel caso di prove orali con esito positivo, è consentito allo o alla studente di ritirarsi, secondo le modalità definite dai regolamenti di corso di studio, e comunque almeno fino al momento antecedente la verbalizzazione della valutazione finale di profitto.\n\nQualora lo o la studente non abbia conseguito una valutazione di sufficienza, l'esito insufficiente deve essere verbalizzato e registrato nella sua carriera, ma non viene riportato nella certificazione della carriera stessa.",
+    "Art. 27 - Prova finale e conseguimento dei titoli di studio\n\nIn deroga a quanto sopra, per i corsi di laurea abilitanti, in conformità alle norme specifiche a livello nazionale, le commissioni sono nominate dal Rettore o dalla Rettrice su proposta del Consiglio di corso di studio.\n\nIl voto finale è espresso in centodecimi a prescindere dal numero di componenti facenti parte delle commissioni e la lode è attribuita all'unanimità. L'esame è superato con il conseguimento di almeno sessantasei centodecimi. I regolamenti didattici dei corsi di studio stabiliscono le modalità di assegnazione della votazione finale in base all'intero curriculum di studi nonché alla valutazione espressa dalla commissione sulla prova finale.\n\nPuò essere relatore il personale docente titolare di insegnamento del corso di studio, nonché il personale docente di ruolo e il personale ricercatore dell'Ateneo. Sono fatte salve eventuali restrizioni deliberate dal Consiglio di corso di studio.",
+    "43.2 Requisiti di merito\n\nAgli studenti con disabilità pari o superiore al 66% non è richiesto il raggiungimento di un requisito minimo di merito. La borsa di studio è erogata per l'intero importo previa la sola verifica dell'ammissione al secondo anno.",
+    "Art. 16 - Attività formative dei corsi di laurea magistrale e di laurea magistrale a ciclo unico\n\nPer le attività di cui alla lettera d) del comma 1, il numero minimo di crediti attribuibili è pari a 8. Agli e alle studenti deve essere garantita, secondo quanto previsto alla lettera d) del comma 1, la libertà di scelta tra tutti gli insegnamenti attivati nell'Ateneo o in altre istituzioni universitarie, sulla base di apposite convenzioni, consentendo anche l'acquisizione di ulteriori crediti formativi nelle discipline di base e caratterizzanti."
+  ],
+  "citation_audit": {
+    "allowed": [
+      "C1",
+      "C2",
+      "C3",
+      "C4"
+    ],
+    "used": [
+      "C2"
+    ],
+    "invalid": [],
+    "unused": [
+      "C1",
+      "C3",
+      "C4"
+    ],
+    "valid": true
+  },
+  "warnings": [],
+  "benchmark": {
+    "request_id": "93558fad-57a3-491f-9055-4502b8fd5cbc",
+    "pipeline_requested": "selective_multimodal",
+    "pipeline_executed": "hybrid_reranked",
+    "routing_latency_sec": 0.0,
+    "rag_latency_sec": 1.093511,
+    "retrieval_latency_sec": 0.090408,
+    "reranking_latency_sec": 1.003103,
+    "visual_latency_sec": 0.0,
+    "generation_latency_sec": 2.920664,
+    "total_latency_sec": 4.06621,
+    "time_to_first_token_sec": null,
+    "input_tokens": 1433,
+    "output_tokens": 29,
+    "retrieval_input_tokens": 0,
+    "retrieval_output_tokens": 0,
+    "retrieved_chunks": 4,
+    "rag_engine_cpu_percent": 179.77,
+    "ram_usage_mb": 1740.59
+  }
+}

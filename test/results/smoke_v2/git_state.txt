@@ -1,0 +1,22 @@
+753b696bdcf8bfa12fb17c902e5394985cf116fb
+ M README.md
+ M TESI/cascata-livelli.md
+ M TESI/piano-lavoro.md
+ M rag_providers/pipeline_rag/rag_engine/engine.py
+ M rag_providers/pipeline_rag/rag_engine/llm.py
+ M rag_providers/pipeline_rag/rag_engine/pipelines.py
+ M test/benchmark_pipelines.py
+ M test/eval/run.sh
+ M test/test_pipeline_core.py
+?? test/results/smoke/
+?? test/results/smoke_v2/
+ README.md                                          |   2 +-
+ TESI/cascata-livelli.md                            |   7 +
+ TESI/piano-lavoro.md                               |   3 +
+ rag_providers/pipeline_rag/rag_engine/engine.py    |  38 +++++
+ rag_providers/pipeline_rag/rag_engine/llm.py       | 100 ++++++++++++-
+ rag_providers/pipeline_rag/rag_engine/pipelines.py |  61 +++++++-
+ test/benchmark_pipelines.py                        | 166 +++++++++++++++++++--
+ test/eval/run.sh                                   |   4 +-
+ test/test_pipeline_core.py                         |  64 +++++++-
+ 9 files changed, 419 insertions(+), 26 deletions(-)

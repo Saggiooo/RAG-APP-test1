@@ -1,0 +1,188 @@
+{
+  "request_id": "62ce1fb0-ce9b-4f1c-a8ed-5bc861609213",
+  "answer": "No, il datore di lavoro non può usare un'IA per rilevare lo stato emotivo dei dipendenti nel contesto del luogo di lavoro, salvo se l'uso è destinato a motivi medici o di sicurezza [C1]. Il regolamento vieta l'immissione sul mercato, la messa in servizio o l'uso di sistemi di IA per inferire le emozioni di una persona fisica nell'ambito del luogo di lavoro [C2]. L'obbligo di informare i dipendenti sul funzionamento di tali sistemi non si applica ai sistemi autorizzati per accertare, prevenire o indagare reati [C3].",
+  "pipeline": "agentic_iterative",
+  "pipeline_requested": "agentic_iterative",
+  "route": {
+    "router": "llm_planner",
+    "selected": "agentic_iterative",
+    "plan": {
+      "complex": true,
+      "queries": [
+        "Il mio datore di lavoro può usare un'IA che capisce le emozioni dei dipendenti?",
+        "Esiste una tecnologia IA in grado di riconoscere e interpretare le emozioni umane attraverso dati non verbali?",
+        "Quali sono le normative e le leggi sulla privacy che potrebbero influenzare l'uso di un'IA per analizzare le emozioni dei dipendenti?"
+      ],
+      "reason": "La domanda richiede una valutazione tecnologica, legale e etica.",
+      "input_tokens": 135,
+      "output_tokens": 155
+    },
+    "sufficiency": {
+      "sufficient": true,
+      "confidence": 0.8311,
+      "reason": "heuristic_v1",
+      "best_dense": 0.8754,
+      "dense_margin": 0.0176,
+      "best_reranker": 1.6321,
+      "source_count": 1
+    },
+    "read_gate": {
+      "passed": true,
+      "evidence_count": 4
+    }
+  },
+  "citations": [
+    {
+      "chunk_id": "341b1f4593645a0b6ad2b7ae400701ba0dc1fdcf72507441635c4593fd08d8cb",
+      "document_id": "e0ffaf3f6766fb7b78cd67d59b49c6e525fe09b0191dbc4dec277aa920fdae7a",
+      "source": "esterni/04_AI_Act_Regolamento_UE_2024_1689.pdf",
+      "text": "2024/1689\nREGOLAMENTO (UE) 2024/1689 DEL PARLAMENTO EUROPEO E DEL CONSIGLIO\ndel 13 giugno 2024\n\n. È pertanto opportuno vietare l'immissione sul mercato, la messa in servizio o l'uso di sistemi di IA destinati a essere utilizzati per rilevare lo stato emotivo delle persone in situazioni relative al luogo di lavoro e all'istruzione. Tale divieto non dovrebbe riguardare i sistemi di IA immessi sul mercato esclusivamente per motivi medici o di sicurezza, come i sistemi destinati all'uso terapeutico.",
+      "page": 12,
+      "section": "del 13 giugno 2024",
+      "modality": "text",
+      "path": "/documents/CORPUS_TESI/esterni/04_AI_Act_Regolamento_UE_2024_1689.pdf",
+      "bbox": [
+        0.113238,
+        0.469806,
+        0.886796,
+        0.617089
+      ],
+      "scores": {
+        "dense": 0.8544405698776245,
+        "rrf": 0.02761904761904762,
+        "reranker": 1.6321265697479248
+      },
+      "citation_id": "C1"
+    },
+    {
+      "chunk_id": "25adcfb54fe1b4bcc4e6b43fe0ca283772f021e4a322914657828a47cf61d13b",
+      "document_id": "e0ffaf3f6766fb7b78cd67d59b49c6e525fe09b0191dbc4dec277aa920fdae7a",
+      "source": "esterni/04_AI_Act_Regolamento_UE_2024_1689.pdf",
+      "text": "Articolo 3\nDefinizioni\n\nl'immissione sul mercato, la messa in servizio per tale finalità specifica o l'uso di sistemi di IA per inferire le emozioni di una persona fisica nell'ambito del luogo di lavoro e degli istituti di istruzione, tranne laddove l'uso del sistema di IA sia destinato a essere messo in funzione o immesso sul mercato per motivi medici o di sicurezza;",
+      "page": 51,
+      "section": "Definizioni",
+      "modality": "text",
+      "path": "/documents/CORPUS_TESI/esterni/04_AI_Act_Regolamento_UE_2024_1689.pdf",
+      "bbox": [
+        0.113241,
+        0.913707,
+        0.886796,
+        0.9486
+      ],
+      "scores": {
+        "dense": 0.8570830821990967,
+        "bm25": 14.175085327788269,
+        "rrf": 0.05710391531287054,
+        "reranker": 0.41947853565216064
+      },
+      "citation_id": "C2"
+    },
+    {
+      "chunk_id": "1921e17915d8d203485a160b0b7493bd60d9b7a41867712d2eea060823a83c2d",
+      "document_id": "e0ffaf3f6766fb7b78cd67d59b49c6e525fe09b0191dbc4dec277aa920fdae7a",
+      "source": "esterni/04_AI_Act_Regolamento_UE_2024_1689.pdf",
+      "text": "OBBLIGHI DI TRASPARENZA PER I FORNITORI E I DEPLOYER DI DETERMINATI SISTEMI DI IA\nArticolo 50\nObblighi di trasparenza per i fornitori e i deployers di determinati sistemi di IA\n\nI deployer di un sistema di riconoscimento delle emozioni o di un sistema di categorizzazione biometrica informano le persone fisiche che vi sono esposte in merito al funzionamento del sistema e trattano i dati personali in conformità dei regolamenti (UE) 2016/679 e (UE) 2018/1725 e della direttiva (UE) 2016/680, a seconda dei casi. Tale obbligo non si applica ai sistemi di IA utilizzati per la categorizzazione biometrica e il riconoscimento delle emozioni autorizzati dalla legge per accertare, prevenire o indagare reati, fatte salve le tutele adeguate per i diritti e le libertà dei terzi e conformemente al diritto dell'Unione.",
+      "page": 82,
+      "section": "Obblighi di trasparenza per i fornitori e i deployers di determinati sistemi di IA",
+      "modality": "text",
+      "path": "/documents/CORPUS_TESI/esterni/04_AI_Act_Regolamento_UE_2024_1689.pdf",
+      "bbox": [
+        0.113241,
+        0.702666,
+        0.886862,
+        0.775
+      ],
+      "scores": {
+        "dense": 0.8754193782806396,
+        "bm25": 14.060005253283993,
+        "rrf": 0.07728613883193396,
+        "reranker": -0.15113240480422974
+      },
+      "citation_id": "C3"
+    },
+    {
+      "chunk_id": "068dc0d35f135ce985102e2fb94c324ccd1e2d00cb9624ab72e3a49676e34ddc",
+      "document_id": "e0ffaf3f6766fb7b78cd67d59b49c6e525fe09b0191dbc4dec277aa920fdae7a",
+      "source": "esterni/04_AI_Act_Regolamento_UE_2024_1689.pdf",
+      "text": "2024/1689\nREGOLAMENTO (UE) 2024/1689 DEL PARLAMENTO EUROPEO E DEL CONSIGLIO\ndel 13 giugno 2024\n\nLa nozione di «sistema di riconoscimento delle emozioni» di cui al presente regolamento dovrebbe essere definita come un sistema di IA finalizzato a identificare o inferire emozioni o intenzioni di persone fisiche, sulla base dei loro dati biometrici. La nozione si riferisce a emozioni o intenzioni quali felicità, tristezza, rabbia, sorpresa, disgusto, imbarazzo, eccitazione, vergogna, disprezzo, soddisfazione e divertimento. Non comprende stati fisici, quali dolore o affaticamento, compresi, ad esempio, ai sistemi utilizzati per rilevare lo stato di affaticamento dei piloti o dei conducenti professionisti al fine di prevenire gli incidenti. Non comprende neppure la semplice individuazione di espressioni, gesti o movimenti immediatamente evidenti, a meno che non siano utilizzati per identificare o inferire emozioni",
+      "page": 5,
+      "section": "del 13 giugno 2024",
+      "modality": "text",
+      "path": "/documents/CORPUS_TESI/esterni/04_AI_Act_Regolamento_UE_2024_1689.pdf",
+      "bbox": [
+        0.113238,
+        0.615059,
+        0.886859,
+        0.737292
+      ],
+      "scores": {
+        "dense": 0.8578414916992188,
+        "bm25": 15.299740981746693,
+        "rrf": 0.07738258805055967,
+        "reranker": -0.7235297560691833
+      },
+      "citation_id": "C4"
+    }
+  ],
+  "sources": [
+    "esterni/04_AI_Act_Regolamento_UE_2024_1689.pdf"
+  ],
+  "contexts": [
+    "2024/1689\nREGOLAMENTO (UE) 2024/1689 DEL PARLAMENTO EUROPEO E DEL CONSIGLIO\ndel 13 giugno 2024\n\n. È pertanto opportuno vietare l'immissione sul mercato, la messa in servizio o l'uso di sistemi di IA destinati a essere utilizzati per rilevare lo stato emotivo delle persone in situazioni relative al luogo di lavoro e all'istruzione. Tale divieto non dovrebbe riguardare i sistemi di IA immessi sul mercato esclusivamente per motivi medici o di sicurezza, come i sistemi destinati all'uso terapeutico.",
+    "Articolo 3\nDefinizioni\n\nl'immissione sul mercato, la messa in servizio per tale finalità specifica o l'uso di sistemi di IA per inferire le emozioni di una persona fisica nell'ambito del luogo di lavoro e degli istituti di istruzione, tranne laddove l'uso del sistema di IA sia destinato a essere messo in funzione o immesso sul mercato per motivi medici o di sicurezza;",
+    "OBBLIGHI DI TRASPARENZA PER I FORNITORI E I DEPLOYER DI DETERMINATI SISTEMI DI IA\nArticolo 50\nObblighi di trasparenza per i fornitori e i deployers di determinati sistemi di IA\n\nI deployer di un sistema di riconoscimento delle emozioni o di un sistema di categorizzazione biometrica informano le persone fisiche che vi sono esposte in merito al funzionamento del sistema e trattano i dati personali in conformità dei regolamenti (UE) 2016/679 e (UE) 2018/1725 e della direttiva (UE) 2016/680, a seconda dei casi. Tale obbligo non si applica ai sistemi di IA utilizzati per la categorizzazione biometrica e il riconoscimento delle emozioni autorizzati dalla legge per accertare, prevenire o indagare reati, fatte salve le tutele adeguate per i diritti e le libertà dei terzi e conformemente al diritto dell'Unione.",
+    "2024/1689\nREGOLAMENTO (UE) 2024/1689 DEL PARLAMENTO EUROPEO E DEL CONSIGLIO\ndel 13 giugno 2024\n\nLa nozione di «sistema di riconoscimento delle emozioni» di cui al presente regolamento dovrebbe essere definita come un sistema di IA finalizzato a identificare o inferire emozioni o intenzioni di persone fisiche, sulla base dei loro dati biometrici. La nozione si riferisce a emozioni o intenzioni quali felicità, tristezza, rabbia, sorpresa, disgusto, imbarazzo, eccitazione, vergogna, disprezzo, soddisfazione e divertimento. Non comprende stati fisici, quali dolore o affaticamento, compresi, ad esempio, ai sistemi utilizzati per rilevare lo stato di affaticamento dei piloti o dei conducenti professionisti al fine di prevenire gli incidenti. Non comprende neppure la semplice individuazione di espressioni, gesti o movimenti immediatamente evidenti, a meno che non siano utilizzati per identificare o inferire emozioni"
+  ],
+  "citation_audit": {
+    "allowed": [
+      "C1",
+      "C2",
+      "C3",
+      "C4"
+    ],
+    "used": [
+      "C1",
+      "C2",
+      "C3"
+    ],
+    "invalid": [],
+    "unused": [
+      "C4"
+    ],
+    "valid": true
+  },
+  "warnings": [],
+  "benchmark": {
+    "request_id": "62ce1fb0-ce9b-4f1c-a8ed-5bc861609213",
+    "pipeline_requested": "agentic_iterative",
+    "pipeline_executed": "agentic_iterative",
+    "routing_latency_sec": 7.350153,
+    "rag_latency_sec": 10.391824,
+    "retrieval_latency_sec": 0.598206,
+    "reranking_latency_sec": 2.443465,
+    "visual_latency_sec": 0.0,
+    "generation_latency_sec": 12.691551,
+    "total_latency_sec": 23.238858,
+    "time_to_first_token_sec": null,
+    "generation_load_sec": 0.00437,
+    "generation_prompt_eval_sec": 4.517231,
+    "generation_eval_sec": 6.954156,
+    "input_tokens": 1630,
+    "output_tokens": 318,
+    "vision_calls": 0,
+    "vision_images": 0,
+    "vision_input_tokens": 0,
+    "vision_cached_input_tokens": 0,
+    "vision_output_tokens": 0,
+    "vision_reasoning_tokens": 0,
+    "vision_cache_write_tokens": null,
+    "vision_api_latency_sec": 0.0,
+    "vision_verdict": null,
+    "visual_discarded": false,
+    "retrieval_input_tokens": 135,
+    "retrieval_output_tokens": 155,
+    "retrieved_chunks": 4,
+    "rag_engine_cpu_percent": 100.56,
+    "ram_usage_mb": 1665.85
+  }
+}

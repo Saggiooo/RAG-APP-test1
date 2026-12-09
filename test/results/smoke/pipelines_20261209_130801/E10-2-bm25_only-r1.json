@@ -1,0 +1,145 @@
+{
+  "request_id": "0a3f3e50-c11e-441c-bfe5-e3a08ea67420",
+  "answer": "Un'azienda che assume a tempo indeterminato un under 30 può beneficiare di un esonero del 100 per cento dei complessivi contributi previdenziali a carico dei datori di lavoro, con esclusione dei premi e contributi dovuti all'INAIL, per trentasei mesi a partire dalla data di assunzione [C2]. Questo vantaggio è concesso nel limite massimo di 3.000 euro su base annua, nelle ipotesi in cui il giovane abbia svolto, nei sei mesi precedenti, attività di alternanza scuola-lavoro o periodi di apprendistato.",
+  "pipeline": "bm25_only",
+  "pipeline_requested": "bm25_only",
+  "route": {
+    "router": "static",
+    "selected": "bm25_only",
+    "read_gate": {
+      "passed": true,
+      "evidence_count": 4
+    }
+  },
+  "citations": [
+    {
+      "chunk_id": "ac138088afd1ac73d380972312b3c7ca06aa18ca8a3ce82de8841eb4a3d62eaf",
+      "document_id": "bbd82517bfa049f9921c60d94a405e988e0e5c49a4fc739044d6c4a247ddb188",
+      "source": "esterni/10_INPS_Libretto_Giovani.pdf",
+      "text": "Le agevolazioni contributive per under 30\n\nSe vuoi iniziare subito a lavorare, devi sapere che esistono agevolazioni contributive riconoscibili ai datori di lavoro che assumono a tempo indeterminato un giovane che non abbia compiuto il trentesimo anno di età e non sia stato occupato a tempo indeterminato con il medesimo o con altro datore di lavoro nel corso dell'intera vita lavorativa.",
+      "page": 10,
+      "section": "Le agevolazioni contributive per under 30",
+      "modality": "text",
+      "path": "/documents/CORPUS_TESI/esterni/10_INPS_Libretto_Giovani.pdf",
+      "bbox": [
+        0.566856,
+        0.299419,
+        0.930145,
+        0.466806
+      ],
+      "scores": {
+        "bm25": 27.298111981358883
+      },
+      "citation_id": "C1"
+    },
+    {
+      "chunk_id": "5695a352b27e55d90fdc2ddc71323b9768058474f1d634f75efb4958160f7bf4",
+      "document_id": "bbd82517bfa049f9921c60d94a405e988e0e5c49a4fc739044d6c4a247ddb188",
+      "source": "esterni/10_INPS_Libretto_Giovani.pdf",
+      "text": "Le agevolazioni contributive per under 30\n\nEsonero del 100 per cento dei complessivi contributi previdenziali a carico dei datori di lavoro, con esclusione dei premi e contributi dovuti all'INAIL, per trentasei mesi a partire dalla data di assunzione e sempre nel limite massimo di 3.000 euro su base annua, nelle ipotesi in cui le assunzioni a tempo indeterminato riguardino giovani che, nei sei mesi precedenti, abbiano svolto presso il medesimo datore di lavoro attività di alternanza scuola-lavoro o periodi di apprendistato per la qualifica e il diploma professionale, il diploma di istruzione secondaria superiore, il certificato di specializzazione tecnica superiore o periodi di apprendistato in alta formazione.",
+      "page": 11,
+      "section": "Le agevolazioni contributive per under 30",
+      "modality": "text",
+      "path": "/documents/CORPUS_TESI/esterni/10_INPS_Libretto_Giovani.pdf",
+      "bbox": [
+        0.568182,
+        0.52071,
+        0.931472,
+        0.889737
+      ],
+      "scores": {
+        "bm25": 18.37063740996593
+      },
+      "citation_id": "C2"
+    },
+    {
+      "chunk_id": "a9d42436f471bfce46ffd5d1c9692b020788565688931514c2d6b3f18256659f",
+      "document_id": "bbd82517bfa049f9921c60d94a405e988e0e5c49a4fc739044d6c4a247ddb188",
+      "source": "esterni/10_INPS_Libretto_Giovani.pdf",
+      "text": "Le agevolazioni contributive per under 30\n\n2 0",
+      "page": 12,
+      "section": "Le agevolazioni contributive per under 30",
+      "modality": "text",
+      "path": "/documents/CORPUS_TESI/esterni/10_INPS_Libretto_Giovani.pdf",
+      "bbox": [
+        0.239417,
+        0.921694,
+        0.260583,
+        0.936381
+      ],
+      "scores": {
+        "bm25": 15.876440460281554
+      },
+      "citation_id": "C3"
+    },
+    {
+      "chunk_id": "637432eebcfe7eff7af416c64cc145962654c85f7bb6cb55c316822f72f7d0c7",
+      "document_id": "a27d72dbb35b3e66c9637642f096f40cd24c2a514e026db2d50ceb4c72f4bdb9",
+      "source": "esterni/01_ISTAT_Rapporto_annuale_2025.pdf",
+      "text": "2.4.2 Le caratteristiche dell'occupazione in Italia\n\n. Considerando tali caratteristiche, i dipendenti a tempo indeterminato e gli autonomi con dipendenti che lavorano a tempo pieno rappresentano i lavoratori standard (Istat 2022a). Il venire meno di una di queste caratteristiche genera un'ampia gamma di modalità occupazionali. La maggiore vulnerabilità lavorativa si rintraccia tra coloro che svolgono un lavoro a tempo determinato o, in assenza di opportunità di lavoro a tempo pieno, un lavoro a tempo parziale ma non per scelta (involontario) 16 .",
+      "page": 87,
+      "section": "2.4.2 Le caratteristiche dell'occupazione in Italia",
+      "modality": "text",
+      "path": "/documents/CORPUS_TESI/esterni/01_ISTAT_Rapporto_annuale_2025.pdf",
+      "bbox": [
+        0.105263,
+        0.164944,
+        0.789548,
+        0.39096
+      ],
+      "scores": {
+        "bm25": 14.017834794983635
+      },
+      "citation_id": "C4"
+    }
+  ],
+  "sources": [
+    "esterni/01_ISTAT_Rapporto_annuale_2025.pdf",
+    "esterni/10_INPS_Libretto_Giovani.pdf"
+  ],
+  "contexts": [
+    "Le agevolazioni contributive per under 30\n\nSe vuoi iniziare subito a lavorare, devi sapere che esistono agevolazioni contributive riconoscibili ai datori di lavoro che assumono a tempo indeterminato un giovane che non abbia compiuto il trentesimo anno di età e non sia stato occupato a tempo indeterminato con il medesimo o con altro datore di lavoro nel corso dell'intera vita lavorativa.",
+    "Le agevolazioni contributive per under 30\n\nEsonero del 100 per cento dei complessivi contributi previdenziali a carico dei datori di lavoro, con esclusione dei premi e contributi dovuti all'INAIL, per trentasei mesi a partire dalla data di assunzione e sempre nel limite massimo di 3.000 euro su base annua, nelle ipotesi in cui le assunzioni a tempo indeterminato riguardino giovani che, nei sei mesi precedenti, abbiano svolto presso il medesimo datore di lavoro attività di alternanza scuola-lavoro o periodi di apprendistato per la qualifica e il diploma professionale, il diploma di istruzione secondaria superiore, il certificato di specializzazione tecnica superiore o periodi di apprendistato in alta formazione.",
+    "Le agevolazioni contributive per under 30\n\n2 0",
+    "2.4.2 Le caratteristiche dell'occupazione in Italia\n\n. Considerando tali caratteristiche, i dipendenti a tempo indeterminato e gli autonomi con dipendenti che lavorano a tempo pieno rappresentano i lavoratori standard (Istat 2022a). Il venire meno di una di queste caratteristiche genera un'ampia gamma di modalità occupazionali. La maggiore vulnerabilità lavorativa si rintraccia tra coloro che svolgono un lavoro a tempo determinato o, in assenza di opportunità di lavoro a tempo pieno, un lavoro a tempo parziale ma non per scelta (involontario) 16 ."
+  ],
+  "citation_audit": {
+    "allowed": [
+      "C1",
+      "C2",
+      "C3",
+      "C4"
+    ],
+    "used": [
+      "C2"
+    ],
+    "invalid": [],
+    "unused": [
+      "C1",
+      "C3",
+      "C4"
+    ],
+    "valid": true
+  },
+  "warnings": [],
+  "benchmark": {
+    "request_id": "0a3f3e50-c11e-441c-bfe5-e3a08ea67420",
+    "pipeline_requested": "bm25_only",
+    "pipeline_executed": "bm25_only",
+    "routing_latency_sec": 0.0,
+    "rag_latency_sec": 0.015417,
+    "retrieval_latency_sec": 0.015417,
+    "reranking_latency_sec": 0.0,
+    "visual_latency_sec": 0.0,
+    "generation_latency_sec": 10.237534,
+    "total_latency_sec": 10.340168,
+    "time_to_first_token_sec": null,
+    "input_tokens": 1119,
+    "output_tokens": 154,
+    "retrieval_input_tokens": 0,
+    "retrieval_output_tokens": 0,
+    "retrieved_chunks": 4,
+    "rag_engine_cpu_percent": 1.45,
+    "ram_usage_mb": 1806.92
+  }
+}

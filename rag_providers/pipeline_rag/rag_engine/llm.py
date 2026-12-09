@@ -3,6 +3,8 @@ from __future__ import annotations
 import base64
 import json
 import os
+import re
+import time
 from pathlib import Path
 from typing import Iterator
 
@@ -43,6 +45,26 @@ def _openai_output_text(data: dict) -> str:
             if content.get("type") == "output_text" and content.get("text"):
                 parts.append(str(content["text"]))
     return "".join(parts).strip()
+
+
+def ollama_timings(data: dict) -> dict:
+    """Durate interne di Ollama (ns -> s).
+
+    Servono a separare il caricamento del modello (``load_sec``), la lettura del prompt
+    (``prompt_eval_sec``, quasi nulla se il prefisso e' gia' nella cache KV) e la
+    generazione vera (``eval_sec``). ``prompt_eval_count`` non scende con la cache,
+    quindi la durata e' l'unico segnale affidabile di un riuso del prompt.
+    """
+    def seconds(key: str) -> float | None:
+        value = data.get(key)
+        return round(int(value) / 1e9, 6) if value is not None else None
+
+    return {
+        "ollama_load_sec": seconds("load_duration"),
+        "ollama_prompt_eval_sec": seconds("prompt_eval_duration"),
+        "ollama_eval_sec": seconds("eval_duration"),
+        "ollama_total_sec": seconds("total_duration"),
+    }
 
 
 def generate(
@@ -87,6 +109,7 @@ def generate(
         "text": data.get("response", "").strip(),
         "input_tokens": int(data.get("prompt_eval_count", 0) or 0),
         "output_tokens": int(data.get("eval_count", 0) or 0),
+        **ollama_timings(data),
     }
 
 
@@ -153,6 +176,7 @@ def stream_generate(
                     "done": True,
                     "input_tokens": int(data.get("prompt_eval_count", 0) or 0),
                     "output_tokens": int(data.get("eval_count", 0) or 0),
+                    **ollama_timings(data),
                 }
 
 
@@ -244,6 +268,51 @@ def _image_data_url(path: str | Path) -> str:
     return f"data:{media_type};base64,{encoded}"
 
 
+VISION_PROMPT_VERSION = "vision_v2_esito"
+_VERDICT_RE = re.compile(r"ESITO\s*:\s*\**\s*(SUFFICIENTE|PARZIALE|INSUFFICIENTE)", re.IGNORECASE)
+_VERDICTS = {"SUFFICIENTE": "sufficient", "PARZIALE": "partial", "INSUFFICIENTE": "insufficient"}
+
+
+def parse_visual_verdict(text: str) -> tuple[str, str]:
+    """Estrae l'ultima riga ``ESITO: ...`` del VLM e la toglie dal testo.
+
+    Restituisce (verdetto, testo_pulito); verdetto in sufficient/partial/insufficient,
+    ``unknown`` se la riga manca (in quel caso l'evidenza visuale si tiene).
+    """
+    matches = list(_VERDICT_RE.finditer(text or ""))
+    if not matches:
+        return "unknown", (text or "").strip()
+    last = matches[-1]
+    line_start = text.rfind("\n", 0, last.start()) + 1
+    line_end = text.find("\n", last.end())
+    cleaned = (text[:line_start] + ("" if line_end == -1 else text[line_end + 1 :])).strip()
+    return _VERDICTS[last.group(1).upper()], cleaned
+
+
+def _cache_write_tokens(usage: dict) -> int | None:
+    """Token di input scritti in cache, se l'API li riporta; None se il campo manca."""
+    details = usage.get("input_tokens_details") or {}
+    for key in ("cache_write_tokens", "cache_creation_tokens", "cache_creation_input_tokens"):
+        if key in details:
+            return int(details.get(key) or 0)
+        if key in usage:
+            return int(usage.get(key) or 0)
+    return None
+
+
+def _empty_vision_usage() -> dict:
+    return {
+        "input_tokens": 0,
+        "cached_input_tokens": 0,
+        "output_tokens": 0,
+        "reasoning_tokens": 0,
+        "cache_write_tokens": None,
+        "raw_usage": {},
+        "latency_sec": 0.0,
+        "status": None,
+    }
+
+
 def inspect_visual_pages(
     question: str,
     pages: list[dict],
@@ -253,8 +322,9 @@ def inspect_visual_pages(
     if VISION_PROVIDER == "disabled" or not VISION_MODEL or not pages:
         return {
             "text": "",
-            "input_tokens": 0,
-            "output_tokens": 0,
+            **_empty_vision_usage(),
+            "verdict": "unknown",
+            "prompt_version": VISION_PROMPT_VERSION,
             "model": None,
             "provider": None,
             "image_detail": None,
@@ -277,6 +347,11 @@ PAGINE:
 
 Per ogni fatto indica il numero dell'immagine da cui proviene. Se le immagini non contengono
 l'informazione richiesta, dichiara che l'evidenza visuale è insufficiente.
+
+Chiudi con UNA riga finale nel formato esatto:
+ESITO: SUFFICIENTE      (le immagini rispondono alla domanda)
+ESITO: PARZIALE         (contengono solo una parte dell'informazione)
+ESITO: INSUFFICIENTE    (non contengono l'informazione richiesta)
 """
     if VISION_PROVIDER != "openai":
         raise RuntimeError(f"Provider vision cloud non supportato: {VISION_PROVIDER}")
@@ -290,6 +365,7 @@ l'informazione richiesta, dichiara che l'evidenza visuale è insufficiente.
                 "detail": VISION_IMAGE_DETAIL,
             }
         )
+    call_started = time.perf_counter()
     response = requests.post(
         OPENAI_RESPONSES_URL,
         headers=_openai_headers(api_key),
@@ -303,11 +379,29 @@ l'informazione richiesta, dichiara che l'evidenza visuale è insufficiente.
     )
     response.raise_for_status()
     data = response.json()
+    latency = time.perf_counter() - call_started
     usage = data.get("usage") or {}
+    verdict, text = parse_visual_verdict(_openai_output_text(data))
     return {
-        "text": _openai_output_text(data),
+        "text": text,
+        # Usage completo: input (immagini incluse), quota in cache, output e, dentro
+        # l'output, i token di ragionamento. Serve al costo per domanda visuale.
         "input_tokens": int(usage.get("input_tokens", 0) or 0),
+        "cached_input_tokens": int(
+            (usage.get("input_tokens_details") or {}).get("cached_tokens", 0) or 0
+        ),
         "output_tokens": int(usage.get("output_tokens", 0) or 0),
+        "reasoning_tokens": int(
+            (usage.get("output_tokens_details") or {}).get("reasoning_tokens", 0) or 0
+        ),
+        "cache_write_tokens": _cache_write_tokens(usage),
+        # Usage grezzo dell'API: conserva campi che il listino fattura a parte
+        # (es. scritture in cache a 1,25x l'input) anche se il nome cambia.
+        "raw_usage": usage,
+        "latency_sec": round(latency, 6),
+        "status": data.get("status"),
+        "verdict": verdict,
+        "prompt_version": VISION_PROMPT_VERSION,
         "model": VISION_MODEL,
         "provider": VISION_PROVIDER,
         "image_detail": VISION_IMAGE_DETAIL,

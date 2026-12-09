@@ -1,0 +1,144 @@
+{
+  "request_id": "093c8a4f-d581-4da2-9bfd-ba5cf1527ac6",
+  "answer": "Non posso rispondere: l'evidenza non contiene questa informazione. La domanda riguarda l'autorità italiana che controlla il rispetto dell'AI Act per i sistemi di IA usati negli ospedali, ma nessun documento fornito menziona specificamente un'autorità italiana responsabile di tali sistemi in questo contesto.",
+  "pipeline": "bm25_only",
+  "pipeline_requested": "bm25_only",
+  "route": {
+    "router": "static",
+    "selected": "bm25_only",
+    "read_gate": {
+      "passed": true,
+      "evidence_count": 4
+    }
+  },
+  "citations": [
+    {
+      "chunk_id": "cca673efe79eb8679e0f69cadd0d56ae73f6d84533f7d4fa2216bad0db645a09",
+      "document_id": "e0ffaf3f6766fb7b78cd67d59b49c6e525fe09b0191dbc4dec277aa920fdae7a",
+      "source": "esterni/04_AI_Act_Regolamento_UE_2024_1689.pdf",
+      "text": "Applicazione\nArticolo 74\nVigilanza del mercato e controllo dei sistemi di IA nel mercato dell'Unione\n\nPer i sistemi di IA ad alto rischio immessi sul mercato, messi in servizio o usati da istituti finanziari disciplinati dal diritto dell'Unione in materia di servizi finanziari, l'autorità di vigilanza del mercato ai fini del presente regolamento è l'autorità nazionale pertinente responsabile della vigilanza finanziaria di tali enti ai sensi di tale diritto, nella misura in cui l'immissione sul mercato, la messa in servizio o l'uso del sistema di IA siano direttamente collegati alla fornitura di tali servizi finanziari.\n\nIn deroga al paragrafo 6, in determinate circostanze e a condizione che sia garantito il coordinamento, lo Stato membro può individuare un'altra autorità competente come autorità di vigilanza del mercato ai fini del presente regolamento.",
+      "page": 103,
+      "section": "Vigilanza del mercato e controllo dei sistemi di IA nel mercato dell'Unione",
+      "modality": "text",
+      "path": "/documents/CORPUS_TESI/esterni/04_AI_Act_Regolamento_UE_2024_1689.pdf",
+      "bbox": [
+        0.113238,
+        0.514381,
+        0.886795,
+        0.62914
+      ],
+      "scores": {
+        "bm25": 20.2684207295511
+      },
+      "citation_id": "C1"
+    },
+    {
+      "chunk_id": "42e51b4a7044072cb9cf379ad27082f881c1bab83bf1fcdcf38b07e28380efe4",
+      "document_id": "e0ffaf3f6766fb7b78cd67d59b49c6e525fe09b0191dbc4dec277aa920fdae7a",
+      "source": "esterni/04_AI_Act_Regolamento_UE_2024_1689.pdf",
+      "text": "Sistemi di IA ad alto rischio di cui all'articolo 6, paragrafo 2\n\ni sistemi di IA destinati a essere usati dalle autorità pubbliche competenti o per loro conto, oppure da istituzioni, organi e organismi dell'Unione, per assistere le autorità pubbliche competenti nell'esame delle domande di asilo, di visto o di permesso di soggiorno e per i relativi reclami per quanto riguarda l'ammissibilità delle persone fisiche che richiedono tale status, compresa le valutazioni correlate dell'affidabilità degli elementi probatori;\n\ni sistemi di IA destinati a essere usati dalle autorità pubbliche competenti o per loro conto, o da istituzioni, organi e organismi dell'Unione, nel contesto della migrazione, dell'asilo o della gestione del controllo delle frontiere, al fine di individuare, riconoscere o identificare persone fisiche, a eccezione della verifica dei documenti di viaggio.\n\nAmministrazione della giustizia e processi democratici:",
+      "page": 128,
+      "section": "Sistemi di IA ad alto rischio di cui all'articolo 6, paragrafo 2",
+      "modality": "text",
+      "path": "/documents/CORPUS_TESI/esterni/04_AI_Act_Regolamento_UE_2024_1689.pdf",
+      "bbox": [
+        0.11324,
+        0.733841,
+        0.88676,
+        0.884491
+      ],
+      "scores": {
+        "bm25": 19.982860254543006
+      },
+      "citation_id": "C2"
+    },
+    {
+      "chunk_id": "a74d947b034e23b1b90429c3232651eaeb899d3154674ba576fcd0f9ca08e1e1",
+      "document_id": "e0ffaf3f6766fb7b78cd67d59b49c6e525fe09b0191dbc4dec277aa920fdae7a",
+      "source": "esterni/04_AI_Act_Regolamento_UE_2024_1689.pdf",
+      "text": "Sistemi di IA ad alto rischio di cui all'articolo 6, paragrafo 2\n\ni sistemi di IA destinati a essere usati da un'autorità giudiziaria o per suo conto per assistere un'autorità giudiziaria nella ricerca e nell'interpretazione dei fatti e del diritto e nell'applicazione della legge a una serie concreta di fatti, o a essere utilizzati in modo analogo nella risoluzione alternativa delle controversie;",
+      "page": 128,
+      "section": "Sistemi di IA ad alto rischio di cui all'articolo 6, paragrafo 2",
+      "modality": "text",
+      "path": "/documents/CORPUS_TESI/esterni/04_AI_Act_Regolamento_UE_2024_1689.pdf",
+      "bbox": [
+        0.158476,
+        0.913705,
+        0.886729,
+        0.948598
+      ],
+      "scores": {
+        "bm25": 19.125687580381644
+      },
+      "citation_id": "C3"
+    },
+    {
+      "chunk_id": "0b4c58af3d39f459d2d319fc4f2a10dc67cf197cd1ab458a0b571e6f9114cf11",
+      "document_id": "ff5adc7957238db0b0a45716e765375bb5c1c1719ca3f0d32a7f745e176e7e01",
+      "source": "esterni/02_BancaItalia_Relazione_annuale_2025.pdf",
+      "text": "La struttura del settore finanziario\n\n10 Per la clientela retail (persone fisiche), tali sistemi rientrano tra quelli 'ad alto rischio' ai sensi del regolamento UE/2024/1689 (AI Act) e sono quindi soggetti a requisiti rafforzati lungo l'intero ciclo di vita (ad esempio, gestione dei rischi, qualità dei dati, trasparenza e sorveglianza umana). Il regolamento è entrato in vigore nell'agosto 2024. Le tempistiche applicative restano tuttavia in evoluzione (cosiddetto Digital Omnibus) e potrebbero essere differite alla fine del 2027 per i sistemi ad alto rischio. Nel settore finanziario il quadro normativo italiano affida alle autorità competenti - ossia alla Banca d'Italia, all'Istituto per la vigilanza sulle assicurazioni (Ivass) e alla Commissione nazionale per le società e la borsa (Consob) - funzioni di supervisione e controllo nell'impiego di sistemi di IA nell'operatività degli intermediari.",
+      "page": 183,
+      "section": "La struttura del settore finanziario",
+      "modality": "footnote",
+      "path": "/documents/CORPUS_TESI/esterni/02_BancaItalia_Relazione_annuale_2025.pdf",
+      "bbox": [
+        0.133333,
+        0.770166,
+        0.80009,
+        0.878145
+      ],
+      "scores": {
+        "bm25": 17.19422987997513
+      },
+      "citation_id": "C4"
+    }
+  ],
+  "sources": [
+    "esterni/02_BancaItalia_Relazione_annuale_2025.pdf",
+    "esterni/04_AI_Act_Regolamento_UE_2024_1689.pdf"
+  ],
+  "contexts": [
+    "Applicazione\nArticolo 74\nVigilanza del mercato e controllo dei sistemi di IA nel mercato dell'Unione\n\nPer i sistemi di IA ad alto rischio immessi sul mercato, messi in servizio o usati da istituti finanziari disciplinati dal diritto dell'Unione in materia di servizi finanziari, l'autorità di vigilanza del mercato ai fini del presente regolamento è l'autorità nazionale pertinente responsabile della vigilanza finanziaria di tali enti ai sensi di tale diritto, nella misura in cui l'immissione sul mercato, la messa in servizio o l'uso del sistema di IA siano direttamente collegati alla fornitura di tali servizi finanziari.\n\nIn deroga al paragrafo 6, in determinate circostanze e a condizione che sia garantito il coordinamento, lo Stato membro può individuare un'altra autorità competente come autorità di vigilanza del mercato ai fini del presente regolamento.",
+    "Sistemi di IA ad alto rischio di cui all'articolo 6, paragrafo 2\n\ni sistemi di IA destinati a essere usati dalle autorità pubbliche competenti o per loro conto, oppure da istituzioni, organi e organismi dell'Unione, per assistere le autorità pubbliche competenti nell'esame delle domande di asilo, di visto o di permesso di soggiorno e per i relativi reclami per quanto riguarda l'ammissibilità delle persone fisiche che richiedono tale status, compresa le valutazioni correlate dell'affidabilità degli elementi probatori;\n\ni sistemi di IA destinati a essere usati dalle autorità pubbliche competenti o per loro conto, o da istituzioni, organi e organismi dell'Unione, nel contesto della migrazione, dell'asilo o della gestione del controllo delle frontiere, al fine di individuare, riconoscere o identificare persone fisiche, a eccezione della verifica dei documenti di viaggio.\n\nAmministrazione della giustizia e processi democratici:",
+    "Sistemi di IA ad alto rischio di cui all'articolo 6, paragrafo 2\n\ni sistemi di IA destinati a essere usati da un'autorità giudiziaria o per suo conto per assistere un'autorità giudiziaria nella ricerca e nell'interpretazione dei fatti e del diritto e nell'applicazione della legge a una serie concreta di fatti, o a essere utilizzati in modo analogo nella risoluzione alternativa delle controversie;",
+    "La struttura del settore finanziario\n\n10 Per la clientela retail (persone fisiche), tali sistemi rientrano tra quelli 'ad alto rischio' ai sensi del regolamento UE/2024/1689 (AI Act) e sono quindi soggetti a requisiti rafforzati lungo l'intero ciclo di vita (ad esempio, gestione dei rischi, qualità dei dati, trasparenza e sorveglianza umana). Il regolamento è entrato in vigore nell'agosto 2024. Le tempistiche applicative restano tuttavia in evoluzione (cosiddetto Digital Omnibus) e potrebbero essere differite alla fine del 2027 per i sistemi ad alto rischio. Nel settore finanziario il quadro normativo italiano affida alle autorità competenti - ossia alla Banca d'Italia, all'Istituto per la vigilanza sulle assicurazioni (Ivass) e alla Commissione nazionale per le società e la borsa (Consob) - funzioni di supervisione e controllo nell'impiego di sistemi di IA nell'operatività degli intermediari."
+  ],
+  "citation_audit": {
+    "allowed": [
+      "C1",
+      "C2",
+      "C3",
+      "C4"
+    ],
+    "used": [],
+    "invalid": [],
+    "unused": [
+      "C1",
+      "C2",
+      "C3",
+      "C4"
+    ],
+    "valid": true
+  },
+  "warnings": [],
+  "benchmark": {
+    "request_id": "093c8a4f-d581-4da2-9bfd-ba5cf1527ac6",
+    "pipeline_requested": "bm25_only",
+    "pipeline_executed": "bm25_only",
+    "routing_latency_sec": 0.0,
+    "rag_latency_sec": 0.030573,
+    "retrieval_latency_sec": 0.030573,
+    "reranking_latency_sec": 0.0,
+    "visual_latency_sec": 0.0,
+    "generation_latency_sec": 9.503393,
+    "total_latency_sec": 9.62857,
+    "time_to_first_token_sec": null,
+    "input_tokens": 1575,
+    "output_tokens": 82,
+    "retrieval_input_tokens": 0,
+    "retrieval_output_tokens": 0,
+    "retrieved_chunks": 4,
+    "rag_engine_cpu_percent": 1.77,
+    "ram_usage_mb": 1799.68
+  }
+}

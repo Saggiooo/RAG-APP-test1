@@ -1,0 +1,156 @@
+{
+  "request_id": "3ce568bd-ffa6-4ed5-8b2e-ad54cb2249e8",
+  "answer": "Il secondo gruppo politico per numero di deputati nel Parlamento europeo era il Partito popolare europeo (Democratici Cristiani) con 216 deputati [C2]. Il primo era l'Alleanza progressista di Socialisti e Democratici con 189 deputati [C2].",
+  "pipeline": "hybrid_reranked",
+  "pipeline_requested": "hybrid_reranked",
+  "route": {
+    "router": "static",
+    "selected": "hybrid_reranked",
+    "read_gate": {
+      "passed": true,
+      "evidence_count": 4
+    }
+  },
+  "citations": [
+    {
+      "chunk_id": "9a218f8108f33339f499b821cf8501f0fc19c7f5aa2ec65d096fea87f1711114",
+      "document_id": "35db38acb5479ef4b82e20aefedee9ce19ec7bf53be0da401d58131f24bef5a8",
+      "source": "esterni/13_UE_Europa_in_12_lezioni_2017.pdf",
+      "text": "I gruppi politici nel Parlamento europeo\n\nAlleanza dei Democratici e dei Liberali per l'Europa",
+      "page": 31,
+      "section": "I gruppi politici nel Parlamento europeo",
+      "modality": "text",
+      "path": "/documents/CORPUS_TESI/esterni/13_UE_Europa_in_12_lezioni_2017.pdf",
+      "bbox": [
+        0.084175,
+        0.48615,
+        0.323391,
+        0.499814
+      ],
+      "scores": {
+        "dense": 0.8418281078338623,
+        "rrf": 0.015151515151515152,
+        "reranker": -0.13284476101398468
+      },
+      "citation_id": "C1"
+    },
+    {
+      "chunk_id": "403e7dcc46f528463ee08f8bce2a4eb7a6ca4b144aec23e67f179ee32ec5466a",
+      "document_id": "35db38acb5479ef4b82e20aefedee9ce19ec7bf53be0da401d58131f24bef5a8",
+      "source": "esterni/13_UE_Europa_in_12_lezioni_2017.pdf",
+      "text": "[FIGURA]\nDidascalia: Totale 751 - Situazione a novembre del 2016\nTesto OCR: e A TA Pei SERA.\n\n69\n\nVerdi/Alleanza libera europea\n50\n\nPartito popolare europeo (Democratici Cristiani)\n216\n\nAlleanza progressista di Socialisti\ne Democratici\n189\n\nSinistra unitaria europea/\nSinistra verde nordica\n52\n\nConservatori e Riformisti europei\n74\n\nEuropa della Libertà\ne della Democrazia diretta\n44\n\nEuropa delle Nazioni e della Libertà\n39\n\nDeputati non iscritti\n18\nSezione: I gruppi politici nel Parlamento europeo",
+      "page": 31,
+      "section": "Totale 751 - Situazione a novembre del 2016",
+      "modality": "figure",
+      "path": "/documents/CORPUS_TESI/esterni/13_UE_Europa_in_12_lezioni_2017.pdf",
+      "bbox": [
+        0.082141,
+        0.492044,
+        0.900544,
+        0.820501
+      ],
+      "scores": {
+        "dense": 0.8463774919509888,
+        "bm25": 15.26506277481617,
+        "rrf": 0.03149801587301587,
+        "reranker": -1.2780944108963013
+      },
+      "citation_id": "C2"
+    },
+    {
+      "chunk_id": "dde95d55d720799ed5e06925adbc4708c89681c49d8dc0d5d35403792f510a8f",
+      "document_id": "cc8a98b99eade18bb1b45b260511696146f9cc56051a09b9a62079a90ee22b74",
+      "source": "esterni/03_Costituzione_Repubblica_Italiana.pdf",
+      "text": "ART. 55\n\nIl Parlamento si compone della Camera dei deputati e del Senato della Repubblica.\n\nIl Parlamento si riunisce in seduta comune dei membri delle due Camere nei soli casi stabiliti dalla Costituzione.",
+      "page": 26,
+      "section": "ART. 55",
+      "modality": "text",
+      "path": "/documents/CORPUS_TESI/esterni/03_Costituzione_Repubblica_Italiana.pdf",
+      "bbox": [
+        0.200191,
+        0.3892,
+        0.843074,
+        0.489868
+      ],
+      "scores": {
+        "dense": 0.8243201971054077,
+        "bm25": 12.735781665044808,
+        "rrf": 0.02758751902587519,
+        "reranker": -2.364837169647217
+      },
+      "citation_id": "C3"
+    },
+    {
+      "chunk_id": "363367f57931fd8839236111bf567d4556538f9ede91309c0fa1cdaad0806a96",
+      "document_id": "35db38acb5479ef4b82e20aefedee9ce19ec7bf53be0da401d58131f24bef5a8",
+      "source": "esterni/13_UE_Europa_in_12_lezioni_2017.pdf",
+      "text": "[TABELLA]\nSezione: Numero di seggi nel Parlamento europeo attribuiti per paese\n| Irlanda | 11 |\n|---|---|\n| Italia | 73 |\n| Lettonia | 8 |\n| Lituania | 11 |\n| Lussemburgo | 6 |\n| Malta | 6 |\n| Paesi Bassi | 26 |\n| Polonia | 51 |\n| Portogallo | 21 |\n| Regno Unito | 73 |\n| Repubblica ceca | 21 |\n| Romania | 32 |\n| Slovacchia | 13 |\n| Slovenia | 8 |\n| Spagna | 54 |\n| Svezia | 20 |\n| Ungheria | 21 |\n| Totale | 751 |",
+      "page": 29,
+      "section": "Numero di seggi nel Parlamento europeo attribuiti per paese",
+      "modality": "table",
+      "path": "/documents/CORPUS_TESI/esterni/13_UE_Europa_in_12_lezioni_2017.pdf",
+      "bbox": [
+        0.082543,
+        0.278757,
+        0.471339,
+        0.863121
+      ],
+      "scores": {
+        "dense": 0.8440550565719604,
+        "bm25": 12.39087144625415,
+        "rrf": 0.028782894736842105,
+        "reranker": -2.7189462184906006
+      },
+      "citation_id": "C4"
+    }
+  ],
+  "sources": [
+    "esterni/03_Costituzione_Repubblica_Italiana.pdf",
+    "esterni/13_UE_Europa_in_12_lezioni_2017.pdf"
+  ],
+  "contexts": [
+    "I gruppi politici nel Parlamento europeo\n\nAlleanza dei Democratici e dei Liberali per l'Europa",
+    "[FIGURA]\nDidascalia: Totale 751 - Situazione a novembre del 2016\nTesto OCR: e A TA Pei SERA.\n\n69\n\nVerdi/Alleanza libera europea\n50\n\nPartito popolare europeo (Democratici Cristiani)\n216\n\nAlleanza progressista di Socialisti\ne Democratici\n189\n\nSinistra unitaria europea/\nSinistra verde nordica\n52\n\nConservatori e Riformisti europei\n74\n\nEuropa della Libertà\ne della Democrazia diretta\n44\n\nEuropa delle Nazioni e della Libertà\n39\n\nDeputati non iscritti\n18\nSezione: I gruppi politici nel Parlamento europeo",
+    "ART. 55\n\nIl Parlamento si compone della Camera dei deputati e del Senato della Repubblica.\n\nIl Parlamento si riunisce in seduta comune dei membri delle due Camere nei soli casi stabiliti dalla Costituzione.",
+    "[TABELLA]\nSezione: Numero di seggi nel Parlamento europeo attribuiti per paese\n| Irlanda | 11 |\n|---|---|\n| Italia | 73 |\n| Lettonia | 8 |\n| Lituania | 11 |\n| Lussemburgo | 6 |\n| Malta | 6 |\n| Paesi Bassi | 26 |\n| Polonia | 51 |\n| Portogallo | 21 |\n| Regno Unito | 73 |\n| Repubblica ceca | 21 |\n| Romania | 32 |\n| Slovacchia | 13 |\n| Slovenia | 8 |\n| Spagna | 54 |\n| Svezia | 20 |\n| Ungheria | 21 |\n| Totale | 751 |"
+  ],
+  "citation_audit": {
+    "allowed": [
+      "C1",
+      "C2",
+      "C3",
+      "C4"
+    ],
+    "used": [
+      "C2"
+    ],
+    "invalid": [],
+    "unused": [
+      "C1",
+      "C3",
+      "C4"
+    ],
+    "valid": true
+  },
+  "warnings": [],
+  "benchmark": {
+    "request_id": "3ce568bd-ffa6-4ed5-8b2e-ad54cb2249e8",
+    "pipeline_requested": "hybrid_reranked",
+    "pipeline_executed": "hybrid_reranked",
+    "routing_latency_sec": 0.0,
+    "rag_latency_sec": 0.923088,
+    "retrieval_latency_sec": 0.040595,
+    "reranking_latency_sec": 0.882493,
+    "visual_latency_sec": 0.0,
+    "generation_latency_sec": 5.861332,
+    "total_latency_sec": 6.852927,
+    "time_to_first_token_sec": null,
+    "input_tokens": 1108,
+    "output_tokens": 72,
+    "retrieval_input_tokens": 0,
+    "retrieval_output_tokens": 0,
+    "retrieved_chunks": 4,
+    "rag_engine_cpu_percent": 98.64,
+    "ram_usage_mb": 1754.31
+  }
+}

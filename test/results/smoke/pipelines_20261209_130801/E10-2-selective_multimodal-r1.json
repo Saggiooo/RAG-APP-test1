@@ -1,0 +1,326 @@
+{
+  "request_id": "96a33f50-97cb-4263-913a-930beaeeb410",
+  "answer": "Un'azienda che assume a tempo indeterminato un under 30 può beneficiare di un esonero del 100 per cento dei contributi previdenziali a carico del datore di lavoro, per un periodo massimo di trentasei mesi, con un importo massimo annuo di 3.000 euro [C2]. In alcuni casi, come il mantenimento in servizio del lavoratore al termine dell'apprendistato, il beneficio può essere esteso a dodici mesi [C3].",
+  "pipeline": "selective_multimodal",
+  "pipeline_requested": "selective_multimodal",
+  "route": {
+    "router": "selective_multimodal_rules_v2",
+    "selected": "selective_multimodal",
+    "features": {
+      "token_count": 13,
+      "complex_marker": false,
+      "visual_marker": false,
+      "quoted_or_code": true,
+      "multi_clause": false
+    },
+    "text_sufficiency": {
+      "sufficient": true,
+      "confidence": 0.8244,
+      "reason": "heuristic_v1",
+      "best_dense": 0.8696,
+      "dense_margin": 0.0045,
+      "best_reranker": 1.9431,
+      "source_count": 1
+    },
+    "visual_escalation": true,
+    "visual_trigger": "figure_on_evidence_page",
+    "evidence_figure_count": 3,
+    "visual_source_filter": [],
+    "visual_adaptive_k": 4,
+    "visual_anchored_figures": 3,
+    "visual_pages_selected": 6,
+    "visual_backend": "text-anchored-figures+clip-single-vector",
+    "vision_provider": "openai",
+    "vision_model": "gpt-6-luna",
+    "vision_image_detail": "high",
+    "vision_max_output_tokens": 900,
+    "visual_degraded": false,
+    "vision_images_sent": 6,
+    "read_gate": {
+      "passed": true,
+      "evidence_count": 10
+    }
+  },
+  "citations": [
+    {
+      "chunk_id": "ac138088afd1ac73d380972312b3c7ca06aa18ca8a3ce82de8841eb4a3d62eaf",
+      "document_id": "bbd82517bfa049f9921c60d94a405e988e0e5c49a4fc739044d6c4a247ddb188",
+      "source": "esterni/10_INPS_Libretto_Giovani.pdf",
+      "text": "Le agevolazioni contributive per under 30\n\nSe vuoi iniziare subito a lavorare, devi sapere che esistono agevolazioni contributive riconoscibili ai datori di lavoro che assumono a tempo indeterminato un giovane che non abbia compiuto il trentesimo anno di età e non sia stato occupato a tempo indeterminato con il medesimo o con altro datore di lavoro nel corso dell'intera vita lavorativa.",
+      "page": 10,
+      "section": "Le agevolazioni contributive per under 30",
+      "modality": "text",
+      "path": "/documents/CORPUS_TESI/esterni/10_INPS_Libretto_Giovani.pdf",
+      "bbox": [
+        0.566856,
+        0.299419,
+        0.930145,
+        0.466806
+      ],
+      "scores": {
+        "dense": 0.8621777892112732,
+        "bm25": 27.298111981358883,
+        "rrf": 0.032266458495966696,
+        "reranker": 1.9430774450302124
+      },
+      "citation_id": "C1"
+    },
+    {
+      "chunk_id": "5695a352b27e55d90fdc2ddc71323b9768058474f1d634f75efb4958160f7bf4",
+      "document_id": "bbd82517bfa049f9921c60d94a405e988e0e5c49a4fc739044d6c4a247ddb188",
+      "source": "esterni/10_INPS_Libretto_Giovani.pdf",
+      "text": "Le agevolazioni contributive per under 30\n\nEsonero del 100 per cento dei complessivi contributi previdenziali a carico dei datori di lavoro, con esclusione dei premi e contributi dovuti all'INAIL, per trentasei mesi a partire dalla data di assunzione e sempre nel limite massimo di 3.000 euro su base annua, nelle ipotesi in cui le assunzioni a tempo indeterminato riguardino giovani che, nei sei mesi precedenti, abbiano svolto presso il medesimo datore di lavoro attività di alternanza scuola-lavoro o periodi di apprendistato per la qualifica e il diploma professionale, il diploma di istruzione secondaria superiore, il certificato di specializzazione tecnica superiore o periodi di apprendistato in alta formazione.",
+      "page": 11,
+      "section": "Le agevolazioni contributive per under 30",
+      "modality": "text",
+      "path": "/documents/CORPUS_TESI/esterni/10_INPS_Libretto_Giovani.pdf",
+      "bbox": [
+        0.568182,
+        0.52071,
+        0.931472,
+        0.889737
+      ],
+      "scores": {
+        "dense": 0.865044116973877,
+        "bm25": 18.37063740996593,
+        "rrf": 0.03225806451612903,
+        "reranker": 1.6492500305175781
+      },
+      "citation_id": "C2"
+    },
+    {
+      "chunk_id": "1c5a62b351b49b02f0c5010dced2141b1e3df782be1d4d38b790b35599952b8b",
+      "document_id": "bbd82517bfa049f9921c60d94a405e988e0e5c49a4fc739044d6c4a247ddb188",
+      "source": "esterni/10_INPS_Libretto_Giovani.pdf",
+      "text": "Le agevolazioni contributive per under 30\n\nLa medesima agevolazione può essere riconosciuta nelle ipotesi di mantenimento in servizio del lavoratore al termine del periodo di apprendistato, a condizione che il lavoratore, al momento del mantenimento in servizio, non abbia compiuto il trentesimo anno di età. In questo caso, il beneficio trova applicazione per un periodo massimo di dodici mesi, fermo restando l'importo massimo pari a 3.000 euro.",
+      "page": 11,
+      "section": "Le agevolazioni contributive per under 30",
+      "modality": "text",
+      "path": "/documents/CORPUS_TESI/esterni/10_INPS_Libretto_Giovani.pdf",
+      "bbox": [
+        0.568182,
+        0.293864,
+        0.931472,
+        0.51166
+      ],
+      "scores": {
+        "dense": 0.869586706161499,
+        "bm25": 12.451957661245428,
+        "rrf": 0.031099324975891997,
+        "reranker": 1.1727150678634644
+      },
+      "citation_id": "C3"
+    },
+    {
+      "chunk_id": "a9d42436f471bfce46ffd5d1c9692b020788565688931514c2d6b3f18256659f",
+      "document_id": "bbd82517bfa049f9921c60d94a405e988e0e5c49a4fc739044d6c4a247ddb188",
+      "source": "esterni/10_INPS_Libretto_Giovani.pdf",
+      "text": "Le agevolazioni contributive per under 30\n\n2 0",
+      "page": 12,
+      "section": "Le agevolazioni contributive per under 30",
+      "modality": "text",
+      "path": "/documents/CORPUS_TESI/esterni/10_INPS_Libretto_Giovani.pdf",
+      "bbox": [
+        0.239417,
+        0.921694,
+        0.260583,
+        0.936381
+      ],
+      "scores": {
+        "bm25": 15.876440460281554,
+        "rrf": 0.015873015873015872,
+        "reranker": -2.670074224472046
+      },
+      "citation_id": "C4"
+    },
+    {
+      "chunk_id": "6bb391f44b8c2a8e9e778e1c524a4621f8b1b49cee01caedb0a917131b780cbe",
+      "document_id": "bbd82517bfa049f9921c60d94a405e988e0e5c49a4fc739044d6c4a247ddb188",
+      "source": "esterni/10_INPS_Libretto_Giovani.pdf",
+      "text": "Analisi VLM delle pagine selezionate:\nL’evidenza visuale è insufficiente: nessuna immagine indica un vantaggio per un’azienda che assume a tempo indeterminato una persona under 30.\n\n[FIGURA]\nSezione: L'apprendista è assicurato ai fini previdenziali?",
+      "page": 10,
+      "section": "L'apprendista è assicurato ai fini previdenziali?",
+      "modality": "visual_figure",
+      "path": "/documents/CORPUS_TESI/esterni/10_INPS_Libretto_Giovani.pdf",
+      "bbox": [
+        0.567155,
+        0.080609,
+        0.698783,
+        0.213639
+      ],
+      "scores": {
+        "visual_anchor": 1.0
+      },
+      "citation_id": "C5"
+    },
+    {
+      "chunk_id": "6fcbc50d22c3be3a937a129b36d2cfe0b0be3f960a3bd05e7c0eab39d413706a",
+      "document_id": "bbd82517bfa049f9921c60d94a405e988e0e5c49a4fc739044d6c4a247ddb188",
+      "source": "esterni/10_INPS_Libretto_Giovani.pdf",
+      "text": "[FIGURA]\nSezione: Quali agevolazioni contributive sono previste dalla legge?",
+      "page": 11,
+      "section": "Quali agevolazioni contributive sono previste dalla legge?",
+      "modality": "visual_figure",
+      "path": "/documents/CORPUS_TESI/esterni/10_INPS_Libretto_Giovani.pdf",
+      "bbox": [
+        0.566666,
+        0.080763,
+        0.697792,
+        0.214671
+      ],
+      "scores": {
+        "visual_anchor": 1.0
+      },
+      "citation_id": "C6"
+    },
+    {
+      "chunk_id": "f1ac7a622c2da660d9e4b623e1a3e658c4a3a1ec8419cb515e4c1b6802245ed0",
+      "document_id": "bbd82517bfa049f9921c60d94a405e988e0e5c49a4fc739044d6c4a247ddb188",
+      "source": "esterni/10_INPS_Libretto_Giovani.pdf",
+      "text": "[FIGURA]\nSezione: Le agevolazioni contributive per under 30",
+      "page": 12,
+      "section": "Le agevolazioni contributive per under 30",
+      "modality": "visual_figure",
+      "path": "/documents/CORPUS_TESI/esterni/10_INPS_Libretto_Giovani.pdf",
+      "bbox": [
+        0.576339,
+        0.057214,
+        0.70186,
+        0.213117
+      ],
+      "scores": {
+        "visual_anchor": 1.0
+      },
+      "citation_id": "C7"
+    },
+    {
+      "chunk_id": "f70b6f459887bf05dde4e133e563bd02bc2edecb9ff134f811e0f324a7a94b10",
+      "document_id": "27dc49d819e3c9a5c643e9693c44d1140e7f4dee08724b69a1348f1a2533d53f",
+      "source": "sintetici/03_Bilancio_Sostenibilita_Verdeluce_2025.pdf",
+      "text": "[TABELLA]\nTitolo: Tabella 7 - Principali iniziative per le comunità 2025.\nSezione: Ogni impianto è un progetto di territorio: lo costruiamo con chi ci vive.\n\nTabella 7 - Principali iniziative per le comunità 2025.\n\n| Iniziativa                         | Ambito               | Beneficiari                 | Investimento   |\n|------------------------------------|----------------------|-----------------------------|----------------|\n| Scuole a energia pulita            | Educazione           | 64 scuole, 9.800 studenti   | € 420.000      |\n| Comunità energetiche rinnovabili   | Energia e inclusione | 41 comunità, 5.200 famiglie | € 780.000      |\n| Borse di studio STEM               | Educazione           | 120 studenti                | € 240.000      |\n| Recupero sentieri e aree verdi     | Ambiente             | 18 comuni                   | € 310.000      |\n| Fondo contro la povertà energetica | Sociale              | 1.450 famiglie              | € 350.000      |",
+      "page": 13,
+      "section": "Tabella 7 - Principali iniziative per le comunità 2025.",
+      "modality": "visual_table",
+      "path": "/documents/CORPUS_TESI/sintetici/03_Bilancio_Sostenibilita_Verdeluce_2025.pdf",
+      "bbox": [
+        0.092988,
+        0.310987,
+        0.905646,
+        0.468785
+      ],
+      "scores": {
+        "visual": 0.3284470736980438
+      },
+      "citation_id": "C8"
+    },
+    {
+      "chunk_id": "d224cb3eaa93121df7e6878ff96625a2e4d8c33195a569ae0b772bc67afc8f1e",
+      "document_id": "82f02212b6182ee4f7a123514da2c8b31be7327c8840565b9c900875415143ca",
+      "source": "esterni/12_LibreOffice_Guida_Writer_3.6.pdf",
+      "text": "[TABELLA]\nSezione: La scheda Posizione\n\n| Nota         | Quando definite un'indentazione diversa da 0, la posizione della tabulazione non viene considerata.                                                                                                                                                             |\n|--------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|\n| Suggerimento | In circostanze normali, una buona soluzione è quella di impostare la distanza dell'opzione Numerazione seguita da uguale alla distanza dell'opzione Rientro a. Osservate la Figura 257 per una rappresentazione grafica degli effetti dei parametri precedenti. |",
+      "page": 256,
+      "section": "La scheda Posizione",
+      "modality": "visual_table",
+      "path": "/documents/CORPUS_TESI/esterni/12_LibreOffice_Guida_Writer_3.6.pdf",
+      "bbox": [
+        0.093389,
+        0.697339,
+        0.906933,
+        0.831534
+      ],
+      "scores": {
+        "visual": 0.3249768614768982
+      },
+      "citation_id": "C9"
+    },
+    {
+      "chunk_id": "f374c79bd5e123c05582f05e042f8a22a0047e28735dc459baa361dcd435bc6e",
+      "document_id": "ff5adc7957238db0b0a45716e765375bb5c1c1719ca3f0d32a7f745e176e7e01",
+      "source": "esterni/02_BancaItalia_Relazione_annuale_2025.pdf",
+      "text": "[TABELLA]\nSezione: L'offerta di lavoro\n\n| Tassi di partecipazione e disoccupazione per genere ed età (valori percentuali) - VOCI   | Tassi di partecipazione e disoccupazione per genere ed età (valori percentuali) - Tasso di - 2021   | Tassi di partecipazione e disoccupazione per genere ed età (valori percentuali) - Tasso di - 2022   | Tassi di partecipazione e disoccupazione per genere ed età (valori percentuali) - Tasso di - 2023   | Tassi di partecipazione e disoccupazione per genere ed età (valori percentuali) - Tasso di - 2024   | Tassi di partecipazione e disoccupazione per genere ed età (valori percentuali) - Tasso di - 2025   | Tassi di partecipazione e disoccupazione per genere ed età (valori percentuali) - partecipazione (1) - 2021   | Tassi di partecipazione e disoccupazione per genere ed età (valori percentuali) - partecipazione (1) - Tasso 2022   | Tassi di partecipazione e disoccupazione per genere ed età (valori percentuali) - partecipazione (1) - disoccupazione 2023   | Tassi di partecipazione e disoccupazione per genere ed età (valori percentuali) - partecipazione (1) - (2) 2024   | Tavola 7.2 - Tassi di partecipazione e disoccupazione per genere ed età (valori percentuali) - partecipazione (1) - 2025   |\n|------------------------------------------------------------------------------------------|-----------------------------------------------------------------------------------------------------|-----------------------------------------------------------------------------------------------------|-----------------------------------------------------------------------------------------------------|-----------------------------------------------------------------------------------------------------|-----------------------------------------------------------------------------------------------------|---------------------------------------------------------------------------------------------------------------|---------------------------------------------------------------------------------------------------------------------|------------------------------------------------------------------------------------------------------------------------------|-------------------------------------------------------------------------------------------------------------------|----------------------------------------------------------------------------------------------------------------------------|\n| Totale                                                                                   | 64,5                                                                                                | 65,5                                                                                                | 66,7                                                                                                | 66,6                                                                                                | 66,7                                                                                                | 9,5                                                                                                           | 8,1                                                                                                                 | 7,7                                                                                                                          | 6,5                                                                                                               | 6,1                                                                                                                        |\n| Donne                                                                                    | 55,4                                                                                                | 56,4                                                                                                | 57,7                                                                                                | 57,6                                                                                                | 57,8                                                                                                | 10,6                                                                                                          | 9,4                                                                                                                 | 8,8                                                                                                                          | 7,3                                                                                                               | 6,8                                                                                                                        |\n| Uomini                                                                                   | 73,6                                                           ",
+      "page": 117,
+      "section": "L'offerta di lavoro",
+      "modality": "visual_table",
+      "path": "/documents/CORPUS_TESI/esterni/02_BancaItalia_Relazione_annuale_2025.pdf",
+      "bbox": [
+        0.132627,
+        0.182707,
+        0.801118,
+        0.40414
+      ],
+      "scores": {
+        "visual": 0.3246077299118042
+      },
+      "citation_id": "C10"
+    }
+  ],
+  "sources": [
+    "esterni/02_BancaItalia_Relazione_annuale_2025.pdf",
+    "esterni/10_INPS_Libretto_Giovani.pdf",
+    "esterni/12_LibreOffice_Guida_Writer_3.6.pdf",
+    "sintetici/03_Bilancio_Sostenibilita_Verdeluce_2025.pdf"
+  ],
+  "contexts": [
+    "Le agevolazioni contributive per under 30\n\nSe vuoi iniziare subito a lavorare, devi sapere che esistono agevolazioni contributive riconoscibili ai datori di lavoro che assumono a tempo indeterminato un giovane che non abbia compiuto il trentesimo anno di età e non sia stato occupato a tempo indeterminato con il medesimo o con altro datore di lavoro nel corso dell'intera vita lavorativa.",
+    "Le agevolazioni contributive per under 30\n\nEsonero del 100 per cento dei complessivi contributi previdenziali a carico dei datori di lavoro, con esclusione dei premi e contributi dovuti all'INAIL, per trentasei mesi a partire dalla data di assunzione e sempre nel limite massimo di 3.000 euro su base annua, nelle ipotesi in cui le assunzioni a tempo indeterminato riguardino giovani che, nei sei mesi precedenti, abbiano svolto presso il medesimo datore di lavoro attività di alternanza scuola-lavoro o periodi di apprendistato per la qualifica e il diploma professionale, il diploma di istruzione secondaria superiore, il certificato di specializzazione tecnica superiore o periodi di apprendistato in alta formazione.",
+    "Le agevolazioni contributive per under 30\n\nLa medesima agevolazione può essere riconosciuta nelle ipotesi di mantenimento in servizio del lavoratore al termine del periodo di apprendistato, a condizione che il lavoratore, al momento del mantenimento in servizio, non abbia compiuto il trentesimo anno di età. In questo caso, il beneficio trova applicazione per un periodo massimo di dodici mesi, fermo restando l'importo massimo pari a 3.000 euro.",
+    "Le agevolazioni contributive per under 30\n\n2 0",
+    "Analisi VLM delle pagine selezionate:\nL’evidenza visuale è insufficiente: nessuna immagine indica un vantaggio per un’azienda che assume a tempo indeterminato una persona under 30.\n\n[FIGURA]\nSezione: L'apprendista è assicurato ai fini previdenziali?",
+    "[FIGURA]\nSezione: Quali agevolazioni contributive sono previste dalla legge?",
+    "[FIGURA]\nSezione: Le agevolazioni contributive per under 30",
+    "[TABELLA]\nTitolo: Tabella 7 - Principali iniziative per le comunità 2025.\nSezione: Ogni impianto è un progetto di territorio: lo costruiamo con chi ci vive.\n\nTabella 7 - Principali iniziative per le comunità 2025.\n\n| Iniziativa                         | Ambito               | Beneficiari                 | Investimento   |\n|------------------------------------|----------------------|-----------------------------|----------------|\n| Scuole a energia pulita            | Educazione           | 64 scuole, 9.800 studenti   | € 420.000      |\n| Comunità energetiche rinnovabili   | Energia e inclusione | 41 comunità, 5.200 famiglie | € 780.000      |\n| Borse di studio STEM               | Educazione           | 120 studenti                | € 240.000      |\n| Recupero sentieri e aree verdi     | Ambiente             | 18 comuni                   | € 310.000      |\n| Fondo contro la povertà energetica | Sociale              | 1.450 famiglie              | € 350.000      |",
+    "[TABELLA]\nSezione: La scheda Posizione\n\n| Nota         | Quando definite un'indentazione diversa da 0, la posizione della tabulazione non viene considerata.                                                                                                                                                             |\n|--------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|\n| Suggerimento | In circostanze normali, una buona soluzione è quella di impostare la distanza dell'opzione Numerazione seguita da uguale alla distanza dell'opzione Rientro a. Osservate la Figura 257 per una rappresentazione grafica degli effetti dei parametri precedenti. |",
+    "[TABELLA]\nSezione: L'offerta di lavoro\n\n| Tassi di partecipazione e disoccupazione per genere ed età (valori percentuali) - VOCI   | Tassi di partecipazione e disoccupazione per genere ed età (valori percentuali) - Tasso di - 2021   | Tassi di partecipazione e disoccupazione per genere ed età (valori percentuali) - Tasso di - 2022   | Tassi di partecipazione e disoccupazione per genere ed età (valori percentuali) - Tasso di - 2023   | Tassi di partecipazione e disoccupazione per genere ed età (valori percentuali) - Tasso di - 2024   | Tassi di partecipazione e disoccupazione per genere ed età (valori percentuali) - Tasso di - 2025   | Tassi di partecipazione e disoccupazione per genere ed età (valori percentuali) - partecipazione (1) - 2021   | Tassi di partecipazione e disoccupazione per genere ed età (valori percentuali) - partecipazione (1) - Tasso 2022   | Tassi di partecipazione e disoccupazione per genere ed età (valori percentuali) - partecipazione (1) - disoccupazione 2023   | Tassi di partecipazione e disoccupazione per genere ed età (valori percentuali) - partecipazione (1) - (2) 2024   | Tavola 7.2 - Tassi di partecipazione e disoccupazione per genere ed età (valori percentuali) - partecipazione (1) - 2025   |\n|------------------------------------------------------------------------------------------|-----------------------------------------------------------------------------------------------------|-----------------------------------------------------------------------------------------------------|-----------------------------------------------------------------------------------------------------|-----------------------------------------------------------------------------------------------------|-----------------------------------------------------------------------------------------------------|---------------------------------------------------------------------------------------------------------------|---------------------------------------------------------------------------------------------------------------------|------------------------------------------------------------------------------------------------------------------------------|-------------------------------------------------------------------------------------------------------------------|----------------------------------------------------------------------------------------------------------------------------|\n| Totale                                                                                   | 64,5                                                                                                | 65,5                                                                                                | 66,7                                                                                                | 66,6                                                                                                | 66,7                                                                                                | 9,5                                                                                                           | 8,1                                                                                                                 | 7,7                                                                                                                          | 6,5                                                                                                               | 6,1                                                                                                                        |\n| Donne                                                                                    | 55,4                                                                                                | 56,4                                                                                                | 57,7                                                                                                | 57,6                                                                                                | 57,8                                                                                                | 10,6                                                                                                          | 9,4                                                                                                                 | 8,8                                                                                                                          | 7,3                                                                                                               | 6,8                                                                                                                        |\n| Uomini                                                                                   | 73,6                                                           "
+  ],
+  "citation_audit": {
+    "allowed": [
+      "C1",
+      "C10",
+      "C2",
+      "C3",
+      "C4",
+      "C5",
+      "C6",
+      "C7",
+      "C8",
+      "C9"
+    ],
+    "used": [
+      "C2",
+      "C3"
+    ],
+    "invalid": [],
+    "unused": [
+      "C1",
+      "C10",
+      "C4",
+      "C5",
+      "C6",
+      "C7",
+      "C8",
+      "C9"
+    ],
+    "valid": true
+  },
+  "warnings": [],
+  "benchmark": {
+    "request_id": "96a33f50-97cb-4263-913a-930beaeeb410",
+    "pipeline_requested": "selective_multimodal",
+    "pipeline_executed": "selective_multimodal",
+    "routing_latency_sec": 0.0,
+    "rag_latency_sec": 4.122971,
+    "retrieval_latency_sec": 0.100624,
+    "reranking_latency_sec": 0.937404,
+    "visual_latency_sec": 3.084943,
+    "generation_latency_sec": 12.417426,
+    "total_latency_sec": 16.600425,
+    "time_to_first_token_sec": null,
+    "input_tokens": 3954,
+    "output_tokens": 282,
+    "retrieval_input_tokens": 1392,
+    "retrieval_output_tokens": 161,
+    "retrieved_chunks": 10,
+    "rag_engine_cpu_percent": 63.85,
+    "ram_usage_mb": 1722.44
+  }
+}

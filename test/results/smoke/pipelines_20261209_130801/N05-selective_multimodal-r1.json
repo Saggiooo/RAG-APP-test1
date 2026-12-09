@@ -1,0 +1,299 @@
+{
+  "request_id": "dc020e7b-9484-4b01-8dbf-9ac04718d551",
+  "answer": "Non posso rispondere: l'evidenza non contiene questa informazione. La domanda richiede dati sull'andamento demografico o sulle morti per caldo a Castelmare nell'estate 2024, ma nessun documento fornisce informazioni su decessi specifici legati al caldo in quel periodo.",
+  "pipeline": "selective_multimodal",
+  "pipeline_requested": "selective_multimodal",
+  "route": {
+    "router": "selective_multimodal_rules_v2",
+    "selected": "selective_multimodal",
+    "features": {
+      "token_count": 12,
+      "complex_marker": false,
+      "visual_marker": false,
+      "quoted_or_code": true,
+      "multi_clause": false
+    },
+    "text_sufficiency": {
+      "sufficient": true,
+      "confidence": 0.7347,
+      "reason": "heuristic_v1",
+      "best_dense": 0.8863,
+      "dense_margin": 0.0095,
+      "best_reranker": -0.0357,
+      "source_count": 1
+    },
+    "visual_escalation": true,
+    "visual_trigger": "figure_on_evidence_page",
+    "evidence_figure_count": 1,
+    "visual_source_filter": [],
+    "visual_adaptive_k": 4,
+    "visual_anchored_figures": 1,
+    "visual_pages_selected": 5,
+    "visual_backend": "text-anchored-figures+clip-single-vector",
+    "vision_provider": "openai",
+    "vision_model": "gpt-6-luna",
+    "vision_image_detail": "high",
+    "vision_max_output_tokens": 900,
+    "visual_degraded": false,
+    "vision_images_sent": 5,
+    "read_gate": {
+      "passed": true,
+      "evidence_count": 9
+    }
+  },
+  "citations": [
+    {
+      "chunk_id": "bc1687bc1365dc0f6a18c47618e552e773593f17258b063d2e6727464c23e6c4",
+      "document_id": "3a21ca7591136ec04b11f48ddfca471bc2815c66c94f91a539bee66e92a80884",
+      "source": "sintetici/05_Articolo_Isole_di_Calore_Castelmare.pdf",
+      "text": "4.6 Popolazione esposta e comfort termico\n\nPer valutare le implicazioni sanitarie dei risultati, le temperature notturne stimate dal modello sono state interpolate su una griglia di 100 m e sovrapposte ai dati censuari sulla popolazione residente. Durante le notti di ondata di calore il 46% dei residenti di Castelmare, pari a circa 143.000 persone, vive in celle con temperatura minima superiore a 25 °C, soglia oltre la quale il riposo notturno risulta significativamente compromesso e aumenta il rischio di eventi cardiovascolari nella popolazione anziana. La quota sale al 71% tra i residenti del centro storico e dei quartieri di Borgo Marina e San Rocco.",
+      "page": 8,
+      "section": "4.6 Popolazione esposta e comfort termico",
+      "modality": "text",
+      "path": "/documents/CORPUS_TESI/sintetici/05_Articolo_Isole_di_Calore_Castelmare.pdf",
+      "bbox": [
+        0.129127,
+        0.402268,
+        0.870873,
+        0.527674
+      ],
+      "scores": {
+        "dense": 0.8767496347427368,
+        "bm25": 10.016905186064978,
+        "rrf": 0.029827662395050816,
+        "reranker": -0.035749651491642
+      },
+      "citation_id": "C1"
+    },
+    {
+      "chunk_id": "e243c6b966bff6be251c3bd208ff0c221bef8d2273f05f7fef56378ba49165b8",
+      "document_id": "3a21ca7591136ec04b11f48ddfca471bc2815c66c94f91a539bee66e92a80884",
+      "source": "sintetici/05_Articolo_Isole_di_Calore_Castelmare.pdf",
+      "text": "Isole di calore urbane e infrastrutture verdi: evidenze da una campagna di monitoraggio ad alta risoluzione a Castelmare (2023-2025)\n\nParole chiave: isola di calore urbana; infrastrutture verdi; copertura arborea; monitoraggio a basso costo; adattamento climatico; modelli a effetti misti\n\nAbstract. Urban heat islands (UHI) are one of the most relevant local expressions of climate change and an increasing health risk in Mediterranean cities. Using a network of 64 low-cost weather stations deployed in Castelmare between 2023 and 2025, together with drone thermography and satellite land surface temperature, we estimate a mean nocturnal summer UHI intensity of 3.4 °C. Mixed-effects regression shows that a 10-point increase in tree canopy cover within 200 m is associated with a 0.52 °C reduction in nocturnal air temperature. Urban forestry interventions carried out in 2024 produced measurable cooling within two summers.",
+      "page": 1,
+      "section": "Isole di calore urbane e infrastrutture verdi: evidenze da una campagna di monitoraggio ad alta risoluzione a Castelmare (2023-2025)",
+      "modality": "text",
+      "path": "/documents/CORPUS_TESI/sintetici/05_Articolo_Isole_di_Calore_Castelmare.pdf",
+      "bbox": [
+        0.129127,
+        0.513123,
+        0.870873,
+        0.670286
+      ],
+      "scores": {
+        "dense": 0.855347752571106,
+        "rrf": 0.015151515151515152,
+        "reranker": -0.21964207291603088
+      },
+      "citation_id": "C2"
+    },
+    {
+      "chunk_id": "818f6adc4b938bb7d364573cd58b28273a57528066828b81599923b7444c7189",
+      "document_id": "3a21ca7591136ec04b11f48ddfca471bc2815c66c94f91a539bee66e92a80884",
+      "source": "sintetici/05_Articolo_Isole_di_Calore_Castelmare.pdf",
+      "text": "Isole di calore urbane e infrastrutture verdi: evidenze da una campagna di monitoraggio ad alta risoluzione a Castelmare (2023-2025)\n\nSommario. Le isole di calore urbane (UHI) rappresentano una delle principali manifestazioni locali del cambiamento climatico e un fattore di rischio sanitario crescente nelle città mediterranee. Il presente studio analizza i dati raccolti da una rete di 64 stazioni meteorologiche a basso costo installate nella città di Castelmare nel triennio 2023-2025, integrati con rilievi termografici da drone e con immagini satellitari della temperatura superficiale. L'intensità media notturna dell'isola di calore estiva è risultata pari a 3,4 °C, con picchi superiori a 6 °C durante le ondate di calore. Un modello di regressione a effetti misti mostra che ogni aumento di 10 punti percentuali della copertura arborea entro un raggio di 200 m è associato a una riduzione della temperatura dell'aria notturna di 0,52 °C (IC 95%: 0,41-0,63), mentre l'impermeabilizzazione del suolo e il rapporto tra altezza degli edifici e larghezza delle strade risultano i principali fattori di riscaldamento",
+      "page": 1,
+      "section": "Isole di calore urbane e infrastrutture verdi: evidenze da una campagna di monitoraggio ad alta risoluzione a Castelmare (2023-2025)",
+      "modality": "text",
+      "path": "/documents/CORPUS_TESI/sintetici/05_Articolo_Isole_di_Calore_Castelmare.pdf",
+      "bbox": [
+        0.135847,
+        0.302169,
+        0.864153,
+        0.504231
+      ],
+      "scores": {
+        "dense": 0.8862645626068115,
+        "rrf": 0.01639344262295082,
+        "reranker": -1.5174403190612793
+      },
+      "citation_id": "C3"
+    },
+    {
+      "chunk_id": "0b6a6f78f4a507b96ac4f0cc97554200c4a82e68cd65d5a3b2f936338684ede3",
+      "document_id": "3a21ca7591136ec04b11f48ddfca471bc2815c66c94f91a539bee66e92a80884",
+      "source": "sintetici/05_Articolo_Isole_di_Calore_Castelmare.pdf",
+      "text": "2. Area di studio e dati\n2.1 L'area di studio\n\nCastelmare sorge su una piana costiera delimitata a nord da rilievi collinari e attraversata dal fiume Lauro. Il clima è di tipo mediterraneo, con estati calde e secche (temperatura media di luglio pari a 26,1 °C nel periodo 1991-2020) e inverni miti. La città presenta un centro storico compatto con strade strette ed edifici in muratura di tre-cinque piani, una prima corona di quartieri residenziali densi realizzati tra gli anni Cinquanta e Settanta, una zona industriale e portuale a sud e quartieri più recenti a bassa densità verso le colline.\n\nLa copertura arborea complessiva del territorio comunale urbanizzato è stimata nel 14,2%, con valori che variano dal 3% nel centro storico e nella zona portuale fino al 31% nei quartieri collinari. Nel 2023 l'amministrazione comunale ha avviato il programma Castelmare Ombra, che prevede la messa a dimora di 25.000 alberi entro il 2030 con priorità per i quartieri più esposti al calore.",
+      "page": 2,
+      "section": "2.1 L'area di studio",
+      "modality": "text",
+      "path": "/documents/CORPUS_TESI/sintetici/05_Articolo_Isole_di_Calore_Castelmare.pdf",
+      "bbox": [
+        0.129127,
+        0.467256,
+        0.870873,
+        0.665831
+      ],
+      "scores": {
+        "dense": 0.8761475086212158,
+        "rrf": 0.015873015873015872,
+        "reranker": -1.669942855834961
+      },
+      "citation_id": "C4"
+    },
+    {
+      "chunk_id": "73685346c5389bcaf05cff08b19b3ff71ec63dc9dae3bdd818423f71989e65a1",
+      "document_id": "3a21ca7591136ec04b11f48ddfca471bc2815c66c94f91a539bee66e92a80884",
+      "source": "sintetici/05_Articolo_Isole_di_Calore_Castelmare.pdf",
+      "text": "Analisi VLM delle pagine selezionate:\nL’evidenza visuale è insufficiente: nessuna immagine indica quante persone siano morte per il caldo a Castelmare nell’estate 2024. L’immagine 1 mostra temperature; le immagini 2–5 riportano dati economici.\n\n[FIGURA]\nDidascalia: Figura 4. Intensità media notturna dell'isola di calore nelle stazioni di trattamento (prossime ai nuovi impianti arborei dell'inverno 2023-2024) e nelle stazioni di controllo appaiate, nelle tre estati di osservazione.\nTesto OCR: Stazioni di controllo [J\n\n4 Stazioni di trattamento [ij\n\nAT Co), 5\n\n31 T T 1\nEstate 2023 Estate 2024 Estate 2025\nSezione: 4.5 Effetto degli interventi di forestazione",
+      "page": 8,
+      "section": "Figura 4. Intensità media notturna dell'isola di calore nelle stazioni di trattamento (prossime ai nuovi impianti arborei dell'inverno 2023-2024) e nelle stazioni di controllo appaiate, nelle tre estati di osservazione.",
+      "modality": "visual_figure",
+      "path": "/documents/CORPUS_TESI/sintetici/05_Articolo_Isole_di_Calore_Castelmare.pdf",
+      "bbox": [
+        0.134511,
+        0.105493,
+        0.852578,
+        0.292103
+      ],
+      "scores": {
+        "visual_anchor": 1.0
+      },
+      "citation_id": "C5"
+    },
+    {
+      "chunk_id": "6d9f0056eb58cd7c625425091b2a9ad4b841885d84c3dd3024a39e1be543d319",
+      "document_id": "a27d72dbb35b3e66c9637642f096f40cd24c2a514e026db2d50ceb4c72f4bdb9",
+      "source": "esterni/01_ISTAT_Rapporto_annuale_2025.pdf",
+      "text": "[FIGURA]\nDidascalia: Figura 1.32 Pil, Consumo di energia delle unità residenti, Emissioni di gas climalteranti, Consumo materiale interno in Italia (sinistra) e intensità di emissione del Pil in Italia, Francia, Germania e Spagna (destra). Anni 2008-2023 e 2022-2023 (indice 2008=100 e tonnellate equivalenti CO 2 per milione di euro) (a)\nTesto OCR: —i\n\nEriesion Ghnaltrantibe teqco, “aa \"2023\n\nHo Consumo materiale interno mne\n100 250\n\n90 200\n\n80 150\n\no 100\n\n60 so\n\n50\n\n0\nanne Cali Bui Avi ares 2023 Italia Francia Germania Spagna\nSezione: 1.6.3 L'economia e le pressioni sull'ambiente",
+      "page": 59,
+      "section": "Figura 1.32 Pil, Consumo di energia delle unità residenti, Emissioni di gas climalteranti, Consumo materiale interno in Italia (sinistra) e intensità di emissione del Pil in Italia, Francia, Germania e Spagna (destra). Anni 2008-2023 e 2022-2023 (indice 2008=100 e tonnellate equivalenti CO 2 per milione di euro) (a)",
+      "modality": "visual_figure",
+      "path": "/documents/CORPUS_TESI/esterni/01_ISTAT_Rapporto_annuale_2025.pdf",
+      "bbox": [
+        0.102985,
+        0.263887,
+        0.789493,
+        0.508777
+      ],
+      "scores": {
+        "visual": 0.33210790157318115
+      },
+      "citation_id": "C6"
+    },
+    {
+      "chunk_id": "5dbbe26afaccbcc50da672e217f61ce97a4d61ba012798b4c8b1ddcbfca6b20b",
+      "document_id": "ff5adc7957238db0b0a45716e765375bb5c1c1719ca3f0d32a7f745e176e7e01",
+      "source": "esterni/02_BancaItalia_Relazione_annuale_2025.pdf",
+      "text": "[TABELLA]\nSezione: La fase ciclica\n\n| PIL nell'area dell'euro e nei maggiori paesi (1) (variazioni percentuali sul periodo precedente) - PAESI   | PIL nell'area dell'euro e nei maggiori paesi (1) (variazioni percentuali sul periodo precedente) - Pesi 2025   | PIL nell'area dell'euro e nei maggiori paesi (1) (variazioni percentuali sul periodo precedente) - 2023   | PIL nell'area dell'euro e nei maggiori paesi (1) (variazioni percentuali sul periodo precedente) - 2024   | PIL nell'area dell'euro e nei maggiori paesi (1) (variazioni percentuali sul periodo precedente) - 2025   | PIL nell'area dell'euro e nei maggiori paesi (1) (variazioni percentuali sul periodo precedente) - 2025 - 1° trim.   | PIL nell'area dell'euro e nei maggiori paesi (1) (variazioni percentuali sul periodo precedente) - 2025 - 2° trim.   | PIL nell'area dell'euro e nei maggiori paesi (1) (variazioni percentuali sul periodo precedente) - 2025 - 3° trim.   | PIL nell'area dell'euro e nei maggiori paesi (1) (variazioni percentuali sul periodo precedente) - 2026 - 4° trim.   | PIL nell'area dell'euro e nei maggiori paesi (1) (variazioni percentuali sul periodo precedente) - 2026 - 1° trim.   |\n|------------------------------------------------------------------------------------------------------------|----------------------------------------------------------------------------------------------------------------|-----------------------------------------------------------------------------------------------------------|-----------------------------------------------------------------------------------------------------------|-----------------------------------------------------------------------------------------------------------|----------------------------------------------------------------------------------------------------------------------|----------------------------------------------------------------------------------------------------------------------|----------------------------------------------------------------------------------------------------------------------|----------------------------------------------------------------------------------------------------------------------|----------------------------------------------------------------------------------------------------------------------|\n| Area dell'euro (2)                                                                                         | 100,0                                                                                                          | 0,4                                                                                                       | 0,9                                                                                                       | 1,4                                                                                                       | 0,6                                                                                                                  | 0,1                                                                                                                  | 0,3                                                                                                                  | 0,2                                                                                                                  | 0,1                                                                                                                  |\n| Area al netto dell'Irlanda                                                                                 | -                                                                                                              | 0,5                                                                                                       | 0,8                                                                                                       | 1,0                                                                                                       | 0,3                                                                                                                  | 0,2                                                                                                                  | 0,3                                                                                                                  | 0,4                                                                                                                  | 0,2                                                                                                                  |\n| Germania                                                                                                   | 27,4                                                                                                           | -0,9                                                                                                      | -0,5                                                        ",
+      "page": 32,
+      "section": "La fase ciclica",
+      "modality": "visual_table",
+      "path": "/documents/CORPUS_TESI/esterni/02_BancaItalia_Relazione_annuale_2025.pdf",
+      "bbox": [
+        0.198477,
+        0.132996,
+        0.867885,
+        0.350092
+      ],
+      "scores": {
+        "visual": 0.3177620768547058
+      },
+      "citation_id": "C7"
+    },
+    {
+      "chunk_id": "3186625b8f8fae0499f3cbf9f631c1e83d7571f171bb88d6e91dc662d222433e",
+      "document_id": "ff5adc7957238db0b0a45716e765375bb5c1c1719ca3f0d32a7f745e176e7e01",
+      "source": "esterni/02_BancaItalia_Relazione_annuale_2025.pdf",
+      "text": "[FIGURA]\nTesto OCR: Crescita del PIL nel 2025: determinanti dello\nscostamento tra valori previsti e realizzati (1)\n(variazioni e punti percentuali)\n\n10 DA 10\n\n0,78\n\n08 08\n\n06 06\n\n04 04\n\n02 02\n\n00\n\n00\n\nPrevisione domanda prezzi fiducia alli — realizato\n\nmondi inemazionali attori (2)\nSezione: Gli andamenti nel 2025",
+      "page": 58,
+      "section": "Gli andamenti nel 2025",
+      "modality": "visual_figure",
+      "path": "/documents/CORPUS_TESI/esterni/02_BancaItalia_Relazione_annuale_2025.pdf",
+      "bbox": [
+        0.545856,
+        0.129842,
+        0.867991,
+        0.365066
+      ],
+      "scores": {
+        "visual": 0.3136516511440277
+      },
+      "citation_id": "C8"
+    },
+    {
+      "chunk_id": "1bdd471b7857a7b4f0eaf74725b2bf7194b9798bf1ad63cf437df58ef1e700a1",
+      "document_id": "ff5adc7957238db0b0a45716e765375bb5c1c1719ca3f0d32a7f745e176e7e01",
+      "source": "esterni/02_BancaItalia_Relazione_annuale_2025.pdf",
+      "text": "[TABELLA]\nSezione: Il mercato delle obbligazioni delle imprese e delle banche\n\n| Obbligazioni a medio e a lungo termine di banche e imprese italiane (1) (valori nominali; milioni di euro e valori percentuali) - EMITTENTI   |   Obbligazioni a medio e a lungo termine di banche e imprese italiane (1) (valori nominali; milioni di euro e valori percentuali) - Emissioni nette (2) - 2023 |   Obbligazioni a medio e a lungo termine di banche e imprese italiane (1) (valori nominali; milioni di euro e valori percentuali) - Emissioni nette (2) - 2024 |   Obbligazioni a medio e a lungo termine di banche e imprese italiane (1) (valori nominali; milioni di euro e valori percentuali) - Emissioni nette (2) - 2025 |   Obbligazioni a medio e a lungo termine di banche e imprese italiane (1) (valori nominali; milioni di euro e valori percentuali) - Consistenze - 2023 |   Obbligazioni a medio e a lungo termine di banche e imprese italiane (1) (valori nominali; milioni di euro e valori percentuali) - Consistenze - 2024 |   Obbligazioni a medio e a lungo termine di banche e imprese italiane (1) (valori nominali; milioni di euro e valori percentuali) - in % del - 2025 | Obbligazioni a medio e a lungo termine di banche e imprese italiane (1) (valori nominali; milioni di euro e valori percentuali) - in % del - PIL 2025   |\n|-----------------------------------------------------------------------------------------------------------------------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------|\n| Banche                                                                                                                                        |                                                                                                                                                          8.828 |                                                                                                                                                         12.058 |                                                                                                                                                            211 |                                                                                                                                                395.565 |                                                                                                                                                408.945 |                                                                                                                                             405.567 | 18,4                                                                                                                                                    |\n| Altre società finanziarie (3)                                                                                                                 |                                                                                                                                                         -4.560 |                                                                                                                                                          8.795 |                                                                                                                                                         11.577 |                                                                                                                                                261.450 |                                                                                                                                                267.877 |                                                                                                                                             272.259 | 12,4                                                                                                                   ",
+      "page": 201,
+      "section": "Il mercato delle obbligazioni delle imprese e delle banche",
+      "modality": "visual_table",
+      "path": "/documents/CORPUS_TESI/esterni/02_BancaItalia_Relazione_annuale_2025.pdf",
+      "bbox": [
+        0.132077,
+        0.131514,
+        0.800632,
+        0.290488
+      ],
+      "scores": {
+        "visual": 0.3086621165275574
+      },
+      "citation_id": "C9"
+    }
+  ],
+  "sources": [
+    "esterni/01_ISTAT_Rapporto_annuale_2025.pdf",
+    "esterni/02_BancaItalia_Relazione_annuale_2025.pdf",
+    "sintetici/05_Articolo_Isole_di_Calore_Castelmare.pdf"
+  ],
+  "contexts": [
+    "4.6 Popolazione esposta e comfort termico\n\nPer valutare le implicazioni sanitarie dei risultati, le temperature notturne stimate dal modello sono state interpolate su una griglia di 100 m e sovrapposte ai dati censuari sulla popolazione residente. Durante le notti di ondata di calore il 46% dei residenti di Castelmare, pari a circa 143.000 persone, vive in celle con temperatura minima superiore a 25 °C, soglia oltre la quale il riposo notturno risulta significativamente compromesso e aumenta il rischio di eventi cardiovascolari nella popolazione anziana. La quota sale al 71% tra i residenti del centro storico e dei quartieri di Borgo Marina e San Rocco.",
+    "Isole di calore urbane e infrastrutture verdi: evidenze da una campagna di monitoraggio ad alta risoluzione a Castelmare (2023-2025)\n\nParole chiave: isola di calore urbana; infrastrutture verdi; copertura arborea; monitoraggio a basso costo; adattamento climatico; modelli a effetti misti\n\nAbstract. Urban heat islands (UHI) are one of the most relevant local expressions of climate change and an increasing health risk in Mediterranean cities. Using a network of 64 low-cost weather stations deployed in Castelmare between 2023 and 2025, together with drone thermography and satellite land surface temperature, we estimate a mean nocturnal summer UHI intensity of 3.4 °C. Mixed-effects regression shows that a 10-point increase in tree canopy cover within 200 m is associated with a 0.52 °C reduction in nocturnal air temperature. Urban forestry interventions carried out in 2024 produced measurable cooling within two summers.",
+    "Isole di calore urbane e infrastrutture verdi: evidenze da una campagna di monitoraggio ad alta risoluzione a Castelmare (2023-2025)\n\nSommario. Le isole di calore urbane (UHI) rappresentano una delle principali manifestazioni locali del cambiamento climatico e un fattore di rischio sanitario crescente nelle città mediterranee. Il presente studio analizza i dati raccolti da una rete di 64 stazioni meteorologiche a basso costo installate nella città di Castelmare nel triennio 2023-2025, integrati con rilievi termografici da drone e con immagini satellitari della temperatura superficiale. L'intensità media notturna dell'isola di calore estiva è risultata pari a 3,4 °C, con picchi superiori a 6 °C durante le ondate di calore. Un modello di regressione a effetti misti mostra che ogni aumento di 10 punti percentuali della copertura arborea entro un raggio di 200 m è associato a una riduzione della temperatura dell'aria notturna di 0,52 °C (IC 95%: 0,41-0,63), mentre l'impermeabilizzazione del suolo e il rapporto tra altezza degli edifici e larghezza delle strade risultano i principali fattori di riscaldamento",
+    "2. Area di studio e dati\n2.1 L'area di studio\n\nCastelmare sorge su una piana costiera delimitata a nord da rilievi collinari e attraversata dal fiume Lauro. Il clima è di tipo mediterraneo, con estati calde e secche (temperatura media di luglio pari a 26,1 °C nel periodo 1991-2020) e inverni miti. La città presenta un centro storico compatto con strade strette ed edifici in muratura di tre-cinque piani, una prima corona di quartieri residenziali densi realizzati tra gli anni Cinquanta e Settanta, una zona industriale e portuale a sud e quartieri più recenti a bassa densità verso le colline.\n\nLa copertura arborea complessiva del territorio comunale urbanizzato è stimata nel 14,2%, con valori che variano dal 3% nel centro storico e nella zona portuale fino al 31% nei quartieri collinari. Nel 2023 l'amministrazione comunale ha avviato il programma Castelmare Ombra, che prevede la messa a dimora di 25.000 alberi entro il 2030 con priorità per i quartieri più esposti al calore.",
+    "Analisi VLM delle pagine selezionate:\nL’evidenza visuale è insufficiente: nessuna immagine indica quante persone siano morte per il caldo a Castelmare nell’estate 2024. L’immagine 1 mostra temperature; le immagini 2–5 riportano dati economici.\n\n[FIGURA]\nDidascalia: Figura 4. Intensità media notturna dell'isola di calore nelle stazioni di trattamento (prossime ai nuovi impianti arborei dell'inverno 2023-2024) e nelle stazioni di controllo appaiate, nelle tre estati di osservazione.\nTesto OCR: Stazioni di controllo [J\n\n4 Stazioni di trattamento [ij\n\nAT Co), 5\n\n31 T T 1\nEstate 2023 Estate 2024 Estate 2025\nSezione: 4.5 Effetto degli interventi di forestazione",
+    "[FIGURA]\nDidascalia: Figura 1.32 Pil, Consumo di energia delle unità residenti, Emissioni di gas climalteranti, Consumo materiale interno in Italia (sinistra) e intensità di emissione del Pil in Italia, Francia, Germania e Spagna (destra). Anni 2008-2023 e 2022-2023 (indice 2008=100 e tonnellate equivalenti CO 2 per milione di euro) (a)\nTesto OCR: —i\n\nEriesion Ghnaltrantibe teqco, “aa \"2023\n\nHo Consumo materiale interno mne\n100 250\n\n90 200\n\n80 150\n\no 100\n\n60 so\n\n50\n\n0\nanne Cali Bui Avi ares 2023 Italia Francia Germania Spagna\nSezione: 1.6.3 L'economia e le pressioni sull'ambiente",
+    "[TABELLA]\nSezione: La fase ciclica\n\n| PIL nell'area dell'euro e nei maggiori paesi (1) (variazioni percentuali sul periodo precedente) - PAESI   | PIL nell'area dell'euro e nei maggiori paesi (1) (variazioni percentuali sul periodo precedente) - Pesi 2025   | PIL nell'area dell'euro e nei maggiori paesi (1) (variazioni percentuali sul periodo precedente) - 2023   | PIL nell'area dell'euro e nei maggiori paesi (1) (variazioni percentuali sul periodo precedente) - 2024   | PIL nell'area dell'euro e nei maggiori paesi (1) (variazioni percentuali sul periodo precedente) - 2025   | PIL nell'area dell'euro e nei maggiori paesi (1) (variazioni percentuali sul periodo precedente) - 2025 - 1° trim.   | PIL nell'area dell'euro e nei maggiori paesi (1) (variazioni percentuali sul periodo precedente) - 2025 - 2° trim.   | PIL nell'area dell'euro e nei maggiori paesi (1) (variazioni percentuali sul periodo precedente) - 2025 - 3° trim.   | PIL nell'area dell'euro e nei maggiori paesi (1) (variazioni percentuali sul periodo precedente) - 2026 - 4° trim.   | PIL nell'area dell'euro e nei maggiori paesi (1) (variazioni percentuali sul periodo precedente) - 2026 - 1° trim.   |\n|------------------------------------------------------------------------------------------------------------|----------------------------------------------------------------------------------------------------------------|-----------------------------------------------------------------------------------------------------------|-----------------------------------------------------------------------------------------------------------|-----------------------------------------------------------------------------------------------------------|----------------------------------------------------------------------------------------------------------------------|----------------------------------------------------------------------------------------------------------------------|----------------------------------------------------------------------------------------------------------------------|----------------------------------------------------------------------------------------------------------------------|----------------------------------------------------------------------------------------------------------------------|\n| Area dell'euro (2)                                                                                         | 100,0                                                                                                          | 0,4                                                                                                       | 0,9                                                                                                       | 1,4                                                                                                       | 0,6                                                                                                                  | 0,1                                                                                                                  | 0,3                                                                                                                  | 0,2                                                                                                                  | 0,1                                                                                                                  |\n| Area al netto dell'Irlanda                                                                                 | -                                                                                                              | 0,5                                                                                                       | 0,8                                                                                                       | 1,0                                                                                                       | 0,3                                                                                                                  | 0,2                                                                                                                  | 0,3                                                                                                                  | 0,4                                                                                                                  | 0,2                                                                                                                  |\n| Germania                                                                                                   | 27,4                                                                                                           | -0,9                                                                                                      | -0,5                                                        ",
+    "[FIGURA]\nTesto OCR: Crescita del PIL nel 2025: determinanti dello\nscostamento tra valori previsti e realizzati (1)\n(variazioni e punti percentuali)\n\n10 DA 10\n\n0,78\n\n08 08\n\n06 06\n\n04 04\n\n02 02\n\n00\n\n00\n\nPrevisione domanda prezzi fiducia alli — realizato\n\nmondi inemazionali attori (2)\nSezione: Gli andamenti nel 2025",
+    "[TABELLA]\nSezione: Il mercato delle obbligazioni delle imprese e delle banche\n\n| Obbligazioni a medio e a lungo termine di banche e imprese italiane (1) (valori nominali; milioni di euro e valori percentuali) - EMITTENTI   |   Obbligazioni a medio e a lungo termine di banche e imprese italiane (1) (valori nominali; milioni di euro e valori percentuali) - Emissioni nette (2) - 2023 |   Obbligazioni a medio e a lungo termine di banche e imprese italiane (1) (valori nominali; milioni di euro e valori percentuali) - Emissioni nette (2) - 2024 |   Obbligazioni a medio e a lungo termine di banche e imprese italiane (1) (valori nominali; milioni di euro e valori percentuali) - Emissioni nette (2) - 2025 |   Obbligazioni a medio e a lungo termine di banche e imprese italiane (1) (valori nominali; milioni di euro e valori percentuali) - Consistenze - 2023 |   Obbligazioni a medio e a lungo termine di banche e imprese italiane (1) (valori nominali; milioni di euro e valori percentuali) - Consistenze - 2024 |   Obbligazioni a medio e a lungo termine di banche e imprese italiane (1) (valori nominali; milioni di euro e valori percentuali) - in % del - 2025 | Obbligazioni a medio e a lungo termine di banche e imprese italiane (1) (valori nominali; milioni di euro e valori percentuali) - in % del - PIL 2025   |\n|-----------------------------------------------------------------------------------------------------------------------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------|\n| Banche                                                                                                                                        |                                                                                                                                                          8.828 |                                                                                                                                                         12.058 |                                                                                                                                                            211 |                                                                                                                                                395.565 |                                                                                                                                                408.945 |                                                                                                                                             405.567 | 18,4                                                                                                                                                    |\n| Altre società finanziarie (3)                                                                                                                 |                                                                                                                                                         -4.560 |                                                                                                                                                          8.795 |                                                                                                                                                         11.577 |                                                                                                                                                261.450 |                                                                                                                                                267.877 |                                                                                                                                             272.259 | 12,4                                                                                                                   "
+  ],
+  "citation_audit": {
+    "allowed": [
+      "C1",
+      "C2",
+      "C3",
+      "C4",
+      "C5",
+      "C6",
+      "C7",
+      "C8",
+      "C9"
+    ],
+    "used": [],
+    "invalid": [],
+    "unused": [
+      "C1",
+      "C2",
+      "C3",
+      "C4",
+      "C5",
+      "C6",
+      "C7",
+      "C8",
+      "C9"
+    ],
+    "valid": true
+  },
+  "warnings": [],
+  "benchmark": {
+    "request_id": "dc020e7b-9484-4b01-8dbf-9ac04718d551",
+    "pipeline_requested": "selective_multimodal",
+    "pipeline_executed": "selective_multimodal",
+    "routing_latency_sec": 0.0,
+    "rag_latency_sec": 3.573211,
+    "retrieval_latency_sec": 0.195928,
+    "reranking_latency_sec": 1.107343,
+    "visual_latency_sec": 2.26994,
+    "generation_latency_sec": 14.731141,
+    "total_latency_sec": 18.381593,
+    "time_to_first_token_sec": null,
+    "input_tokens": 5802,
+    "output_tokens": 212,
+    "retrieval_input_tokens": 1753,
+    "retrieval_output_tokens": 134,
+    "retrieved_chunks": 9,
+    "rag_engine_cpu_percent": 58.1,
+    "ram_usage_mb": 1799.68
+  }
+}

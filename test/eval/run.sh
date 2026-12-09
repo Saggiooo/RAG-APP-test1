@@ -11,6 +11,6 @@ docker compose run --rm --no-deps -T \
   -v "$PWD:/repo" -w /repo \
   -e RAG_ENGINE_URL=http://rag-engine:8906 \
   -e OLLAMA_BASE_URL=http://host.docker.internal:11434 \
-  -e OPENAI_API_KEY="${OPENAI_API_KEY:-}" \
-  -e ANTHROPIC_API_KEY="${ANTHROPIC_API_KEY:-}" \
+  -e OPENAI_API_KEY \
+  -e ANTHROPIC_API_KEY \
   rag-engine sh -c 'pip install -q --disable-pip-version-check -r test/eval/requirements-eval.txt >/dev/null 2>&1 || echo "ATTENZIONE: installazione dipendenze di valutazione fallita" >&2; exec python "$@"' _ "$@"
